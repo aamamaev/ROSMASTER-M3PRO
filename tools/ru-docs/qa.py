@@ -76,9 +76,11 @@ def main():
     for md in sorted(md_files):
         base = os.path.dirname(md)
         in_code = False
+        fence_marks = 0
         with open(md, encoding="utf-8") as fh:
             for n, line in enumerate(fh, 1):
                 if CODE_FENCE.match(line.strip()):
+                    fence_marks += 1
                     in_code = not in_code
                     continue
                 if in_code:
@@ -96,6 +98,9 @@ def main():
                         warns.append("%s:%d: %s" % (os.path.relpath(md, args.ru), n, line.strip()[:90]))
                 if line.strip():
                     prose_total += 1
+        if fence_marks % 2:
+            errors.append("unbalanced code fences (%d) in %s" %
+                          (fence_marks, os.path.relpath(md, args.ru)))
 
     print("md files: %d" % len(md_files))
     print("prose lines: %d, untranslated: %d (%.1f%%)" %
