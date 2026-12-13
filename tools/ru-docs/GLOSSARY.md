@@ -40,9 +40,9 @@
 | terminal | терминал | robotic arm | манипулятор |
 | tutorial | руководство (урок) | joint | сочленение (сустав) |
 | course | курс | servo | сервопривод |
-| screenshot | скринот (снимок экрана) | chassis | шасси |
+| screenshot | скриншот (снимок экрана) | chassis | шасси |
 | GUI | графический интерфейс (GUI) | firmware | прошивка |
-| app (mobile) | мобильное приveillance (приложение) | encoder | энкодер |
+| app (mobile) | мобильное приложение | encoder | энкодер |
 | agent | агент | battery level | уровень заряда батареи |
 | skill | навык (skill) | buzzer | зуммер (пьезозвенец) |
 | prompt / system prompt | промпт / системный промпт | light strip | световая лента |
