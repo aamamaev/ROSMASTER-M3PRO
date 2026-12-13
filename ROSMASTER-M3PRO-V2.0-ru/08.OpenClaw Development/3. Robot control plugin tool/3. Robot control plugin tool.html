@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Плагин-инструмент Robot-Control — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg active" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Плагин-инструмент Robot-Control</h1>
+<p>Плагин-инструмент Robot-Control</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Подготовка</strong></li>
+<li><strong>3. Плагины OpenClaw</strong></li>
+<li><strong>4. Введение в плагин robot-control</strong></li>
+<li><strong>5. Управление инструментами плагина</strong></li>
+<li><strong>6. Разбор исходного кода</strong></li>
+<li>6.1 Точка входа плагина и регистрация инструментов</li>
+<li>6.2 Общение MCP-клиента</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Плагин robot-control — основной плагин управления роботом в OpenClaw. Он служит мостом между AI OpenClaw и оборудованием робота и преобразует команды пользователя на естественном языке в конкретные команды управления роботом с помощью протокола MCP. Плагин инкапсулирует более 20 инструментов управления роботом — движение шасси, управление манипулятором, зрение, навигацию и локализацию, сортировку отходов — и предоставляет единый интерфейс управления и API.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять роль и функции плагина robot-control в фреймворке OpenClaw.</p>
+</li>
+<li>
+<p>Освоить установку, просмотр и основные операции управления плагином.</p>
+</li>
+<li>
+<p>Понять принцип работы плагина при взаимодействии с роботом по протоколу MCP.</p>
+</li>
+<li>
+<p>Уметь управлять инструментами управления роботом и вызывать их через интерфейс OpenClaw WebChat.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторять запуск не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии (odometry), tf, вспомогательный узел манипулятора, узел камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите MCP-сервис</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<h2 id="3-openclaw">3. Плагины OpenClaw</h2>
+<p>Введение в возможности плагинов</p>
+<p>Система плагинов OpenClaw — это часть платформы OpenClaw… Механизм расширения функциональности платформы позволяет добавлять к OpenClaw различные возможности с помощью установки разных плагинов. В настоящее время к основным плагинам, связанным с управлением роботом, относятся:</p>
+<ul>
+<li><strong>Плагин Robot-Control</strong> — основной плагин управления роботом, предоставляющий полный набор функций работы робота: движение шасси, управление манипулятором, зрение, навигацию и локализацию, сортировку отходов.</li>
+<li><strong>Плагин Reply-Bridge</strong> — мостовой плагин синтеза речи: разбирает голосовые метки OpenClaw, автоматически выполняет синтез речи и воспроизводит результат.</li>
+</ul>
+<p>Просмотр установленных плагинов</p>
+<pre><code>openclaw plugins list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e5f1bd9f2e7a993b.png" /></p>
+<p>В списке плагинов «Robot-Control» — это плагин, с помощью которого OpenClaw управляет роботом, а плагин «Reply-Bridge» используется для разбора голосовых меток OpenClaw и автоматической обработки синтеза речи и её воспроизведения.</p>
+<h2 id="4-robot-control">4. Введение в плагин robot-control</h2>
+<p>Плагин <code>robot-control</code> — основной плагин управления роботом, официально предоставляемый OpenClaw. Его механизм работы выглядит так:</p>
+<ul>
+<li><strong>Механизм связи</strong>: после того как LLM внутри OpenClaw разбирает естественноязыковую инструкцию пользователя, она использует плагин <code>robot-control</code> для вызова интерфейса протокола MCP. Инструкция передаётся MCP-серверу, который затем с помощью стека коммуникации ROS2 управляет оборудованием робота и выполняет запрошенное действие.</li>
+<li><strong>Набор инструментов</strong>: плагин регистрирует более 20 «MCP-инструментов», которые в точности соответствуют доступным командам CLI, и покрывает функции движения шасси, управления манипулятором, зрения, навигации и локализации, сортировки отходов и голосового вещания.</li>
+<li><strong>Расширяемость</strong>: в связке с плагином <code>Reply-Bridge</code> он включает возможности синтеза речи и её воспроизведения, наделяя робота способностью участвовать в голосовом взаимодействии.</li>
+</ul>
+<p>Архитектура связи плагина показана ниже:</p>
+<pre><code>┌─────────────┐
+│  OpenClaw   │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│robot-control│
+│    Plugin   |
+</code></pre>
+<pre><code>└──────┬──────┘
+       │ MCP Protocol
+       ▼
+┌─────────────┐
+│ MCP Server  │
+└──────┬──────┘
+</code></pre>
+<h2 id="5">5. Управление инструментами плагина</h2>
+<p>Войдите в интерфейс OpenClaw WebChat и перейдите в раздел Agent &gt; Tools.</p>
+<p><img alt="рисунок" src="assets/img_f761e530a3770365.png" /></p>
+<p>Прокрутите вниз, чтобы найти список инструментов плагина <code>robot-control</code>; здесь можно просматривать и управлять всеми доступными инструментами плагина. По умолчанию (из коробки) все функции плагина <code>robot-control</code> включены (эти функции соответствуют интерфейсам MCP и CLI). Чтобы вручную отключить конкретный инструмент, просто нажмите на него, чтобы переключить его в положение «выкл.», затем нажмите Save, чтобы сохранить изменения, и перезапустите шлюз OpenClaw.</p>
+<p><img alt="рисунок" src="assets/img_c4f0cb0af35a05f8.png" /></p>
+<p>Также можно напрямую спросить OpenClaw, чтобы увидеть доступные в данный момент инструменты управления роботом.</p>
+<p><img alt="рисунок" src="assets/img_cd0b7ad75eb1d7c6.png" /></p>
+<h2 id="6">6. Разбор исходного кода</h2>
+<h2 id="61">6.1 Точка входа плагина и регистрация инструментов</h2>
+<p>Каталог с исходным кодом:</p>
+<pre><code>$HOME/.openclaw/extensions/robot-control/index.ts
+</code></pre>
+<p>Исходный код плагина находится в файле <code>index.ts</code> внутри каталога плагина. В качестве точки входа используется функция <code>registerRobotControlTools</code>, которая регистрирует все инструменты управления роботом с помощью OpenClaw Plugin SDK. В качестве примера возьмём инструмент <code>Move</code> (движение шасси):</p>
+<pre><code>export default function registerRobotControlTools(api: OpenClawPluginApi) {
+  // Load SeeWhat channel configuration at startup
+  void loadSeeWhatConfig(api.config as Record&lt;string, unknown&gt; | undefined);
+  api.registerTool(
+    {
+      name: &quot;Move&quot;,
+      label: &quot;Move&quot;,
+      description: &quot;Control the robot's chassis to move a specified distance.&quot;,
+      parameters: MoveSchema,
+      async execute(_toolCallId, params) {
+        try {
+          const args = buildArgs({ &quot;distance&quot;: params.distance, &quot;direction&quot;: params.direction });
+          const result = await callRobotControl(&quot;Move&quot;, args);
+          return json(result);
+        } catch (err) {
+          return json({ error: err instanceof Error ? err.message : String(err) });
+        }
+      },
+    },
+    { name: &quot;Move&quot; },
+  );
+  // ... Other tool registrations
+}
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p><code>api.registerTool()</code> — метод регистрации инструментов, предоставляемый SDK; с его помощью передаётся определение инструмента (включая <code>name</code>, <code>description</code>, схему <code>parameters</code> и функцию <code>execute</code>) вместе со связанными метаданными.</p>
+</li>
+<li>
+<p>Схема параметров — описывает структуру и ограничения параметров с помощью <code>Type.Object()</code> из библиотеки <code>@sinclair/typebox</code>.</p>
+</li>
+<li>
+<p>Функция выполнения — функция <code>buildArgs</code> преобразует параметры в формат, совместимый с CLI, а затем <code>callRobotControl</code> используется для вызова интерфейса управления роботом.</p>
+</li>
+</ol>
+<h2 id="62-mcp-">6.2 Общение MCP-клиента</h2>
+<p>Внутри плагина инкапсулирован класс <code>McpClient</code>, который обеспечивает общение с MCP-сервером по протоколу JSON-RPC поверх HTTP:</p>
+<pre><code>const MCP_ENDPOINT = &quot;http://localhost:8000/mcp&quot;;
+</code></pre>
+<pre><code>class McpClient {
+  private sessionId: string | null = null;
+  private initialized = false;
+</code></pre>
+<pre><code>  async ensureInitialized(): Promise&lt;void&gt; {
+    if (this.initialized) return;
+</code></pre>
+<pre><code>    await this.sendRequest(&quot;initialize&quot;, {
+      protocolVersion: &quot;2025-03-26&quot;,
+      capabilities: {},
+      clientInfo: { name: &quot;openclaw-plugin&quot;, version: &quot;1.0.0&quot; },
+    });
+    await this.sendNotification(&quot;notifications/initialized&quot;);
+    this.initialized = true;
+  }
+  async callTool(name: string, args: Record&lt;string, unknown&gt;) {
+    await this.ensureInitialized();
+    return await this.sendRequest(&quot;tools/call&quot;, { name, arguments: args });
+  }
+}
+</code></pre>
+<p>Описание кода:</p>
+<ol>
+<li>
+<p><code>McpClient</code> — поддерживает состояние сессии MCP; автоматически инициализируется при первом обращении и отправляет запросы на вызов инструментов по протоколу JSON-RPC.</p>
+</li>
+<li>
+<p>Вспомогательная функция <code>callRobotControl</code> — инкапсулирует полный процесс вызова инструмента, преобразуя аргументы в стиле CLI в формат параметров MCP. По умолчанию используется прямой вызов через MCP, но при сбое происходит автоматический переход на выполнение команды CLI, что обеспечивает высокую доступность.</p>
+</li>
+<li>
+<p>Отказоустойчивость с двумя каналами — при сбое прямого HTTP-вызова MCP происходит автоматический переход на команду CLI <code>robot_control</code>, что обеспечивает надёжность вызовов инструментов.</p>
+</li>
+</ol>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">← CLI_en</a> <a class="next" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool →</a></nav>
+</main>
+</body></html>

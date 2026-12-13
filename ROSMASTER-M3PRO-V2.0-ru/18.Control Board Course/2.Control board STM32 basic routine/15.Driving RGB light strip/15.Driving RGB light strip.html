@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление RGB-световой лентой — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Управление RGB-световой лентой</h1>
+<ul>
+<li>Управление RGB-световой лентой</li>
+</ul>
+<ol>
+<li>Цель эксперимента</li>
+<li>Подключение оборудования</li>
+<li>Анализ основного кода</li>
+<li>Компиляция, загрузка и прошивка</li>
+<li>Результаты эксперимента</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Научимся управлять RGB-световой лентой WS2812 с помощью функций SPI платы управления STM32.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, на плате управления STM32 есть встроенный интерфейс RGB, но световую ленту RGB нужно подключать отдельно. Подготовьте световую ленту RGB самостоятельно и подключите кабель Type-C к компьютеру и к интерфейсу USB Connect платы управления STM32.</p>
+<p>Световая лента RGB управляется чипом WS2812; в схеме для эмуляции тайминга управления WS2812 и приведения ленты в действие используются SPI+DMA.</p>
+<p><img alt="рисунок" src="assets/img_27807a5ed7424e84.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/RGB
+</code></pre>
+<p>Согласно распределению выводов сигнальный вывод световой ленты RGB подключён к PE6 (SPI4-MOSI), поэтому SPI4 инициализируется в режиме ведущего. Тактовая частота SPI4 составляет 120 МГц с делением на 32, итоговая частота обмена — 3,75 МГц.</p>
+<p><img alt="рисунок" src="assets/img_d72e918dbc136227.png" /></p>
+<p><img alt="рисунок" src="assets/img_e08de4d4b59f41e2.png" /></p>
+<p><img alt="рисунок" src="assets/img_9a60b35dd4ba3753.png" /></p>
+<pre><code>void MX_SPI4_Init(void)
+{
+  hspi4.Instance = SPI4;
+  hspi4.Init.Mode = SPI_MODE_MASTER;
+  hspi4.Init.Direction = SPI_DIRECTION_2LINES_TXONLY;
+  hspi4.Init.DataSize = SPI_DATASIZE_8BIT;
+  hspi4.Init.CLKPolarity = SPI_POLARITY_LOW;
+  hspi4.Init.CLKPhase = SPI_PHASE_1EDGE;
+  hspi4.Init.NSS = SPI_NSS_SOFT;
+  hspi4.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_32;
+  hspi4.Init.FirstBit = SPI_FIRSTBIT_MSB;
+  hspi4.Init.TIMode = SPI_TIMODE_DISABLE;
+  hspi4.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+  hspi4.Init.CRCPolynomial = 0x0;
+  hspi4.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi4.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
+  hspi4.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
+  hspi4.Init.TxCRCInitializationPattern =
+SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  hspi4.Init.RxCRCInitializationPattern =
+SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  hspi4.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+  hspi4.Init.MasterInterDataIdleness = SPI_MASTER_INTERDATA_IDLENESS_00CYCLE;
+  hspi4.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
+  hspi4.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_DISABLE;
+  hspi4.Init.IOSwap = SPI_IO_SWAP_DISABLE;
+  if (HAL_SPI_Init(&amp;hspi4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+</code></pre>
+<p>Согласно требованиям тайминга WS2812 четыре бита данных SPI используются для эмуляции одного бита данных WS2812. Значение 0x0E соответствует коду «1» WS2812, а 0x08 — коду «0» WS2812.</p>
+<pre><code>//Hardware SPI simulates ws2812 timing (use SPI's 4-bit data to simulate ws2812's
+1-bit data)
+// The SPI communication frequency is required to be 3.75M, and the time to
+transmit one bit of data is about 267ns (nanoseconds)
+// ___
+// | |_| 0b1110 high level
+// _
+// | |___| 0b1000 low level
+#define TIMING_ONE 0x0E
+#define TIMING_ZERO 0x08
+</code></pre>
+<p>Определяем структуру для кэширования данных световой ленты RGB.</p>
+<pre><code>#define RGB_CTRL_ALL 0xFF
+#define MAX_RGB 8
+</code></pre>
+<pre><code>#define RGB_BIT_WIDTH 4
+#define RGB_BIT_SIZE (RGB_BIT_WIDTH*3)
+#define RGB_RESET_WIDTH 100
+</code></pre>
+<pre><code>typedef struct rgb_ws2812
+{
+    uint8_t reset[RGB_RESET_WIDTH];
+    union
+    {
+        uint8_t Buff[RGB_BIT_SIZE];
+        struct
+        {
+            uint8_t G[RGB_BIT_WIDTH]; // G First
+            uint8_t R[RGB_BIT_WIDTH]; // R Second
+            uint8_t B[RGB_BIT_WIDTH]; // B Third
+        } RGB;
+    } Strip[MAX_RGB];
+} ws2812_t;
+</code></pre>
+<p>Преобразование значений цвета RGB в данные структуры ws2812.</p>
+<pre><code>static void WS2812_Set_Color_One(uint8_t index, uint32_t RGB)
+{
+    if (index &gt;= MAX_RGB) return;
+    uint8_t i;
+    uint64_t TempR = 0, TempG = 0, TempB = 0;
+</code></pre>
+<pre><code>    for(i = 0; i &lt; 8; i++)
+    {
+        (RGB &amp; 0x00010000) == 0 ? (TempR |= (TIMING_ZERO&lt;&lt;(i*RGB_BIT_WIDTH))) :
+(TempR |= (TIMING_ONE&lt;&lt;(i*RGB_BIT_WIDTH)));
+        (RGB &amp; 0x00000100) == 0 ? (TempG |= (TIMING_ZERO&lt;&lt;(i*RGB_BIT_WIDTH))) :
+(TempG |= (TIMING_ONE&lt;&lt;(i*RGB_BIT_WIDTH)));
+        (RGB &amp; 0x00000001) == 0 ? (TempB |= (TIMING_ZERO&lt;&lt;(i*RGB_BIT_WIDTH))) :
+(TempB |= (TIMING_ONE&lt;&lt;(i*RGB_BIT_WIDTH)));
+        RGB &gt;&gt;= 1;
+    }
+    for (i = 0; i &lt; RGB_BIT_WIDTH; i++)
+    {
+        g_ws2812.Strip[index].RGB.R[i] = TempR &gt;&gt; (8*(RGB_BIT_WIDTH-i-1));
+        g_ws2812.Strip[index].RGB.G[i] = TempG &gt;&gt; (8*(RGB_BIT_WIDTH-i-1));
+        g_ws2812.Strip[index].RGB.B[i] = TempB &gt;&gt; (8*(RGB_BIT_WIDTH-i-1));
+    }
+}
+</code></pre>
+<p>Цвет световой ленты RGB можно задать двумя способами: первый — записать объединённые данные цвета, второй — записать значения R, G и B раздельно.</p>
+<pre><code>void RGB_Set_Color_U32(uint8_t index, uint32_t color)
+{
+    if (index &lt; MAX_RGB)
+    {
+        WS2812_Set_Color_One(index, color);
+        return;
+    }
+    if (index == RGB_CTRL_ALL)
+    {
+        for (uint16_t i = 0; i &lt; MAX_RGB; i++)
+        {
+            WS2812_Set_Color_One(i, color);
+</code></pre>
+<pre><code>        }
+    }
+}
+</code></pre>
+<pre><code>void RGB_Set_Color(uint8_t index, uint8_t r, uint8_t g, uint8_t b)
+{
+    uint32_t color = r &lt;&lt; 16 | g &lt;&lt; 8 | b;
+    RGB_Set_Color_U32(index, color);
+}
+</code></pre>
+<p>Передача данных по SPI на световую ленту RGB для обновления её цвета. Эту функцию необходимо вызывать после каждого изменения цвета световой ленты, чтобы отправить кэшированные данные структуры ws2812 на ленту по SPI.</p>
+<pre><code>void RGB_Update(void)
+{
+    // WS2812_Send_Data((uint8_t*)&amp;g_ws2812,
+RGB_BIT_SIZE*MAX_RGB+RGB_RESET_WIDTH);
+    WS2812_Send_Data((uint8_t*)&amp;g_ws2812, sizeof(g_ws2812));
+}
+</code></pre>
+<p>Запуск устройства и управление изменением цвета RGB-ленты.</p>
+<pre><code>void App_Handle(void)
+{
+    RGB_Init();
+</code></pre>
+<pre><code>    while (1)
+    {
+        rgb_count++;
+        if (rgb_count &gt; 100)
+        {
+            rgb_count = 0;
+            rgb_color = (rgb_color + 1) % 5;
+            printf(&quot;color:%d\n&quot;, rgb_color);
+            if (rgb_color == 0)
+            {
+                RGB_Clear();
+                RGB_Update();
+            }
+            else if (rgb_color == 1)
+            {
+                RGB_Clear();
+                RGB_Set_Color(RGB_CTRL_ALL, 0xFF, 0x00, 0x00);
+                RGB_Update();
+            }
+            else if (rgb_color == 2)
+            {
+                RGB_Clear();
+                RGB_Set_Color(RGB_CTRL_ALL, 0x00, 0xFF, 0x00);
+                RGB_Update();
+            }
+            else if (rgb_color == 3)
+            {
+                RGB_Clear();
+                RGB_Set_Color(RGB_CTRL_ALL, 0x00, 0x00, 0xFF);
+</code></pre>
+<pre><code>                RGB_Update();
+            }
+            else if (rgb_color == 4)
+            {
+                RGB_Clear();
+                RGB_Set_Color(RGB_CTRL_ALL, 0xFF, 0xFF, 0xFF);
+                RGB_Update();
+            }
+        }
+        App_Led_Mcu_Handle();
+        HAL_Delay(10);
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и прошивка</h2>
+<p>Выберите компилируемый проект в интерфейсе управления файлами STM32CUBEIDE и нажмите кнопку компиляции на панели инструментов, чтобы запустить процесс.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, компиляция завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, затем нажмите кнопку RESET для сброса и отпустите BOOT0 — плата перейдёт в режим прошивки через последовательный порт. После этого с помощью инструмента прошивки через последовательный порт запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, прошить плату можно и через STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>Световая лента RGB меняет цвет каждую секунду; последовательность цветов — красный, зелёный, синий, белый и выключение.</p>
+<p><img alt="рисунок" src="assets/img_9ca9c3114a89843c.png" /></p>
+<p><img alt="рисунок" src="assets/img_d19bf1a00e39b731.png" /></p>
+<p><img alt="рисунок" src="assets/img_b3072434ca652cea.png" /></p>
+<p><img alt="рисунок" src="assets/img_e6d7557028623a73.png" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">← 14.Driving OLED Displays</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control →</a></nav>
+</main>
+</body></html>

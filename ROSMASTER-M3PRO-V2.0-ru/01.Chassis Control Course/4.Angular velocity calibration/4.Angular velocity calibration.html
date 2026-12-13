@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калибровка угловой скорости — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><div class="sec">01.Chassis Control Course</div><a class="pg" href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">1.ROS control</a><a class="pg" href="../../01.Chassis Control Course/2.Handle control/2.Handle control.html">2.Handle control</a><a class="pg" href="../../01.Chassis Control Course/3.Keyboard control/3.Keyboard control.html">3.Keyboard control</a><a class="pg active" href="../../01.Chassis Control Course/4.Angular velocity calibration/4.Angular velocity calibration.html">4.Angular velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">5.Line velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/6.Line patrol automatic driving/6.Line patrol automatic driving.html">6.Line patrol automatic driving</a><a class="pg" href="../../01.Chassis Control Course/7.Patrol/7.Patrol.html">7.Patrol</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 01.Chassis Control Course</div>
+<h1>Калибровка угловой скорости</h1>
+<p>Калибровка угловой скорости</p>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Подготовка
+   - 2.1 Описание содержания
+   - 2.2 Запуск агента</p>
+</li>
+<li>
+<p>Запуск примера
+   - 3.1 Запуск программы
+   - 3.2 Начало калибровки
+   - 3.3 Запись калибровочных параметров в шасси</p>
+</li>
+<li>
+<p>Анализ исходного кода
+   - 4.1 Просмотр графа связей узлов
+   - 4.2 Анализ исходного кода</p>
+</li>
+</ol>
+<h1 id="_1">Калибровка угловой скорости</h1>
+<h2 id="1">1. Содержание курса</h2>
+<p>Изучите функцию калибровки угловой скорости робота.</p>
+<p>Запустите программу калибровки угловой скорости. После нажатия Start на графическом интерфейсе шасси робота начнёт вращаться и остановится, когда ошибка станет меньше допустимого значения (допуска).</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом курсе в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 откройте терминал и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого курса в терминале. Инструкции по входу в контейнер Docker см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)]. Для плат Orin и NX просто откройте терминал и введите команды из этого курса.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: во всех тестовых примерах сначала необходимо запустить агент Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите команду в терминале машины:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале появится следующая информация, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примера</h2>
+<p>Примечание:</p>
+<p>Контроллеры серии Raspberry Pi 5 должны сначала войти в контейнер Docker (шаги см. в разделе [Раздел о Docker — Вход в контейнер Docker робота]).</p>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>На компьютере машины откройте терминал и запустите узел калибровки угловой скорости:</p>
+<pre><code>ros2 launch calibration calibrate_angular.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_196de8b03a1f7e44.png" /></p>
+<p>Откройте динамический регулятор параметров в терминале виртуальной машины и выполните:</p>
+<pre><code>ros2 run rqt_reconfigure rqt_reconfigure
+</code></pre>
+<p>Нажмите на узел calibrate_angular в списке узлов слева:</p>
+<p><img alt="рисунок" src="assets/img_9e4ce091c0c31073.png" /></p>
+<p>Примечание: при первом открытии приложения перечисленных выше узлов может не быть. Нажмите Refresh, чтобы увидеть все узлы. Отображаемый узел calibrate_angular — это узел калибровки угловой скорости.</p>
+<p>Остальные параметры интерфейса rqt описаны ниже:</p>
+<ul>
+<li>test_angle: испытательный угол калибровки, здесь при тесте выполняется вращение на 360 градусов;</li>
+<li>speed: угловая скорость;</li>
+<li>Tolerance: допустимая погрешность ошибки;</li>
+<li>odom_angular_scale_correction: пропорциональный коэффициент линейной скорости. Если результат теста неудовлетворительный, измените это значение;</li>
+<li>start_test: переключатель запуска теста;</li>
+<li>base_frame: имя базовой системы координат;</li>
+<li>odom_frame: имя системы координат одометрии.</li>
+</ul>
+<h2 id="32">3.2 Начало калибровки</h2>
+<p>В интерфейсе rqt_reconfigure выберите узел calibrate_angular. Ниже находится параметр start_test. Нажмите поле справа от него, чтобы запустить калибровку.</p>
+<p>Нажмите start_test, чтобы запустить калибровку. Машина будет отслеживать преобразование TF между base_footprint и odom, вычислять теоретический угол вращения машины и отправлять команду остановки, когда ошибка станет меньше допуска (tolerance).</p>
+<p><img alt="рисунок" src="assets/img_c2a6a5a3ea7b93af.png" /></p>
+<p>Если фактический угол вращения машины не равен 360 градусам, измените параметр odom_angular_scale_correction в rqt. После изменения нажмите на пустое место, снова нажмите start_test, сбросьте start_test, а затем снова нажмите start_test для калибровки. Изменение других параметров выполняется так же. Чтобы записать изменённые параметры, нужно нажать на пустое место. Запишите последний откалиброванный параметр odom_angular_scale_correction.</p>
+<h2 id="33">3.3 Запись калибровочных параметров в шасси</h2>
+<p>Чтобы записать параметры в шасси, сначала нужно отключить агент шасси. Нажмите ctrl+c или просто закройте терминал агента подключения к шасси.</p>
+<p><img alt="рисунок" src="assets/img_ad13d9d3f2713c43.png" /></p>
+<p>Откройте файл config_robot.py в домашней директории машины</p>
+<p><img alt="рисунок" src="assets/img_cfb458196b66276f.png" /></p>
+<p>Раскомментируйте строку 552, введите ранее полученные коэффициенты калибровки в скобки robot.set_ros_scale_angluar(xx) и нажмите Save.</p>
+<p><img alt="рисунок" src="assets/img_9d8d4c8271c01817.png" /></p>
+<p>Откройте терминал на машине и введите команду:</p>
+<pre><code>python3 config_robot.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_60f304fa1be148a4.png" /></p>
+<p>Дождитесь завершения записи параметров. Значение ros_scale_angluar:1.000, напечатанное в информации терминала, — это записанный параметр; калибровка угловой скорости шасси завершена.</p>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<p>Платы Jetson Orin Nano и Jetson Orin NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/src/calibration/calibration/calibrate_angular.py
+</code></pre>
+<p>Платы Jetson Orin Nano и Raspberry Pi:</p>
+<p>Сначала нужно войти в Docker</p>
+<pre><code>/root/M3Pro_ws/src/calibration/calibration/calibrate_angular.py
+</code></pre>
+<h2 id="41">4.1 Просмотр графа связей узлов</h2>
+<p>Откройте терминал в виртуальной машине и введите команду:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p><img alt="рисунок" src="assets/img_965f2c72fb6420cc.png" /></p>
+<p>На приведённом выше графе связей узлов:</p>
+<p>Узел imu_filter отвечает за фильтрацию сырых данных IMU шасси /imu/data и публикацию отфильтрованных данных /imu/data.</p>
+<p>Узел /ekf_filter_node подписывается на сырую одометрию шасси /odom_raw и отфильтрованные данные IMU /imu/data, выполняет слияние данных и публикует результат в топик /odom.</p>
+<p>Узел calibrate_angular отслеживает преобразование TF odom -&gt; base_footprint и публикует топик /cmd_vel для управления движением шасси робота.</p>
+<h2 id="42">4.2 Анализ исходного кода</h2>
+<p>Реализация отслеживания преобразования координат TF — это метод get_odom_angle класса Calibrateangular:</p>
+<pre><code>def get_odom_angle ( self ): try : now = rclpy . time . Time () rot
+= self . tf_buffer . lookup_transform ( self . base_frame , self .
+odom_frame , now , timeout = rclpy . duration . Duration ( seconds
+= 1.0 )) cacl_rot = PyKDL . Rotation . Quaternion ( rot . transform
+. rotation . x , rot . transform . rotation . y , rot . transform .
+rotation . z , rot . transform . rotation . w ) #print(&quot;cacl_rot:
+&quot;,cacl_rot) angle_rot = cacl_rot . GetRPY ()[ 2 ] #print(&quot;angle_ro
+t: &quot;,angle_rot) except ( LookupException , ConnectivityException ,
+ExtrapolationException ): # self.get_logger().info('transform not r
+eady') return
+</code></pre>
+<p>Метод on_timer (функция обратного вызова таймера) класса Calibrateangular используется для определения угла вращения шасси робота и управления движением шасси:</p>
+<pre><code>def on_timer ( self ): self . start_test = self . get_parameter (
+'start_test' ). get_parameter_value (). bool_value self . odom_angu
+lar_scale_correction = self . get_parameter ( 'odom_angular_scale_c
+orrection' ) . get_parameter_value () . double_value self . test_an
+gle = self . get_parameter ( 'test_angle' ) . get_parameter_value
+() . double_value self . test_angle = radians ( self . test_angle )
+# Convert angle to radians self . speed = self . get_parameter ( 's
+peed' ). get_parameter_value (). double_value move_cmd = Twist () s
+elf . test_angle *= self . reverse #self.test_angle *= self.reverse
+#self.error = self.test_angle - self.turn_angle if self . start_tes
+t : self . error = self . turn_angle - self . test_angle if abs ( s
+elf . error ) &gt; self . tolerance : #move_cmd.linear.x = 0.2 move_cm
+d . angular . z = copysign ( self . speed , self . error ) #print
+(&quot;angular: &quot;,move_cmd.angular.z) self . cmd_vel . publish ( move_cm
+d ) self . odom_angle = self . get_odom_angle () self . delta_angle
+= self . odom_angular_scale_correction * self . normalize_angle ( s
+elf . odom_angle - self . first_angle ) #print(&quot;delta_angle: &quot;,sel
+f.delta_angle) self . turn_angle += self . delta_angle print ( &quot;tur
+n_angle: &quot; , self . turn_angle , flush = True ) #self.error = self.
+test_angle - self.turn_angle print ( &quot;error: &quot; , self . error , flu
+sh = True ) self . first_angle = self . odom_angle #print(&quot;first_an
+gle: &quot;,self.first_angle) else : self . error = 0.0 self . turn_angl
+e = 0.0 print ( &quot;done&quot; , flush = True ) self . first_angle = 0 self
+. reverse = - self . reverse self . start_test = rclpy . parameter
+. Parameter ( 'start_test' , rclpy . Parameter . Type . BOOL , Fals
+e ) all_new_parameters = [ self . start_test ] self . set_parameter
+s ( all_new_parameters ) else : self . error = 0.0 self . cmd_vel .
+publish ( Twist ()) self . turn_angle = 0.0 self . start_test = rcl
+py . parameter . Parameter ( 'start_test' , rclpy . Parameter . Typ
+e . BOOL , False ) all_new_parameters = [ self . start_test ] self
+. set_parameters ( all_new_parameters )
+</code></pre>
+<nav class="pager"><a class="prev" href="../../01.Chassis Control Course/3.Keyboard control/3.Keyboard control.html">← 3.Keyboard control</a> <a class="next" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">5.Line velocity calibration →</a></nav>
+</main>
+</body></html>

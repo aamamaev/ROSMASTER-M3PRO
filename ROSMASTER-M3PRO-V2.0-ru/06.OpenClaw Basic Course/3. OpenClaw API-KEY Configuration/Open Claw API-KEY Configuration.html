@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Настройка API-KEY в OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg active" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Настройка API-KEY в OpenClaw</h1>
+<p>Настройка API-KEY в OpenClaw</p>
+<ol>
+<li>Обзор курса</li>
+</ol>
+<p>1.1 Содержание курса</p>
+<ol start="2">
+<li>Получение API-KEY</li>
+</ol>
+<p>2.1 Рекомендуемые поставщики моделей</p>
+<ol start="3">
+<li>Настройка API-KEY в OpenClaw</li>
+</ol>
+<p>3.1 Способы настройки 3.2 Быстрая настройка</p>
+<p>3.2.1 Настройка baseUrl 3.2.2 Заполнение apiKey и baseUrl</p>
+<ol start="4">
+<li>Просмотр состояния подключённых моделей</li>
+</ol>
+<p>4.1 Просмотр списка настроенных моделей 4.2 Проверка успешности настройки</p>
+<ol start="5">
+<li>Другие способы подключения (продвинутый уровень)</li>
+</ol>
+<p>5.1 Настройка API-KEY командой CLI (подходит для начинающих) 5.2 Изменение файла конфигурации (рекомендуемый способ)</p>
+<p>Расположение файла конфигурации Редактирование файла конфигурации</p>
+<ol start="6">
+<li>Типичные проблемы и их решения</li>
+</ol>
+<p>6.1 Недействительный API-KEY или ошибка 6.2 Нет доступа к сервису моделей</p>
+<ol start="7">
+<li>Итоги курса</li>
+</ol>
+<h2 id="1">1. Обзор курса</h2>
+<p>В этом курсе подробно рассказывается, как настроить API-KEY для ИИ-моделей в OpenClaw: процесс получения API-KEY, два способа настройки (настройка командой CLI и изменение файла конфигурации), а также как проверить, выполнена ли настройка правильно. После курса вы сможете успешно подключаться и использовать различные сервисы поставщиков ИИ-моделей.</p>
+<h2 id="11">1.1 Содержание курса</h2>
+<p>Понять, какие поставщики моделей поддерживает OpenClaw; освоить способ получения API-KEY; научиться просматривать и проверять состояние подключённых моделей.</p>
+<h2 id="2-api-key">2. Получение API-KEY</h2>
+<h2 id="21">2.1 Рекомендуемые поставщики моделей</h2>
+<p>Для получения API-KEY обратитесь к сопроводительному руководству [2. Разработка больших ИИ-моделей] → [01-Регистрация аккаунта у поставщика моделей]. OpenClaw поддерживает множество поставщиков моделей, в том числе:</p>
+<p>OpenAI — серия GPT (API + Codex)<br />
+Anthropic — серия Claude (API + Claude Code)<br />
+Google — серия Gemini<br />
+Alibaba Cloud — сервисы Qwen Cloud и Tongyi Qianwen<br />
+DeepSeek — модели DeepSeek</p>
+<p>Zhipu AI — модели GLM<br />
+Moonshot — сервисы Kimi и Kimi Coding<br />
+Ollama — локальные модели (облачные + локальные)<br />
+А также множество других поставщиков сервисов</p>
+<p>Вы можете свободно выбрать поставщика моделей в зависимости от своих задач и локальной сетевой политики и зарегистрироваться, чтобы получить API-KEY, на соответствующем официальном сайте.</p>
+<h2 id="3-api-key-openclaw">3. Настройка API-KEY в OpenClaw</h2>
+<h2 id="31">3.1 Способы настройки</h2>
+<p>OpenClaw предоставляет два способа настройки API-KEY:</p>
+<ol>
+<li>
+<p>Настройка командой CLI (подходит для начинающих)</p>
+</li>
+<li>
+<p>Прямое изменение файла конфигурации (подходит для разработчиков)</p>
+</li>
+</ol>
+<p>Путь к файлу конфигурации: <code>$HOME/.openclaw/openclaw.json</code></p>
+<h2 id="32">3.2 Быстрая настройка</h2>
+<p>Подходит тем, кто хочет быстро начать работу и оценить сервис. Сначала зарегистрируйте аккаунт больших моделей Alibaba Cloud Bailian и создайте API-KEY (см. сопроводительное руководство [12. Разработка ИИ-моделей] → [01. Регистрация аккаунта у поставщика моделей]). В заводском файле конфигурации параметры модели Bailian уже настроены — достаточно вписать свой API-KEY и baseUrl, и можно сразу пользоваться. Откройте файл конфигурации OpenClaw:</p>
+<pre><code>nano $HOME/.openclaw/openclaw.json
+</code></pre>
+<h3 id="321-baseurl">3.2.1 Настройка baseUrl</h3>
+<p>Пользователю нужно указать <code>tongyi_base_url</code>, соответствующий его аккаунту. Перейдите на платформу моделей Bailian Console, чтобы получить API-ключ. Скопируйте API-ключ и совместимый с OpenAI адрес (Base URL) и вставьте их в соответствующие поля.</p>
+<p><img alt="рисунок" src="assets/img_b4b1eb0e23f71415.png" /></p>
+<p><img alt="рисунок" src="assets/img_773e37ff85783518.png" /></p>
+<h3 id="322-apikey-baseurl">3.2.2 Заполнение apiKey и baseUrl</h3>
+<p><img alt="рисунок" src="assets/img_6b78f82c79954f5d.png" /></p>
+<p>После заполнения нажмите <code>Ctrl+X</code>, затем <code>Y</code> для подтверждения сохранения и Enter для выхода.</p>
+<h2 id="4">4. Просмотр состояния подключённых моделей</h2>
+<h2 id="41">4.1 Просмотр списка настроенных моделей</h2>
+<p>После настройки можно посмотреть подключённые модели следующей командой:</p>
+<pre><code>openclaw models list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fb472c47557e7c72.png" /></p>
+<h2 id="42">4.2 Проверка успешности настройки</h2>
+<ol>
+<li>Тестовый диалог</li>
+</ol>
+<pre><code>openclaw tui
+</code></pre>
+<p>Запустите интерфейс TUI и отправьте тестовое сообщение (например, «Hello»), чтобы убедиться, что модель отвечает нормально.</p>
+<p><img alt="рисунок" src="assets/img_84faa0caca5fc913.png" /></p>
+<h2 id="5">5. Другие способы подключения (продвинутый уровень)</h2>
+<p>Если у вас есть собственный поставщик моделей или позже потребуется подключить дополнительные поставщики, обратитесь к следующим руководствам.</p>
+<h2 id="51-api-key-cli">5.1 Настройка API-KEY командой CLI (подходит для начинающих)</h2>
+<ol>
+<li>Запуск мастера настройки</li>
+</ol>
+<pre><code>openclaw onboard
+</code></pre>
+<p>Выберите 【Yes】 и нажмите Enter</p>
+<p><img alt="рисунок" src="assets/img_15451cac0caf59f8.png" /></p>
+<p>Выберите QuickStart в качестве режима настройки и нажмите Enter.</p>
+<p><img alt="рисунок" src="assets/img_6515ceb411e34573.png" /></p>
+<ol start="2">
+<li>Выбор поставщика моделей</li>
+</ol>
+<p>С помощью клавиш со стрелками вверх и вниз выберите поставщика, у которого вы получили API-KEY, и нажмите Enter для подтверждения. В качестве примера берётся поставщик моделей Alibaba Cloud Bailian; настройка других поставщиков выполняется так же. Здесь выберите пользовательского поставщика 【Custom Provider】</p>
+<p><img alt="рисунок" src="assets/img_c7c5a342b7526b00.png" /></p>
+<p>Укажите <code>base_url</code> поставщика моделей</p>
+<p><img alt="рисунок" src="assets/img_01dce26b44009ab1.png" /></p>
+<ol start="3">
+<li>Ввод API-KEY</li>
+</ol>
+<p>После выбора поставщика система предложит ввести соответствующий API-KEY</p>
+<p><img alt="рисунок" src="assets/img_657767ef94483d44.png" /></p>
+<p>Вставьте или введите полученный API-KEY и нажмите Enter для подтверждения</p>
+<p><img alt="рисунок" src="assets/img_703e1f6d32c7fdc7.png" /></p>
+<p>В качестве протокола интерфейса выберите OpenAI-compatible</p>
+<p><img alt="рисунок" src="assets/img_b86f5738b467cd0f.png" /></p>
+<ol start="4">
+<li>Заполните имя модели. В качестве примера берётся MiniMax</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_febb84ca8601f2e6.png" /></p>
+<p>Endpoint ID — идентификатор поставщика моделей, его можно заполнить произвольно</p>
+<p><img alt="рисунок" src="assets/img_d3d0f093aef83746.png" /></p>
+<p>Поле Model alias (необязательное) оставьте пустым</p>
+<p><img alt="рисунок" src="assets/img_552e20f70f6ce305.png" /></p>
+<ol start="5">
+<li>Другие настройки</li>
+</ol>
+<p>Для остальных пунктов конфигурации, как показано на рисунке ниже, выберите Skip. Настраивать их не нужно.</p>
+<p><img alt="рисунок" src="assets/img_dd4c0385a52f210f.png" /></p>
+<h2 id="select-channel-quickstart">Шаг: выбор канала (Select channel, режим QuickStart)</h2>
+<p>Поиск (Search):</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Канал</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>...</td>
+<td>(дальше в списке)</td>
+</tr>
+<tr>
+<td>Google Chat</td>
+<td>Chat API</td>
+</tr>
+<tr>
+<td>iMessage</td>
+<td>imsg</td>
+</tr>
+<tr>
+<td>IRC</td>
+<td>Server + Nick</td>
+</tr>
+<tr>
+<td>LINE</td>
+<td>Messaging API</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>плагин</td>
+</tr>
+<tr>
+<td>Mattermost</td>
+<td>плагин</td>
+</tr>
+<tr>
+<td>Microsoft Teams</td>
+<td>Teams SDK</td>
+</tr>
+<tr>
+<td>Nextcloud Talk</td>
+<td>self-hosted</td>
+</tr>
+<tr>
+<td>Nostr</td>
+<td>NIP-04 DMs</td>
+</tr>
+<tr>
+<td>openclaw-weixin</td>
+<td>канал WeChat</td>
+</tr>
+<tr>
+<td>QQ Bot</td>
+<td>Official API</td>
+</tr>
+<tr>
+<td>Signal</td>
+<td>signal-cli</td>
+</tr>
+<tr>
+<td>Slack</td>
+<td>Socket Mode</td>
+</tr>
+<tr>
+<td>Synology Chat</td>
+<td>Webhook</td>
+</tr>
+<tr>
+<td>Telegram</td>
+<td>Bot API</td>
+</tr>
+<tr>
+<td>Tlon</td>
+<td>Urbit</td>
+</tr>
+<tr>
+<td>Twitch</td>
+<td>Chat</td>
+</tr>
+<tr>
+<td>WeCom</td>
+<td>企业微信</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>QR link</td>
+</tr>
+<tr>
+<td>Zalo</td>
+<td>Bot API</td>
+</tr>
+<tr>
+<td>Zalo</td>
+<td>Personal Account</td>
+</tr>
+<tr>
+<td><strong>Skip for now</strong></td>
+<td>«Пропустить сейчас»: каналы можно добавить позже</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="рисунок" src="assets/img_058e4b5f838148d1.png" /></p>
+<h2 id="search-provider">Шаг: выбор поискового провайдера (Search provider)</h2>
+<p>Поиск (Search):</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Провайдер поиска</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brave Search</td>
+<td>поиск в интернете</td>
+</tr>
+<tr>
+<td>Exa Search</td>
+<td>поиск в интернете</td>
+</tr>
+<tr>
+<td>Firecrawl Search</td>
+<td>поиск в интернете</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Google Search</td>
+</tr>
+<tr>
+<td>Grok</td>
+<td>xAI</td>
+</tr>
+<tr>
+<td>Kimi</td>
+<td>Moonshot</td>
+</tr>
+<tr>
+<td>Ollama Web Search</td>
+<td>локальный поиск</td>
+</tr>
+<tr>
+<td>Perplexity Search</td>
+<td>поиск в интернете</td>
+</tr>
+<tr>
+<td>SearXNG Search</td>
+<td>самодостаточный поиск</td>
+</tr>
+<tr>
+<td>Tavily Search</td>
+<td>поиск в интернете</td>
+</tr>
+<tr>
+<td><strong>Skip for now</strong></td>
+<td>«Пропустить сейчас»: настроить позже командой <code>openclaw configure --section web</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="рисунок" src="assets/img_dd4c0385a52f210f.png" /></p>
+<p>Нажмите пробел, чтобы выбрать Skip for now для Enable Hooks</p>
+<p><img alt="рисунок" src="assets/img_d9b0213afe221580.png" /></p>
+<p>Выберите Restart, чтобы перезапустить шлюз и применить конфигурацию</p>
+<p><img alt="рисунок" src="assets/img_dc92754c6796c851.png" /></p>
+<h2 id="52">5.2 Изменение файла конфигурации (рекомендуемый способ)</h2>
+<h3 id="_1">Расположение файла конфигурации</h3>
+<p>Файл конфигурации расположен по пути: <code>$HOME/.openclaw/openclaw.json</code></p>
+<h3 id="_2">Редактирование файла конфигурации</h3>
+<pre><code>nano $HOME/.openclaw/openclaw.json
+# Или используйте любимый редактор, например vim, code и т. д.
+</code></pre>
+<ol>
+<li>Добавление конфигурации поставщика моделей</li>
+</ol>
+<p>Добавьте или измените раздел <code>models.providers</code> в файле конфигурации:</p>
+<pre><code>{
+</code></pre>
+<pre><code>  &quot;models&quot;: {
+    &quot;providers&quot;: {
+      &quot;openai&quot;: {
+        &quot;apiKey&quot;: &quot;OPENAI_API_KEY&quot;
+      },
+      &quot;anthropic&quot;: {
+        &quot;apiKey&quot;: &quot;ANTHROPIC_API_KEY&quot;
+      },
+      &quot;google&quot;: {
+        &quot;apiKey&quot;: &quot;GOOGLE_API_KEY&quot;
+      }
+    }
+  },
+  &quot;agents&quot;: {
+    &quot;defaults&quot;: {
+      &quot;model&quot;: {
+        &quot;primary&quot;: &quot;openai/gpt-4&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<ol start="3">
+<li>Примечания по настройке</li>
+</ol>
+<p><code>models.providers</code> — настройка API-KEY для различных поставщиков моделей</p>
+<p><code>openai.apiKey</code> — API-KEY сервиса OpenAI<br />
+<code>anthropic.apiKey</code> — API-KEY сервиса Anthropic<br />
+<code>google.apiKey</code> — API-KEY сервиса Google</p>
+<p><code>agents.defaults.model.primary</code> — модель, используемая по умолчанию</p>
+<pre><code>Формат: имя поставщика/имя модели, например openai/gpt-4, anthropic/claude-3,
+google/gemini-pro
+</code></pre>
+<ol start="4">
+<li>Сохранение и выход</li>
+</ol>
+<p>Нажмите <code>Ctrl+O</code> для сохранения, <code>Ctrl+X</code> для выхода (редактор nano)</p>
+<ol start="5">
+<li>Заводская конфигурация Bailian (можно изменять или использовать как образец)</li>
+</ol>
+<pre><code>  &quot;bailian&quot;: {
+    &quot;baseUrl&quot;: &quot;https://dashscope.aliyuncs.com/compatible-mode/v1&quot;,
+    &quot;apiKey&quot;: &quot;sk-a87e1137b17b4a35af13aaxxxxxxx&quot;,
+    &quot;api&quot;: &quot;openai-completions&quot;,
+    &quot;models&quot;: [
+      {
+        &quot;id&quot;: &quot;qwen3.5-plus&quot;,
+        &quot;name&quot;: &quot;qwen3.5-plus&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;,
+          &quot;image&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+</code></pre>
+<pre><code>          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 1000000,
+        &quot;maxTokens&quot;: 65536
+      },
+      {
+        &quot;id&quot;: &quot;qwen3.6-plus&quot;,
+        &quot;name&quot;: &quot;qwen3.6-plus&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;,
+          &quot;image&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 1000000,
+        &quot;maxTokens&quot;: 65536
+      },
+      {
+        &quot;id&quot;: &quot;qwen3-coder-next&quot;,
+        &quot;name&quot;: &quot;qwen3-coder-next&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 262144,
+        &quot;maxTokens&quot;: 65536
+      },
+      {
+        &quot;id&quot;: &quot;MiniMax-M2.5&quot;,
+        &quot;name&quot;: &quot;MiniMax-M2.5&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 196608,
+        &quot;maxTokens&quot;: 32768
+      },
+      {
+</code></pre>
+<pre><code>        &quot;id&quot;: &quot;glm-5&quot;,
+        &quot;name&quot;: &quot;glm-5&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 202752,
+        &quot;maxTokens&quot;: 16384,
+        &quot;compat&quot;: {
+          &quot;thinkingFormat&quot;: &quot;qwen&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;glm-4.7&quot;,
+        &quot;name&quot;: &quot;glm-4.7&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 202752,
+        &quot;maxTokens&quot;: 16384,
+        &quot;compat&quot;: {
+          &quot;thinkingFormat&quot;: &quot;qwen&quot;
+        }
+      },
+      {
+        &quot;id&quot;: &quot;kimi-k2.5&quot;,
+        &quot;name&quot;: &quot;kimi-k2.5&quot;,
+        &quot;api&quot;: &quot;openai-completions&quot;,
+        &quot;reasoning&quot;: false,
+        &quot;input&quot;: [
+          &quot;text&quot;,
+          &quot;image&quot;
+        ],
+        &quot;cost&quot;: {
+          &quot;input&quot;: 0,
+          &quot;output&quot;: 0,
+          &quot;cacheRead&quot;: 0,
+          &quot;cacheWrite&quot;: 0
+        },
+        &quot;contextWindow&quot;: 262144,
+        &quot;maxTokens&quot;: 32768,
+        &quot;compat&quot;: {
+          &quot;thinkingFormat&quot;: &quot;qwen&quot;
+</code></pre>
+<pre><code>        }
+      }
+    ]
+  }
+</code></pre>
+<h2 id="6">6. Типичные проблемы и их решения</h2>
+<h2 id="61-api-key">6.1 Недействительный API-KEY или ошибка</h2>
+<p>Проблема: после настройки выводится сообщение о том, что API-KEY недействителен, или об ошибке аутентификации.<br />
+Решение:</p>
+<ol>
+<li>
+<p>Убедитесь, что API-KEY указан верно (следите за лишними пробелами)</p>
+</li>
+<li>
+<p>Проверьте, не истёк ли срок действия API-KEY и не был ли он отключён</p>
+</li>
+<li>
+<p>Убедитесь, что на счету достаточно средств (некоторые поставщики требуют предоплату)</p>
+</li>
+</ol>
+<h2 id="62">6.2 Нет доступа к сервису моделей</h2>
+<p>Проблема: даже при верной настройке не удаётся подключиться к сервису моделей.<br />
+Решение:</p>
+<ol>
+<li>
+<p>Проверьте, есть ли сетевое подключение</p>
+</li>
+<li>
+<p>Убедитесь, что ваша сеть имеет доступ к поставщику (для некоторых сервисов может
+ требоваться специальная сетевая конфигурация)</p>
+</li>
+<li>
+<p>Попробуйте переключиться на другого поставщика моделей для теста</p>
+</li>
+</ol>
+<h2 id="7">7. Итоги курса</h2>
+<p>В этом курсе вы освоили:</p>
+<p>✅ Типы поставщиков моделей, поддерживаемых OpenClaw<br />
+✅ Способы получения API-KEY и важные замечания<br />
+✅ Способ настройки командой CLI (подходит для начинающих)<br />
+✅ Способ изменения файла конфигурации (подходит для разработчиков)<br />
+✅ Способы просмотра и проверки состояния конфигурации моделей<br />
+✅ Диагностику типичных проблем и способы их решения</p>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">← Open Claw Core Concepts</a> <a class="next" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models →</a></nav>
+</main>
+</body></html>

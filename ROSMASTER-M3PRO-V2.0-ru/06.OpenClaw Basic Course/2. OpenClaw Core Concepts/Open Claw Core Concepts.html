@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные концепции OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg active" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Основные концепции OpenClaw</h1>
+<p>Основные концепции OpenClaw</p>
+<ol start="2">
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Основные концепции</p>
+</li>
+</ol>
+<p>3.1 Каналы обмена сообщениями<br />
+3.2 Агент<br />
+3.3 Сессии и память<br />
+3.4 Инструменты<br />
+3.5 Навыки<br />
+3.6 Модели<br />
+3.7 Архитектура шлюза</p>
+<ol start="4">
+<li>
+<p>Схема взаимосвязи основных концепций</p>
+</li>
+<li>
+<p>Итоги главы</p>
+</li>
+</ol>
+<h2 id="2">2. Содержание курса</h2>
+<p>В этой главе систематически рассматриваются семь основных концепций OpenClaw:</p>
+<ol>
+<li>
+<p>Каналы обмена сообщениями — платформа для общения ИИ и пользователей</p>
+</li>
+<li>
+<p>Агент — «мозг» ИИ-агента</p>
+</li>
+<li>
+<p>Сессии и память — управление контекстом</p>
+</li>
+<li>
+<p>Инструменты — «руки и ноги», выполняющие конкретные операции</p>
+</li>
+<li>
+<p>Навыки — инкапсулированные функциональные модули</p>
+</li>
+<li>
+<p>Модели — «двигатель», приводящий в движение мышление ИИ</p>
+</li>
+<li>
+<p>Шлюз — «нервный узел» системы</p>
+</li>
+</ol>
+<h2 id="3">3. Основные концепции</h2>
+<h2 id="31">3.1 Каналы обмена сообщениями</h2>
+<p>Что такое каналы обмена сообщениями?</p>
+<p>Каналы обмена сообщениями — это платформы для взаимодействия пользователей с ИИ-агентами. Их можно представить как «рабочий стол» или «рабочее место» ИИ-сотрудника.</p>
+<p>Поддерживаемые типы каналов:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Тип канала</th>
+<th>Основные платформы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Мгновенные сообщения</td>
+<td>Slack, Discord, Microsoft Teams</td>
+</tr>
+<tr>
+<td>Социальные приложения</td>
+<td>Telegram, WhatsApp, Signal</td>
+</tr>
+<tr>
+<td>Веб-интерфейс</td>
+<td>WebChat, REST API</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="рисунок" src="assets/img_baaed2f46f212955.png" /></p>
+<p>Ключевые особенности каналов:</p>
+<p>Подключение без настройки — достаточно включить нужный канал без повторного развертывания. Связывание «многие ко многим» — один канал может подключаться к нескольким агентам, и один агент может обслуживать несколько каналов.</p>
+<h2 id="32">3.2 Агент</h2>
+<p>Агент (Agent) — основная единица принятия решений в OpenClaw. Его можно представить как вашего «виртуального сотрудника» или «мозг». У каждого агента есть независимые:</p>
+<p>Личность и промпт — определяют стиль поведения и роль ИИ<br />
+Выбор модели — определяет, какую LLM использовать (например, GPT-4, Claude и т. д.)</p>
+<p>Привязка к каналам — задаёт, на каких платформах агент работает:</p>
+<p>Ключевые особенности:</p>
+<p>Параллельная работа нескольких агентов — один экземпляр OpenClaw может запускать несколько агентов<br />
+Изоляция ролей — разные агенты не мешают друг другу и имеют независимую конфигурацию</p>
+<h2 id="33">3.3 Сессии и память</h2>
+<p>Зачем нужна память?</p>
+<p>Система сессий и памяти позволяет ИИ запоминать контекст и обеспечивать связный диалог.</p>
+<p>Трёхуровневая архитектура памяти в OpenClaw:</p>
+<p>Краткосрочная память</p>
+<p>Формат хранения: файлы журнала за день (<code>memory/yyyy-mm-dd.md</code>)<br />
+Срок хранения: диалоги за последние 1–2 дня<br />
+Назначение: обработка контекста текущих задач</p>
+<p>Среднесрочная память</p>
+<p>Место хранения: каталог <code>sessions/</code><br />
+Способ управления: сжатие скользящим окном с сохранением полных архивов сессий<br />
+Назначение: отслеживание контекста многоэтапного диалога</p>
+<p>Долгосрочная память</p>
+<p>Содержимое: предпочтения пользователя, важные решения, прошлый опыт<br />
+Способ загрузки: автоматическая загрузка <code>memory.md</code> при каждом начале диалога<br />
+Назначение: персонализация интеллекта и непрерывное обучение</p>
+<h2 id="34">3.4 Инструменты</h2>
+<p>Что такое инструменты?</p>
+<p>Инструменты (Tools) — это «руки, ноги и органы чувств», с помощью которых агенты взаимодействуют с внешним миром и выполняют реальные операции. Если LLM — это мозг, то инструменты — конечности, прикреплённые к этому мозгу.</p>
+<p>Встроенные инструменты OpenClaw:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Тип инструмента</th>
+<th>Описание функции</th>
+<th>Примеры использования</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Файловая система</td>
+<td>Чтение и запись файлов, создание каталогов, поиск содержимого</td>
+<td>Обработка документов, организация данных</td>
+</tr>
+<tr>
+<td>Сетевые запросы</td>
+<td>Вызовы HTTP API, срабатывания Webhook</td>
+<td>Интеграция со сторонними сервисами</td>
+</tr>
+<tr>
+<td>Shell-команды</td>
+<td>Выполнение системных команд, запуск скриптов</td>
+<td>Автоматизация операций, пакетная обработка</td>
+</tr>
+<tr>
+<td>Задачи по расписанию</td>
+<td>Планирование Cron, периодическое выполнение</td>
+<td>Резервное копирование по расписанию, ежедневная отправка отчётов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Порядок выполнения инструмента:</p>
+<pre><code>Инструкция пользователя → Агент понимает намерение → Выбор подходящего инструмента → Выполнение операции →
+Возврат результата
+</code></pre>
+<h2 id="35">3.5 Навыки</h2>
+<p>Навыки и инструменты: в чём разница?</p>
+<p>Инструменты (Tool) — базовые возможности, например «открыть файл», «щёлкнуть мышью»</p>
+<p>Навыки (Skills) — инкапсулированная бизнес-логика, например «манипулятор берёт объект», «перемещение в указанную точку»</p>
+<p>Аналогия для навыков:</p>
+<p>Если сравнить агента с роботом:</p>
+<p>Агент = мозг робота (отвечает за мышление и принятие решений)</p>
+<p>Инструменты = руки и ноги робота (отвечают за выполнение базовых действий)</p>
+<p>Навыки = инструкция по подготовке робота (говорит роботу, как выполнить конкретную работу)</p>
+<p><img alt="рисунок" src="assets/img_e47af2a3c48ab11c.png" /></p>
+<p>Ключевые особенности навыков:</p>
+<p>Атомарность — навык выполняет только одно действие (например, «взять объект»)</p>
+<p>Отсутствие принятия решений — навыки выполняются пассивно и не решают, «делать или нет»</p>
+<p>Стандартизация — следуют спецификациям OpenClaw и могут переиспользоваться в разных сценариях<br />
+Подключаемость — установка и удаление в любой момент</p>
+<p>Источники навыков:</p>
+<p>ClawHub — поддерживаемое сообществом маркетплейс навыков</p>
+<p>Пользовательские навыки — разрабатываются программистами (Markdown или TypeScript)</p>
+<h2 id="36">3.6 Модели</h2>
+<p>Что такое подключаемые модели?</p>
+<p>Модели — это большие языковые модели (LLM), приводящие в движение мышление агента. Они представляют собой «интеллектуальный двигатель» ИИ. Сам OpenClaw не обучает модели, а выступает «промежуточным слоем», связывающим различных поставщиков LLM.</p>
+<p>Роли модели:</p>
+<p>Понимание намерения — разбор естественного языкового ввода пользователя<br />
+Планирование задач — разбиение сложных целей на выполняемые шаги<br />
+Выбор инструмента — решение о вызове того или иного инструмента или навыка<br />
+Самокоррекция — корректировка стратегии по результатам выполнения</p>
+<p>Поддерживаемые поставщики моделей:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Поставщик</th>
+<th>Основные модели</th>
+<th>Особенности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td>GPT-4o, GPT-4 Turbo</td>
+<td>Сильные универсальные способности, полная экосистема</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude 3.5, Claude Sonnet</td>
+<td>Отличная обработка длинных текстов, высокая безопасность</td>
+</tr>
+<tr>
+<td>Google</td>
+<td>Gemini Pro, Gemini Ultra</td>
+<td>Сильные мультимодальные возможности</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td>Mistral Large, Mixtral</td>
+<td>Модели с открытым исходным кодом, высокое соотношение цены и качества</td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Llama 3, Qwen и др.</td>
+<td>Локальное развёртывание, защита конфиденциальности</td>
+</tr>
+<tr>
+<td>Другие</td>
+<td>Любой интерфейс, совместимый с OpenAI</td>
+<td>Интеграция пользовательских моделей</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="37">3.7 Архитектура шлюза</h2>
+<p>Что такое шлюз?</p>
+<p>Шлюз (Gateway) — это «нервный узел» и «командир» OpenClaw, долго работающая фоновая служба. Он единообразно управляет подключениями всех каналов обмена сообщениями и координирует общение между агентами, клиентами и узлами.</p>
+<p>Основные обязанности шлюза:</p>
+<p>Маршрутизация сообщений</p>
+<p>Принимает сообщения из более чем 50 каналов (WhatsApp, Telegram, Slack и др.)</p>
+<p>Проверяет личность и права пользователя<br />
+Распределяет сообщения соответствующим агентам по идентификатору сессии</p>
+<p>Управление сессиями</p>
+<p>Поддерживает состояние всех сессий<br />
+Обеспечивает обработку «явно параллельную, по умолчанию последовательную»</p>
+<p>Обнаружение «сердцебиения» и автоматические повторы</p>
+<p>Планирование задач</p>
+<p>Срабатывания задач по расписанию (Cron)</p>
+<p>Балансировка нагрузки и переключение при отказе. Мониторинг производительности и ведение журналов</p>
+<p>Схема работы шлюза:</p>
+<pre><code>┌─────────────────┐
+│  Сообщение пользователя   │
+│ (Telegram)        │
+└──────┬──────────┘
+         ▼
+┌─────────────────────────────┐
+│          Шлюз           │
+│  - Проверка личности                 │
+│  - Поиск/создание сессии              │
+│  - Маршрутизация сообщений             │
+└──────┬────────────────────┘
+         ▼
+┌─────────────────┐
+│  Обработка агентом   │
+│ (Мышление + выполнение) │
+└──────┬──────────┘
+         ▼
+┌─────────────────┐
+│    Возврат результата    │
+│ (Ответ через исходный канал) │
+└─────────────────┘
+</code></pre>
+<h2 id="4">4. Схема взаимосвязи основных концепций</h2>
+<p>Одна фраза о позиции каждой концепции:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Концепция</th>
+<th>Аналогия</th>
+<th>Основная функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Каналы обмена сообщениями</td>
+<td>Офис/рабочий стол</td>
+<td>Точка взаимодействия с пользователем</td>
+</tr>
+<tr>
+<td>Агент</td>
+<td>Виртуальный сотрудник/мозг</td>
+<td>Принятие решений и планирование</td>
+</tr>
+<tr>
+<td>Сессии и память</td>
+<td>Рабочие заметки/опыт</td>
+<td>Управление контекстом</td>
+</tr>
+<tr>
+<td>Инструменты</td>
+<td>Руки, ноги и органы чувств</td>
+<td>Базовая исполняющая возможность</td>
+</tr>
+<tr>
+<td>Навыки</td>
+<td>Инструкция по подготовке</td>
+<td>Инкапсулированная бизнес-логика и процессы</td>
+</tr>
+<tr>
+<td>Модели</td>
+<td>Интеллектуальный двигатель</td>
+<td>Мышление и рассуждение</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Концепция</th>
+<th>Аналогия</th>
+<th>Основная функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Шлюз</td>
+<td>Нервный узел системы</td>
+<td>Планирование и координация</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5">5. Итоги главы</h2>
+<p>OpenClaw — это локально ориентированная операционная система для ИИ-агентов, а не простой чат-бот<br />
+Ролевые позиции и взаимосвязи семи основных концепций<br />
+Иерархическая архитектура каналов, агентов, навыков и инструментов<br />
+Поддерживаемые поставщики моделей и стратегии выбора<br />
+Ключевая роль шлюза в качестве узла системы</p>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">← Introduction to Open Claw</a> <a class="next" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Решение задач манипулятора — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Решение задач манипулятора</h1>
+<p>Решение задач манипулятора</p>
+<ol>
+<li>Описание содержания</li>
+<li>Запуск программы
+2.1. Вызов fk; 2.2. Вызов ik</li>
+<li>Анализ основного кода</li>
+</ol>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом курсе выполняются вычисления прямой и обратной кинематики (forward and inverse kinematics) манипулятора (robotic arm). Прямая кинематика — это вычисление положения концевого органа по значениям углов каждого сервопривода (servo) манипулятора, а обратная кинематика — вычисление значений углов каждого сервопривода по положению концевого органа. Обе задачи имеют решающее значение для захвата (gripping) в трёхмерном пространстве. Алгоритм прямой кинематики позволяет определить текущее положение конца манипулятора; это значение необходимо при преобразовании систем координат. Алгоритм обратной кинематики позволяет вычислить угол каждого сервопривода манипулятора так, чтобы конец манипулятора занял целевое положение. Перед захватом нужно вызвать этот алгоритм, вычислить значения сервоприводов, а затем переместить сервоприводы в позу захвата.</p>
+<p>В этом разделе необходимо вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хосте и введите команду для входа в контейнер Docker. После входа в контейнер Docker вводите команды этого раздела в терминале. О том, как войти в контейнер Docker с хоста, см. в этом руководстве: [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для материнской платы Orin просто откройте терминал на этой плате и введите команды этого раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>В терминале введите следующую команду для запуска:</p>
+<pre><code>ros2 run arm_kin kin_srv
+</code></pre>
+<p>После запуска введите в терминале <code>ros2 node list</code>, чтобы просмотреть список узлов (node):</p>
+<p><img alt="рисунок" src="assets/img_0132e8977cfc47b8.png" /></p>
+<p><code>/kinemarics_arm</code> — это узел, запускающий прямую и обратную задачу. Введите в терминале <code>ros2 node info /kinemarics_arm</code>, чтобы запросить сведения об этом узле:</p>
+<p><img alt="рисунок" src="assets/img_11cb361bb5c3735d.png" /></p>
+<p>Как показано на рисунке выше, узел <code>/kinemarics_arm</code> предоставляет сервис (service) <code>/get_kinemarics</code>. Тип сервиса — <code>arm_interface/srv/ArmKinemarics</code>. Введите в терминале <code>ros2 interface show arm_interface/srv/ArmKinemarics</code>, чтобы просмотреть содержимое этого сервиса.</p>
+<pre><code>float64 tar_x
+float64 tar_y
+float64 tar_z
+float64 roll
+float64 pitch
+float64 yaw
+float64 cur_joint1
+float64 cur_joint2
+float64 cur_joint3
+float64 cur_joint4
+float64 cur_joint5
+float64 cur_joint6
+string kin_name
+---
+float64 joint1
+float64 joint2
+float64 joint3
+float64 joint4
+float64 joint5
+float64 joint6
+float64 x
+float64 y
+float64 z
+</code></pre>
+<pre><code>float64 roll
+float64 pitch
+float64 yaw
+</code></pre>
+<p>Данные разделены на две части: верхняя часть — запрос (request), нижняя — ответ (response). Часть запроса выглядит так:</p>
+<pre><code>#The x coordinate of the end position of the robotic arm, in
+meters
+float64 tar_x
+#The y coordinate of the end position of the robotic arm, in
+meters
+float64 tar_y
+#The z coordinate of the end position of the robotic arm, in
+meters
+float64 tar_z
+#Rotation value of the end-arm posture roll around the X-axis,
+in radians
+float64 roll
+#Rotation value of the pitch value of the end arm around the y-
+axis, in radians
+float64 pitch
+#The yaw value of the end position of the robot arm is the
+rotation value around the z axis, in radians
+float64 yaw
+#Current value of Servo No. 1, in degrees
+float64 cur_joint1
+#Current value of Servo 2, in degrees
+float64 cur_joint2
+#Current value of Servo 3, in degrees
+float64 cur_joint3
+#Current value of Servo 4, in degrees
+float64 cur_joint4
+#Current value of servo No. 5, unit is degree
+float64 cur_joint5
+#Current value of servo No. 6, unit is degree
+float64 cur_joint6
+#Solution type: ik represents inverse kinematics solution, fk
+represents forward kinematics solution
+string kin_name
+</code></pre>
+<p>Часть ответа выглядит так:</p>
+<pre><code>#1 Servo Angle
+float64 joint1
+#2 Servo Angle
+float64 joint2
+#3 Servo Angle
+</code></pre>
+<pre><code>float64 joint3
+#4 Servo Angle
+float64 joint4
+#5 Servo Angle
+float64 joint5
+#6 Servo Angle
+float64 joint6
+#x coordinate of the end pose of the robotic arm
+float64 x
+#The end pose coordinates of the robotic arm
+float64 y
+#z coordinate of the end position of the robotic arm
+float64 z
+#Rotation value of the end-arm posture roll around the X-axis,
+in radians
+float64 roll
+#Rotation value of the pitch value of the end arm around the Y
+axis, in radians
+float64 pitch
+#The yaw value of the end-arm position is the rotation value
+around the Z axis, in radians
+float64 yaw
+</code></pre>
+<h3 id="21-fk">2.1 Вызов fk</h3>
+<p>Вызов fk выполняет расчёт: где находится конец манипулятора, когда он вытянут вверх. Сначала введите следующую команду, чтобы вытянуть манипулятор вверх. После успешного подключения к агенту введите в терминале следующую команду:</p>
+<pre><code>ros2 topic pub /arm6_joints arm_msgs/msg/ArmJoints { &quot;joint1:
+90,joint2: 90,joint3: 90,joint4: 90,joint5: 90,joint6: 90,time:
+1500&quot; } --once
+</code></pre>
+<p>После выполнения команды манипулятор вытянется вверх. Затем введите в терминале следующую команду, чтобы вызвать сервис fk:</p>
+<pre><code>ros2 service call /get_kinemarics
+arm_interface/srv/ArmKinemarics   &quot;{tar_x: 0.0, tar_y: 0.0,
+tar_z: 0.0, roll: 0.0, pitch: 0.0, yaw: 0.0, cur_joint1: 90.0,
+cur_joint2: 90.0, cur_joint3: 90.0, cur_joint4: 90.0,
+cur_joint5: 90.0, cur_joint6: 90.0, kin_name: 'fk'}&quot;
+</code></pre>
+<p>Здесь нужно вводить значения cur_joint1 — cur_joint6; для каждого указываем 90.0. Для kin_name указываем 'fk' — это вызов сервиса прямой задачи. Терминал вернёт ответ со следующим содержимым, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_9fd9b6c919817e4a.png" /></p>
+<p>Рассмотрим часть ответа:</p>
+<pre><code>response:
+arm_interface.srv.ArmKinemarics_Response (joint1 = 0 .0, joint2
+= 0 .0, joint3 = 0 .0, joint4 = 0 .0, joint5 = 0 .0, joint6 = 0
+.0, x = 0 .03141308752246765, y = 0 .00020942581836905875, z = 0
+.5517500187814817, roll = 1 .5728637148906415, pitch = -1
+.5707324948694676, yaw = -1 .5728927150075942)
+</code></pre>
+<p>Нас интересуют только значения x, y, z, roll, pitch и yaw.</p>
+<p>Здесь приведены координаты положения конца манипулятора, то есть позиция конца манипулятора в системе координат мира с опорной точкой base_link (0, 0, 0). Когда манипулятор вытянут вверх, значения xyz и rpy равны <code>x=0.03141308752246765, y=0.00020942581836905875, z=0.5517500187814817, roll=1.5728637148906415, pitch=-1.5707324948694676, yaw=-1.5728927150075942</code>.</p>
+<p>Запустите отображение URDF в виртуальной машине: введите в терминале виртуальной машины следующую команду, чтобы запустить отображение URDF:</p>
+<pre><code>ros2 launch yahboom_M3Pro_description display_launch.py
+</code></pre>
+<p>На рисунке ниже с помощью плагина TF показано положение захвата.</p>
+<p>Значения координат xyz почти совпадают со значениями в ответе, а значения rpy нужно получить преобразованием кватерниона (quaternion) в rpy.</p>
+<p><img alt="рисунок" src="assets/img_2ee59c0dfd9997e5.png" /></p>
+<h3 id="22-ik">2.2 Вызов ik</h3>
+<p>Вызов ik выполняет расчёт: если положение конца манипулятора задано значениями x=0.03141308752246765, y=0.00020942581836905875, z=0.5517500187814817, roll=1.5728637148906415, pitch=-1.5707324948694676, yaw=-1.5728927150075942, какие значения принимает каждый сервопривод. По сути это обратный расчёт. Теоретически результат должен быть таким, что значения всех шести сервоприводов равны 90.0. Введите в терминале следующую команду:</p>
+<pre><code>ros2 service call /get_kinemarics
+arm_interface/srv/ArmKinemarics   &quot;{tar_x: 0.03141308752246765,
+tar_y: 0.00020942581836905875, tar_z: 0.5517500187814817, roll:
+1.5728637148906415, pitch: -1.5707324948694676, yaw:
+-1.5728927150075942, cur_joint1: 0.0, cur_joint2: 0.0,
+cur_joint3: 0.0, cur_joint4: 0.0, cur_joint5: 0.0, cur_joint6:
+0.0, kin_name: 'ik'}&quot;
+</code></pre>
+<p>Здесь вводятся значения xyz и rpy, а для cur_joint1—cur_joint6 используются значения по умолчанию. Результат показан на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_8acc931fd27e4ae1.png" /></p>
+<p>Итоговое значение в ответе:</p>
+<pre><code>arm_interface.srv.ArmKinemarics_Response(joint1=90.0,
+joint2=90.0, joint3=90.0, joint4=90.0, joint5=90.0, joint6=0.0,
+x=0.0, y=0.0, z=0.0, roll=0.0, pitch=0.0, yaw=0.0)
+</code></pre>
+<p>Здесь нас интересуют только значения joint1—joint5. Поскольку конец манипулятора — это захват, и он соединён с сервоприводом №5, значение сервопривода №6 не входит в диапазон обратной задачи. Значит, полученное здесь значение [90.0, 90.0, 90.0, 90.0, 90.0] совпадает со значениями сервоприводов в текущей позе манипулятора. Следовательно, результат обратной задачи можно считать верным.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<p>Плата Raspberry Pi 5</p>
+<p>Исходный код программы находится в запущенном Docker. Путь в Docker — <code>/root/yahboomcar_ws/src/arm_kin/src/kin_srv.cpp</code>.</p>
+<p>Материнская плата Orin: путь к исходному коду — /home/jetson/yahboomcar_ws/src/arm_kin/src/kin_srv.cpp</p>
+<p>Функция main:</p>
+<pre><code>int  main ( int  argc , char  ** argv )
+{
+    rclcpp::init ( argc , argv );
+    rcutils_logging_set_logger_level ( &quot;kdl_parser&quot; ,
+RCUTILS_LOG_SEVERITY_ERROR );
+    auto  node  =  rclcpp::Node::make_shared ( &quot;kinemarics_arm&quot;
+);
+    //Create a service with the service name get_kinemarics and
+the service callback function handle_service
+    auto  service  =  node -&gt; create_service &lt;
+arm_interface::srv::ArmKinemarics &gt; ( &quot;get_kinemarics&quot; ,
+handle_service );
+    rclcpp::spin ( node );
+    rclcpp::shutdown ();
+    return  0 ;
+}
+</code></pre>
+<p>Функция обратного вызова сервиса handle_service:</p>
+<pre><code>void  handle_service (
+  const  std::shared_ptr &lt;
+arm_interface::srv::ArmKinemarics::Request &gt;  request ,
+  std::shared_ptr &lt; arm_interface::srv::ArmKinemarics::Response
+&gt;  response )
+{
+  cout &lt;&lt; &quot;-----------------&quot; &lt;&lt; endl ;
+  cout &lt;&lt; request -&gt; kin_name &lt;&lt; endl ;
+</code></pre>
+<pre><code>      if ( request -&gt; kin_name  ==  &quot;fk&quot; ) {
+        double  joints []{ request -&gt; cur_joint1 , request -&gt;
+cur_joint2 , request -&gt; cur_joint3 , request -&gt; cur_joint4 ,
+                        request -&gt; cur_joint5 , request -&gt;
+cur_joint6 };
+        // Define the target joint angle container
+        vector &lt; double &gt;  initjoints ;
+        // Define pose container
+        vector &lt; double &gt;  initpos ;
+</code></pre>
+<pre><code>        // Target joint angle unit conversion, from degrees to
+radians
+        for ( int  i  =  0 ; i  &lt;  6 ; ++ i ) initjoints .
+push_back (( joints [ i ] -  90 ) *  DE2RA );
+        //Call fk to get the target pose initpos
+        arm_getFK ( urdf_file , initjoints , initpos );
+        response -&gt; x  =  initpos . at ( 0 );
+        response -&gt; y  =  initpos . at ( 1 );
+        response -&gt; z  =  initpos . at ( 2 );
+        response -&gt; roll  =  initpos . at ( 3 );
+        response -&gt; pitch  =  initpos . at ( 4 );
+        response -&gt; yaw  =  initpos . at ( 5 );
+        cout &lt;&lt; &quot;-----------------&quot; &lt;&lt; endl ;
+    }
+</code></pre>
+<pre><code>    if ( request -&gt; kin_name  ==  &quot;ik&quot; ) {
+        // Grasping pose
+        double  Roll  =  request -&gt; roll ;
+        double  Pitch  =  request -&gt; pitch ;
+        double  Yaw  =  request- &gt; yaw ;
+        double  x = request -&gt; tar_x ;
+        double  y = request- &gt; tar_y ;
+        double  z = request -&gt; tar_z ;
+        // End position (unit: m)
+        double  xyz []{ x , y , z };
+        cout  &lt;&lt;  x  &lt;&lt;  y  &lt;&lt;  z  &lt;&lt;  endl ;
+        // End attitude (unit: radians)
+        //double rpy[]{Roll * DE2RA, Pitch * DE2RA, Yaw *
+DE2RA};
+        double  rpy []{ Roll , Pitch , Yaw };
+        // Create output angle container
+        vector &lt; double &gt;  outjoints ;
+        // Create the end position container
+        vector &lt; double &gt;  targetXYZ ;
+        // Create an end gesture container
+        vector &lt; double &gt;  targetRPY ;
+        for ( int  k  =  0 ; k  &lt;  3 ; ++ k ) targetXYZ .
+push_back ( xyz [ k ]);
+        for ( int  l  =  0 ; l  &lt;  3 ; ++ l ) targetRPY .
+push_back ( rpy [ l ]);
+        // //Call fk to get the target servo angle outjoints
+        arm_getIK ( urdf_file , targetXYZ , targetRPY ,
+outjoints );
+        // Print the inverse solution
+        for ( int  i  =  0 ; i  &lt;  5 ; i ++ ) cout  &lt;&lt; (
+outjoints . at ( i ) *  RA2DE ) +  90  &lt;&lt;  &quot;,&quot; ;
+        cout  &lt;&lt;  endl ;
+        a ++ ;
+</code></pre>
+<pre><code>        response -&gt; joint1  = ( outjoints . at ( 0 ) *  RA2DE )
++  90 ;
+        response -&gt; joint2  = ( outjoints . at ( 1 ) *  RA2DE )
++  90 ;
+        response -&gt; joint3  = ( outjoints . at ( 2 ) *  RA2DE )
++  90 ;
+        response -&gt; joint4  = ( outjoints . at ( 3 ) *  RA2DE )
++  90 ;
+        response -&gt; joint5  = ( outjoints . at ( 4 ) *  RA2DE )
++  90 ;
+        cout &lt;&lt; &quot;-----------------&quot; &lt;&lt; endl ;
+    }
+}
+</code></pre>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">← 9. Transformer Model Tracking Algorithm</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control →</a></nav>
+</main>
+</body></html>

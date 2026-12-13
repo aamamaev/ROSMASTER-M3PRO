@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мультиагентная архитектура воплощённого ИИ (multi_brains) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><div class="sec">11.AI Model Basics</div><a class="pg" href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">1.AI large model types and principles</a><a class="pg" href="../../11.AI Model Basics/2.RAG retrieval enhancement and model training samples/2.RAG retrieval enhancement and model training samples.html">2.RAG retrieval enhancement and model training samples</a><a class="pg" href="../../11.AI Model Basics/3.Embodied intelligent robot system architecture/3.Embodied intelligent robot system architecture.html">3.Embodied intelligent robot system architecture</a><a class="pg active" href="../../11.AI Model Basics/3.Embodied intelligent robot system architecture/Embodied intelligent robot system architecture.html">Embodied intelligent robot system architecture</a><a class="pg" href="../../11.AI Model Basics/4.Embodied intelligent functions core source code/Embodied intelligent functions core source code.html">Embodied intelligent functions core source code</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 11.AI Model Basics</div>
+<h1>Мультиагентная архитектура воплощённого ИИ (multi_brains)</h1>
+<p><strong>Мультиагентная архитектура воплощённого ИИ (multi_brains)</strong></p>
+<ol>
+<li>Содержание курса</li>
+<li>Знакомство с multi_brains
+   - 3.1 Преимущества двухмодельного инференса<ul>
+<li>3.1.1 Разделение принятия задач и трансляции действий</li>
+<li>3.1.2 Повышение успешности многошаговых задач</li>
+<li>3.2 Модель ИИ слоя принятия решений</li>
+<li>3.3 Модель ИИ слоя исполнения</li>
+</ul>
+</li>
+<li>Цикл задач</li>
+<li>Исторический контекст</li>
+<li>Построение карты</li>
+<li>Библиотека функций действий</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>Познакомьтесь с мультиагентной архитектурой воплощённого ИИ multi_brains на ROSMASTER-M3 Pro.</p>
+<h2 id="2-multi_brains">2. Знакомство с multi_brains</h2>
+<p>multi_brains — разработанный самостоятельно фреймворк воплощённого интеллекта (embodied intelligence) компании Yabao Intelligence, адаптированный для универсальных больших моделей ИИ. Он обходит ограничения моделей VLA и end-to-end моделей, которым требуются специализированное оборудование, локальные вычислительные ресурсы и длительный сбор данных и обучение. Достаточно просто подключиться к универсальным моделям ИИ облачных провайдеров — и робот на краю сети обретёт мощные возможности воплощённого интеллекта. multi_brains расширяет обучающие примеры с помощью базы знаний RAG, что позволяет роботу быстро адаптироваться к разным сценариям и задачам. Фреймворк можно развернуть на большинстве компактных главных контроллеров, выгрузив инференс большой модели в облако или на локальный сервер.</p>
+<p>Ключевая идея multi_brains — разделять этапы задачи с помощью нескольких моделей ИИ. Это всестороннее развитие собственного двухмодельного фреймворка инференса первого поколения; основные улучшения таковы:</p>
+<ul>
+<li>Более плавная запись звука: обнаружение конца речи с учётом инерции и настраиваемая длительность его срабатывания.</li>
+<li>
+<p>Более гибкий механизм принятия решений: добавлена функция маршрутизации задач — агент ИИ (agent) сам выбирает между двухмодельным и одиночным инференсом в зависимости от сложности задачи, что наделяет ИИ большей самостоятельностью и улучшает пользовательский опыт.</p>
+</li>
+<li>
+<p>Понятный визуализированный процесс архитектуры: multi_brains использует Dify для построения визуальной схемы интеллектуального агента, что позволяет во время отладки в реальном времени наблюдать за работой и потоками данных агента ИИ и нагляднее понимать процесс двухмодельного инференса.</p>
+</li>
+<li>Полностью локализованная база знаний RAG — снимает опасения по поводу конфиденциальности данных.</li>
+<li>Бесшовная интеграция с большинством глобальных моделей ИИ: с помощью плагина-провайдера моделей Dify можно быстро и бесшовно подключить сотни моделей ИИ по всему миру (при необходимости можно интегрировать и локальные модели).</li>
+<li>Отслеживаемая история: запрашивая историю доступа в бэкенде Dify, пользователь может просмотреть все инструкции задач и шаги, выполненные роботом.</li>
+<li>Индивидуальные голоса ответов: пользователи могут настраивать случайные голоса ответов робота; встроенные команды синтеза речи просты в настройке и использовании.</li>
+<li>Комплексный набор инструментов тестирования для быстрой проверки ключевых функциональных модулей.</li>
+<li>Упрощённая первоначальная настройка: большинство операций упрощены, добавлены команды быстрого доступа.</li>
+</ul>
+<h2 id="3">3. Двухмодельная архитектура инференса</h2>
+<p>В основе дизайна — двухмодельный инференс и инференс с динамической обратной связью, что обеспечивает большую устойчивость системы по сравнению с одиночной моделью.</p>
+<p><img alt="рисунок" src="assets/img_4e58b8947864cfc2.png" /></p>
+<h2 id="31">3.1 Преимущества двухмодельного инференса</h2>
+<h3 id="311">3.1.1 Разделение принятия задач и трансляции действий</h3>
+<p>Модель ИИ слоя принятия решений отвечает за размышление, планирование и декомпозицию инструкций задачи. Модель ИИ слоя исполнения отвечает за ответы в диалоге и преобразование шагов задачи в текст JSON.</p>
+<h3 id="312">3.1.2 Повышение успешности многошаговых задач</h3>
+<p>При инференсе одной моделью требуется одновременно выполнять «понимание естественного языка + восприятие окружения + разбиение процесса на шаги + вывод функций действий», что чревато взаимными помехами модальностей (двусмысленность языка или чрезмерно длинные инструкции приводят к ошибкам понимания). Двухмодельный подход обрабатывает задачу поэтапно: слой принятия решений сосредотачивается на планировании задачи, а слой исполнения — на выполнении действий.</p>
+<h2 id="32">3.2 Модель ИИ слоя принятия решений</h2>
+<p>Большая языковая модель слоя принятия решений отвечает прежде всего за планирование задачи: она понимает сложные инструкции человека и разбивает их на конкретные шаги. Например, получив инструкцию «Не могли бы вы принести мне бутылку минеральной воды с кухни?», большая языковая модель разложит её на несколько задач, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_2b63d012f887760d.png" /></p>
+<h2 id="33">3.3 Модель ИИ слоя исполнения</h2>
+<p>Большая языковая модель слоя исполнения отвечает прежде всего за ответы в диалоге и преобразование шагов задачи в текст JSON. Она непрерывно получает обратную связь (успех/неудача) и изображения о действиях робота и на основе успеха или неудачи выполнения действия выдаёт инструкцию для следующего действия.</p>
+<p>Большая языковая модель слоя исполнения работает как супервайзер: она постоянно отслеживает продвижение робота по шагам задачи, размышляет и судит о следующем действии на основе обратной связи от действий робота и информации об окружении — до тех пор, пока задача не будет успешно завершена или не прервана заранее в особых обстоятельствах.</p>
+<p><img alt="рисунок" src="assets/img_cf87dbb388411703.png" /></p>
+<h2 id="4">4. Цикл задач</h2>
+<p>После пробуждения робота начинается цикл задач. Все команды пользователя и обратная связь робота включаются в исторический контекст модели ИИ, служа кратковременной памятью робота и позволяя ему «помнить» произошедшее ранее. Когда пользователь просит завершить текущую задачу и отправить робота на отдых, робот сбрасывает исторический контекст модели ИИ, и по сути робот «забывает» произошедшее ранее.</p>
+<p><img alt="рисунок" src="assets/img_aa73de75aa3ccb29.png" /></p>
+<h2 id="5">5. Исторический контекст</h2>
+<p>История переписки робота хранится в переменных приложения ИИ в Dify; по умолчанию допускается не более 50 реплик памяти диалога.</p>
+<p><img alt="рисунок" src="assets/img_3b61adde4360965c.png" /></p>
+<h2 id="6">6. Построение карты</h2>
+<p>Для навигации робот использует сетчатую карту. Если роботу нужно понимать зоны расположения в реальном мире, необходимо установить соответствие между сетчатой картой и областями реальной среды. Такое соответствие называется построением карты (map mapping).</p>
+<p>Допустим, мы используем робота в условиях завода и строим сетчатую карту с помощью навигации SLAM. На реальном заводе есть несколько областей, заданных вручную, как показано на изображении ниже:</p>
+<p><img alt="рисунок" src="assets/img_8320ad221fe88c5c.png" /></p>
+<p>Мы устанавливаем взаимно однозначное соответствие между этими областями реального мира и буквенными символами:</p>
+<p>A — «Область 1», B — «Область 2», C — «Область 3», D — «Область 4», E — «Область 5», F — «Область 6», G — «Область 7», H — «Область 8», I — «Область 9»</p>
+<p>Затем мы записываем координаты карты для буквенных символов в файл YAML, например:</p>
+<pre><code>A:
+  name: 'Area 1'
+  position:
+    x: 4.4034953117370605
+    y: 0.4879316985607147
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: 0.701498621044694
+    w: 0.7126708108744126
+</code></pre>
+<p>Когда мы хотим, чтобы робот перешёл в определённую область реального мира, достаточно преобразовать название области в соответствующий буквенный символ с помощью большой языковой модели — и робот поймёт расположение в реальной среде.</p>
+<h2 id="7">7. Библиотека функций действий</h2>
+<p>API-функции в библиотеке функций действий робота — это мост для управления роботом и взаимодействия большой языковой модели с реальным миром. Эти API-функции описывают минимальные действия, которые физический робот способен выполнять в физическом мире. Большая языковая модель ИИ передаёт требуемые действия роботу в виде текста JSON, а робот разбирает этот JSON и выполняет соответствующие действия.</p>
+<p><img alt="рисунок" src="assets/img_bb79e4fd1fbdc052.png" /></p>
+<p>Все минимальные функции действий и соответствующие им функции приведены в таблице ниже:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Имя функции</th>
+<th>Параметры</th>
+<th>Назначение</th>
+<th>Команда вызова</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>move_left(x, angular_speed)</td>
+<td>x: угол поворота, angular_speed: угловая скорость</td>
+<td>Поворот влево на x градусов</td>
+<td>Повернуть влево на x градусов</td>
+</tr>
+<tr>
+<td>move_right(x, angular_speed)</td>
+<td>x: угол поворота, angular_speed: угловая скорость</td>
+<td>Поворот вправо на x градусов</td>
+<td>Повернуть вправо на x градусов</td>
+</tr>
+<tr>
+<td>dance()</td>
+<td>-</td>
+<td>Запуск предустановленных танцевальных движений робота</td>
+<td>Танцуй, исполни танец и т. п.</td>
+</tr>
+<tr>
+<td>set_cmdvel(linear_x, linear_y, angular_z, duration)</td>
+<td>linear_x: линейная скорость по оси X, linear_y: линейная скорость по оси Y, angular_z: угловая скорость, duration: время публикации в топик</td>
+<td>Управление движением шасси робота путём задания линейной и угловой скоростей</td>
+<td>Едь вперёд, назад, влево, вправо</td>
+</tr>
+<tr>
+<td>navigation(x)</td>
+<td>x: символ, соответствующий целевой точке на карте построения</td>
+<td>Управление переходом робота к целевой точке</td>
+<td>Перейди в определённую локацию</td>
+</tr>
+<tr>
+<td>navigation(zero)</td>
+<td>zero: записанная точка координат</td>
+<td>Переход к ранее записанной точке координат</td>
+<td>Вернись на исходную, на стартовую позицию</td>
+</tr>
+<tr>
+<td>get_current_pose()</td>
+<td>-</td>
+<td>Записывает текущие координаты на глобальной карте в параметр zero</td>
+<td>Запомни текущее местоположение</td>
+</tr>
+<tr>
+<td>arm_up()</td>
+<td>-</td>
+<td>Поднимает манипулятор вверх</td>
+<td>Манипулятор вверх</td>
+</tr>
+<tr>
+<td>arm_down()</td>
+<td>-</td>
+<td>Опускает манипулятор вниз</td>
+<td>Манипулятор вниз</td>
+</tr>
+<tr>
+<td>arm_nod()</td>
+<td>-</td>
+<td>Манипулятор выполняет кивок</td>
+<td>Кивни</td>
+</tr>
+<tr>
+<td>arm_shake()</td>
+<td>-</td>
+<td>Манипулятор «качает головой»</td>
+<td>Покачай головой</td>
+</tr>
+<tr>
+<td>arm_applaud()</td>
+<td>-</td>
+<td>Манипулятор аплодирует</td>
+<td>Поаплодируй</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Имя функции</th>
+<th>Параметры</th>
+<th>Назначение</th>
+<th>Команда вызова</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>grasp_obj(x1, y1, x2, y2)</td>
+<td>(x1, y1, x2, y2): координаты верхнего левого и нижнего правого точек рамки целевого объекта</td>
+<td>Манипулятор захватывает объект</td>
+<td>Схвати xxx</td>
+</tr>
+<tr>
+<td>putdown()</td>
+<td>-</td>
+<td>Манипулятор отпускает удерживаемый объект</td>
+<td>-</td>
+</tr>
+<tr>
+<td>apriltag_sort(x)</td>
+<td>x: номер машинного кода</td>
+<td>Сортирует машинный код с указанным номером</td>
+<td>Отсортируй машинный код №x</td>
+</tr>
+<tr>
+<td>track(x1, y1, x2, y2)</td>
+<td>(x1, y1, x2, y2): координаты верхнего левого и нижнего правого точек рамки целевого объекта</td>
+<td>Отслеживает указанный объект в поле зрения</td>
+<td>Следи за xx</td>
+</tr>
+<tr>
+<td>apriltag_remove_higher(x)</td>
+<td>x: высота</td>
+<td>Убирает машинные коды на указанной высоте</td>
+<td>Убери машинные коды выше x сантиметров</td>
+</tr>
+<tr>
+<td>color_remove_higher(color, target_high)</td>
+<td>color: цвет, target_high: высота</td>
+<td>Убирает цветные блоки на указанной высоте</td>
+<td>Убери цветные блоки цвета color выше target_high сантиметров</td>
+</tr>
+<tr>
+<td>seewhat()</td>
+<td>-</td>
+<td>Делает снимок с текущей точки зрения робота и загружает его большой модели слоя исполнения</td>
+<td>Оглянись на окружение</td>
+</tr>
+<tr>
+<td>follw_line_clear()</td>
+<td>-</td>
+<td>Двигается по линии патрулирования и убирает препятствия-машинные коды с пути</td>
+<td>Начни очистку линии</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Имя функции</th>
+<th>Параметры</th>
+<th>Назначение</th>
+<th>Команда вызова</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>finish_dialogue()</td>
+<td>-</td>
+<td>Сбрасывает исторический контекст и запускает новый цикл задач</td>
+<td>-</td>
+</tr>
+<tr>
+<td>finish()</td>
+<td>-</td>
+<td>Вызывается автоматически после завершения задачи роботом; прекращает выдачу обратной связи о состоянии слоя исполнения</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../11.AI Model Basics/3.Embodied intelligent robot system architecture/3.Embodied intelligent robot system architecture.html">← 3.Embodied intelligent robot system architecture</a> <a class="next" href="../../11.AI Model Basics/4.Embodied intelligent functions core source code/Embodied intelligent functions core source code.html">Embodied intelligent functions core source code →</a></nav>
+</main>
+</body></html>

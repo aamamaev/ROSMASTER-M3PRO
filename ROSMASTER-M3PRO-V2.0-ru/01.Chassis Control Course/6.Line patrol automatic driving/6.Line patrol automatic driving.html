@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автономное движение по линии — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><div class="sec">01.Chassis Control Course</div><a class="pg" href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">1.ROS control</a><a class="pg" href="../../01.Chassis Control Course/2.Handle control/2.Handle control.html">2.Handle control</a><a class="pg" href="../../01.Chassis Control Course/3.Keyboard control/3.Keyboard control.html">3.Keyboard control</a><a class="pg" href="../../01.Chassis Control Course/4.Angular velocity calibration/4.Angular velocity calibration.html">4.Angular velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">5.Line velocity calibration</a><a class="pg active" href="../../01.Chassis Control Course/6.Line patrol automatic driving/6.Line patrol automatic driving.html">6.Line patrol automatic driving</a><a class="pg" href="../../01.Chassis Control Course/7.Patrol/7.Patrol.html">7.Patrol</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 01.Chassis Control Course</div>
+<h1>Автономное движение по линии</h1>
+<p>Автономное движение по линии</p>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Подготовка
+   - 2.1 Описание содержания
+   - 2.2 Запуск агента</p>
+</li>
+<li>
+<p>Запуск примера
+   - 3.1 Запуск программы
+   - 3.2 Калибровка цвета</p>
+</li>
+<li>
+<p>Анализ исходного кода
+   - 4.1 Просмотр графа связей узлов
+   - 4.2 Схема программы
+   - 4.3 Основные программы</p>
+</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>Изучите функцию автономного движения робота по линии. После запуска программы робот зафиксируется на ориентире перед собой. Нажмите пробел, чтобы начать, — робот будет следовать за наземным ориентиром. Если по пути появится препятствие, робот остановится и подаст сигнал зуммером, пока ориентир не исчезнет и робот не возобновит движение.</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом руководстве представлена глубинная камера Dabai_DCW2, используемая в продукте, и рассматриваются выходные данные узла камеры: цветные изображения, глубинные изображения, инфракрасные изображения и облако точек. В этом разделе нужно вводить команды в терминале. Выбор терминала зависит от типа платы.</p>
+<p>В этом курсе в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 откройте терминал и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого курса в терминале. Инструкции по входу в контейнер Docker см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)]. Для плат Orin и NX просто откройте терминал и введите команды из этого урока.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: перед тестированием всех примеров необходимо запустить агент Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите команду в терминале машины:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале появится следующее сообщение, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примера</h2>
+<p>Примечание:</p>
+<p>Контроллеры серии Raspberry Pi 5 должны сначала войти в контейнер Docker (шаги см. в разделе [Раздел о Docker — Вход в контейнер Docker робота]).</p>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>Сначала запустите узел времени выполнения глубинной камеры в терминале машины:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_d9aabf6db5722403.png" /></p>
+<p>Затем откройте терминал:</p>
+<pre><code>ros2 run M3Pro_demo follow_line
+</code></pre>
+<p>После выполнения команды появится графическое окно с заголовком frame. Ориентир-линия будет отмечена рамкой. Нажмите пробел, чтобы начать следование по ориентиру-линии. Если впереди появится препятствие, робот прекратит движение по линии, а зуммер подаст сигнал тревоги. После устранения препятствия робот продолжит движение до конца линии-ориентира. В терминале отобразится Not Found, что означает: линия-ориентир не найдена.</p>
+<p><img alt="рисунок" src="assets/img_ad3f8fb214afdbdc.png" /></p>
+<p><img alt="рисунок" src="assets/img_60fa939753406e7a.png" /></p>
+<h2 id="32">3.2 Калибровка цвета</h2>
+<p>Робот откалиброван на заводе. Если при движении по линии распознавание цвета разметки кажется неудовлетворительным или нужно изменить цвет разметки, потребуется изменить цвет движения по линии.</p>
+<p>После запуска <code>ros2 run M3Pro_demo follow_line</code> на предыдущем шаге и появления графического окна frame нажмите на клавиатуре клавишу R, чтобы выбрать цвет. Удерживайте левую кнопку мыши и нарисуйте прямоугольную рамку внутри области цвета (убедитесь, что рамка находится в пределах диапазона цвета). Отпустите кнопку мыши — цвет будет подтверждён автоматически.</p>
+<p><img alt="рисунок" src="assets/img_ef23a0b3ac1cba43.png" /></p>
+<p>После повторной калибровки цвета в терминале появится подсказка Reset successful!!!, что означает завершение калибровки цвета.</p>
+<p><img alt="рисунок" src="assets/img_014842e537b15be2.png" /></p>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<p>Платы Jetson Orin Nano и Jetson Orin NX:</p>
+<pre><code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/follow_line.py
+</code></pre>
+<p>Платы Jetson Orin Nano и Raspberry Pi:</p>
+<p>Сначала нужно войти в Docker.</p>
+<pre><code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/follow_line.py
+</code></pre>
+<h2 id="41">4.1 Просмотр графа связей узлов</h2>
+<p>Откройте терминал и введите команду:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e4f58c82ca4175a9.png" /></p>
+<p>На приведённом выше графе связей узлов:</p>
+<p>Узел follow_Line подписывается на топик камеры с информацией об изображениях, выполняет отслеживание линии и подписывается на топик /scan1, чтобы определить, есть ли впереди препятствие. Он управляет зуммером, публикуя топик /beep, манипулятором, публикуя топик /arm6_joints, и движением шасси, публикуя топик /cmd_vel.</p>
+<p>Узел камеры — это активный узел камеры, который отвечает за публикацию информации об изображениях с помощью сообщений ROS2.</p>
+<h2 id="42">4.2 Схема программы</h2>
+<ul>
+<li>Начало</li>
+<li>Инициализация</li>
+<li>Создание издателей и подписчиков</li>
+<li>Инициализация параметров</li>
+<li>Вход в основной цикл</li>
+<li>Сообщение получено?</li>
+<li><strong>Нет</strong> — вернуться к ожиданию сообщения</li>
+<li>
+<p><strong>Да</strong> — выход из программы?</p>
+<ul>
+<li><strong>Да</strong> — уничтожение узла, завершение ROS, конец</li>
+<li><strong>Нет</strong> — обработка сообщения</li>
+</ul>
+</li>
+<li>
+<p>Это сообщение об изображении?</p>
+</li>
+<li><strong>Да</strong> — обработка изображения<ul>
+<li>Обнаружение AprilTag</li>
+<li>Обработка отслеживания линии</li>
+<li>Состояние отслеживания?<ul>
+<li>Отслеживание линии → выполнение логики отслеживания линии</li>
+<li>Обход препятствий (obstacle avoidance) → выполнение логики обхода препятствий</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Конец</p>
+</li>
+<li>
+<p>Публикация команды скорости</p>
+</li>
+</ul>
+<h2 id="43">4.3 Основные программы</h2>
+<p>Ниже описано ядро программы:</p>
+<p>Отображение: подписка на топик камеры, преобразование изображения в формат OpenCV и его отображение.</p>
+<p>Реализация в программе: функция обратного вызова в классе LineDetect</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+    # 将画面转为 opencv 格式
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    rgb_image = np.copy(rgb_image)
+</code></pre>
+<pre><code>    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+    #depth_to_color_image =
+cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0),
+cv2.COLORMAP_JET)
+    depth_img = cv2.resize(depth_image, (640, 480))
+    self.depth_image_info = depth_img.astype(np.float32)
+</code></pre>
+<pre><code>    self.tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+    self.tags = sorted(self.tags, key=lambda tag: tag.tag_id)
+    draw_tags(rgb_image, self.tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+</code></pre>
+<pre><code>    #depth_image
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+</code></pre>
+<pre><code>    #depth_to_color_image =
+cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0),
+cv2.COLORMAP_JET)
+    frame = cv2.resize(depth_image, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+    action = cv2.waitKey(1)
+    if self.count==True and self.Start_==True:
+        if (time.time() - self.start_time)&gt;3:
+            self.Track_state = 'tracking'
+            self.count = False
+    result_img,bin_img = self.process(rgb_image,action)
+    result_img = cv2.cvtColor(result_img, cv2.COLOR_RGB2BGR)
+    if len(bin_img) != 0: cv.imshow('frame', ManyImgs(1,
+([result_img, bin_img])))
+    else:cv.imshow('frame', result_img)
+</code></pre>
+<p>Движение по линии: следование по разметке и остановка при встрече препятствия.</p>
+<p>Реализация: используйте метод execute в классе LineDetect.</p>
+<pre><code>def execute(self, point_x, color_radius):
+</code></pre>
+<pre><code>    if self.Joy_active == True:
+        if self.Start_state == True:
+            self.PID_init()
+            self.Start_state = False
+        return
+    self.Start_state = True
+    if color_radius == 0:
+        print(&quot;Not Found&quot;)
+        self.pub_cmdVel.publish(Twist())
+    else:
+        twist = Twist()
+        b = UInt16()
+        [z_Pid, _] = self.PID_controller.update([(point_x -
+320)*1.0/16, 0])
+        #[z_Pid, _] = self.PID_controller.update([(point_x -
+10)*1.0/16, 0])
+        if self.img_flip == True: twist.angular.z = -z_Pid #-
+z_Pid
+        #else: twist.angular.z = (twist.angular.z+z_Pid)*0.2
+        else: twist.angular.z = +z_Pid
+        #point_x = point_x
+        #twist.angular.z=-(point_x-320)*1.0/128.0
+</code></pre>
+<pre><code>        twist.linear.x = self.linear
+        if self.front_warning &gt; 10:
+            print(&quot;Obstacles ahead !!!&quot;)
+</code></pre>
+<pre><code>            self.pub_cmdVel.publish(Twist())
+            self.Buzzer_state = True
+            b.data = 1
+            self.pub_Buzzer.publish(b)
+        else:
+            if self.Buzzer_state == True:
+                b.data = 0
+                for i in range(3): self.pub_Buzzer.publish(b)
+                self.Buzzer_state = False
+</code></pre>
+<pre><code>            if abs(point_x-320)&lt;40:
+            #if abs(point_x-30)&gt;40:
+                twist.angular.z=0.0
+            if self.Joy_active == False:
+                self.pub_cmdVel.publish(twist)
+            else:
+                twist.angular.z=0.0
+</code></pre>
+<nav class="pager"><a class="prev" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">← 5.Line velocity calibration</a> <a class="next" href="../../01.Chassis Control Course/7.Patrol/7.Patrol.html">7.Patrol →</a></nav>
+</main>
+</body></html>

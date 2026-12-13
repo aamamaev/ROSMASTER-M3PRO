@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Патрулирование — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><div class="sec">01.Chassis Control Course</div><a class="pg" href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">1.ROS control</a><a class="pg" href="../../01.Chassis Control Course/2.Handle control/2.Handle control.html">2.Handle control</a><a class="pg" href="../../01.Chassis Control Course/3.Keyboard control/3.Keyboard control.html">3.Keyboard control</a><a class="pg" href="../../01.Chassis Control Course/4.Angular velocity calibration/4.Angular velocity calibration.html">4.Angular velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">5.Line velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/6.Line patrol automatic driving/6.Line patrol automatic driving.html">6.Line patrol automatic driving</a><a class="pg active" href="../../01.Chassis Control Course/7.Patrol/7.Patrol.html">7.Patrol</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 01.Chassis Control Course</div>
+<h1>Патрулирование</h1>
+<p>Патрулирование</p>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Подготовка
+   - 2.1 Описание содержания
+   - 2.2 Запуск агента</p>
+</li>
+<li>
+<p>Запуск примера
+   - 3.1 Запуск программы</p>
+</li>
+<li>
+<p>Анализ исходного кода
+   - 4.1 Просмотр графа связей узлов
+   - 4.2 Схема программы
+   - 4.3 Основные программы</p>
+</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>Изучите функцию патрулирования робота.</p>
+<p>Задайте маршрут патрулирования в динамическом регуляторе параметров и нажмите Start. Робот будет двигаться по маршруту патрулирования. Одновременно лидар робота будет сканировать препятствия в заданном угле обзора лидара и на заданной дистанции обнаружения препятствий. Если препятствие обнаружено, робот остановится и подаст сигнал зуммером. Если препятствий нет, робот возобновит патрулирование.</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом курсе в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 откройте терминал и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого курса в терминале. Инструкции по входу в контейнер Docker см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)]. Для плат Orin и NX просто откройте терминал и введите команды из этого курса.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: перед тестированием всех примеров необходимо запустить агент Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите команду в терминале машины:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале будет напечатана следующая информация, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примера</h2>
+<p>Примечание:</p>
+<p>Контроллеры серии Raspberry Pi 5 должны сначала войти в контейнер Docker (шаги см. в разделе [Раздел о Docker — Вход в контейнер Docker робота]).</p>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>Запустите узел в терминале машины:</p>
+<pre><code>ros2 launch patrol patrol.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_07b5e5db9c3e985a.png" /></p>
+<p>На примере сопутствующей виртуальной машины запустите узел настройки параметров:</p>
+<pre><code>ros2 run rqt_reconfigure rqt_reconfigure
+</code></pre>
+<p>Затем нажмите на узел Patrol в списке слева. Если при первом запуске слева нет ни одного узла, нажмите Refresh внизу.</p>
+<p><img alt="рисунок" src="assets/img_3770d84247b6131c.png" /></p>
+<p>Поле [Command] задаёт маршрут патрулирования. Здесь в качестве примера взят квадратный маршрут. Типы маршрутов описаны ниже. После установки маршрута в поле [Command] нажмите Switch, чтобы начать патрулирование. В терминале напечатается следующая информация:</p>
+<p><img alt="рисунок" src="assets/img_298fbe38e3f58e01.png" /></p>
+<p>Если на маршруте патрулирования есть препятствие, робот остановится и выведет подсказку obsstance.</p>
+<p><img alt="рисунок" src="assets/img_7fdc8254c11e128d.png" /></p>
+<p>Остальные параметры интерфейса rqt описаны ниже:</p>
+<ul>
+<li>odom_frame: имя системы координат одометрии;</li>
+<li>base_frame: имя базовой системы координат;</li>
+<li>circle_adjust: если маршрут патрулирования круговой, это значение можно использовать как коэффициент для регулировки размера круга. Подробности см. в коде;</li>
+<li>Switch: переключатель сценария;</li>
+<li>Command: маршрут патрулирования. Типы маршрутов: [LengthTest] — движение по прямой, [Circle] — движение по окружности, [Square] — движение по квадрату, [Triangle] — движение по треугольнику;</li>
+<li>Set_loop: повторный запуск патрулирования. После установки патрулирование будет бесконечно повторяться по заданному маршруту;</li>
+<li>ResponseDist: дистанция обнаружения препятствий;</li>
+<li>LaserAngle: угол обнаружения лидара;</li>
+<li>Linear: линейная скорость;</li>
+<li>Angular: угловая скорость;</li>
+<li>Length: расстояние линейного движения;</li>
+<li>RotationTolerance: допуск ошибки поворота;</li>
+<li>RotationScaling: коэффициент масштабирования поворота.</li>
+</ul>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<p>Платы Jetson Orin Nano и Jetson Orin NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/src/patrol/patrol/patrol.py
+</code></pre>
+<p>Платы Jetson Orin Nano и Raspberry Pi:</p>
+<p>Сначала нужно войти в Docker.</p>
+<pre><code>/root/M3Pro_ws/src/patrol/patrol/patrol.py
+</code></pre>
+<h2 id="41">4.1 Просмотр графа связей узлов</h2>
+<p>Откройте терминал и введите команду:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p><img alt="рисунок" src="assets/img_eaae1810cb66451f.png" /></p>
+<p>На приведённом выше графе связей узлов:</p>
+<p>patrol — ключевой узел реализации функции патрулирования. Этот узел подписывается на преобразование координат между данными одометрии odom и base_footprint и использует данные лидара из /scan1, чтобы по измерению расстояния определить, есть ли впереди препятствия.</p>
+<p>YB_Node: узел шасси публикует данные лидара /scan1 и сырые данные одометрии /odom_raw. Он подписывается на данные топика /cmd_vel и управляет движением шасси робота с помощью обратной кинематики.</p>
+<p>ekf_filter_node: расширенный фильтр Калмана используется для объединения сырых данных одометрии с отфильтрованными данными IMU и публикации объединённых данных одометрии /odom.</p>
+<p>imu_filter: узел-фильтр IMU, фильтрует сырые данные IMU /imu/data_raw и публикует отфильтрованные данные /imu/data.</p>
+<h2 id="42">4.2 Схема программы</h2>
+<p>Размер изображения слишком велик. Исходное изображение см. в папке этого курса.</p>
+<h2 id="43">4.3 Основные программы</h2>
+<p>Ниже описано ядро программы:</p>
+<p>Получение состояния движения: отслеживание преобразований TF между odom и base_footprint и вычисление текущих координат X, Y и угла поворота.</p>
+<p>Реализация в программе: методы get_position и get_odom_angle класса YahboomCarPatrol</p>
+<pre><code>def get_position(self):
+    try:
+        now = rclpy.time.Time()
+</code></pre>
+<pre><code>        trans =
+self.tf_buffer.lookup_transform(self.odom_frame,self.base_frame,
+now)
+        return trans
+    except (LookupException, ConnectivityException,
+ExtrapolationException):
+        self.get_logger().info('transform not ready')
+        raise
+        return
+</code></pre>
+<pre><code>def get_odom_angle(self):
+     try:
+        now = rclpy.time.Time()
+        rot =
+self.tf_buffer.lookup_transform(self.odom_frame,self.base_frame,
+now)
+        #print(&quot;oring_rot: &quot;,rot.transform.rotation)
+        cacl_rot =
+PyKDL.Rotation.Quaternion(rot.transform.rotation.x,
+rot.transform.rotation.y, rot.transform.rotation.z,
+rot.transform.rotation.w)
+        #print(&quot;cacl_rot: &quot;,cacl_rot)
+        angle_rot = cacl_rot.GetRPY()[2]
+</code></pre>
+<pre><code>     except (LookupException, ConnectivityException,
+ExtrapolationException):
+        self.get_logger().info('transform not ready')
+        return
+</code></pre>
+<pre><code>     return angle_rot
+</code></pre>
+<p>Управление движением: базовое движение шасси робота. Все маршруты патрулирования — это комбинация линейных и вращательных движений.</p>
+<p>Реализация в программе: методы advance и spin класса YahboomCarPatrol</p>
+<pre><code>def advancing(self,target_distance):
+    self.position.x =
+self.get_position().transform.translation.x
+    self.position.y =
+self.get_position().transform.translation.y
+    move_cmd = Twist()
+    self.distance = sqrt(pow((self.position.x - self.x_start),
+2) +
+</code></pre>
+<pre><code>                        pow((self.position.y - self.y_start),
+2))
+    self.distance *= self.LineScaling
+    self.get_logger().info(f&quot;distance: {self.distance}&quot;)
+    self.error = self.distance - target_distance
+    move_cmd.linear.x = self.Linear
+    if abs(self.error) &lt; self.LineTolerance :
+        self.get_logger().info(&quot;stop&quot;)
+        self.distance = 0.0
+        self.pub_cmdVel.publish(Twist())
+        self.x_start = self.position.x;
+        self.y_start = self.position.y;
+        self.Switch  =
+rclpy.parameter.Parameter('Switch',rclpy.Parameter.Type.BOOL,Fal
+se)
+        all_new_parameters = [self.Switch]
+        self.set_parameters(all_new_parameters)
+        return True
+    else:
+        if self.Joy_active or self.front_warning &gt; 10:
+            if self.moving == True:
+                self.pub_cmdVel.publish(Twist())
+                self.moving = False
+                self.get_logger().info(&quot;obstacles&quot;)
+</code></pre>
+<pre><code>        else:
+            #print(&quot;Go&quot;)
+            self.pub_cmdVel.publish(move_cmd)
+        self.moving = True
+        return False
+</code></pre>
+<pre><code>def Spin(self,angle):
+    self.target_angle = radians(angle)
+    self.odom_angle = self.get_odom_angle()
+    self.delta_angle = self.RotationScaling *
+self.normalize_angle(self.odom_angle - self.last_angle)
+    self.turn_angle += self.delta_angle
+    # print(&quot;turn_angle: &quot;,self.turn_angle)
+    self.get_logger().info(f&quot;turn_angle: {self.turn_angle}&quot;)
+</code></pre>
+<pre><code>    self.error = self.target_angle - self.turn_angle
+    self.get_logger().info(f&quot;error: {self.error}&quot;)
+    self.last_angle = self.odom_angle
+    move_cmd = Twist()
+    if abs(self.error) &lt; self.RotationTolerance or
+self.Switch==False :
+        self.pub_cmdVel.publish(Twist())
+        self.turn_angle = 0.0
+</code></pre>
+<pre><code>        '''self.Switch  =
+rclpy.parameter.Parameter('Switch',rclpy.Parameter.Type.BOOL,Fal
+se)
+        all_new_parameters = [self.Switch]
+        self.set_parameters(all_new_parameters)'''
+        return True
+    if self.Joy_active or self.front_warning &gt; 10:
+        if self.moving == True:
+            self.pub_cmdVel.publish(Twist())
+            self.moving = False
+            self.get_logger().info(&quot;obstacles&quot;)
+    else:
+        if self.Command == &quot;Square&quot; or self.Command ==
+&quot;Triangle&quot;:
+            #move_cmd.linear.x = 0.2
+            move_cmd.angular.z = copysign(self.Angular,
+self.error)
+        elif self.Command == &quot;Circle&quot;:
+            length = self.Linear * self.circle_adjust /
+self.Length
+            #print(&quot;length: &quot;,length)
+            move_cmd.linear.x = self.Linear
+            move_cmd.angular.z = copysign(length, self.error)
+            #print(&quot;angular: &quot;,move_cmd.angular.z)
+            '''move_cmd.linear.x = 0.2
+            move_cmd.angular.z = copysign(2, self.error)'''
+        self.pub_cmdVel.publish(move_cmd)
+    self.moving = True
+</code></pre>
+<!-- страница 9: только изображение -->
+<nav class="pager"><a class="prev" href="../../01.Chassis Control Course/6.Line patrol automatic driving/6.Line patrol automatic driving.html">← 6.Line patrol automatic driving</a> <a class="next" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use →</a></nav>
+</main>
+</body></html>

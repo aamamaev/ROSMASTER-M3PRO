@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Голосовое взаимодействие с OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><div class="sec">07.OpenClaw Interaction Method</div><a class="pg" href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">Webchat Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/2. OpenClaw Tui Interaction/Tui Interaction.html">Tui Interaction</a><a class="pg active" href="../../07.OpenClaw Interaction Method/3. OpenClaw Voice Dialogue Interaction/Voice Dialogue Interaction.html">Voice Dialogue Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/4. OpenClaw WhatsApp Interaction/WhatsApp Interaction.html">WhatsApp Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/Common Errors And Solutions.html">Common Errors And Solutions</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 07.OpenClaw Interaction Method</div>
+<h1>Голосовое взаимодействие с OpenClaw</h1>
+<p>Голосовое взаимодействие с OpenClaw</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Цели обучения</li>
+<li>
+<ol start="2">
+<li>Включение и выключение голосовых тегов</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Настройка файлов параметров голосовой модели</li>
+</ol>
+</li>
+<li>3.1 Выбор файлов конфигурации параметров</li>
+<li>3.2 Настройка API-KEY голосовой модели</li>
+<li>
+<ol start="4">
+<li>Запуск программы голосового узла и службы MCP</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Голосовой диалог</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Типичные проблемы и их решение</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Вопросы и ответы по функциям</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>Что за скрытые файлы <code>.multi_brains_pre_example_en.yaml</code> и <code>.multi_brains_pre_example_zh.yaml</code> в каталоге <code>config</code> пакета <code>m3pro_bringup</code>?</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Я не хочу, чтобы OpenClaw выводил теги голосового ответа. Как это отключить?</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Как включить облачное распознавание речи вместо локального?</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Как посмотреть все параметры <code>multi_brains_pre_setting.yaml</code> и их назначение?</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Как отключить голосовой ответ при пробуждении?</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Как отключить функцию синтеза речи у узла <code>openclaw_bridge</code> и не выполнять синтез?</li>
+</ol>
+</li>
+<li>
+<ol start="7">
+<li>Нужно ли пересобирать пакет <code>m3pro_bringup</code> после изменения параметров конфигурации?</li>
+</ol>
+</li>
+<li>
+<ol start="8">
+<li>Почему <code>asr_detect</code> и <code>openclaw_bridge</code> нельзя запустить через launch-файл — их приходится запускать отдельно?</li>
+</ol>
+</li>
+<li>
+<ol start="9">
+<li>Почему текстовые ответы OpenClaw длинные, а голосовые — короткие?</li>
+</ol>
+</li>
+<li>
+<ol start="10">
+<li>В ответе OpenClaw нет голосового тега и нет голосового ответа. Как сделать, чтобы голосом озвучивалось всё содержимое?</li>
+</ol>
+</li>
+<li>
+<ol start="11">
+<li>Можно ли редактировать файл <code>multi_brains_pre_setting.yaml</code> напрямую, а не задавать параметры командой <code>robot_config</code>?</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>В этом разделе — практическое руководство по использованию функции голосового диалога фреймворка OpenClaw на роботе ROSMASTER-M3Pro.</p>
+<h2 id="_2">Цели обучения</h2>
+<ul>
+<li>Овладеть методом включения и выключения тегов голосового ответа OpenClaw.</li>
+<li>Освоить шаги настройки файлов параметров голосовой модели и API-KEY.</li>
+<li>Знать последовательность запуска службы MCP и голосовой программы узла (node) <code>multi_brains_pre</code>.</li>
+<li>Научиться вести голосовой диалог с помощью слова-триггера.</li>
+</ul>
+<h2 id="2">2. Включение и выключение голосовых тегов</h2>
+<p>[!NOTE]</p>
+<p>На ROSMASTER-M3Pro с завода отключены теги голосового ответа OpenClaw. Когда понадобится голосовая функция, включите или выключите её с помощью команды <code>robot_config</code>.</p>
+<p>Включение голосового тега (запускайте в том же терминале хоста на плате Raspberry Pi):</p>
+<pre><code>robot_config voice-tag add
+</code></pre>
+<p><img alt="рисунок" src="assets/img_6c56c6395c6d4fe1.png" /></p>
+<p>Проверьте, прошло ли изменение успешно:</p>
+<pre><code>robot_config voice-tag status
+</code></pre>
+<p>Вывод «Voice Tag ON» означает, что голосовой тег включён.</p>
+<p><img alt="рисунок" src="assets/img_ddbae0cdc6b35354.png" /></p>
+<p>Перезапустите шлюз OpenClaw, чтобы применить конфигурацию:</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<p><img alt="рисунок" src="assets/img_689a9a79d8247675.png" /></p>
+<p>Проверка ответа:</p>
+<p>Здесь проверка выполняется на веб-странице. Сначала командой <code>/clear</code> очистите историю диалога, чтобы исключить влияние ранее загруженного старого <code>AGENTS.md</code>. Введите тестовое сообщение. В ответе будут видны теги <code>&lt;tts&gt;...&lt;/tts&gt;</code>. Плагин <code>reply</code>-<code>bridge</code> OpenClaw автоматически разбирает этот тег, затем вызывает интерфейс MCP для синтеза речи и её воспроизведения.</p>
+<p><img alt="рисунок" src="assets/img_66b85fb2ebbadf67.png" /></p>
+<h2 id="3">3. Настройка файлов параметров голосовой модели</h2>
+<p>На ROSMASTER-M3Pro с завода по умолчанию используется офлайн-движок потокового распознавания речи. Облачный синтез речи в регионах материкового Китая по умолчанию выполняется в Alibaba Cloud Bailian (параметры для материкового Китая по умолчанию используют синтез речи Alibaba Cloud Bailian), а в международных регионах — в iFlytek.</p>
+<h2 id="31">3.1 Выбор файлов конфигурации параметров</h2>
+<p>Настройка нужна только для международных пользователей; пользователям из материкового Китая пропустите шаг 3.1 (файлы конфигурации с завода используют китайский язык).</p>
+<pre><code>cd $HOME/M3Pro_ws/src/m3pro_bringup/config
+cp .multi_brains_pre_example_en.yaml multi_brains_pre_setting.yaml
+</code></pre>
+<h2 id="32-api-key">3.2 Настройка API-KEY голосовой модели</h2>
+<p>Если вам (пользователям из материкового Китая) нужны облачные службы распознавания и синтеза речи Alibaba Cloud Bailian, выполните этот шаг. API-KEY голосовой службы Alibaba Cloud Bailian настраивают только пользователи из материкового Китая (у международного Bailian голосовых служб пока нет; международные пользователи по умолчанию используют облачную службу iFlytek).</p>
+<pre><code>robot_config multi_brains_pre set ALIYUN_API_KEY &lt;API-KEY&gt;
+</code></pre>
+<p>Например:</p>
+<p><img alt="рисунок" src="assets/img_cfbe7ab3e8459602.png" /></p>
+<p>Проверка параметров:</p>
+<pre><code>robot_config multi_brains_pre status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_de8003e396856ce5.png" /></p>
+<h2 id="4-mcp">4. Запуск программы голосового узла и службы MCP</h2>
+<p>Взаимодействие OpenClaw с роботом опирается на службу (service) MCP, поэтому сначала нужно запустить узел службы MCP.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1e90b3f7a9f8026f.png" /></p>
+<p>Запустите узел распознавания речи:</p>
+<pre><code>ros2 run multi_brains_pre asr_detect
+</code></pre>
+<p>После запуска в журнале появится сообщение о загруженной модели распознавания речи. С завода по умолчанию используется офлайн-движок потокового распознавания речи.</p>
+<p><img alt="рисунок" src="assets/img_6bb2f3d8fbce46c5.png" /></p>
+<p>Запустите узел воспроизведения голоса и <code>openclaw_bridge</code>:</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<p>После запуска в журнале появится сообщение о загруженной модели синтеза речи.</p>
+<p><img alt="рисунок" src="assets/img_15903f8aea8da7ac.png" /></p>
+<h2 id="5">5. Голосовой диалог</h2>
+<p>С помощью слова-триггера «Hi,yahboom» разбудите робота и начните диалог.</p>
+<p>С завода по умолчанию предусмотрены два способа пробуждения: голосовой модуль и клавиатура. Пробуждение с клавиатуры выполняется пробелом.</p>
+<p>Если используется локальный движок распознавания речи, распознавание выполняется в потоковом режиме.</p>
+<p><img alt="рисунок" src="assets/img_6bb2f3d8fbce46c5.png" /></p>
+<p>Узел <code>openclaw_bridge</code> выводит текстовый ответ OpenClaw и выполняет синтез речи и воспроизведение для содержимого голосовых тегов.</p>
+<p><img alt="рисунок" src="assets/img_9d713f1bccf49e99.png" /></p>
+<h2 id="6">6. Типичные проблемы и их решение</h2>
+<p>Подробности см. в главе [Типичные ошибки и их решение] настоящего документа.</p>
+<h2 id="7">7. Вопросы и ответы по функциям</h2>
+<h2 id="1-multi_brains_pre_example_enyaml-multi_brains_pre_example_zhyaml-config-m3pro_bringup">1. Что за скрытые файлы <code>.multi_brains_pre_example_en.yaml</code> и <code>.multi_brains_pre_example_zh.yaml</code> в каталоге <code>config</code> пакета <code>m3pro_bringup</code>?</h2>
+<p>Ответ: эти два файла — шаблоны файлов параметров голосового модуля <code>multi_brains_pre</code>:</p>
+<ul>
+<li><code>.multi_brains_pre_example_zh.yaml</code> — китайский шаблон конфигурации (по умолчанию с завода);</li>
+<li><code>.multi_brains_pre_example_en.yaml</code> — английский шаблон конфигурации (для международных пользователей).</li>
+</ul>
+<p>Чтобы файл вступил в силу, нужно скопировать соответствующий шаблон и переименовать его в <code>multi_brains_pre_setting.yaml</code>. Порядок действий см. в разделе 3.1 настоящего документа.</p>
+<h2 id="2-openclaw">2. Я не хочу, чтобы OpenClaw выводил теги голосового ответа. Как это отключить?</h2>
+<p>Ответ: удалите тег голосового ответа следующей командой, чтобы отключить функцию:</p>
+<ol>
+<li>Удалите голосовой тег:</li>
+</ol>
+<pre><code>robot_config voice-tag remove
+</code></pre>
+<ol start="2">
+<li>Проверьте результат удаления (вывод «Voice Tag OFF» означает, что функция отключена):</li>
+</ol>
+<pre><code>robot_config voice-tag status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c17f88e4d163e4b8.png" /></p>
+<h2 id="3_1">3. Как включить облачное распознавание речи вместо локального?</h2>
+<p>Ответ: задайте параметру <code>USE_ONLINE_ASR</code> значение <code>True</code> командой <code>robot_config multi_brains_pre set</code>, чтобы включить облачное распознавание речи:</p>
+<pre><code>robot_config multi_brains_pre set USE_ONLINE_ASR True
+</code></pre>
+<p>После настройки выполните следующую команду, чтобы проверить, вступили ли параметры в силу:</p>
+<pre><code>robot_config multi_brains_pre status
+</code></pre>
+<p>Дополнительно: другие параметры в <code>multi_brains_pre_setting.yaml</code> (поставщик ASR, голосовая модель и т. д.) тоже можно изменять командой <code>robot_config multi_brains_pre set</code>:</p>
+<pre><code>&lt;parameter name&gt; &lt;value&gt; .
+</code></pre>
+<p><img alt="рисунок" src="assets/img_9df7d58b16c8df50.png" /></p>
+<h2 id="4-multi_brains_pre_settingyaml">4. Как посмотреть все параметры <code>multi_brains_pre_setting.yaml</code> и их назначение?</h2>
+<p>Ответ: можно открыть содержимое файла <code>multi_brains_pre_setting.yaml</code>. У каждого параметра есть подробный комментарий с назначением и допустимым диапазоном значений:</p>
+<pre><code>cat $HOME/M3Pro_ws/src/m3pro_bringup/config/multi_brains_pre_setting.yaml
+</code></pre>
+<p>Полное содержимое файла конфигурации и назначение каждого параметра приведены ниже:</p>
+<pre><code>####################
+#General Settings
+####################
+ALIYUN_API_KEY: 'sk-a87e1137b17b4a35af13aa4a12ac3473'                    #Aliyun
+API_KEY
+LANGUAGE: 'zh'
+#Language
+</code></pre>
+<pre><code>####################
+# OPENCLAW Configuration Options
+####################
+OPENCLAW_BASE_URL: 'http://127.0.0.1:18789/v1'
+OPENCLAW_API_KEY: 'yahboom'
+OPENCLAW_SESSION: 'robot-session-001'
+OPENCLAW_MODEL: 'default'
+</code></pre>
+<pre><code>####################
+# dify Configuration Options
+####################
+DIFY_BASE_URL: &quot;http://localhost/v1&quot;                                      #dify
+Server Address
+DIFY_API_KEY: &quot;app-ob8wT8ubS6Gik7M6uQOdOyI5&quot;                              #dify
+Application API
+####################
+#Voice Recognition Function Settings
+####################
+USE_ONLINE_ASR : True
+ #Whether to use online voice recognition
+ASR_SUPPLIER  : 'aliyun'                                                  #Voice
+recognition model supplier: aliyun, xunfei
+ONLINE_ASR_MODEL : 'paraformer-realtime-v2'
+ #Voice recognition model
+SAMPLE_RATE: 16000                                                        #Voice
+recognition audio sample rate, resampled by the program
+NO_SPEECH_TIMEOUT: 5.0
+ #Timeout after wake-up, exit wake-up state if no voice activity within
+NO_SPEECH_TIMEOUT after wake-up
+ASR_THRESHOLD : 3                                                        #ASR
+recognition result threshold, unit: characters
+TRAILING_SOUND: 1.5
+#Trailing sound detection duration, unit: seconds
+####################
+#Local Voice Recognition Settings
+####################
+</code></pre>
+<pre><code>STREAMING_ASR: True
+#Whether to start streaming voice recognition, only effective for offline voice
+recognition
+NUM_THREADS: 2
+ #Offline model inference CPU threads: 2
+####################
+#Voice Synthesis Function Settings
+####################
+USE_ONLINE_TTS : True
+ #Whether to use online voice synthesis
+TTS_SUPPLIER  : 'aliyun'                                                  #Voice
+synthesis model supplier: aliyun, xunfei, baidu
+####################
+#Baidu Voice Synthesis
+####################
+BAIDU_API_KEY : 'lQ3ybx9UsPMCvpqZKpgxxx'                                  #Baidu
+Qianfan API_KEY
+BAIDU_SECRET_KEY : 'KBT3iWvMu1QXUVUL0CeNrKDhc129xxxx'                     #Baidu
+Qianfan SECRET_KEY
+PER : 4
+#Speaker
+PIT : 5
+#Pitch, 0-15, default 5
+VOL : 5
+#Volume, 0-9, default 5
+CUID : 'IN7dAbz1thDJKVhLdypkpB6sDVGxxx'
+#Device Identifier
+</code></pre>
+<pre><code>####################
+#Bailian (Tongyi) Voice Synthesis
+####################
+TONGYI_TTS_MODEL : &quot;cosyvoice-v2&quot;                                         #Voice
+model name
+VOICE_TONE : &quot;longwan_v2&quot;
+#Speaker: Longwan, other voice colors refer to Bailian voice synthesis
+documentation
+</code></pre>
+<pre><code>####################
+#MCP Function Settings
+####################
+MCP_PORT: 8000                                                            #MCP
+port
+MCP_HOST: &quot;0.0.0.0&quot;
+#Listening network segment
+MCP_TRANSPORT: &quot;streamable-http&quot;
+ #Communication protocol
+####################
+#System Configuration Items (Modify with caution)
+####################
+DEVICE_SR_DEFAULT : 48000
+#Microphone hardware sample rate, determined by hardware, cannot be modified
+MIC_SERIAL_PORT : &quot;/dev/mic&quot;
+ #Microphone serial port alias
+</code></pre>
+<h2 id="5_1">5. Как отключить голосовой ответ при пробуждении?</h2>
+<p>Ответ: задайте параметр <code>enable_wakeup_voice</code> в файле конфигурации ROS-узла значение <code>False</code>, чтобы отключить голосовой ответ при пробуждении. Порядок действий:</p>
+<ol>
+<li>Отредактируйте файл конфигурации ROS-узла:</li>
+</ol>
+<pre><code>nano $HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<ol start="2">
+<li>Найдите раздел конфигурации узла <code>asr_detect</code> и измените параметры следующим образом:</li>
+</ol>
+<pre><code>asr_detect:
+  ros__parameters:
+    enable_wakeup_voice: False              #Enable voice reply during wake-
+up (set True to enable, False to disable)
+    enable_keyboard_wakeup: True                #Whether to enable keyboard
+wake-up (spacebar)
+    enable_kws_wakeup: True                 #Whether to enable voice module
+wake-up (&quot;Hi,yahboom&quot;)
+</code></pre>
+<ol start="3">
+<li>При запуске узла <code>asr_detect</code> нужно передать этот файл конфигурации, чтобы изменения вступили в силу:</li>
+</ol>
+<pre><code>ros2 run multi_brains_pre asr_detect --ros-args --params-file
+$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<h2 id="6-openclaw_bridge">6. Как отключить функцию синтеза речи у узла <code>openclaw_bridge</code> и не выполнять синтез?</h2>
+<p>Ответ: задайте параметр <code>enable_voice_reply</code> в файле конфигурации ROS-узла значение <code>False</code>, чтобы отключить функцию синтеза речи. Порядок действий:</p>
+<ol>
+<li>Отредактируйте файл конфигурации ROS-узла:</li>
+</ol>
+<pre><code>nano $HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<ol start="2">
+<li>Найдите раздел конфигурации узла <code>openclaw_bridge</code> и установите параметр <code>enable_voice_reply</code> в значение <code>False</code>:</li>
+</ol>
+<pre><code>openclaw_bridge:
+  ros__parameters:
+    enable_voice_reply: False      #Enable voice synthesis reply (set False
+to disable)
+</code></pre>
+<ol start="3">
+<li>При запуске узла <code>openclaw_bridge</code> нужно передать этот файл конфигурации, чтобы изменения вступили в силу:</li>
+</ol>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge --ros-args --params-file
+$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<h2 id="7-m3pro_bringup">7. Нужно ли пересобирать пакет <code>m3pro_bringup</code> после изменения параметров конфигурации?</h2>
+<p>Ответ: нет, пересборка не требуется. Пакет <code>m3pro_bringup</code> был собран командой <code>colcon build --symlink-install --packages-select m3pro_bringup</code> для установки через символические ссылки. Файлы в каталоге установки являются символическими ссылками на каталог исходников. Поэтому изменения в файлах конфигурации вступают в силу сразу, без пересборки.</p>
+<h2 id="8-asr_detect-openclaw_bridge-launch-">8. Почему <code>asr_detect</code> и <code>openclaw_bridge</code> нельзя запустить через launch-файл — их приходится запускать отдельно?</h2>
+<p>Ответ: узлам <code>asr_detect</code> и <code>openclaw_bridge</code> нужно выводить потоковое содержимое в терминал (отображать текст в реальном времени в процессе распознавания речи и результаты диалога). Система запуска ROS 2 запускает узлы в фоновом режиме и блокирует поток стандартного вывода, из-за чего пользователь не видит потоковый текст. Поэтому эти два узла нужно запускать в отдельных окнах терминала.</p>
+<h2 id="9-openclaw">9. Почему текстовые ответы OpenClaw длинные, а голосовые — короткие?</h2>
+<p>Ответ: голосовой ответ — это краткое резюме текста, в котором сообщается только ключевая информация. Робот озвучивает лишь текст внутри тегов <code>&lt;tts&gt;...&lt;/tts&gt;</code>. Причины такого решения:</p>
+<ul>
+<li>сокращение времени на синтез речи: слишком длинный текст заметно увеличивает время синтеза;</li>
+<li>длинный синтез речи увеличивает стоимость расхода токенов голосовой модели;</li>
+<li>в большинстве сценариев достаточно короткого голосового ответа, а текстовый ответ и так подробный.</li>
+</ul>
+<h2 id="10-openclaw">10. В ответе OpenClaw нет голосового тега и нет голосового ответа. Как сделать, чтобы голосом озвучивалось всё содержимое?</h2>
+<p>Во время диалога попросите OpenClaw обязательно формировать голосовой ответ. Если нужно, чтобы голосом озвучивалось всё содержимое ответа, прямо укажите это OpenClaw в ходе диалога.</p>
+<h2 id="11-multi_brains_pre_settingyaml-robot_config">11. Можно ли редактировать файл <code>multi_brains_pre_setting.yaml</code> напрямую, а не задавать параметры командой <code>robot_config</code>?</h2>
+<p>Да, <code>robot_config</code> по сути изменяет пары «ключ–значение» в файле</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/multi_brains_pre_setting.yaml
+</code></pre>
+<nav class="pager"><a class="prev" href="../../07.OpenClaw Interaction Method/2. OpenClaw Tui Interaction/Tui Interaction.html">← Tui Interaction</a> <a class="next" href="../../07.OpenClaw Interaction Method/4. OpenClaw WhatsApp Interaction/WhatsApp Interaction.html">WhatsApp Interaction →</a></nav>
+</main>
+</body></html>

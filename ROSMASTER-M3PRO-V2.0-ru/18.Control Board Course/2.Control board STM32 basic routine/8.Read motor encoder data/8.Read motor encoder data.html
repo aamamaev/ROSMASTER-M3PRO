@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чтение данных энкодера двигателя — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Чтение данных энкодера двигателя</h1>
+<p>Чтение данных энкодера двигателя</p>
+<ol>
+<li>
+<p>Цель эксперимента</p>
+</li>
+<li>
+<p>Подключение оборудования</p>
+</li>
+<li>
+<p>Разбор основного кода</p>
+</li>
+<li>
+<p>Компиляция, загрузка и запись прошивки</p>
+</li>
+<li>
+<p>Результаты эксперимента</p>
+</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Использовать разъём двигателя с энкодером платы управления STM32 и научиться с помощью таймера STM32 подсчитывать число импульсов энкодера двигателя.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, плата управления STM32 имеет четыре разъёма для управления двигателями со встроенным энкодером. Подключать к ним нужно отдельные двигатели с энкодером; интерфейс поддерживает двигатели 520 с энкодером. Поскольку для двигателей с энкодером требуются высокое напряжение и большой ток, обязательно подключите батарею для питания.</p>
+<p>Соедините USB компьютера и порт USB Connect платы управления STM32 кабелем Type-C.</p>
+<p>Соответствующие названия четырёх разъёмов двигателей: левое переднее колесо -&gt; M1, левое заднее колесо -&gt; M2, правое переднее колесо -&gt; M3, правое заднее колесо -&gt; M4.</p>
+<p><img alt="рисунок" src="assets/img_89d51b17a995b7c0.png" /></p>
+<p>Фото шасси машины сверху: отмечены разъёмы двигателей M1–M4 и порт USB TypeC.</p>
+<p><img alt="рисунок" src="assets/img_f8f4297b7919bf61.png" /></p>
+<p><img alt="рисунок" src="assets/img_f2b97dd7d067df30.png" /></p>
+<p><img alt="рисунок" src="assets/img_d5e67650b5626a47.png" /></p>
+<p><img alt="рисунок" src="assets/img_41a52ddfb9a61111.png" /></p>
+<p><img alt="рисунок" src="assets/img_46c6b85414f2d6dc.png" /></p>
+<p>Соответствие GPIO-контактов энкодеров двигателей показано в таблице ниже:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Сигнал энкодера разъёма двигателя</th>
+<th>Номер контакта STM32 GPIO</th>
+<th>Каналы таймера STM32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1A</td>
+<td>PB4</td>
+<td>TIM3_CH1</td>
+</tr>
+<tr>
+<td>H1B</td>
+<td>PB5</td>
+<td>TIM3_CH2</td>
+</tr>
+<tr>
+<td>H2A</td>
+<td>PA15</td>
+<td>TIM2_CH1</td>
+</tr>
+<tr>
+<td>H2B</td>
+<td>PB3</td>
+<td>TIM2_CH2</td>
+</tr>
+<tr>
+<td>H3A</td>
+<td>PA0</td>
+<td>TIM5_CH1</td>
+</tr>
+<tr>
+<td>H3B</td>
+<td>PA1</td>
+<td>TIM5_CH2</td>
+</tr>
+<tr>
+<td>H4A</td>
+<td>PD12</td>
+<td>TIM4_CH1</td>
+</tr>
+<tr>
+<td>H4B</td>
+<td>PD13</td>
+<td>TIM4_CH2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/Encoder
+</code></pre>
+<p>Процесс инициализации энкодеров четырёх двигателей устроен одинаково: каналы 1 и 2 таймера переводятся в режим энкодера, настраиваются сигналы запуска по фронту и спаду. Поскольку таймеры TIM2 и TIM5 — 32-битные, а TIM3 и TIM4 — 16-битные, для удобства вычислений максимальное значение счёта везде установлено 65535. В этом примере показана инициализация энкодеров для таймеров TIM2 и TIM3.</p>
+<p><img alt="рисунок" src="assets/img_3e1c547bf5938ff7.png" /></p>
+<pre><code>void MX_TIM2_Init(void)
+{
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+</code></pre>
+<pre><code>  /* USER CODE BEGIN TIM2_Init 1 */
+</code></pre>
+<pre><code>  /* USER CODE END TIM2_Init 1 */
+  htim2.Instance = TIM2;
+  htim2.Init.Prescaler = 0;
+  htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim2.Init.Period = 65535;
+  htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim2.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 0;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+</code></pre>
+<pre><code>  sConfig.IC2Filter = 0;
+  if (HAL_TIM_Encoder_Init(&amp;htim2, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim2, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+</code></pre>
+<p><img alt="рисунок" src="assets/img_37d66d6392c6310d.png" /></p>
+<pre><code>void MX_TIM3_Init(void)
+{
+  TIM_Encoder_InitTypeDef sConfig = {0};
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+</code></pre>
+<pre><code>  /* USER CODE BEGIN TIM3_Init 1 */
+</code></pre>
+<pre><code>  /* USER CODE END TIM3_Init 1 */
+  htim3.Instance = TIM3;
+  htim3.Init.Prescaler = 0;
+</code></pre>
+<pre><code>  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim3.Init.Period = 65535;
+  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC1Filter = 0;
+  sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+  sConfig.IC2Filter = 0;
+  if (HAL_TIM_Encoder_Init(&amp;htim3, &amp;sConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim3, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+</code></pre>
+<p>При инициализации запускаем каналы 1 и 2 таймеров TIM2, TIM3, TIM4 и TIM5.</p>
+<pre><code>void Encoder_Init(void)
+{
+    HAL_TIM_Encoder_Start(&amp;htim2, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+    HAL_TIM_Encoder_Start(&amp;htim3, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+    HAL_TIM_Encoder_Start(&amp;htim4, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+    HAL_TIM_Encoder_Start(&amp;htim5, TIM_CHANNEL_1 | TIM_CHANNEL_2);
+}
+</code></pre>
+<p>Считываем накопленное значение счётчика энкодера.</p>
+<pre><code>static int Encoder_Read_CNT(uint8_t Encoder_id)
+{
+    int Encoder_TIM = 0;
+    switch(Encoder_id)
+    {
+    case ENCODER_ID_M1: Encoder_TIM = (short)TIM3 -&gt; CNT; TIM3 -&gt; CNT = 0;
+break;
+    case ENCODER_ID_M2: Encoder_TIM = (long)TIM2 -&gt; CNT; TIM2 -&gt; CNT = 0; break;
+    case ENCODER_ID_M3: Encoder_TIM = (long)TIM5 -&gt; CNT; TIM5 -&gt; CNT = 0; break;
+    case ENCODER_ID_M4: Encoder_TIM = (short)TIM4 -&gt; CNT; TIM4 -&gt; CNT = 0;
+break;
+    default: break;
+    }
+    return Encoder_TIM;
+}
+</code></pre>
+<p>Чтобы своевременно обновлять суммарное значение счётчика энкодера, эту функцию нужно вызывать каждые 10 миллисекунд.</p>
+<pre><code>void Encoder_Update_Count(void)
+{
+    // g_Encoder_M1_Now -= Encoder_Read_CNT(ENCODER_ID_M1);
+    // g_Encoder_M2_Now -= Encoder_Read_CNT(ENCODER_ID_M2);
+    // g_Encoder_M3_Now += Encoder_Read_CNT(ENCODER_ID_M3);
+    // g_Encoder_M4_Now += Encoder_Read_CNT(ENCODER_ID_M4);
+</code></pre>
+<pre><code>    g_Encoder_M1_Now += Encoder_Read_CNT(ENCODER_ID_M1);
+    g_Encoder_M2_Now += Encoder_Read_CNT(ENCODER_ID_M2);
+    g_Encoder_M3_Now -= Encoder_Read_CNT(ENCODER_ID_M3);
+    g_Encoder_M4_Now -= Encoder_Read_CNT(ENCODER_ID_M4);
+}
+</code></pre>
+<p>По идентификатору Encoder_id считываем суммарное число импульсов энкодера с момента подачи питания на данный канал до настоящего времени.</p>
+<pre><code>int Encoder_Get_Count_Now(uint8_t Encoder_id)
+{
+    if (Encoder_id == ENCODER_ID_M1) return g_Encoder_M1_Now;
+    if (Encoder_id == ENCODER_ID_M2) return g_Encoder_M2_Now;
+    if (Encoder_id == ENCODER_ID_M3) return g_Encoder_M3_Now;
+    if (Encoder_id == ENCODER_ID_M4) return g_Encoder_M4_Now;
+    return 0;
+}
+</code></pre>
+<p>Также можно получить значения энкодеров всех четырёх двигателей за один вызов.</p>
+<pre><code>void Encoder_Get_ALL(int* Encoder_all)
+{
+    Encoder_all[0] = g_Encoder_M1_Now;
+    Encoder_all[1] = g_Encoder_M2_Now;
+    Encoder_all[2] = g_Encoder_M3_Now;
+    Encoder_all[3] = g_Encoder_M4_Now;
+}
+</code></pre>
+<p>Значение энкодера для одного полного оборота колеса определяется как: передаточное отношение × число штрихов энкодера × число каналов × число срабатываний сигнала. В качестве примера возьмём двигатель M3 машины: передаточное отношение — 56, число штрихов энкодера — 11, число каналов (два датчика Холла) — 2, число срабатываний (фронт и спад) — 2. Вычисленное значение энкодера за один оборот колеса — примерно 2464.</p>
+<pre><code>#define ENCODER_CIRCLE (2464)
+</code></pre>
+<p>Вызовите функцию Encoder_Init в App_Handle, чтобы инициализировать энкодеры двигателей. В цикле каждые 300 миллисекунд печатайте накопленные счётчики импульсов четырёх энкодеров.</p>
+<pre><code>void App_Handle(void)
+{
+    uint8_t print_count = 0;
+    int g_Encoder_Now[4] = {0};
+    Encoder_Init();
+    HAL_Delay(100);
+</code></pre>
+<pre><code>    while (1)
+    {
+        Encoder_Update_Count();
+        Encoder_Get_ALL(g_Encoder_Now);
+        print_count++;
+        if (print_count &gt;= 30)
+        {
+            print_count = 0;
+            printf(&quot;count:%d, %d, %d, %d\n&quot;, g_Encoder_Now[0], g_Encoder_Now[1],
+g_Encoder_Now[2], g_Encoder_Now[3]);
+        }
+        App_Led_Mcu_Handle();
+        HAL_Delay(10);
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и запись прошивки</h2>
+<p>В окне работы с файлами STM32CUBEIDE выберите проект для сборки и нажмите кнопку компиляции на панели инструментов, чтобы начать сборку.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, сборка завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, нажмите кнопку RESET для сброса платы, затем отпустите BOOT0 — плата перейдёт в режим загрузки через последовательный порт. После этого с помощью программы для загрузки по последовательному порту запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, можно записать прошивку средствами STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>На примере двигателя 3: при вращении колеса вперёд данные энкодера накапливаются; за один оборот колеса вперёд значение увеличивается примерно на 2464. Из-за погрешности ручного вращения значения могут немного отличаться — главное, чтобы разница не была большой.</p>
+<p><img alt="рисунок" src="assets/img_bedde2b11525192d.png" /></p>
+<p>Нажмите кнопку сброса на плате управления STM32, чтобы обнулить значение.</p>
+<p>При вращении колеса назад данные энкодера уменьшаются; за один оборот назад значение уменьшается примерно на 2464.</p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">← 7.Drive motor</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed →</a></nav>
+</main>
+</body></html>

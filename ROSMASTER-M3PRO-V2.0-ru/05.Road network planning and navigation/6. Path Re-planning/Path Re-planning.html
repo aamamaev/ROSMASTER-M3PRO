@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Перепланирование пути — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><div class="sec">05.Road network planning and navigation</div><a class="pg" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning</a><a class="pg" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map</a><a class="pg" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">Road Network Annotation</a><a class="pg" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints</a><a class="pg" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose</a><a class="pg active" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 05.Road network planning and navigation</div>
+<h1>Перепланирование пути</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Редактирование дорожной сети</p>
+</li>
+<li>
+<p>Запуск примера перепланирования пути</p>
+</li>
+</ol>
+<p>3.1 Запуск агента</p>
+<ol start="4">
+<li>Порог стоимости препятствий</li>
+</ol>
+<p>4.1 Просмотр значений стоимости препятствий
+4.2 Изменение порога запуска перепланирования</p>
+<ol start="5">
+<li>Анализ исходного кода</li>
+</ol>
+<p>5.1 Обнаружение препятствий и стратегия перепланирования
+5.2 Способ получения значения стоимости карты</p>
+<h2 id="1">1. Содержание курса</h2>
+<p>Базовый уровень</p>
+<p>Запустите пример программы. На основе планирования и навигации по дорожной сети при обнаружении препятствия на проезжем пути во время движения запускается перепланирование (re-planning) для поиска нового пути в дорожной сети.</p>
+<p>Продвинутый уровень</p>
+<ol>
+<li>
+<p>Понять способ реализации перепланирования и то, как изменять стратегию перепланирования (стратегия не единственная и может быть реализована в соответствии с вашими потребностями).</p>
+</li>
+<li>
+<p>Настроить порог обнаружения препятствий на основе полученного значения стоимости.</p>
+</li>
+</ol>
+<h2 id="2">2. Редактирование дорожной сети</h2>
+<p>Чтобы продемонстрировать функцию перепланирования, добавим в пример дорожной сети из предыдущего урока несколько рёбер. Операции загрузки и редактирования дорожной сети описаны в разделе «03 — Разметка дорожной сети: загрузка и изменение описания дорожной сети».</p>
+<p><img alt="рисунок" src="assets/img_efe8669202be80ec.png" /></p>
+<p>Например, добавим двустороннее ребро между путевыми точками 1 и 6.</p>
+<p><img alt="рисунок" src="assets/img_1cfaa0c5100f4d8f.png" /></p>
+<p>Все операции фиксируются в терминале.</p>
+<p><img alt="рисунок" src="assets/img_423cc7230f0beb55.png" /></p>
+<p>Затем сохраните файл.</p>
+<p><img alt="рисунок" src="assets/img_b1974f0a8ffaa8c7.png" /></p>
+<h2 id="3">3. Запуск примера перепланирования пути</h2>
+<h3 id="31">3.1 Запуск агента</h3>
+<p>Запустите агент microROS и подключитесь к шасси следующей командой:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_921dc68b96a965ee.png" /></p>
+<p>Запустите контейнер дорожной сети</p>
+<pre><code>roadnet start
+</code></pre>
+<p>Откройте терминал на хост-машине и запустите узел объединения данных лидара и объединение одометрии (пользователям PI5 нужно запускать в контейнере <code>m3pro container</code>)</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите узел планирования маршрута и навигации по дорожной сети (внутри контейнера roadnet)</p>
+<pre><code>roadnet bash
+</code></pre>
+<pre><code>ros2 launch road_net_route roadnet_nav2.launch.py
+rviz_config_file:=/root/volumes/code_ws/src/road_net_route/rviz/nav2_relocaton.rviz
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1160ae08f0de6126.png" /></p>
+<p>Сценарий тестирования здесь следующий: проехать по дорожной сети от путевой точки 8 к путевой точке 6, затем поставить препятствие на спланированный путь, чтобы запустить стратегию перепланирования</p>
+<pre><code>ros2 topic pub -1 /road_net_nav_id std_msgs/msg/Int16MultiArray &quot;{data: [8, 6]}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_640dde4aca300552.png" /></p>
+<p>Здесь видно, что в терминале появляется предупреждение о препятствии на пути, после чего запускается перепланирование.</p>
+<p><img alt="рисунок" src="assets/img_8a54afa3b641c493.png" /></p>
+<p>Здесь после обнаружения препятствия на пути становится ясно, что путь непроходим, и робот откатывается назад к ранее пройденной путевой точке 8.</p>
+<p><img alt="рисунок" src="assets/img_1c23cc0684945038.png" /></p>
+<p>Затем из путевой точки 8 снова пытаемся спланировать проходимый путь и добраться до целевой путевой точки 6.</p>
+<p><img alt="рисунок" src="assets/img_3547e03102f73fab.png" /></p>
+<h2 id="4">4. Порог стоимости препятствий</h2>
+<p>Обнаружение препятствий на пути определяется по значению стоимости на глобальном пути и количеству точек с высокой стоимостью на глобальном пути. Порог запуска перепланирования можно задать самостоятельно.</p>
+<p><strong>Примечание.</strong> Порог обнаружения препятствий обычно устанавливают равным значению по умолчанию из заводской прошивки!!!</p>
+<p>Если есть особые требования сценария, можно воспользоваться этой частью руководства и настроить порог запуска перепланирования.</p>
+<p>Стоимость (cost) — это значение, которым в карте стоимости (costmap) обозначается занятая препятствием область. Чем ближе к препятствию, тем выше значение стоимости.</p>
+<h3 id="41">4.1 Просмотр значений стоимости препятствий</h3>
+<p>Нажмите инструмент Publish Point, затем щёлкните левой кнопкой мыши по месту на карте, стоимость которого нужно посмотреть.</p>
+<p><img alt="рисунок" src="assets/img_2beae422a3b478d3.png" /></p>
+<p>Видно, что в областях без препятствий значение стоимости равно 0, а в центре препятствия оно составляет 99–100.</p>
+<p><img alt="рисунок" src="assets/img_b223d1ba5c783dcd.png" /></p>
+<h3 id="42">4.2 Изменение порога запуска перепланирования</h3>
+<p>Путь к файлу конфигурации:</p>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/config/nav2_roadnet.yaml
+</code></pre>
+<p>Найдите в файле конфигурации параметры узла route_bridge: <code>COST_THRESHOLD</code> и <code>PATH_OBSTACLES_THRESHOLD</code> вместе определяют порог запуска.</p>
+<pre><code>route_bridge:
+  ros__parameters:
+    roadnet_file: '/root/map/map.geojson'
+    COST_THRESHOLD: 60
+    replace2id: True
+    PATH_OBSTACLES_THRESHOLD: 5
+</code></pre>
+<p>Логика обнаружения препятствий подробно описана ниже:</p>
+<p>Глобальный путь, спланированный функцией дорожной сети, имеет тип сообщения <code>nav_msgs/msg/Path</code> в ROS и состоит из нескольких точек позы. При выполнении навигации по дорожной сети для всех точек позы на глобальном пути проверяется, нет ли у них высокого значения стоимости в глобальной карте стоимости.</p>
+<p>Если значение стоимости точки позы на пути превышает <code>COST_THRESHOLD</code>, эта точка</p>
+<p>помечается как точка позы с высокой стоимостью. Наконец, подсчитывается, сколько точек позы на глобальном пути имеют высокую стоимость.</p>
+<p>Если общее число точек позы с высокой стоимостью превышает <code>PATH_OBSTACLES_THRESHOLD</code>, путь считается непроходимым, и требуется перепланирование.</p>
+<p><strong>Совет.</strong> Если обнаружение препятствий недостаточно чувствительно, увеличьте <code>COST_THRESHOLD</code> и <code>PATH_OBSTACLES_THRESHOLD</code>. Если оно слишком чувствительно — уменьшите оба значения или настройте радиус раздувания препятствий (об изменении радиуса раздувания препятствий см. раздел «04 — Планирование и навигация по дорожной сети», 4.1 «Отладка контроллера навигации»).</p>
+<p><img alt="рисунок" src="assets/img_4b8cc2bd4422cc2b.png" /></p>
+<h2 id="5">5. Анализ исходного кода</h2>
+<p>Путь к исходному коду реализации:</p>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/road_net_route/route_bridge.py
+</code></pre>
+<h3 id="51">5.1 Обнаружение препятствий и стратегия перепланирования</h3>
+<p>Перебираются все точки позы глобального пути: через глобальную карту стоимости проверяется, есть ли на пути препятствия выше порога, и возвращается логическое значение, указывающее, перекрыт ли путь.</p>
+<p>Перевод мировых координат в координаты карты: вызывается метод <code>worldToMapValidated</code> карты стоимости, который преобразует мировые координаты <code>(wx, wy)</code> в координаты сетки <code>(mx, my)</code> карты стоимости (карта стоимости — это двумерная сетчатая карта, каждая ячейка соответствует значению стоимости).</p>
+<p>Проверка корректности координат: если преобразованные координаты сетки равны <code>None</code>, точка пути находится вне области глобальной карты стоимости — выводится предупреждение в журнал, и эта точка пропускается.</p>
+<p>Параметры: <code>path:Path</code> → тип сообщения <code>nav_msgs/msg/Path</code> в ROS2, хранит глобальный</p>
+<p>путь робота и содержит серию точек позы (<code>poses</code>). Возвращаемое значение: <code>bool</code> → <code>True</code> означает, что число препятствий на пути превышает порог, <code>False</code> — что путь проходим.</p>
+<pre><code>def __check_path_obstacles(self, path:Path)-&gt;bool:
+    &quot;&quot;&quot;Check for obstacles on the global path.&quot;&quot;&quot;
+    pose_array=[]
+    for pose in path.poses:
+        wx=pose.pose.position.x
+        wy=pose.pose.position.y
+</code></pre>
+<pre><code>        mx, my = self.global_costmap.worldToMapValidated(wx,wy )
+        if mx is None or my is None:
+            self.get_logger().warn(f&quot;Path point ({wx}, {wy}) is outside global costmap&quot;)
+            continue
+</code></pre>
+<pre><code>        cost = self.global_costmap.getCostXY(int(mx),int(my))
+</code></pre>
+<pre><code>        if cost &gt; self.COST_THRESHOLD:
+            pose_array.append(pose)
+    if len(pose_array) &gt;self.PATH_OBSTACLES_THRESHOLD:
+        self.get_logger().info(f&quot;Path contains {len(pose_array)} potential obstacles.&quot;)
+        return True
+    return False
+</code></pre>
+<p>Обнаружив препятствия на глобальном пути, дайте роботу откатиться назад к предыдущей путевой точке и перепланировать путь.</p>
+<pre><code>def __reroute_strategy_1(self,last_id):
+    '''Replanning Strategy 1: Go back to the previous waypoint and replan the drivable
+path.'''
+    navigator= BasicNavigator()
+    goal_x,goal_y=self.__get_node_coordinates(last_id)
+    if goal_x is not None and goal_y is not None:
+        goal_pose = PoseStamped()
+        goal_pose.header.frame_id = &quot;map&quot;
+        goal_pose.pose.position.x = goal_x
+        goal_pose.pose.position.y = goal_y
+        back_lastid = navigator.goToPose(goal_pose)
+        while not navigator.isTaskComplete(task=back_lastid):
+            time.sleep(0.1)
+        if navigator.getResult() == TaskResult.SUCCEEDED:
+            self.get_logger().info(&quot;back to last id  success.&quot;)
+        else:
+            self.get_logger().info(&quot;back to last id  failed.&quot;)
+</code></pre>
+<p>Функции <code>handle_id_navigation</code> и <code>handle_pose_navigation</code> — основной код, отвечающий за планирование и навигацию по дорожной сети.</p>
+<p>и навигацию по дорожной сети. В этих двух функциях следующие части содержат логику обнаружения путей и запуска перепланирования.</p>
+<p>Когда путь обнаружен как непроходимый, вызывается стратегия перепланирования 1: робот откатывается назад к предыдущей путевой точке (координаты, соответствующие <code>last_node_id</code>). Основная логика этого метода уже пояснена: инициализация навигатора → получение координат <code>last_node_id</code> → отправка задачи навигации «откатиться к этой путевой точке» → ожидание завершения задачи и вывод результата. Робот выводится из текущей зоны препятствия к безопасной заданной путевой точке, обеспечивая надёжную отправную точку для последующего перепланирования пути.</p>
+<p>Полный поток выглядит так:</p>
+<ol>
+<li>
+<p>Робот обычно выполняет слежение за путём, получая обратную связь навигации в реальном времени.</p>
+</li>
+<li>
+<p>Проверяется, есть ли препятствия в пути (данные <code>feedback</code>):</p>
+</li>
+</ol>
+<ul>
+<li>
+<p>Препятствий нет: продолжаем выполнять исходный путь, обработка не нужна.</p>
+</li>
+<li>
+<p>Препятствия есть: запускается логика перепланирования.</p>
+</li>
+</ul>
+<ol start="3">
+<li>
+<p>Робот откатывается назад к предыдущей безопасной путевой точке (<code>last_node_id</code>).</p>
+</li>
+<li>
+<p>Используя эту путевую точку как отправную, заново планируется путь к целевой путевой точке (<code>goal_id</code>).</p>
+</li>
+<li>
+<p>Получается обратная связь по новому пути, и робот продолжает движение, следуя за новым путём.</p>
+</li>
+</ol>
+<pre><code>if feedback is not None and self.__check_path_obstacles(feedback.path):
+    self.__reroute_strategy_1(last_node_id)
+    route_task = self.navigator.getAndTrackRoute(last_node_id, goal_id)
+    feedback = self.navigator.getFeedback(task=route_task)
+    follow_path_task = self.navigator.followPath(feedback.path)
+</code></pre>
+<pre><code>    def handle_id_navigation(self, start_id:int, goal_id:int):
+        '''Road network ID navigation'''
+</code></pre>
+<pre><code>        route_task = self.navigator.getAndTrackRoute(start_id, goal_id)
+        feedback=None
+        follow_path_task=RunningTask.NONE
+        last_feedback = None
+        last_node_id =999
+        while not self.navigator.isTaskComplete(task=route_task):
+            feedback = self.navigator.getFeedback(task=route_task)
+            if feedback is not None and self.__check_path_obstacles(feedback.path):
+                self.__reroute_strategy_1(last_node_id)
+                route_task = self.navigator.getAndTrackRoute(last_node_id, goal_id)
+                feedback = self.navigator.getFeedback(task=route_task)
+                follow_path_task = self.navigator.followPath(feedback.path)
+            while feedback is not None:
+                if  last_feedback is not None and (feedback.last_node_id !=
+last_feedback.last_node_id or feedback.next_node_id != last_feedback.next_node_id):
+                    self.get_logger().info(f'id:{feedback.last_node_id} ------&gt; id:
+{feedback.next_node_id} edge:{feedback.current_edge_id}')
+                last_feedback = feedback
+</code></pre>
+<pre><code>                last_node_id=feedback.last_node_id
+                if feedback.rerouted :
+                    self.get_logger().info('reroute a new path to follow!')
+                    follow_path_task = self.navigator.followPath(feedback.path)
+                feedback = self.navigator.getFeedback(task=route_task)
+</code></pre>
+<pre><code>            if self.navigator.isTaskComplete(task=follow_path_task):
+                print(follow_path_task)
+                self.get_logger().info('Controller completed its task!')
+                if follow_path_task != RunningTask.NONE :
+                    self.navigator.cancelTask()
+</code></pre>
+<pre><code>        result = self.navigator.getResult()
+        if result == TaskResult.SUCCEEDED:
+            self.get_logger().info(Fore.GREEN+&quot;navigation task completed.&quot;+Fore.RESET)
+            self.action_feedback_pub.publish(String(data=&quot;road_net_nav_succeeded&quot;))
+        elif result == TaskResult.CANCELED:
+            self.get_logger().warn(&quot;Navigation task canceled.&quot;)
+        elif result == TaskResult.FAILED:
+            self.get_logger().error(&quot;Navigation task failed.&quot;)
+            self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+</code></pre>
+<pre><code>    def handle_pose_navigation(self, goal_pose:PoseStamped):
+        '''Arbitrary pose navigation'''
+        transform = self.tf_buffer.lookup_transform(&quot;map&quot;, &quot;base_footprint&quot;,
+rclpy.time.Time(),rclpy.duration.Duration(seconds=5.0))
+        if transform is None:
+            self.get_logger().info(Fore.RED+&quot;Failed to get TF transform &quot;+Fore.RESET)
+            return
+</code></pre>
+<pre><code>        else:
+            start_pose = PoseStamped()
+            start_pose.header = transform.header
+            start_pose.pose.position.x = transform.transform.translation.x
+            start_pose.pose.position.y = transform.transform.translation.y
+            start_pose.pose.orientation = transform.transform.rotation
+            self.get_logger().info(Fore.CYAN + f&quot;current:
+{transform.transform.translation}&quot;+Fore.RESET)
+            nearest_start_node_id, nearest_start_distance =
+self.__find_nearest_node(start_pose.pose.position.x, start_pose.pose.position.y)
+            nearest_goal_node_id, nearest_goal_distance =
+self.__find_nearest_node(goal_pose.pose.position.x, goal_pose.pose.position.y)
+            if self.replace2id:
+                self.get_logger().info(Fore.CYAN + f&quot;nearest_start_node_id:
+{nearest_start_node_id}, distance:{nearest_start_distance}&quot;
+                                    f&quot;\nnearest_goal_node_id:{nearest_goal_node_id},
+distance:{nearest_goal_distance}&quot;+Fore.RESET)
+                route_task =
+self.navigator.getAndTrackRoute(start=nearest_start_node_id,goal=nearest_goal_node_id)
+            else:
+                route_task =
+self.navigator.getAndTrackRoute(start=start_pose,goal=goal_pose,use_start=True)
+</code></pre>
+<pre><code>            feedback=None
+            follow_path_task=RunningTask.NONE
+            last_feedback = None
+            last_node_id =999
+            while not self.navigator.isTaskComplete(task=route_task):
+                feedback = self.navigator.getFeedback(task=route_task)
+                if feedback is not None and self.__check_path_obstacles(feedback.path):
+                    self.__reroute_strategy_1(last_node_id)
+                    route_task = self.navigator.getAndTrackRoute(last_node_id,
+nearest_goal_node_id)
+                    feedback = self.navigator.getFeedback(task=route_task)
+                    follow_path_task = self.navigator.followPath(feedback.path)
+                while feedback is not None:
+                    if  last_feedback is not None and (feedback.last_node_id !=
+last_feedback.last_node_id or feedback.next_node_id != last_feedback.next_node_id):
+                        self.get_logger().info(f'id:{feedback.last_node_id} ------&gt; id:
+{feedback.next_node_id} edge:{feedback.current_edge_id}')
+                    last_feedback = feedback
+                    last_node_id=feedback.last_node_id
+                    if feedback.rerouted :
+                        self.get_logger().info('reroute a new path to follow!')
+                        follow_path_task = self.navigator.followPath(feedback.path)
+                    feedback = self.navigator.getFeedback(task=route_task)
+</code></pre>
+<pre><code>                if self.navigator.isTaskComplete(task=follow_path_task):
+                    self.get_logger().info('Controller completed its task!')
+                    if follow_path_task != RunningTask.NONE :
+                        self.navigator.cancelTask()
+</code></pre>
+<pre><code>            result = self.navigator.getResult()
+            if result == TaskResult.SUCCEEDED:
+                if self.__adjust_pose(goal_pose):
+                    self.get_logger().info(Fore.GREEN+&quot;navigation task
+completed.&quot;+Fore.RESET)
+                    self.action_feedback_pub.publish(String(data=&quot;road_net_nav_succeeded&quot;))
+</code></pre>
+<pre><code>            elif result == TaskResult.CANCELED:
+                self.get_logger().info(Fore.YELLOW+&quot;navigation task canceled.&quot;+Fore.RESET)
+</code></pre>
+<pre><code>            elif result == TaskResult.FAILED:
+                self.get_logger().info(Fore.RED+&quot;navigation task failed.&quot;+Fore.RESET)
+                self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+</code></pre>
+<h2 id="52">5.2 Способ получения значения стоимости карты</h2>
+<p>Вызовите метод <code>worldToMapValidated</code> глобальной карты стоимости, чтобы преобразовать мировые координаты <code>(x, y)</code> в координаты сетки <code>(mx, my)</code> карты стоимости.</p>
+<p>Карта стоимости — это двумерная сетчатая карта (каждая ячейка соответствует небольшой области в реальном мире, 0.05 м × 0.05 м). <code>worldToMapValidated</code> — безопасный метод преобразования: если координаты выходят за область карты стоимости, возвращается <code>None</code>, что исключает пограничные ошибки при прямом преобразовании.</p>
+<p>Получение значения стоимости: вызовите метод <code>getCostXY</code> карты стоимости, передав целочисленные координаты сетки (координаты сетки — дискретные целые числа, это исключает ошибки из-за вещественного ввода) — так получается значение стоимости <code>cost</code> этой ячейки.</p>
+<pre><code>    def get_costmap_value(self, msg:PointStamped):
+        '''In RViz, you can click to view the cost of a point on the global cost map.'''
+        x=msg.point.x
+        y=msg.point.y
+        mx, my = self.global_costmap.worldToMapValidated(x, y)
+        if mx is None or my is None:
+            self.get_logger().warn(f&quot;Path point ({x}, {y}) is outside local costmap&quot;)
+            return
+        cost = self.global_costmap.getCostXY(int(mx),int(my))
+        self.get_logger().info(f&quot;clicked_point in global_costmap cost:{cost}&quot;)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">← Road Network Navigation In Any Pose</a> <a class="next" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw →</a></nav>
+</main>
+</body></html>

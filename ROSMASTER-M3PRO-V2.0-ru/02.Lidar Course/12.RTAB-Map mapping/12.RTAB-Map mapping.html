@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12.RTAB-Map mapping — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg active" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>12.RTAB-Map mapping</h1>
+<h2 id="rtab-map">Построение карты с RTAB-Map</h2>
+<p>Построение карты с RTAB-Map</p>
+<ul>
+<li>
+<ol>
+<li>Содержание</li>
+</ol>
+</li>
+<li>1.1 Введение в RTAB-Map, 1.2. Принцип работы RTAB-Map</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Запуск программы</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Разбор инструкций</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание</h2>
+<p>В этом разделе объясняется, как объединить шасси автомобиля, лидар и глубинную камеру (depth camera) для реализации построения карты с помощью RTAB-Map.</p>
+<h3 id="11-rtab-map">1.1 Введение в RTAB-Map</h3>
+<p>RTAB-MAP (Real-Time Appearance-Based Mapping) — алгоритм одновременной локализации и построения карты (SLAM) в реальном времени на основе зрения, который в основном используется для задач построения карты и навигации в таких областях, как робототехника и дополненная реальность. RTAB-Map обладает следующими возможностями.</p>
+<p>Обнаружение петли замыкания на основе внешнего вида: в основном использует визуальные признаки для распознавания мест.
+Работа в реальном времени: обеспечение работы в реальном времени за счёт управления памятью.
+Поддержка нескольких сенсоров: поддерживает RGB-D-камеры, стереокамеры и монокамеры.
+Построение трёхмерной карты: создаёт плотные карты трёхмерных облаков точек.</p>
+<h3 id="12-rtab-map">1.2. Принцип работы RTAB-Map</h3>
+<p>Обработка передней стороны: получение данных изображений с сенсоров; извлечение визуальных признаков (например, SIFT, SURF, ORB и т. д.); вычисление преобразования позы между текущим и предыдущим кадром.</p>
+<p>Оптимизация задней стороны: оптимизация графа поз с помощью методов графовой оптимизации (например, g2o); обнаружение петель замыкания (когда робот возвращается в ранее посещённое место).</p>
+<p>Управление памятью:</p>
+<p>используется механизм оперативной памяти (WM) и долговременной памяти (LTM): недавние данные хранятся в WM, а более старые данные переносятся в LTM; при обнаружении петли замыкания соответствующие данные переносятся из LTM обратно в WM.</p>
+<p>Для этого раздела необходимо вводить команды в терминале. Какой терминал открыть, зависит от типа вашей материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 необходимо открыть терминал на хост-компьютере и ввести команду для входа в контейнер Docker. После входа в контейнер Docker вводите команды, упомянутые в этом разделе, в терминале. Инструкцию по входу в контейнер Docker с хост-компьютера см. в данном руководстве по продукту [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)].</p>
+<p>Для плат Orin достаточно открыть терминал и вводить команды, упомянутые в этом уроке.</p>
+<h2 id="2">2. Подготовка</h2>
+<p>Из-за ограничений по производительности Raspberry Pi 5 не может плавно запускать алгоритм RTAB-Map в Docker на материнской плате. Поэтому потребуется виртуальная машина. Для распределённого общения между автомобилем и виртуальной машиной необходимо выполнить два условия:</p>
+<p>Обе системы должны находиться в одной локальной сети. Проще всего это обеспечить, подключившись к одной сети Wi-Fi.
+Обе системы должны иметь одинаковый ROS_DOMAIN_ID. По умолчанию ROS_DOMAIN_ID автомобиля равен 30, а ROS_DOMAIN_ID виртуальной машины также равен 30. Если они различаются, нужно изменить ROS_DOMAIN_ID виртуальной машины: для этого отредактируйте файл ~/.bashrc, измените значение ROS_DOMAIN_ID на значение, совпадающее с автомобильным, сохраните и выйдите из файла, а затем введите команду source ~/.bashrc, чтобы обновить переменные окружения.</p>
+<p>Чтобы проверить распределённое общение между двумя системами, введите ros2 node list на виртуальной машине. Если отображается /YB_Node, общение установлено.</p>
+<p>Материнскую плату Orin можно запускать непосредственно на самой плате.</p>
+<h2 id="3">3. Запуск программы</h2>
+<p>Сначала введите следующую команду в терминале робота, чтобы запустить шасси, радар и камеру.</p>
+<pre><code>ros2 launch M3Pro_navigation rtab_bringup.launch.py
+</code></pre>
+<p>Затем откройте терминал на виртуальной машине и введите следующую команду, чтобы переместить манипулятор (robotic arm) в позу для построения карты.</p>
+<pre><code>ros2 topic pub /arm6_joints arm_msgs/msg/ArmJoints {&quot;joint1:
+90,joint2: 180,joint3: 5,joint4: 0,joint5: 90,joint6: 0,time:
+1500&quot;} --once
+</code></pre>
+<p>Откройте терминал на виртуальной машине и введите следующую команду, чтобы запустить построение карты RTAB-Map.</p>
+<pre><code>ros2 launch rtabmap_launch rtabmap.launch.py
+rgb_topic:=/camera/color/image_raw
+depth_topic:=/camera/depth/image_raw
+camera_info_topic:=/camera/color/camera_info odom_topic:=/odom
+frame_id:=base_link use_sim_time:=false rviz:=true
+rtabmap_viz:=false approx_sync:=true
+approx_sync_max_interval:=0.01 qos:=2 visual_odometry:=false
+icp_odometry:=false subscribe_scan:=true sync_queue_size:=50
+topic_queue_size:=50 rtabmap_args:=&quot;--delete_db_on_start&quot;
+</code></pre>
+<p>После успешного запуска появится изображение ниже.</p>
+<p><img alt="рисунок" src="assets/img_08b11f588d6979f1.png" /></p>
+<p>Измените настройки в rviz, чтобы переключить отображение облака точек (point cloud) в RGB, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_95ca989df491e9c1.png" /></p>
+<p>Наконец, откройте терминал на виртуальной машине и введите следующую команду, чтобы включить управление движением автомобиля с клавиатуры и построение карты.</p>
+<pre><code>ros2 run yahboomcar_ctrl yahboom_keyboard
+</code></pre>
+<p>Здесь управляйте движением автомобиля как можно медленнее. Нажмите клавишу [z], чтобы уменьшить линейную скорость и замедление. Затем нажимайте [i] для движения вперёд, [,] — для движения назад, [j] — для поворота налево, [l] — для поворота направо.</p>
+<p>Как показано ниже, карта построена.</p>
+<p><img alt="рисунок" src="assets/img_11be5255701908f2.png" /></p>
+<p>После построения карты нажмите Ctrl+C в терминале, где был запущен rtabmap.launch.py, чтобы закрыть программу. Карта будет сохранена в /home/yahboom/.ros/rtabmap.db.</p>
+<h2 id="4">4. Разбор инструкций</h2>
+<p>Инструкции построения карты с RTAB-Map:</p>
+<pre><code>ros2 launch rtabmap_launch rtabmap.launch.py
+rgb_topic:=/camera/color/image_raw
+depth_topic:=/camera/depth/image_raw
+camera_info_topic:=/camera/color/camera_info odom_topic:=/odom
+frame_id:=base_link use_sim_time:=false rviz:=true
+rtabmap_viz:=false approx_sync:=true
+approx_sync_max_interval:=0.01 qos:=2 visual_odometry:=false
+icp_odometry:=false subscribe_scan:=true sync_queue_size:=50
+topic_queue_size:=50 rtabmap_args:=&quot;--delete_db_on_start&quot;
+</code></pre>
+<p>rgb_topic: топик цветного изображения.
+depth_topic: топик изображения глубины.
+camera_info_topic: топик внутренней калибровки цветной камеры.
+odom_topic: топик одометрии (odometry).
+frame_id: имя базовой системы координат робота.
+use_sim_time: использовать ли время симуляции.
+rviz: включать ли отображение rviz.
+rtabmap_viz: включать ли отображение плагина rtabmap.
+approx_sync: включать ли приблизительную синхронизацию по времени.
+approx_sync_max_interval: максимально допустимая разница времени синхронизации.
+visual_odometry: включать ли визуальную одометрию.
+icp_odometry: включать ли одометрию на основе сопоставления облаков точек ICP.
+subscribe_scan: подписываться ли на данные лидара.
+sync_queue_size: размер очереди синхронизации по времени.
+topic_queue_size: размер очереди подписки на один топик.
+rtabmap_args: параметры, передаваемые напрямую в ядро RTAB-MAP. Дополнительные параметры:</p>
+<p><code>--delete_db_on_start</code>: очищает базу данных предыдущей карты при запуске. <code>--Mem/IncrementalMemory false</code>: отключает режим инкрементальной памяти (для чистой локализации).</p>
+<p><code>--Rtabmap/DetectionRate 2</code>: задаёт частоту обнаружения петли замыкания (Гц).</p>
+<p>qos: качество обслуживания (политика QoS). Дополнительные параметры:</p>
+<p>0: SYSTEM_DEFAULT
+1: RELIABLE (гарантированная доставка)
+2: BEST_EFFORT (возможна потеря).</p>
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">← 11.Repositioning navigation</a> <a class="next" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation →</a></nav>
+</main>
+</body></html>

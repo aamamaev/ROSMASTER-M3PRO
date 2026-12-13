@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проактивное взаимодействие OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg active" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Проактивное взаимодействие OpenClaw</h1>
+<p>Проактивное взаимодействие OpenClaw</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Подготовка</li>
+<li>
+<ol start="2">
+<li>Создание нового навыка</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Создание навыка для обработки особых ситуаций</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Демонстрация примера</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Расширенные применения</li>
+</ol>
+</li>
+<li>5.1 Предупреждение и обработка отказов оборудования</li>
+<li>5.2 Мониторинг безопасности окружающей среды</li>
+<li>5.3 Отслеживание и уведомления о ходе производства</li>
+<li>5.4 Стратегия составного срабатывания по нескольким условиям</li>
+</ul>
+<h1 id="1">1. Содержание курса</h1>
+<h2 id="_1">Обзор курса</h2>
+<p>На основе «навыков» вы напишете стратегии реагирования для конкретных сценариев, чтобы OpenClaw мог самостоятельно предлагать решения при возникновении непредвиденных ситуаций. Этот раздел — курс проектирования решений для конкретных сценариев применения; поэтому сначала освойте необходимые курсы: [Основы OpenClaw], [Способы взаимодействия с OpenClaw] и [Разработка навыков OpenClaw].</p>
+<h2 id="_2">Подготовка</h2>
+<p>Сначала пройдите раздел курса [Разработка навыков OpenClaw], чтобы освоить процесс создания новых навыков. Запустите агент шасси MicroROS (если он уже запущен, повторно запускать не нужно).</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы одометрии, TF, вспомогательный узел манипулятора, узлы камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите службу MCP.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1e90b3f7a9f8026f.png" /></p>
+<p>Если нужен голосовой ответ, необходимо дополнительно запустить <code>openclaw_bridge</code>; иначе этот шаг можно опустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h1 id="2">2. Создание нового навыка</h1>
+<p>Смотрите содержимое раздела [Разработка навыков OpenClaw].</p>
+<h1 id="3">3. Создание навыка для обработки особых ситуаций</h1>
+<pre><code>---
+name: Production Line Material Shortage Handling Process
+description: When performing inspection tasks, provides a preset handling process
+for situations involving material shortages.
+version: 1.0.1
+---
+</code></pre>
+<h2 id="_3">Схема обработки нехватки цветных материалов в производственном цехе</h2>
+<pre><code>- Actively offers a solution to the user via a verbal inquiry; the corresponding
+response strategy will be executed only after explicit confirmation from the
+user.
+</code></pre>
+<h2 id="1_1">Вариант 1: Пополнение со складских полок сырья</h2>
+<h2 id="2_1">Вариант 2: Переход в зону хранения и пополнение материалами того же типа, но другого цвета</h2>
+<p>После завершения создания перезапустите шлюз OpenClaw, чтобы изменения вступили в силу.</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<h1 id="4">4. Демонстрация примера</h1>
+<p>[!NOTE]</p>
+<p>Команды можно написать самостоятельно в соответствии с вашими задачами. Ниже приведён пример демонстрации; можно выбрать любой удобный способ взаимодействия. Здесь в качестве примера используется интерфейс WebChat.</p>
+<p><img alt="рисунок" src="assets/img_63f5067751b6620f.png" /></p>
+<p><img alt="рисунок" src="assets/img_f25d3bc93cf470d9.png" /></p>
+<h1 id="5">5. Расширенные применения</h1>
+<p>Возможности проактивного взаимодействия OpenClaw применимы к самым разным сценариям. Ниже приведено несколько примеров-ориентиров для настройки собственных решений:</p>
+<h2 id="51">5.1 Предупреждение и обработка отказов оборудования</h2>
+<pre><code>---
+name: Equipment Anomaly Handling Process
+description: Proactively provides diagnostic and remedial suggestions when
+abnormal equipment operating parameters are detected
+version: 1.0.0
+---
+</code></pre>
+<h2 id="_4">Схема проактивного предупреждения об аномалиях оборудования</h2>
+<pre><code>- Monitors equipment operating status in real-time; proactively alerts the user
+when anomalies are detected
+- Provides tiered handling suggestions: notifications for minor anomalies, and
+recommendations for immediate shutdown in cases of severe anomalies
+- Corresponding handling strategies are executed only after explicit
+confirmation by the user
+</code></pre>
+<h2 id="1_2">Вариант обработки 1: Калибровка параметров</h2>
+<pre><code>- Verify the accuracy of sensor readings
+- Execute the equipment's self-diagnostic program
+- Calibrate deviation parameters
+</code></pre>
+<h2 id="2_2">Вариант обработки 2: Остановка и обслуживание</h2>
+<pre><code>- Immediately halt equipment operation
+- Notify maintenance personnel to report to the site
+- Log fault details for subsequent analysis
+</code></pre>
+<h2 id="52">5.2 Мониторинг безопасности окружающей среды</h2>
+<pre><code>---
+name: Environmental Safety Monitoring Strategy
+description: Proactively implements safety measures when environmental parameters
+exceed safety thresholds
+version: 1.0.0
+---
+</code></pre>
+<h2 id="_5">Схема проактивного мониторинга безопасности окружающей среды</h2>
+<pre><code>- Continuously monitors environmental parameters such as temperature, humidity,
+and gas concentration levels
+- - Immediately issue an alert to the user upon detection of a hazardous
+situation
+- Provide emergency response protocols, requiring user confirmation before
+execution
+</code></pre>
+<h2 id="1_3">Протокол экстренных мер 1: Вентиляция и проветривание</h2>
+<pre><code>- Activate the exhaust ventilation system
+- Open doors and windows to facilitate airflow
+- Continuously monitor air quality until normal levels are restored
+</code></pre>
+<h2 id="2_3">Протокол экстренных мер 2: Эвакуация</h2>
+<pre><code>- Trigger the alarm system
+- Guide personnel to evacuate in an orderly manner
+- Contact professional emergency response agencies
+</code></pre>
+<h2 id="53">5.3 Отслеживание и уведомления о ходе производства</h2>
+<pre><code>---
+name: Proactive Production Progress Notifications
+description: Periodically check the status of production tasks and proactively
+notify users at key milestones
+version: 1.0.0
+---
+</code></pre>
+<h2 id="_6">Стратегия проактивного отслеживания хода производства</h2>
+<pre><code>- Periodically query the completion status of tasks on the production line
+- Proactively notify users at key milestones (e.g., material shortages, schedule
+delays, task completion)
+- Provide recommendations for next steps/actions
+</code></pre>
+<h2 id="_7">Политики уведомлений</h2>
+<pre><code>- Materials Nearing Depletion: Provide a replenishment reminder 2 hours in
+advance
+- Schedule Behind Plan: Analyze the root cause and offer recommendations for
+expediting work
+- Task Successfully Completed: Generate a completion report and notify relevant
+personnel
+</code></pre>
+<h2 id="54">5.4 Стратегия составного срабатывания по нескольким условиям</h2>
+<pre><code>---
+name: Intelligent Response to Composite Conditions
+description: Combine multi-dimensional conditions—such as time, environment, and
+equipment status—to provide intelligent, proactive services
+version: 1.0.0
+---
+</code></pre>
+<h2 id="_8">Стратегия реагирования на составные многомерные условия</h2>
+<pre><code>- Comprehensively analyze data from various sensors alongside business logic
+- Proactively trigger a response when a specific combination of conditions is
+met
+- Provide personalized recommendations for handling the situation
+</code></pre>
+<h2 id="_9">Примеры условий срабатывания</h2>
+<pre><code>- Time Condition: During the night shift (22:00 – 06:00)
+- Environmental Condition: Temperature exceeds 35°C AND humidity falls below 30%
+- Equipment Condition: Continuous operation for more than 8 hours
+</code></pre>
+<h2 id="_10">Политики реагирования</h2>
+<pre><code>- Proactively recommend equipment downtime for maintenance
+- Alert staff members to potential environmental safety risks
+- Automatically adjust equipment operating parameters to an energy-saving mode
+</code></pre>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">← 10. OpenClaw multi-agent intelligent agent</a> <a class="next" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory →</a></nav>
+</main>
+</body></html>

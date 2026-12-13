@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10. Пользовательские интерфейсные сообщения ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg active" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>10. Пользовательские интерфейсные сообщения ROS2</h1>
+<h2 id="1">1. Введение в интерфейсы взаимодействия</h2>
+<p>В системе ROS — будь то топики, сервисы или action — используется ключевое понятие: интерфейс взаимодействия.</p>
+<p>Общение — это не разговор одного человека с самим собой, а обмен между двумя и более участниками. В чём содержание этого обмена? Чтобы всем было проще понять, можно задать стандартную структура передаваемых данных. Вот что такое интерфейс взаимодействия.</p>
+<p>Интерфейсы уменьшают зависимости между программами: нам проще использовать чужой код, а другим — наш. Это главная цель ROS: сократить изобретение велосипеда.</p>
+<p><img alt="рисунок" src="assets/img_9b2f29a0eb6dada6.png" /></p>
+<p>В ROS есть три распространённых механизма взаимодействия: топики, сервисы и action. С помощью интерфейсов, определённых для каждого типа взаимодействия, различные узлы органически связываются друг с другом.</p>
+<h2 id="2">2. Процесс создания пользовательского интерфейса</h2>
+<p>Процесс создания пользовательских интерфейсных сообщений похож на написание исполняемой программы в функциональном пакете. Основные шаги следующие:</p>
+<ol>
+<li>
+<p>Создайте функциональный пакет интерфейсов;</p>
+</li>
+<li>
+<p>Создайте и отредактируйте файл .msg, файл .srv и файл .action;</p>
+</li>
+<li>
+<p>Отредактируйте файл конфигурации;</p>
+</li>
+<li>
+<p>Скомпилируйте;</p>
+</li>
+<li>
+<p>Проверьте работу.</p>
+</li>
+</ol>
+<h2 id="3-action">3. Создание пользовательского интерфейса взаимодействия через action</h2>
+<p>В примере [11. Реализация сервера взаимодействия ROS2 через action] показан полный процесс создания интерфейса взаимодействия через action. Сначала можно ознакомиться с ним; здесь мы его повторять не будем.</p>
+<h2 id="4">4. Создание пользовательского интерфейса взаимодействия через топики</h2>
+<ol>
+<li>В руководстве [Реализация сервера взаимодействия ROS2 через action] мы создали пользовательский</li>
+</ol>
+<p>пакет интерфейсов. Создайте в пакете pkg_interfaces папку с именем msg и в ней файл с именем Person.msg. Введите в файл следующее содержимое:</p>
+<pre><code>string name
+int32 age
+float64 height
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c2582058972451f5.png" /></p>
+<ol start="2">
+<li>Добавьте следующие настройки в package.xml и CMakeLists.txt:</li>
+</ol>
+<p>Файл CMakeLists.txt</p>
+<pre><code>rosidl_generate_interfaces(${PROJECT_NAME}
+&quot;action/Progress.action&quot;
+&quot;msg/Person.msg&quot;
+)
+</code></pre>
+<p>Файл package.xml</p>
+<pre><code>&lt;buildtool_depend&gt;rosidl_default_generators&lt;/buildtool_depend&gt;
+&lt;exec_depend&gt;rosidl_default_runtime&lt;/exec_depend&gt;
+&lt;depend&gt;action_msgs&lt;/depend&gt;
+&lt;member_of_group&gt;rosidl_interface_packages&lt;/member_of_group&gt;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ac6a5769192c0e25.png" /></p>
+<ol start="3">
+<li>Перейдите в текущую рабочую область в терминале и скомпилируйте функциональный пакет:</li>
+</ol>
+<pre><code>colcon build --packages-select pkg_interfaces
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ed24e9b4c8877811.png" /></p>
+<ol start="4">
+<li>Проверьте, правильно ли работает интерфейс.</li>
+</ol>
+<p>Сначала обновите переменные окружения.</p>
+<pre><code>source install/setup.bash
+</code></pre>
+<p>Проверка типа интерфейса</p>
+<pre><code>ros2 interface show pkg_interfaces/msg/Person
+</code></pre>
+<p>В норме вывод терминала совпадает с файлом <code>Person.msg</code>.</p>
+<p><img alt="рисунок" src="assets/img_c25e5c44311168a0.png" /></p>
+<h2 id="5">5. Создание пользовательского интерфейса взаимодействия через сервисы</h2>
+<ol>
+<li>В руководстве [Реализация сервера взаимодействия ROS2 через action] мы создали пользовательский</li>
+</ol>
+<p>функциональный пакет интерфейсов. Создайте в функциональном пакете pkg_interfaces новую папку srv. Создайте в папке srv новый файл Add.srv и введите в него следующее содержимое:</p>
+<pre><code>int32 num1
+int32 num2
+---
+int32 sum
+</code></pre>
+<p><img alt="рисунок" src="assets/img_d8a1b40764c147d2.png" /></p>
+<ol start="2">
+<li>Добавьте следующие настройки в package.xml и CMakeLists.txt:</li>
+</ol>
+<p>Файл CMakeLists.txt</p>
+<pre><code>rosidl_generate_interfaces(${PROJECT_NAME}
+  &quot;action/Progress.action&quot;
+  &quot;msg/Person.msg&quot;
+  &quot;srv/Add.srv&quot;
+)
+</code></pre>
+<p>Файл package.xml</p>
+<pre><code>&lt;buildtool_depend&gt;rosidl_default_generators&lt;/buildtool_depend&gt;
+&lt;exec_depend&gt;rosidl_default_runtime&lt;/exec_depend&gt;
+&lt;depend&gt;action_msgs&lt;/depend&gt;
+&lt;member_of_group&gt;rosidl_interface_packages&lt;/member_of_group&gt;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_19e71e8153d9cbbb.png" /></p>
+<ol start="3">
+<li>Перейдите в текущую рабочую область в терминале и скомпилируйте функциональный пакет:</li>
+</ol>
+<pre><code>cd ~/yahboomcar_ros2_ws/yahboomcar_ws
+colcon build --packages-select pkg_interfaces
+source install/setup.bash
+</code></pre>
+<ol start="4">
+<li>Проверка работы</li>
+</ol>
+<pre><code>ros2 interface show pkg_interfaces/srv/Add
+</code></pre>
+<p>В норме терминал выводит то же содержимое, что и в файле <code>Add.srv</code>.</p>
+<p><img alt="рисунок" src="assets/img_ae4848586a5ff8da.png" /></p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">← 9.ROS2 action communication</a> <a class="next" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case →</a></nav>
+</main>
+</body></html>

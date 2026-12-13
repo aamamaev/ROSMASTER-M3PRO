@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление манипулятором OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg active" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Управление манипулятором OpenClaw</h1>
+<p>Управление манипулятором OpenClaw</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Цели обучения</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Интерфейсы управления манипулятором</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Демонстрация примеров</li>
+</ol>
+</li>
+<li>4.1 Запуск взаимодействия с OpenClaw</li>
+<li>4.2 Получение текущих углов сочленений манипулятора</li>
+<li>4.3 Получение позы концевого исполнителя</li>
+<li>4.4 Одновременное управление всеми 6 сочленениями манипулятора</li>
+<li>4.5 Управление отдельными сочленениями манипулятора</li>
+<li>4.6 Возврат манипулятора в заданную начальную позу</li>
+<li>4.7 Настройка обзора камеры</li>
+<li>
+<ol start="5">
+<li>Разбор исходного кода</li>
+</ol>
+</li>
+<li><code>ControlArmJointAngles()</code> — управление всеми 6 сочленениями одновременно</li>
+<li><code>AdjustCameraView()</code> — настройка обзора камеры</li>
+<li><code>InitArmPose()</code> — инициализация позы манипулятора</li>
+<li><code>ControlSingleArmJointAngle()</code> — управление углом одного сочленения</li>
+<li>
+<ol start="6">
+<li>Типичные проблемы и решения</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Управление манипулятором OpenClaw — одна из ключевых функций платформы OpenClaw: она преобразует команды на естественном языке в операции управления манипулятором через протокол MCP. В неё входит 8 интерфейсов управления манипулятором: получение углов сочленений, получение позы концевого исполнителя, одновременное управление несколькими сочленениями, управление одним сочленением, настройка обзора камеры и восстановление начальной позы.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять назначение интерфейсов OpenClaw для управления манипулятором.</p>
+</li>
+<li>
+<p>Освоить практические способы применения каждого интерфейса управления манипулятором и области его использования.</p>
+</li>
+<li>
+<p>Научиться уточнять точность захвата и установки, изменяя параметры файла конфигурации.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Настроен API-KEY провайдера модели в Dify. Служба Dify запущена и доступна нормально. Запустите агент шасси MicroROS (если он уже запущен, повторно запускать не нужно).</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии, TF, вспомогательный узел манипулятора и узлы камеры.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите службу MCP.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, службу <code>openclaw_bridge</code> необходимо запустить отдельно; иначе этот шаг можно опустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Интерфейсы управления манипулятором</h2>
+<p>[!NOTE]</p>
+<p>Подробную информацию о назначении интерфейсов, параметрах и способах использования см. в руководствах: [01-Интеграция интерфейса MCP робота OpenClaw] и [02-Инструмент командной строки робота].</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Имя инструмента</th>
+<th>Описание функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>GetCurrentArmJointAngles</td>
+<td>Получение текущих углов сочленений манипулятора</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GetEndEffectorPose</td>
+<td>Получение позы концевого исполнителя</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ControlSixArmJoint</td>
+<td>Одновременное управление всеми 6 сочленениями манипулятора</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ControlSingleArmJoint</td>
+<td>Управление одним сочленением манипулятора до заданного угла</td>
+</tr>
+<tr>
+<td>5</td>
+<td>AdjustCameraView</td>
+<td>Настройка обзора камеры</td>
+</tr>
+<tr>
+<td>6</td>
+<td>InitArmPose</td>
+<td>Возврат манипулятора в заданную начальную позу</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4">4. Демонстрация примеров</h2>
+<h2 id="41-openclaw">4.1 Запуск взаимодействия с OpenClaw</h2>
+<p>Воспользуйтесь любым доступным способом взаимодействия, чтобы поговорить с OpenClaw; в данной демонстрации используется интерфейс Web Chat.</p>
+<p>[!TIP]</p>
+<p>Команды можно формировать в соответствии с вашими задачами; далее приведён пример демонстрации.</p>
+<h2 id="42">4.2 Получение текущих углов сочленений манипулятора</h2>
+<p>«Каковы сейчас углы всех сочленений манипулятора?»</p>
+<p><img alt="рисунок" src="assets/img_da4250a13b294da6.png" /></p>
+<h2 id="43">4.3 Получение позы концевого исполнителя</h2>
+<p>«Скажи текущую позу захвата манипулятора.»</p>
+<h2 id="44-6">4.4 Одновременное управление всеми 6 сочленениями манипулятора</h2>
+<p>«Пусть манипулятор исполнит для меня танец.» OpenClaw самостоятельно решает и придумывает движения танца манипулятора; фактический результат может отличаться, так как содержимое вывода зависит от конкретной используемой модели.</p>
+<h2 id="45">4.5 Управление отдельными сочленениями манипулятора</h2>
+<p>Установите первое сочленение манипулятора в 0 градусов.</p>
+<p><img alt="рисунок" src="assets/img_26ffdac993a5f18d.png" /></p>
+<h2 id="46">4.6 Возврат манипулятора в заданную начальную позу</h2>
+<p>Верните манипулятор в начальную позу.</p>
+<p><img alt="рисунок" src="assets/img_fcbe64021e3d1eae.png" /></p>
+<p>Начальную позу можно изменить в файле конфигурации.</p>
+<pre><code>nano $HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>В этом файле <code>mcp_service—InitArmPose</code> задаёт значения начальной позы.</p>
+<pre><code>...
+mcp_service:
+ros__parameters:
+#action_controller——Arm
+InitArmPose: [90,125,3,0,90,0]            # Robotic arm initial pose
+GraspKeepPose: [90,125,3,0,90,140]         # Robotic arm grasp-holding pose
+...
+</code></pre>
+<h2 id="47">4.7 Настройка обзора камеры</h2>
+<p>Немного посмотрите влево.</p>
+<p><img alt="рисунок" src="assets/img_6706c72e06b67165.png" /></p>
+<h2 id="5">5. Разбор исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h3 id="controlarmjointangles-6">ControlArmJointAngles() — управление всеми 6 сочленениями одновременно</h3>
+<pre><code>def ControlArmJointAngles(self, arm_joint_1:int, arm_joint_2:int,
+arm_joint_3:int,
+                          arm_joint_4:int, arm_joint_5:int, arm_joint_6:int,
+                          runtime:int=2000) -&gt; bool:
+    arm_joint = ArmJoints()
+    arm_joint.joint1 = arm_joint_1
+    arm_joint.joint2 = arm_joint_2
+    arm_joint.joint3 = arm_joint_3
+    arm_joint.joint4 = arm_joint_4
+    arm_joint.joint5 = arm_joint_5
+    arm_joint.joint6 = 180 - arm_joint_6  # Joint 6 Special Handling
+    arm_joint.time = runtime              # Movement Duration (ms)
+    self.SixJoint_pub.publish(arm_joint)
+    return True
+</code></pre>
+<p>Пояснение к коду:</p>
+<p>Формируется сообщение <code>ArmJoints</code> ROS2 для одновременной установки целевых углов всех шести сочленений, после чего оно публикуется в топик <code>arm6_joints</code>. Для 6-го сочленения (захвата) выполняется преобразование <code>180 - angle</code>, поскольку механический ноль захвата и принятая в нем система углов противоположны по знаку. Параметр <code>runtime</code> задаёт длительность движения (в миллисекундах): чем он больше, тем движение медленнее и плавнее.</p>
+<h3 id="adjustcameraview">AdjustCameraView() — настройка обзора камеры</h3>
+<pre><code>def AdjustCameraView(self, pitch:int=0, yaw:int=0) -&gt; list[bool, str]:
+    &quot;&quot;&quot;Quickly adjust the camera view&quot;&quot;&quot;
+    self._get_joints() # Get the current joint angles of 1, 2, and 4 joints
+</code></pre>
+<pre><code>    if yaw != 0:  # Horizontal Adjustment (Joint 1 — Left/Right Rotation)
+        self.joint_1 += yaw
+        self.SingleJoint_pub.publish(ArmJoint(id=1, joint=self.joint_1,
+time=200))
+</code></pre>
+<pre><code>    if pitch != 0:  # Pitch Adjustment (Joint 4 — Up/Down Tilt)
+        temp_joint = self.joint_4 + pitch
+        if temp_joint &lt;= -5: # Joint 4 has reached its lower limit; using Joint
+2 for pitch compensation.
+            self.joint_2 += pitch
+            self.SingleJoint_pub.publish(ArmJoint(id=2, joint=self.joint_2,
+time=200))
+        else:
+            self.SingleJoint_pub.publish(ArmJoint(id=4, joint=temp_joint,
+time=200))
+</code></pre>
+<pre><code>    self._reset_joints()
+    res = self.SeeWhat()  # Automatically Refresh Images
+    return [True, res[1]] if res[0] else [False, res[1]]
+</code></pre>
+<p>Описание кода:</p>
+<p>yaw: поворачивает сочленение 1, чтобы переместить камеру влево или вправо; положительные значения поворачивают вправо, отрицательные — влево. pitch: в основном изменяет сочленение 4, наклоняя камеру вверх или вниз; когда сочленение 4 достигает нижнего предела (−5°), автоматически включается сочленение 2 для компенсации наклона. После завершения настройки автоматически вызывается <code>SeeWhat()</code> для обновления изображения; функция возвращает путь к новому файлу изображения.</p>
+<h3 id="initarmpose">InitArmPose() — инициализация позы манипулятора</h3>
+<pre><code>def InitArmPose(self) -&gt; bool:
+    '''Initialize the robotic arm to a safe pose.'''
+    # Step 1: Create Joint Message Object
+    arm_joint = ArmJoints()
+</code></pre>
+<pre><code>    # Step 2: Set the target angles for the 6 joints.
+    arm_joint.joint1 = self.init_arm_pose[0]
+    arm_joint.joint2 = self.init_arm_pose[1]
+    arm_joint.joint3 = self.init_arm_pose[2]
+    arm_joint.joint4 = self.init_arm_pose[3]
+    arm_joint.joint5 = self.init_arm_pose[4]
+    arm_joint.joint6 = self.init_arm_pose[5]
+</code></pre>
+<pre><code>    # Step 3: Set movement duration (2000ms = 2 seconds)
+    arm_joint.time = 2000
+</code></pre>
+<pre><code>    # Step 4: Publish Joint Angles to a Topic
+</code></pre>
+<pre><code>    self.SixJoint_pub.publish(arm_joint)
+</code></pre>
+<pre><code>    # Step 5: Wait for the robotic arm movement to complete.
+    time.sleep(1.0)
+    return True
+</code></pre>
+<p>Описание функции:</p>
+<ol>
+<li>
+<p>Инициализация безопасной позы: возвращает манипулятор в заданную безопасную начальную позу, не допуская нахождения в опасном или мешающем положении.</p>
+</li>
+<li>
+<p>Синхронное управление 6 сочленениями: одновременно перемещает 6 сочленений манипулятора (joint1…joint6) в соответствующие целевые углы.</p>
+</li>
+<li>
+<p>Управление длительностью движения: задаёт длительность движения 2 секунды с помощью параметра <code>time=2000</code>, обеспечивая плавный переход в начальную позу.</p>
+</li>
+<li>
+<p>Блокирующее ожидание: с помощью <code>time.sleep(1.0)</code> приостанавливает выполнение, пока манипулятор фактически не достигнет целевой позиции, и только затем возвращает управление.</p>
+</li>
+</ol>
+<p>Области применения:</p>
+<p>Обеспечение стандартной стартовой позы манипулятора перед началом задачи захвата. Возврат манипулятора в безопасное положение по завершении задачи захвата, чтобы не мешать движению шасси. Сброс позы манипулятора после исключения в программе или экстренной остановки.</p>
+<p>Параметры конфигурации:</p>
+<p>Параметр <code>init_arm_pose</code> определяет начальные углы 6 сочленений (в градусах) и, как правило, задаётся в файле конфигурации. Типичная начальная поза робота M3Pro:</p>
+<ul>
+<li>joint1 (вращение основания): 0°</li>
+<li>joint2 (плечевое сочленение): 0°</li>
+<li>joint3 (локтевое сочленение): 0°</li>
+<li>joint4 (наклон запястья): 0°</li>
+<li>joint5 (поворот запястья): 0°</li>
+<li>joint6 (открытие/закрытие захвата): 0° (закрытое состояние)</li>
+</ul>
+<h3 id="controlsinglearmjointangle">ControlSingleArmJointAngle() — управление углом одного сочленения</h3>
+<pre><code>def ControlSingleArmJointAngle(self, arm_joint_id: int, angle: int, runtime: int
+= 1500) -&gt; bool:
+    &quot;&quot;&quot; Control a single joint of the robotic arm&quot;&quot;&quot;
+    # Step 1: Special Handling for Joint 6 (Gripper)
+    if arm_joint_id == 6:
+        angle = 180 - angle # Gripper Angle Inversion
+</code></pre>
+<pre><code>    # Step 2: Publish Single-Joint Control Commands
+    self.SingleJoint_pub.publish(
+        ArmJoint(id=arm_joint_id, joint=angle, time=runtime)
+    )
+    return True
+</code></pre>
+<p>Описание функции:</p>
+<ol>
+<li>
+<p>Независимое управление сочленением: позволяет отдельно управлять конкретным сочленением манипулятора, не затрагивая состояние остальных сочленений.</p>
+</li>
+<li>
+<p>Инверсия угла захвата: для 6-го сочленения (захвата) выполняется специальная обработка <code>angle = 180 - angle</code>. Дело в том, что положения 0° и 180° захвата соответствуют закрытому и открытому состоянию соответственно, поэтому инверсия угла нужна для интуитивно понятного управления.</p>
+</li>
+<li>
+<p>Настраиваемая длительность движения: значение параметра <code>runtime</code> по умолчанию равно 1500 мс (1,5 секунды) и при необходимости может быть изменено для регулировки скорости движения.</p>
+</li>
+</ol>
+<p>Описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Диапазон</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm_joint_id</td>
+<td>int</td>
+<td>Идентификатор сочленения (1–6)</td>
+<td></td>
+</tr>
+<tr>
+<td>angle</td>
+<td>int</td>
+<td>Целевой угол (°)</td>
+<td>Зависит от типа сочленения; обычно 0–180°</td>
+</tr>
+<tr>
+<td>runtime</td>
+<td>int</td>
+<td>Длительность движения (мс)</td>
+<td>По умолчанию: 1500; рекомендуемый диапазон: 500–3000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Области применения:</p>
+<p>Точная настройка: при захвате или установке, когда требуется подправить только конкретное сочленение (например, изменить только открытие/закрытие захвата). Восстановление позы: после выполнения задачи поочерёдный возврат конкретного сочленения в безопасный угол.</p>
+<h2 id="6">6. Типичные проблемы и решения</h2>
+<p>Смотрите приложение в данном разделе: [Сводка типичных ошибок и решений].</p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">← 6. OpenClaw chassis control</a> <a class="next" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development →</a></nav>
+</main>
+</body></html>

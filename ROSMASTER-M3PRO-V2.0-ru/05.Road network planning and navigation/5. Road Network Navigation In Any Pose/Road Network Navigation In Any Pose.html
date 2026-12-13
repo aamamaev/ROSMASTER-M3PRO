@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Навигация по дорожной сети в произвольную позу — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><div class="sec">05.Road network planning and navigation</div><a class="pg" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning</a><a class="pg" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map</a><a class="pg" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">Road Network Annotation</a><a class="pg" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints</a><a class="pg active" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose</a><a class="pg" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 05.Road network planning and navigation</div>
+<h1>Навигация по дорожной сети в произвольную позу</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Предварительные требования</p>
+</li>
+<li>
+<p>Навигация по дорожной сети в произвольную позу</p>
+</li>
+</ol>
+<p>3.1 Пример применения</p>
+<ol start="4">
+<li>Анализ исходного кода</li>
+</ol>
+<p>4.1 Анализ route_bridge.py</p>
+<h2 id="1">1. Содержание курса</h2>
+<p>На основе навигации между путевыми точками в сочетании с функцией планирования навигации по дорожной сети — реализовать навигацию в произвольную позу.</p>
+<p><strong>Примечание.</strong> Когда route_server из navigation2 выполняет навигацию по дорожной сети, возможна только навигация в фиксированную позу: после прибытия к целевой путевой точке робот всегда смотрит в направлении ребра дорожной сети. В реальных приложениях часто нужно, чтобы робот после прибытия к целевой точке разворачивался в заданную позу (pose) для выполнения конкретной задачи. Планирование навигации по дорожной сети мы используем только как промежуточный глобальный путь.</p>
+<h2 id="2">2. Предварительные требования</h2>
+<p>Запустите агент microROS и подключитесь к шасси следующей командой:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_921dc68b96a965ee.png" /></p>
+<p>Запустите контейнер дорожной сети:</p>
+<pre><code>roadnet start
+</code></pre>
+<p>Откройте терминал на хост-машине и запустите узел объединения данных лидара и объединение одометрии на транспортном средстве (пользователям PI5 нужно запускать в контейнере <code>m3pro container</code>):</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите узел планирования навигации по дорожной сети (внутри контейнера roadnet):</p>
+<pre><code>roadnet bash
+</code></pre>
+<pre><code>ros2 launch road_net_route roadnet_nav2.launch.py
+rviz_config_file:=/root/volumes/code_ws/src/road_net_route/rviz/nav2_relocaton.rviz
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f4b9c6d7808685b0.png" /></p>
+<h2 id="3">3. Навигация по дорожной сети в произвольную позу</h2>
+<p>Здесь навигация по дорожной сети выполняется публикацией сообщения в топик <code>/road_net_nav</code> из терминала. Этот топик принимает целевую позу `PoseStamped$: робот движется по дорожной сети до окрестности целевой позы, а затем точно выставляется в целевую позу. Формат публикации в топик приведён ниже:</p>
+<pre><code>ros2 topic pub -1 /road_net_nav geometry_msgs/PoseStamped &quot;{
+    pose: {
+      position: {x: xx, y: xx, z: 0.0},
+      orientation: {x: 0.0, y: 0.0, z: xx, w: xx}
+  }
+}&quot;
+</code></pre>
+<p><strong>Примечание.</strong> Поза состоит из положения и ориентации. Для наземных мобильных роботов положение включает только плоскостные координаты x, y, а ориентация — только вращение вокруг собственной оси z. В позе:</p>
+<p><code>position: {x: xx, y: xx, z: 0.0}</code> — информация о положении;
+<code>orientation: {x: 0.0, y: 0.0, z: xx, w: xx}</code> — вращение робота, заданное кватернионом.</p>
+<h3 id="31">3.1 Пример применения</h3>
+<p>Допустим, нужно, чтобы транспортное средство-робот двигалось только по дорожной сети, а затем перешло к позиции над путевой точкой 8 на карте с заданной ориентацией (направление ориентации показано стрелкой). Сначала нужно узнать координаты этой точки позы в глобальной карте.</p>
+<p><img alt="рисунок" src="assets/img_ed64c5e292a8a1ca.png" /></p>
+<p>Сначала переместите робота в целевую позу:</p>
+<p><img alt="рисунок" src="assets/img_7675517d998d35f3.png" /></p>
+<p>Используйте следующую команду, чтобы получить текущие координаты робота на карте:</p>
+<pre><code>ros2 run tf2_ros tf2_echo map base_footprint
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c70fb3c3181fb3ab.png" /></p>
+<p><code>Translation</code> и <code>Rotation</code> — это поза транспортного средства-робота в глобальной карте.</p>
+<p>Затем верните робота в исходную позицию и опубликуйте целевую позу в терминале:</p>
+<pre><code>ros2 topic pub -1 /road_net_nav geometry_msgs/PoseStamped &quot;{
+  header: {frame_id: 'map'},
+    pose: {
+      position: {x: 2.383, y: -1.352, z: 0.0},
+      orientation: {x: 0.0, y: 0.0, z: -0.052, w: 0.999}
+  }
+}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_3d714eaad9b6b645.png" /></p>
+<p>После этого транспортное средство-робот сначала проедет по дорожной сети к путевой точке рядом с целевой точкой:</p>
+<p><img alt="рисунок" src="assets/img_81e781d650c23395.png" /></p>
+<p>Наконец, оно выставится в целевую позу, а в терминале появится сообщение <code>navigation task completed</code>.</p>
+<p><img alt="рисунок" src="assets/img_b567fea73b65cb9a.png" /></p>
+<p><img alt="рисунок" src="assets/img_a1ac27633c8bb50c.png" /></p>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду реализации:</p>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/road_net_route/route_bridge.py
+</code></pre>
+<h3 id="41-route_bridgepy">4.1 Анализ route_bridge.py</h3>
+<p>В функции инициализации класса Route_Bridge создаётся подписчик (subscriber) на топик <code>road_net_nav</code>, который принимает данные <code>PoseStamped</code> из топика <code>road_net_nav</code> (формат: <code>[start_id, goal_id]</code>) и напрямую вызывает <code>getAndTrackRoute</code> для запуска навигации по дорожной сети:</p>
+<pre><code>self.road_net_nav_sub= self.create_subscription(PoseStamped, &quot;road_net_nav&quot;,
+self.nav_callback, 10)
+</code></pre>
+<p><code>PoseStamped</code> — тип сообщения, содержащий информацию о целевом положении и ориентации.</p>
+<p><code>"road_net_nav"</code> — имя топика, через которое выдаются целевые позы для навигации.</p>
+<p><code>self.nav_callback</code> — функция обратного вызова, обрабатывающая основную логику команд навигации.</p>
+<p><code>10</code> — размер очереди сообщений. Если обработка обратного вызова медленная, кэшируется до 10 сообщений, чтобы избежать их потери.</p>
+<p>Шаг 1. Получение текущей позы робота (преобразование TF): с помощью <code>Buffer</code> и <code>TransformListener</code> из <code>tf2_ros</code> получаем преобразование координат из системы координат робота (<code>base_footprint</code>) в глобальную систему координат карты (<code>map</code>) — так получается текущая поза робота на карте.</p>
+<p>Шаг 2. Формирование текущей позы робота: результат преобразования TF (смещение + поворот) оборачивается в позу типа <code>PoseStamped</code> <code>start_pose</code>, которая служит начальной позой для навигации.</p>
+<p>Шаг 3. Преобразование позы в идентификатор путевой точки дорожной сети — основная логика преобразования для навигации по дорожной сети:</p>
+<ul>
+<li>
+<p>Вызывается метод <code>__find_nearest_node</code>, который сопоставляет и начальную, и целевую позу с ближайшим идентификатором узла дорожной сети (поиск ближайшего соседа через KDTree).</p>
+</li>
+<li>
+<p>Вызывается интерфейс <code>getAndTrackRoute</code> у <code>BasicNavigator</code>, в который передаются идентификатор начального узла и идентификатор конечного узла — так запускается навигация по узлам дорожной сети.</p>
+</li>
+</ul>
+<p>Шаг 4. Финальная корректировка позы: навигация по дорожной сети гарантирует только прибытие робота к путевой точке рядом с целевой позой. Для точного выставления в целевую позу используется интерфейс <code>goToPose</code>.</p>
+<pre><code>    def nav_callback(self, msg:PoseStamped):
+        ''' 任意位姿路网导航回调函数Arbitrary Pose Road Network Navigation Callback Function'''
+</code></pre>
+<pre><code>        transform = self.tf_buffer.lookup_transform(&quot;map&quot;, &quot;base_footprint&quot;,
+rclpy.time.Time(),rclpy.duration.Duration(seconds=5.0))
+        if transform is None:
+            self.get_logger().info(Fore.RED+&quot;Failed to get TF transform &quot;+Fore.RESET)
+            return
+        else:
+            start_pose = PoseStamped()
+            start_pose.header = transform.header
+            start_pose.pose.position.x = transform.transform.translation.x
+            start_pose.pose.position.y = transform.transform.translation.y
+            start_pose.pose.orientation = transform.transform.rotation
+            self.get_logger().info(Fore.CYAN + f&quot;current:
+{transform.transform.translation}&quot;+Fore.RESET)
+</code></pre>
+<pre><code>            if self.replace2id:
+                nearest_start_node_id, nearest_start_distance =
+self.__find_nearest_node(start_pose.pose.position.x, start_pose.pose.position.y)
+                nearest_goal_node_id, nearest_goal_distance =
+self.__find_nearest_node(msg.pose.position.x, msg.pose.position.y)
+                self.get_logger().info(Fore.CYAN + f&quot;nearest_start_node_id:
+{nearest_start_node_id}, distance:{nearest_start_distance}&quot;
+                                       f&quot;\nnearest_goal_node_id:{nearest_goal_node_id},
+distance:{nearest_goal_distance}&quot;
+                                       +Fore.RESET)
+                route_tracking_task =
+self.navigator.getAndTrackRoute(start=nearest_start_node_id,goal=nearest_goal_node_id)
+</code></pre>
+<pre><code>            else:
+                route_tracking_task =
+self.navigator.getAndTrackRoute(start=start_pose,goal=msg,use_start=False)
+            task_canceled = False
+            last_feedback = None
+            follow_path_task = RunningTask.NONE
+            while not self.navigator.isTaskComplete(task=route_tracking_task):
+                feedback = self.navigator.getFeedback(task=route_tracking_task)
+                while feedback is not None:
+                    if not last_feedback or (feedback.last_node_id !=
+last_feedback.last_node_id or feedback.next_node_id != last_feedback.next_node_id):
+                        self.get_logger().info('Passed node ' + str(feedback.last_node_id) +
+                            ' to next node ' + str(feedback.next_node_id) +
+                            ' along edge ' + str(feedback.current_edge_id) + '.')
+                    last_feedback = feedback
+                    if feedback.rerouted:  # or follow_path_task == RunningTask.None
+                        self.get_logger().info('Passing new route to controller!')
+                        follow_path_task = self.navigator.followPath(feedback.path)
+                    feedback = self.navigator.getFeedback(task=route_tracking_task)
+                if self.navigator.isTaskComplete(task=follow_path_task):
+                    self.get_logger().info('Controller or waypoint follower server completed
+its task!')
+                    self.navigator.cancelTask()
+                    task_canceled = True
+            while not self.navigator.isTaskComplete(task=follow_path_task) and not
+task_canceled:
+                time.sleep(0.1)
+</code></pre>
+<pre><code>            result = self.navigator.getResult()
+            if result == TaskResult.SUCCEEDED:
+                if self.__adjust_pose(msg):
+                    self.get_logger().info(Fore.GREEN+&quot;navigation task
+completed.&quot;+Fore.RESET)
+                    self.action_feedback_pub.publish(String(data=&quot;road_net_nav_succeeded&quot;))
+            elif result == TaskResult.CANCELED:
+                self.get_logger().info(Fore.YELLOW+&quot;navigation task canceled.&quot;+Fore.RESET)
+            elif result == TaskResult.FAILED:
+                self.get_logger().info(Fore.RED+&quot;navigation task failed.&quot;+Fore.RESET)
+                self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+            else:
+                self.get_logger().info(Fore.RED+&quot;navigation task failed.&quot;+Fore.RESET)
+                self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+</code></pre>
+<pre><code>    def __adjust_pose(self,final_pose)-&gt;bool:
+        '''调整到目标姿态Adjust to target posture'''
+        self.get_logger().info(&quot;adjusting final orientation...&quot;)
+        final_orientation_task = self.navigator.goToPose(final_pose)
+        while not self.navigator.isTaskComplete(task=final_orientation_task):
+            time.sleep(0.1)
+</code></pre>
+<pre><code>        orientation_result = self.navigator.getResult()
+        if orientation_result == TaskResult.SUCCEEDED:
+            return True
+</code></pre>
+<pre><code>        else:
+            self.get_logger().info(&quot;final orientation adjustment failed.&quot;)
+            return False
+</code></pre>
+<pre><code>    def __find_nearest_node(self, x, y):
+        '''使用KDTree查找最近节点Use KDTree to find the nearest node'''
+        distance, index = self.tree.query([x, y])
+        nearest_node_id = self.node_ids[index]
+        return nearest_node_id, distance
+</code></pre>
+<p>Метод <code>__load_roadnet_nodes</code> используется при инициализации программы: он разбирает файл дорожной сети в формате GeoJSON, извлекает узлы типа <code>Point</code> (топологические узлы дорожной сети), сохраняет координаты и идентификаторы узлов и строит индекс <code>KDTree</code>.</p>
+<pre><code>def __load_roadnet_nodes(self):
+    '''加载路网节点用于KDTree搜索Load road network nodes for KDTree search'''
+    with open(self.road_net_file, 'r') as f:
+        data = json.load(f)
+</code></pre>
+<pre><code>    self.node_coords = []   # [[x, y], ...]
+    self.node_ids = []      # Corresponding node IDs
+</code></pre>
+<pre><code>    for feat in data['features']:
+        if feat['geometry']['type'] == 'Point':
+            x, y = feat['geometry']['coordinates']
+            self.node_coords.append([x, y])
+            self.node_ids.append(feat['properties'].get(&quot;id&quot;, None))
+</code></pre>
+<pre><code>    self.tree = KDTree(self.node_coords)
+    self.get_logger().info(f&quot;Loaded {len(self.node_coords)} nodes into KDTree&quot;)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">← Planning And Navigation Between Waypoints</a> <a class="next" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning →</a></nav>
+</main>
+</body></html>

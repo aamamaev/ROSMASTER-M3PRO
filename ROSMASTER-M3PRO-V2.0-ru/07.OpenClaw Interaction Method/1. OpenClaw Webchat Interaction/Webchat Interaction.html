@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Взаимодействие OpenClaw через WebChat — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><div class="sec">07.OpenClaw Interaction Method</div><a class="pg active" href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">Webchat Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/2. OpenClaw Tui Interaction/Tui Interaction.html">Tui Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/3. OpenClaw Voice Dialogue Interaction/Voice Dialogue Interaction.html">Voice Dialogue Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/4. OpenClaw WhatsApp Interaction/WhatsApp Interaction.html">WhatsApp Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/Common Errors And Solutions.html">Common Errors And Solutions</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 07.OpenClaw Interaction Method</div>
+<h1>Взаимодействие OpenClaw через WebChat</h1>
+<p>Взаимодействие OpenClaw через WebChat</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Цели обучения</li>
+<li>
+<ol start="2">
+<li>Добавление разрешённых адресов</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Доступ к Web UI</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Переключение модели и диалог</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Основные команды чата</li>
+</ol>
+</li>
+<li>
+<ol start="6">
+<li>Типичные ошибки и их решение</li>
+</ol>
+</li>
+<li>6.1 Невозможно открыть веб-страницу</li>
+<li>6.2 Ошибка проверки токена</li>
+<li>6.3 Нет ответа или не удалось загрузить модель</li>
+<li>6.4 Конфигурация разрешённых адресов не действует</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>OpenClaw WebChat — это веб-интерфейс взаимодействия в браузере. Устанавливать какое-либо клиентское программное обеспечение не нужно: достаточно ввести адрес в браузере компьютера, чтобы общаться с роботом. В этом руководстве подробно рассказывается, как взаимодействовать с OpenClaw через WebChat.</p>
+<h2 id="_2">Цели обучения</h2>
+<ul>
+<li>Научиться настраивать разрешённые адреса (Allowed Origins) для WebChat.</li>
+<li>Овладеть способом доступа к веб-интерфейсу (Web UI) OpenClaw через браузер.</li>
+<li>Уметь переключать модель и вести диалог в веб-интерфейсе.</li>
+<li>Разобраться с типичными проблемами и решениями при работе с WebChat.</li>
+</ul>
+<h2 id="2">2. Добавление разрешённых адресов</h2>
+<p>Задайте белый список адресов для доступа к WebChat в файле конфигурации OpenClaw:</p>
+<pre><code>nano $HOME/.openclaw/openclaw.json
+# Or use your favorite editor, such as vim, code, etc.
+</code></pre>
+<p>Найдите параметр <code>gateway.controlUi.allowedOrigins</code> и укажите IP-адрес робота + <code>:18789</code>. Если у робота несколько IP-адресов, перечислите их через запятую.</p>
+<p><img alt="рисунок" src="assets/img_b3403b51fa2b3f1a.png" /></p>
+<p>IP-адрес робота можно узнать разными способами, например открыв новый терминал.</p>
+<p><img alt="рисунок" src="assets/img_34c9babba76f785d.png" /></p>
+<p>Сохраните файл и выйдите: нажмите <code>Ctrl+O</code>, чтобы сохранить, и <code>Ctrl+X</code>, чтобы выйти (редактор nano).</p>
+<p>Перезапустите шлюз (gateway), чтобы применить конфигурацию:</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<h2 id="3-web-ui">3. Доступ к Web UI</h2>
+<p>Откройте браузер на компьютере в той же сети, что и робот, введите в адресной строке <code>IP-адрес робота:18789</code> — страница перейдёт к панели управления шлюза. Введите <code>yahboom</code> в поле токена шлюза и нажмите Connect.</p>
+<p><img alt="рисунок" src="assets/img_dca3fe2f68209813.png" /></p>
+<p>Затем вы попадёте в веб-интерфейс OpenClaw, где можно общаться с OpenClaw, следить за параметрами и настраивать их.</p>
+<p><img alt="рисунок" src="assets/img_0e5078f7c164c7e2.png" /></p>
+<h2 id="4">4. Переключение модели и диалог</h2>
+<p>В списке выбора модели вверху веб-интерфейса можно выбрать настроенную модель и временно переключить модель текущей сессии.</p>
+<p><img alt="рисунок" src="assets/img_e28a631b7f0cf45b.png" /></p>
+<p>После выбора модели можно общаться с OpenClaw в диалоговом окне.</p>
+<p><img alt="рисунок" src="assets/img_e8058739126ef342.png" /></p>
+<h2 id="5">5. Основные команды чата</h2>
+<p>В диалоговом окне WebChat помимо обычного ввода текста для общения с OpenClaw можно использовать слэш-команды, начинающиеся с <code>/</code>, — они выполняют различные действия. Вот некоторые основные команды чата:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Описание</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/model [имя модели]</td>
+<td>Переключить модель текущей сессии</td>
+<td>/model gpt-4o</td>
+</tr>
+<tr>
+<td>/stop</td>
+<td>Остановить генерируемый в данный момент ответ</td>
+<td>просто введите /stop</td>
+</tr>
+<tr>
+<td>/new</td>
+<td>Начать новую сессию (очистить текущую историю диалога)</td>
+<td>просто введите /new</td>
+</tr>
+<tr>
+<td>/reset</td>
+<td>Сбросить текущую сессию (синоним <code>/new</code>)</td>
+<td>просто введите /reset</td>
+</tr>
+<tr>
+<td>/compact</td>
+<td>Сжать контекст сессии, чтобы сэкономить токены</td>
+<td>/compact</td>
+</tr>
+<tr>
+<td>/fast [on/off]</td>
+<td>Включить/выключить быстрый режим (отключить вывод цепочки рассуждений)</td>
+<td>/fast on</td>
+</tr>
+<tr>
+<td>/status</td>
+<td>Показать текущий статус и сведения о выполнении</td>
+<td>просто введите /status</td>
+</tr>
+<tr>
+<td>/help</td>
+<td>Показать краткую справку</td>
+<td>просто введите /help</td>
+</tr>
+<tr>
+<td>/commands</td>
+<td>Показать полный список доступных команд</td>
+<td>просто введите /commands</td>
+</tr>
+<tr>
+<td>/think [уровень]</td>
+<td>Задать уровень вывода цепочки рассуждений</td>
+<td>/think off</td>
+</tr>
+</tbody>
+</table></div>
+<p>Примечание: слэш-команды нужно отправлять отдельным сообщением (т. е. в диалоговом окне должна быть только сама команда), их нельзя смешивать с обычным текстом чата.</p>
+<h2 id="6">6. Типичные ошибки и их решение</h2>
+<h2 id="61-">6.1 Невозможно открыть веб-страницу</h2>
+<p>Симптом: после ввода адреса браузер сообщает, что страница недоступна, либо соединение не укладывается в отведённое время.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Шлюз не запущен — убедитесь, что шлюз OpenClaw запущен, и выполните <code>openclaw gateway status</code> для проверки состояния.</li>
+<li>Сеть недоступна — убедитесь, что компьютер и робот находятся в одной локальной сети, и проверьте связь командой <code>ping IP-адрес робота</code>.</li>
+<li>Порт не открыт — убедитесь, что адрес доступа имеет вид <code>IP-адрес робота:18789</code>, и проверьте номер порта.</li>
+<li>Блокирует брандмауэр — проверьте, разрешён ли в брандмауэре робота порт 18789.</li>
+</ul>
+<h2 id="62">6.2 Ошибка проверки токена</h2>
+<p>Симптом: после ввода токена выводится сообщение о неудачной проверке подлинности, и подключение не устанавливается.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Введён неверный токен — убедитесь, что в поле токена введено <code>yahboom</code> (учитывается регистр).</li>
+</ul>
+<p>Проверьте, совпадает ли значение <code>gateway.controlUi.authToken</code> в <code>openclaw.json</code> с введённым вами токеном.</p>
+<h2 id="63">6.3 Нет ответа или не удалось загрузить модель</h2>
+<p>Симптом: веб-интерфейс открывается, но OpenClaw не отвечает на отправленное сообщение.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Модель настроена некорректно — выполните в терминале <code>openclaw models list</code> и <code>openclaw models status</code>, чтобы проверить, настроена ли модель и доступна ли она.</li>
+<li>API-KEY не задан или истёк — настройте API-KEY заново, как описано в разделе о конфигурации API-KEY.</li>
+<li>Сбой переключения модели — попробуйте заново выбрать модель командой <code>/model</code> в диалоговом окне.</li>
+<li>Соединение со шлюзом прервано — перезапустите шлюз: <code>openclaw gateway restart</code>.</li>
+</ul>
+<h2 id="64">6.4 Конфигурация разрешённых адресов не действует</h2>
+<p>Симптом: параметр <code>allowedOrigins</code> заполнен, но доступ по-прежнему невозможен.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Шлюз не перезапущен — после изменения файла конфигурации обязательно выполните команду <code>openclaw gateway restart</code>, чтобы изменения вступили в силу.</li>
+<li>IP-адрес указан неверно — выполните <code>ip a</code> или <code>ifconfig</code>, чтобы подтвердить фактический IP-адрес робота.</li>
+<li>Неверное расположение параметра — убедитесь, что <code>allowedOrigins</code> находится в узле <code>gateway.controlUi</code>, а не в другом месте.</li>
+</ul>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">← Open Claw Common CLI Commands</a> <a class="next" href="../../07.OpenClaw Interaction Method/2. OpenClaw Tui Interaction/Tui Interaction.html">Tui Interaction →</a></nav>
+</main>
+</body></html>

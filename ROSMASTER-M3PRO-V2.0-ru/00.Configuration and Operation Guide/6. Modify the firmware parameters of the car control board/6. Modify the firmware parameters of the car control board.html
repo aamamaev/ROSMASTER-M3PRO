@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>robot.set_ros_domain_id(30) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><div class="sec">00.Configuration and Operation Guide</div><a class="pg" href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">1. Quick start handle to control the car</a><a class="pg" href="../../00.Configuration and Operation Guide/2. Log in to the car and view the code/2. Log in to the car and view the code.html">2. Log in to the car and view the code</a><a class="pg" href="../../00.Configuration and Operation Guide/3. Robotic Arm Calibration/3. Robotic Arm Calibration.html">3. Robotic Arm Calibration</a><a class="pg" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">4. Enter the Docker (Raspberry Pi 5 users, see here)</a><a class="pg active" href="../../00.Configuration and Operation Guide/6. Modify the firmware parameters of the car control board/6. Modify the firmware parameters of the car control board.html">6. Modify the firmware parameters of the car control board</a><a class="pg" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">7. Frequently Asked Questions and Precautions</a><a class="pg" href="../../00.Configuration and Operation Guide/9. instruction manual/9.instruction manual.html">9.instruction manual</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 00.Configuration and Operation Guide</div>
+<h1>robot.set_ros_domain_id(30)</h1>
+<h2 id="_1">Изменение параметров прошивки платы управления</h2>
+<p>Изменение параметров прошивки платы управления</p>
+<ol>
+<li>
+<p>Подключение оборудования</p>
+</li>
+<li>
+<p>Изменение параметров</p>
+</li>
+<li>
+<p>Запись конфигурации</p>
+</li>
+</ol>
+<p>Для прохождения этого курса необходимо, чтобы на машину уже была заранее прошита заводская прошивка — именно с её помощью выполняется настройка параметров прошивки. Цель изменения параметров прошивки платы управления — сделать работу машины больше соответствующей вашим личным потребностям. Заводская прошивка поставляется с параметрами по умолчанию, и при отсутствии необходимости их можно не менять.</p>
+<p>На плату управления уже заранее прошита заводская прошивка. Если же прошита другая прошивка, следуйте курсу [12. Control Board Course\1. Setting up the Control Board Development Environment\4. Burning STM32 Firmware via Serial Port], чтобы заново прошить заводскую прошивку. Заводская прошивка хранится в документе [Appendix\Control Board Factory Firmware].</p>
+<p>В этом курсе в качестве примера используется материнская плата серии Jetson Orin; для других материнских плат операции выполняются так же.</p>
+<p>Примечание: перед запуском скрипта изменения конфигурации необходимо сначала остановить агент microros.</p>
+<h2 id="1">1. Подключение оборудования</h2>
+<p>Убедитесь, что порт Type-C USB Connect на плате управления подключён к порту USB материнской платы.</p>
+<h2 id="2">2. Изменение параметров</h2>
+<p>Откройте системный терминал, найдите в домашнем каталоге файл [config_robot.py] и откройте его.</p>
+<pre><code>vim ~/config_robot.py
+</code></pre>
+<p>Прокрутите файл до конца: там вы увидите параметры конфигурации, в основном set_ros_domain_id, set_ros_namespace, set_motor_pid_parm, set_imu_yaw_pid_parm, set_ros_scale_line, set_ros_scale_angular и set_arm_mid_value.</p>
+<p>Если нужно изменить параметр, удалите символ комментария перед соответствующей функцией.</p>
+<pre><code># robot.set_ros_domain_id(30)
+# robot.set_ros_namespace(&quot;&quot;)
+# robot.set_motor_pid_parm(0.8, 0.06, 0.5)
+# robot.set_imu_yaw_pid_parm(0.6, 0, 0.3)
+</code></pre>
+<pre><code># robot.set_ros_scale_line(1.0)
+# robot.set_ros_scale_angular(1.0)
+</code></pre>
+<pre><code># arm_mid_value = [2000, 2000, 2000, 2000, 1486, 3100]
+# robot.set_arm_mid_value(arm_mid_value)
+</code></pre>
+<p>Среди них set_ros_domain_id задаёт ROS DOMAIN ID машины; диапазон значений — от 0 до 100. Если в локальной сети находится несколько устройств, для каждого следует задать разный ROS DOMAIN ID, чтобы избежать взаимных помех. Обратите внимание: значение ROS_DOMAIN_ID должно совпадать с файлом .bashrc системного терминала, иначе связь не будет обеспечена.</p>
+<p>set_ros_namespace задаёт пространство имён (namespace) ROS машины; оно в основном используется при управлении несколькими машинами в локальной сети.</p>
+<p>set_motor_pid_parm задаёт PID-параметры скорости двигателей машины.</p>
+<p>set_imu_yaw_pid_parm задаёт PID-параметры калибровки направления машины с помощью IMU.</p>
+<p>set_ros_scale_line задаёт коэффициент масштабирования линейной скорости ROS машины.</p>
+<p>set_ros_scale_angular задаёт коэффициент масштабирования угловой скорости ROS машины.</p>
+<p>Функция <code>set_arm_mid_value</code> задаёт значения среднего положения (mid-value) манипулятора. Она в основном используется для быстрого восстановления значения калибровки манипулятора и, как правило, в изменении не нуждается. Примечание: изменение этого значения влияет на значение калибровки манипулятора. Если нужно откалибровать манипулятор, обратитесь к руководству по калибровке манипулятора.</p>
+<p>Ниже в качестве примера приведено изменение domain ID на 31:</p>
+<p><img alt="рисунок" src="assets/img_18a29819a407faf2.png" /></p>
+<h2 id="3">3. Запись конфигурации</h2>
+<p>Примечание: перед запуском скрипта изменения конфигурации необходимо сначала остановить агент microros.</p>
+<p>Откройте системный терминал и выполните следующую команду, чтобы начать запись конфигурации:</p>
+<pre><code>python3 ~/config_robot.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_934ac73e8734368b.png" /></p>
+<p>На экране появятся все окончательно считанные значения параметров.</p>
+<nav class="pager"><a class="prev" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">← 4. Enter the Docker (Raspberry Pi 5 users, see here)</a> <a class="next" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">7. Frequently Asked Questions and Precautions →</a></nav>
+</main>
+</body></html>

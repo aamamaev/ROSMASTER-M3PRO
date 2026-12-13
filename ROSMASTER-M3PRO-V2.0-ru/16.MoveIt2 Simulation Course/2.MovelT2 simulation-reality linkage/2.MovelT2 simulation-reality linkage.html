@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.MovelT2 simulation-reality linkage — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><div class="sec">16.MoveIt2 Simulation Course</div><a class="pg" href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">1.MovelT2 configuration</a><a class="pg active" href="../../16.MoveIt2 Simulation Course/2.MovelT2 simulation-reality linkage/2.MovelT2 simulation-reality linkage.html">2.MovelT2 simulation-reality linkage</a><a class="pg" href="../../16.MoveIt2 Simulation Course/3.Random movement/3.Random movement.html">3.Random movement</a><a class="pg" href="../../16.MoveIt2 Simulation Course/4.Forward kinematics design/4.Forward kinematics design.html">4.Forward kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/5.Inverse kinematics design/5.Inverse kinematics design.html">5.Inverse kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/6.Cartesian path/6.Cartesian path.html">6.Cartesian path</a><a class="pg" href="../../16.MoveIt2 Simulation Course/7.Trajectory planning/7.Trajectory planning.html">7.Trajectory planning</a><a class="pg" href="../../16.MoveIt2 Simulation Course/8.Collision detection/8.Collision detection.html">8.Collision detection</a><a class="pg" href="../../16.MoveIt2 Simulation Course/9.Scene design/9.Scene design.html">9.Scene design</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 16.MoveIt2 Simulation Course</div>
+<h1>2.MovelT2 simulation-reality linkage</h1>
+<h2 id="moveit2">Связь симуляции MoveIt2 с реальным роботом</h2>
+<p>Введение: ROS на Raspberry Pi 5 и Jetson Nano запускается в Docker, поэтому эффект от запуска MoveIT2 обычно невысокий. Рекомендуется пользователям плат Raspberry Pi 5 и Jetson-Nano запускать MoveIt2 на виртуальной машине. ROS на плате Orin запускается напрямую на плате.</p>
+<p>Поэтому пользователи платы Orin могут запускать примеры, связанные с MoveIt2, прямо на плате, а инструкции будут такими же, как при запуске в виртуальной машине.</p>
+<p>Далее на примере рассматривается запуск в виртуальной машине.</p>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе объясняется, как связать смоделированный манипулятор в Rviz с реальным манипулятором для реализации функции управления реальной машиной.</p>
+<h2 id="2">2. Подготовка</h2>
+<p>Введение: поскольку у реального манипулятора нет функции обхода препятствий (obstacle avoidance), в некоторых позах он может столкнуться с препятствием. Поэтому перед управлением реальной машиной убедитесь, что вокруг манипулятора нет препятствий.</p>
+<h3 id="21">2.1. Запуск агента</h3>
+<p>Нужно запустить агента на плате. Агент запускает узел (node) управления для управления роботом и шасси. Агент запускается автоматически при включении компьютера. Если агент не запущен, введите в терминале следующую команду для его запуска.</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<h3 id="22">2.2. Распределённое взаимодействие между виртуальной машиной и машиной</h3>
+<p>Виртуальная машина и машина должны уметь взаимодействовать. Для этого нужно выполнить два шага:</p>
+<p>В одной локальной сети проще всего подключиться к одной и той же Wi-Fi; ROS_DOMAIN_ID у обоих должен совпадать. По умолчанию ROS_DOMAIN_ID машины равен 30, а ROS_DOMAIN_ID виртуальной машины также равен 30. Если они различаются, нужно изменить ROS_DOMAIN_ID виртуальной машины: отредактируйте файл <code>~/.bashrc</code>, измените в нём значение ROS_DOMAIN_ID так, чтобы оно совпадало с машиной. Сохраните и выйдите, затем введите команду <code>source ~/.bashrc</code>, чтобы обновить переменные окружения. Проверьте, установлено ли распределённое взаимодействие между ними. На стороне виртуальной машины введите <code>ros2 node list</code>. Если вы видите /YB_Node, значит, взаимодействие настроено.</p>
+<h2 id="3">3. Запуск программы</h2>
+<p>Введите в виртуальной машине следующую команду для запуска MoveIt2:</p>
+<pre><code>ros2 launch test_moveit_config demo.launch.py
+</code></pre>
+<p>После запуска программы, когда в терминале появится сообщение "You can start planning now!", это означает, что программа успешно запущена, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_d5981e039f14ace9.png" /></p>
+<p>В этот момент манипулятор выпрямлен вверх. После запуска программы управления реальной машиной манипулятор на машине тоже выпрямится вверх. Будьте осторожны с манипулятором и разместите его на открытом пространстве. Введите в терминале виртуальной машины следующую команду для запуска программы управления реальной машиной:</p>
+<pre><code>ros2 run MoveIt_SimToMachine SimulationToMachine
+</code></pre>
+<p>После запуска программы манипулятор выпрямится вверх, как и манипулятор в rviz.</p>
+<p>Это нужно, чтобы манипулятор в rviz спланировал и перешёл в заданную нами позу init, как показано на рисунке ниже. Выберите в [Planning Group] значение arm_group, в [Start State] — текущее состояние, в [Goal State] — позу init. Спланируем переход манипулятора из текущей позы up в ранее заданную init и нажмите [Plan&amp;Execute].</p>
+<p><img alt="рисунок" src="assets/img_42f0a0fe728e2c0b.png" /></p>
+<p>Манипулятор в rviz сначала спланирует переход, а затем медленно перейдёт в позу init. Манипулятор на машине тоже медленно перейдёт в позу init. Итоговый результат показан на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_19c1e386213774e0.png" /></p>
+<h2 id="4">4. Взаимодействие узлов</h2>
+<p>Введите в виртуальной машине следующую команду, чтобы посмотреть текущую схему взаимодействия узлов:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Выберите [Nodes/Topics (all)] в левом верхнем углу, затем нажмите кнопку обновления рядом с ней, чтобы получить следующее содержимое:</p>
+<p><img alt="рисунок" src="assets/img_91f832be02969eb5.png" /></p>
+<p>Нас интересуют следующие схемы:</p>
+<p><img alt="рисунок" src="assets/img_2644f8063df80f02.png" /></p>
+<p>В этом разделе показано взаимодействие трёх узлов.</p>
+<h2 id="5">5. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<p>В виртуальной машине:</p>
+<pre><code>/home/yahboom/moveit2_ws/src/MoveIt_SimToMachine/MoveIt_SimToMachine/SimulationToMachine.py
+</code></pre>
+<p>Подключаемые библиотеки:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+from control_msgs.msg import JointTrajectoryControllerState
+from math import pi
+import numpy as np
+from arm_msgs.msg import ArmJoints
+</code></pre>
+<p>Инициализация программы, создание подписчиков и издателей топиков:</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    #Create a subscriber and define the /arm_group_controller/state topic message
+published by the MoveIt node
+    self.sub_state
+=self.create_subscription(JointTrajectoryControllerState,&quot;/arm_group_controller/
+state&quot;,self.get_ArmPosCallback,1)
+    #Create a publisher to publish the control topic message of six servo angles,
+and the underlying control node subscribes to the message
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints, &quot;arm6_joints&quot;,
+10)
+    self.joints = [90.0, 90.0, 90.0, 90.0, 90.0, 30.0]
+</code></pre>
+<p>Функция обратного вызова топика /arm_group_controller/state:</p>
+<pre><code>def get_ArmPosCallback(self,msg):
+    #print(&quot;Get the position of arm : &quot;,msg.actual.positions)
+    #Get the actual joint status of the robotic arm
+    arm_rad = np.array(msg.actual.positions)
+    DEG2RAD = np.array([180 / pi])
+    #Convert angle to radians
+    arm_deg = np.dot(arm_rad.reshape(-1, 1), DEG2RAD)
+    #Median value of robotic arm
+    mid = np.array([90, 90, 90, 90, 90])
+    #mid = np.array([0, 0, 0, 0, 0])
+    #Calculate absolute joint angles
+    arm_array = np.array(np.array(arm_deg) + mid)
+    #Assign values to servos 1-5
+    for i in range(5): self.joints[i] = arm_array[i]
+    print(&quot;self.joints: &quot;,self.joints)
+    #Execute the function to publish the topic of servo angle
+    self.pubSixArm(self.joints)
+</code></pre>
+<p>Функция публикации топика с углами сервоприводов:</p>
+<pre><code>def pubSixArm(self, joints, id=6, angle=180.0, runtime=2000):
+    #Create topic data object
+    arm_joints =ArmJoints()
+    #Assign values to the data in the topic data object
+    arm_joints.joint1 = int(joints[0])
+    arm_joints.joint2 = int(joints[1])
+    arm_joints.joint3 = int(joints[2])
+    arm_joints.joint4 = int(joints[3])
+    arm_joints.joint5 = int(joints[4])
+    arm_joints.joint6 = int(joints[5])
+    arm_joints.time = runtime    self.pub_SixTargetAngle.publish(arm_joints)
+    #Publish topic data
+    self.pub_SixTargetAngle.publish(arm_joints)
+</code></pre>
+<p><em>(Пустая страница: в исходном PDF содержимого нет.)</em></p>
+<nav class="pager"><a class="prev" href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">← 1.MovelT2 configuration</a> <a class="next" href="../../16.MoveIt2 Simulation Course/3.Random movement/3.Random movement.html">3.Random movement →</a></nav>
+</main>
+</body></html>

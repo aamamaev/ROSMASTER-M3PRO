@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navigation2: одноточечная навигация и обход препятствий — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg active" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Navigation2: одноточечная навигация и обход препятствий</h1>
+<h1 id="1">1. Содержание курса</h1>
+<ol>
+<li>
+<p>Изучить функцию одноточечной навигации и обхода препятствий в Robot Navigation2.</p>
+</li>
+<li>
+<p>Запустите программу: в rviz загрузится карта. В интерфейсе rviz с помощью инструмента [2D Pose Estimate] задайте начальную позу робота, затем с помощью инструмента [2D Goal Pose] задайте роботу целевую точку. Робот рассчитает маршрут по окружающей обстановке и переместится в место назначения. При встрече препятствий он автоматически обойдёт их и остановится в точке назначения.</p>
+</li>
+<li>
+<p>Изучить понятия глобальной и локальной карты стоимости (costmap), настройку параметров навигации и принципы алгоритма локализации AMCL.</p>
+</li>
+</ol>
+<h1 id="2-navigation2">2. Введение в Navigation2</h1>
+<h2 id="21">2.1 Общие сведения</h2>
+<p>Схема общей архитектуры Navigation2</p>
+<p><img alt="рисунок" src="assets/img_ec6601409eaf65cd.png" /></p>
+<p>Navigation2 предоставляет следующие инструменты:</p>
+<p>Инструменты загрузки, обслуживания и сохранения карт (Map Server)</p>
+<p>Инструменты локализации робота на карте (AMCL)</p>
+<p>Инструменты планирования маршрута из точки A в точку B с обходом препятствий (Nav2 Planner)</p>
+<p>Инструменты управления роботом при движении по маршруту (Nav2 Controller)</p>
+<p>Инструменты преобразования данных сенсоров в представление карты стоимости (costmap) мира робота (Nav2 Costmap 2D)</p>
+<p>Инструменты построения сложного поведения робота с помощью деревьев поведения (Nav2 Behavior Trees и BT Navigator)</p>
+<p>Инструменты вычисления восстановительных действий при сбое (Nav2 Recoveries)</p>
+<p>Инструмент для движения по последовательным путевым точкам (Nav2 Waypoint Follower)</p>
+<p>Инструмент и сторожевой таймер для управления жизненным циклом сервера (Nav2 Lifecycle Manager)</p>
+<p>Плагин для подключения пользовательских алгоритмов и поведений (Nav2 Core)</p>
+<p>Navigation 2 (Nav2) — встроенный фреймворк навигации в ROS 2. Его назначение — безопасно перемещать мобильных роботов из точки A в точку B. Nav2 реализует такие действия, как динамическое планирование маршрута, расчёт скоростей двигателей, обход препятствий и восстановление после сбоев.</p>
+<p>Nav2 использует деревья поведения (BT, behavior trees) для вызова модульных серверов и выполнения действия.</p>
+<p>Действия могут включать расчёт маршрута, управляющие усилия, восстановление или другие действия, связанные с навигацией. Это независимые узлы (nodes), которые общаются с деревом поведения (BT) через сервер действий (action server).</p>
+<h2 id="22">2.2 Связанные материалы</h2>
+<p>Документация Navigation2: https://navigation.ros.org/index.html</p>
+<p>Navigation2 на GitHub: https://github.com/ros-planning/navigation2</p>
+<p>Статья о Navigation2: https://arxiv.org/pdf/2003.00368.pdf</p>
+<h1 id="3">3. Подготовка</h1>
+<h2 id="31">3.1 Описание содержания</h2>
+<p>В этом уроке в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал и ввести команду для входа в контейнер Docker. После входа в контейнер Docker вводите команды, упомянутые в этом уроке, в терминале. Инструкцию по входу в контейнер Docker см. в руководстве по продукту [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)]. Для плат Orin и NX достаточно открыть терминал и вводить команды, упомянутые в этом уроке.</p>
+<h2 id="32">3.2 Запуск агента</h2>
+<p>Примечание: перед тестированием всех примеров необходимо запустить Docker-агент. Если он уже запущен, перезапускать его не нужно.</p>
+<p>Введите следующую команду в терминале автомобиля:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале печатается следующее сообщение, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h1 id="4">4. Запуск примера</h1>
+<h2 id="41">4.1 Однокликовая навигация</h2>
+<p>Примечание:</p>
+<p>Для контроллеров серии Raspberry Pi 5 сначала необходимо войти в контейнер Docker (шаги см. в [разделе о Docker — Вход в контейнер Docker робота]).</p>
+<p>Для этого раздела требуется хотя бы одна готовая карта. Обратитесь к любому курсу построения карты SLAM: «Построение карты с Gmapping-SLAM», «Построение карты с Cartographer» или «Построение карты с slam_toolbox».</p>
+<p>Запустите нижнеуровневые сенсоры в терминале робота:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<p>Чтобы снова запустить навигацию:</p>
+<pre><code>ros2 launch M3Pro_navigation navigation2.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1cea668fe10cb6a8.png" /></p>
+<p>Функцию визуализации rviz можно запустить как в терминале автомобиля, так и на виртуальной машине. Выберите один из способов. Не запускайте виртуальную машину и терминал автомобиля одновременно:</p>
+<p>Например, на виртуальной машине откройте терминал и запустите интерфейс визуализации rviz:</p>
+<pre><code>ros2 launch slam_view nav_rviz.launch.py
+</code></pre>
+<p>Команда запуска интерфейса визуализации Rviz на автомобиле:</p>
+<pre><code>ros2 launch M3Pro_navigation nav_rviz.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_5c1cad8f326b4de9.png" /></p>
+<p>Теперь видно, что карта загружается. Нажмите [2D Pose Estimate], чтобы задать начальную позу автомобиля. Исходя из реального положения автомобиля в окружении, щёлкните и перетащите мышью в Rviz, чтобы переместить модель автомобиля в заданное положение, как показано на рисунке ниже: если область сканирования радара примерно совпадает с реальным препятствием, поза задана точно.</p>
+<p><img alt="рисунок" src="assets/img_1e62056083ff1285.png" /></p>
+<p>После инициализации позы модель робота и красное двумерное облако точек (point cloud) от LiDAR появятся в интерфейсе rviz.</p>
+<p><img alt="рисунок" src="assets/img_e8e18701af662064.png" /></p>
+<p>Для одноточечной навигации нажмите инструмент [2D Goal Pose], затем с помощью мыши выберите в rviz целевую точку и ориентацию и отпустите кнопку.</p>
+<p><img alt="рисунок" src="assets/img_f67df52a4dee4921.png" /></p>
+<p>Робот планирует маршрут по окружающей обстановке и движется по нему к целевой точке.</p>
+<p><img alt="рисунок" src="assets/img_8a9f6212a1d45955.png" /></p>
+<p>После того как робот успешно достиг целевой точки, в терминале автомобиля отображается сообщение "Goal succeeded", что означает успешную навигацию.</p>
+<p><img alt="рисунок" src="assets/img_16dfe12947d9124b.png" /></p>
+<h2 id="42">4.2 Просмотр карты стоимости</h2>
+<p>Чтобы просмотреть глобальную и локальную карты стоимости, в левой панели настройки найдите Global Costmap в группе Global Planner и выберите её, чтобы отобразить глобальную карту стоимости. Аналогично найдите Local Costmap в группе Controller и выберите её. Нажмите параметр Costmap, чтобы отобразить карту стоимости (понятие карты стоимости разбирается ниже в теоретическом разделе).</p>
+<p><img alt="рисунок" src="assets/img_2d5dbd3e75909698.png" /></p>
+<h2 id="43">4.3 Просмотр графа общения узлов</h2>
+<p>В терминале виртуальной машины введите:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Если граф поначалу не отображается, выберите [Nodes/Topics (all)] и нажмите кнопку обновления в левом верхнем углу. Исходный граф слишком большой, его можно посмотреть в папке текущего урока.</p>
+<p><img alt="рисунок" src="assets/img_a29d590762dcc79d.png" /></p>
+<h2 id="44-tf">4.4 Просмотр дерева TF</h2>
+<p>В терминале виртуальной машины введите:</p>
+<pre><code>ros2 run rqt_tf_tree rqt_tf_tree
+</code></pre>
+<p>Если страница поначалу не отображается, нажмите значок обновления в левом верхнем углу, чтобы обновить страницу. Исходное изображение слишком большое, его можно посмотреть в папке курса.</p>
+<p><img alt="рисунок" src="assets/img_de3cdcc2df0d90fa.png" /></p>
+<h1 id="5">5. Пояснение навигации</h1>
+<h2 id="51">5.1 Основные этапы процесса навигации</h2>
+<h3 id="511-1">5.1.1 Фаза 1: инициализация системы и загрузка карты</h3>
+<p>Получение карты: загрузите готовую растровую карту из <code>map_server</code>. Карта содержит статическую информацию о препятствиях и служит базовой моделью окружения для навигации.</p>
+<p>Инициализация карты стоимости:</p>
+<p>Глобальная карта стоимости: основана на статической карте, используется для глобального планирования маршрута.</p>
+<p>Локальная карта стоимости: объединяет данные реального времени из топика <code>scan</code> лидара для динамического обхода препятствий.</p>
+<h3 id="512-2">5.1.2 Фаза 2: обработка данных сенсоров и восприятие окружения</h3>
+<p>Получение данных сенсоров</p>
+<p>Данные LiDAR (/scan), IMU (/imu/data) и одометрии (/odom) поступают через топики ROS.</p>
+<p>Обновление карты стоимости</p>
+<p>Локальная карта стоимости обновляет информацию о динамических препятствиях в реальном времени.</p>
+<p>Каждая ячейка сетки вычисляет вероятность занятости и стоимость на основе данных сенсоров (например, чем ближе к препятствию, тем выше стоимость).</p>
+<p>Расширение (inflation): расширяет края препятствий, чтобы робот не подходил к ним слишком близко.</p>
+<h3 id="513-3">5.1.3 Фаза 3: планирование маршрута (глобальное и локальное)</h3>
+<p>Глобальное планирование маршрута</p>
+<p>Вход: начальная точка (текущая поза робота), конечная точка (целевая поза) и глобальная карта стоимости.</p>
+<p>Алгоритм планировщика Dijkstra генерирует оптимальный маршрут (набор дискретных координатных точек) от начальной точки к конечной.</p>
+<p>Локальное планирование маршрута и следование по нему</p>
+<p>Локальный планировщик DWBLocalPlanner генерирует краткосрочные управляющие команды, которые робот может выполнить, на основе глобального маршрута и локальной карты стоимости.</p>
+<h3 id="514-4">5.1.4 Фаза 4: выполнение управления и принятие поведенческих решений</h3>
+<p>Выход контроллера</p>
+<p>Контроллер преобразует локальный маршрут в линейную скорость (<code>linear.x</code>) и угловую скорость (<code>angular.z</code>) робота, которые публикуются через топик <code>/cmd_vel</code>.</p>
+<p>Сглаживание скорости: предотвращает резкие изменения движения робота и повышает устойчивость.</p>
+<p>Процесс принятия решений деревом поведения</p>
+<p>Дерево поведения определяет приоритеты и логику переходов состояний для задач навигации. Типичный процесс выглядит так:</p>
+<ol>
+<li>
+<p>Проверка достижимости цели: если глобальное планирование не удалось, запускается «восстановительное поведение» (например, повторное планирование).</p>
+</li>
+<li>
+<p>Выполнение локального обхода препятствий: при обнаружении препятствия в локальной карте стоимости временно отклоняйтесь от глобального маршрута.</p>
+</li>
+<li>
+<p>Достижение цели: когда отклонение позы робота от целевой позы станет меньше порога, задача считается выполненной.</p>
+</li>
+</ol>
+<p>Механизм восстановительного поведения</p>
+<p>При аномалии навигации (например, полностью перекрытый маршрут) запускается заранее заданная стратегия восстановления (например, вращение для поиска нового маршрута или отъезд для повторного планирования).</p>
+<h2 id="52">5.2 Ключевые технические принципы</h2>
+<h3 id="521">5.2.1 Карта стоимости</h3>
+<p>Вероятностное представление сеткой: каждая ячейка хранит вероятность занятости (0–1) и обновляется на основе данных сенсоров (например, лучевого обнаружения с помощью LiDAR).</p>
+<p>Многослойное наложение стоимости: статическая стоимость (для препятствий на карте) + динамическая стоимость (для препятствий, обнаруженных сенсорами в реальном времени) + стоимость расширения (для безопасного расстояния).</p>
+<p>Карта стоимости — это двумерная или трёхмерная карта, которая создаётся и обновляется роботом с помощью информации от сенсоров. На рисунке ниже приведён краткий обзор.</p>
+<p><img alt="рисунок" src="assets/img_a9c19162c1197065.png" /></p>
+<p>На рисунке выше красная область — препятствия в карте стоимости, синяя область — препятствия, расширенные на радиус вписанной окружности робота, а красный полигон — опорный контур (footprint, вертикальная проекция габарита робота). Чтобы избежать столкновений, опорный контур не должен пересекаться с красной областью, а центр робота — с синей. Карта стоимости ROS использует сеточный формат, значение каждой ячейки (cell cost) составляет от 0 до 255. Она разделена на три состояния: занято (есть препятствия), свободная область (препятствий нет) и неизвестная область.</p>
+<p>Конкретные состояния и значения показаны на рисунке ниже:</p>
+<p>Рисунок выше можно разделить на пять частей; красный полигон — габарит робота:</p>
+<p>Lethal: центр робота совпадает с центром ячейки; в этом случае робот обязательно столкнётся с препятствием.</p>
+<p>Inscribed: описанная окружность ячейки вписана в габарит робота; в этом случае робот обязательно столкнётся с препятствием.</p>
+<p>Possibly circumscribed: описанная окружность ячейки вписана в габарит робота; в этом случае робот фактически находится вблизи препятствия, поэтому столкновение не гарантировано.</p>
+<p>Freespace: пространство без препятствий.</p>
+<p>Unknown: пространство без известных данных.</p>
+<p>Глобальная карта стоимости:</p>
+<p><img alt="рисунок" src="assets/img_2e063288db9fc790.png" /></p>
+<p>Локальная карта стоимости:</p>
+<p><img alt="рисунок" src="assets/img_88a08cbbdf54873b.png" /></p>
+<h3 id="522-amcl">5.2.2 Алгоритм локализации AMCL</h3>
+<p>AMCL (Adaptive Monte Carlo Localization, адаптивная локализация методом Монте-Карло) — вероятностная система локализации для двухмерных мобильных роботов. Она реализует адаптивный (или с KLD-сэмплированием) метод локализации Монте-Карло, который использует фильтр частиц для оценки положения робота по заданной карте.</p>
+<p>Как показано на рисунке ниже, если одометрия не содержит ошибок, то в идеальном мире можно напрямую использовать информацию одометрии (верхняя половина), чтобы определить положение робота (base_frame) относительно системы координат одометрии. Однако в реальности существуют дрейф одометрии и неединичные накопленные ошибки. Поэтому AMCL использует метод, показанный в нижней половине: сначала информация одометрии используется для предварительной локализации base_frame, затем с помощью измерительной модели определяется положение base_frame относительно map_frame (глобальной системы координат карты), а значит, и положение робота на карте. (Обратите внимание: хотя здесь оценивается преобразование из base в map, в итоге публикуется преобразование из map в odom — это можно понимать как дрейф одометрии.)</p>
+<p><img alt="рисунок" src="assets/img_e6204e8663685f91.png" /></p>
+<p>В дереве TF при навигации робота преобразование координат между map (система координат карты) и odom (система координат одометрии) публикуется алгоритмом локализации AMCL, а преобразование между odom (система координат одометрии) и besel_footprint (система координат проекции центра шасси робота) публикуется узлом ekf_filter_node в пакете функций robot_localization. Его назначение — публиковать данные одометрии после объединения данных IMU-сенсора и сырого пробега по энкодеру.</p>
+<p><img alt="рисунок" src="assets/img_65992b9f86c942c0.png" /></p>
+<p>На схеме общения узлов выше виден поток данных обмена для ekf_filter_node.</p>
+<p>Узел /YB_Node — узел шасси робота, он публикует /imu/data_raw (сырые данные IMU-сенсора) и /odom_raw (сырые данные одометрии по энкодеру).</p>
+<p>Узел imu_filter подписывается на /imu/data_raw, который публикует шасси робота (сырые данные IMU-сенсора). Узел imu_filter фильтрует сырые данные IMU-сенсора и публикует их в топик /imu/data.</p>
+<p>Узел ekf_filter_node подписывается на топики /odom и /imu/data, объединяет данные нескольких сенсоров и публикует их в топик /odom.</p>
+<p><img alt="рисунок" src="assets/img_f5c0ce72d62aa556.png" /></p>
+<h2 id="53">5.3 Планирование маршрута</h2>
+<h3 id="531">5.3.1 Глобальное планирование маршрута</h3>
+<p>Глобальное планирование маршрута вычисляет оптимальный или допустимый глобальный маршрут от начальной точки до места назначения в известной карте окружения, не учитывая препятствия в реальном времени. Путь от начальной точки до места назначения вычисляется с целью достижения глобального оптимума. Как показано на рисунке ниже, маршрут, соединённый стрелками, — это глобальный маршрут.</p>
+<p><img alt="рисунок" src="assets/img_46509b6b0042e6e4.png" /></p>
+<h3 id="532">5.3.2 Локальное планирование маршрута</h3>
+<p>Локальное планирование маршрута динамически корректирует путь робота на основе данных сенсора LiDAR в реальном времени во время движения, чтобы обойти препятствия (препятствия отображаются в карте стоимости). Как показано на рисунке ниже, синий маршрут — это локальный маршрут.</p>
+<p><img alt="рисунок" src="assets/img_8089a91cda2852bd.png" /></p>
+<h2 id="54">5.4 Настройка параметров навигации</h2>
+<p>Путь к файлу настроек:</p>
+<p>Для Raspberry Pi 5 сначала необходимо войти в Docker:</p>
+<pre><code>/root/M3Pro_ws/src/M3Pro_navigation/param/yahboom_M3Pro.yaml
+</code></pre>
+<p>Для Jetson Orin Nano и NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/src/M3Pro_navigation/param/yahboom_M3Pro.y
+aml
+</code></pre>
+<p>Параметры настроек навигации по умолчанию:</p>
+<pre><code># AMCL (Adaptive Monte Carlo Localization) configuration
+amcl :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # Control the noise parameters of the odometer model when
+the robot rotates
+    alpha1 : 0.2
+    # Control the noise parameters of the odometry model when
+the robot rotates and translates
+    alpha2 : 0.2
+    # Control the noise parameters of the odometer model when
+the robot translates
+    alpha3 : 0.2
+    # Control the noise parameters of the odometer model when
+the robot is rotated due to translation
+</code></pre>
+<pre><code>    alpha4 : 0.2
+    # Control the noise parameters of the odometry model when
+the robot rotates (another aspect)
+    alpha5 : 0.2
+    # The name of the robot's base coordinate system
+    base_frame_id : &quot;base_footprint&quot;
+    # The distance threshold for beam skipping, used for laser
+scanning data processing
+    beam_skip_distance : 0.5
+    # The error threshold for beam skipping, used to decide
+whether to skip certain beams
+    beam_skip_error_threshold : 0.9
+    # The beam skipping threshold is used to decide whether to
+skip certain beams
+    beam_skip_threshold : 0.3
+    # Whether to enable beam skipping function
+    do_beamskip : false
+    # Global coordinate system name
+    global_frame_id : &quot;map&quot;
+    # Attenuation coefficient of short laser reflection
+    lambda_short : 0.1
+    # Maximum likelihood distance for laser scanning
+    laser_likelihood_max_dist : 2.0
+    # Maximum range of laser scanning
+    laser_max_range : 100.0
+    # Minimum range of laser scanning
+    laser_min_range : -1.0
+    # Laser model type
+    laser_model_type : &quot;likelihood_field&quot;
+    # Maximum number of laser beams to use per update
+    max_beams : 60
+    # Maximum number of particles allowed in the particle filter
+    max_particles : 2000
+    # Minimum number of particles allowed in the particle filter
+    min_particles : 500
+    # Odometer coordinate system name
+    odom_frame_id : &quot;odom&quot;
+    # Error threshold of particle filter
+    pf_err : 0.05
+    # Confidence threshold for particle filter
+    pf_z : 0.99
+    # Fast recovery factor, used for the recovery mechanism of
+the particle filter
+    recovery_alpha_fast : 0.0
+    # Slow recovery factor, used for the recovery mechanism of
+the particle filter
+    recovery_alpha_slow : 0.0
+    # Resampling interval
+    resample_interval : 1
+</code></pre>
+<pre><code>    # The robot's motion model type
+    robot_model_type : &quot;nav2_amcl::DifferentialMotionModel&quot;
+    # Save the rate of the robot's posture
+    save_pose_rate : 0.5
+    # Standard deviation of laser hits
+    sigma_hit : 0.2
+    # Whether to broadcast TF transformation
+    tf_broadcast : true
+    # TF Transform Release Rate
+    tf_publish_rate : 10.0
+    # Transformation tolerance time
+    transform_tolerance : 0.2
+    # Minimum threshold for angle update
+    update_min_a : 0.2
+    # Minimum threshold for distance update
+    update_min_d : 0.25
+    # Weight of laser hit
+    z_hit : 0.5
+    # Weight of the laser's maximum range
+    z_max : 0.05
+    # Weights of random laser measurements
+    z_rand : 0.5
+    # Weight of short laser reflections
+    z_short : 0.05
+    #Topic name for laser scanning data
+    scan_topic : scan
+</code></pre>
+<pre><code># AMCL map client configuration
+amcl_map_client :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+</code></pre>
+<pre><code># AMCL RCLCPP node configuration
+amcl_rclcpp_node :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+</code></pre>
+<pre><code># BT Navigator Configuration
+bt_navigator :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # Global coordinate system name
+    global_frame : map
+    # The name of the robot's base coordinate system
+    robot_base_frame : base_link
+    # Topic name for odometer data
+</code></pre>
+<pre><code>    odom_topic : /odom
+    # Default behavior tree XML file name
+    default_bt_xml_filename :
+&quot;navigate_w_replanning_and_recovery.xml&quot;
+    # Behavior Tree Loop
+    bt_loop_duration : 10
+    #Default server timeout
+    default_server_timeout : 20
+    # Whether to enable Groot monitoring
+    enable_groot_monitoring : True
+    # Groot's ZMQ publisher port
+    groot_zmq_publisher_port : 1666
+    # Groot's ZMQ server port
+    groot_zmq_server_port : 1667
+    # List of behavior tree plugin library names
+    plugin_lib_names :
+    - nav2_compute_path_to_pose_action_bt_node
+    - nav2_compute_path_through_poses_action_bt_node
+    - nav2_follow_path_action_bt_node
+    - nav2_back_up_action_bt_node
+    - nav2_spin_action_bt_node
+    - nav2_wait_action_bt_node
+    - nav2_clear_costmap_service_bt_node
+    - nav2_is_stuck_condition_bt_node
+    - nav2_goal_reached_condition_bt_node
+    - nav2_goal_updated_condition_bt_node
+    - nav2_initial_pose_received_condition_bt_node
+    - nav2_reinitialize_global_localization_service_bt_node
+    - nav2_rate_controller_bt_node
+    - nav2_distance_controller_bt_node
+    - nav2_speed_controller_bt_node
+    - nav2_truncate_path_action_bt_node
+    - nav2_goal_updater_node_bt_node
+    - nav2_recovery_node_bt_node
+    - nav2_pipeline_sequence_bt_node
+    - nav2_round_robin_node_bt_node
+    - nav2_transform_available_condition_bt_node
+    - nav2_time_expired_condition_bt_node
+    - nav2_distance_traveled_condition_bt_node
+    - nav2_single_trigger_bt_node
+    - nav2_is_battery_low_condition_bt_node
+    - nav2_navigate_through_poses_action_bt_node
+    - nav2_navigate_to_pose_action_bt_node
+    - nav2_remove_passed_goals_action_bt_node
+    - nav2_planner_selector_bt_node
+    - nav2_controller_selector_bt_node
+    - nav2_goal_checker_selector_bt_node
+</code></pre>
+<pre><code># BT Navigator RCLCPP node configuration
+</code></pre>
+<pre><code>bt_navigator_rclcpp_node :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+</code></pre>
+<pre><code># Controller Server Configuration
+controller_server :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # The controller's operating frequency
+    controller_frequency : 5.0
+    # Minimum speed threshold in the X direction
+    min_x_velocity_threshold : 0.001
+    # Minimum speed threshold in the Y direction
+    min_y_velocity_threshold : 0.5
+    # Minimum speed threshold for rotation direction
+    min_theta_velocity_threshold : 0.001
+    # Maximum failure tolerance allowed
+    failure_tolerance : 0.3
+    # Progress checker plugin name
+    progress_checker_plugin : &quot;progress_checker&quot;
+    # List of target checker plugin names
+    goal_checker_plugins : [ &quot;general_goal_checker&quot; ]
+    # List of controller plugin names
+    controller_plugins : [ &quot;FollowPath&quot; ]
+</code></pre>
+<pre><code>    # Progress Checker Parameters
+    progress_checker :
+      # Progress Checker Plugin Type
+      plugin : &quot;nav2_controller::SimpleProgressChecker&quot;
+      # The minimum radius the robot must move
+      required_movement_radius : 0.5
+      # Maximum allowed movement time
+      movement_time_allowance : 10.0
+</code></pre>
+<pre><code>    general_goal_checker :
+      # Is this a stateful target checker?
+      stateful : True
+      # Target Inspector Plugin Type
+      plugin : &quot;nav2_controller::SimpleGoalChecker&quot;
+      # Target tolerance in X and Y directions
+      xy_goal_tolerance : 0.15
+      # Target tolerance for rotation direction
+      yaw_goal_tolerance : 0.15
+</code></pre>
+<pre><code>    # DWB local planner parameters
+    FollowPath :
+      # Local planner plugin type
+</code></pre>
+<pre><code>      plugin : &quot;dwb_core::DWBLocalPlanner&quot;
+      # Whether to debug trajectory details
+      debug_trajectory_details : True
+      # Minimum speed in the X direction
+      min_vel_x : 0.0
+      # Minimum speed in the Y direction
+      min_vel_y : 0.0
+      # Maximum speed in the X direction
+      max_vel_x : 0.35
+      # Maximum speed in the Y direction
+      max_vel_y : 0.0
+      # Maximum speed in the direction of rotation
+      max_vel_theta : 1.0
+      # Minimum speed in the XY plane
+      min_speed_xy : 0.0
+      # Maximum speed in the XY plane
+      max_speed_xy : 0.22
+      # Minimum speed in the direction of rotation
+      min_speed_theta : 0.0
+      # Acceleration limit in X direction
+      acc_lim_x : 2.5
+      # Acceleration limit in the Y direction
+      acc_lim_y : 0.0
+      # Acceleration limit in the rotation direction
+      acc_lim_theta : 3.2
+      # Deceleration limit in X direction
+      decel_lim_x : -2.5
+      # Deceleration limit in Y direction
+      decel_lim_y : 0.0
+      # Deceleration limit in the rotation direction
+      decel_lim_theta : -3.2
+      # Number of velocity samples in the X direction
+      vx_samples : 20
+      # Number of velocity samples in the Y direction
+      vy_samples : 0
+      # Number of speed samples in the rotation direction
+      vtheta_samples : 40
+      # Simulation time
+      sim_time : 1.5
+      Linear resolution
+      linear_granularity : 0.05
+      # Angular resolution
+      angular_granularity : 0.025
+      # Transformation tolerance time
+      transform_tolerance : 0.2
+      # Target tolerance in X and Y directions
+      xy_goal_tolerance : 0.05
+      # Speed threshold for panning to stop
+      trans_stopped_velocity : 0.25
+</code></pre>
+<pre><code>      # Whether to short-circuit trajectory evaluation
+      short_circuit_trajectory_evaluation : True
+      # Is it a stateful planner?
+      stateful : True
+      # Evaluator list
+      critics : [ &quot;RotateToGoal&quot; ,  &quot;Oscillation&quot; ,
+ &quot;BaseObstacle&quot; ,  &quot;GoalAlign&quot; ,  &quot;PathAlign&quot; ,  &quot;PathDist&quot; ,
+ &quot;GoalDist&quot; ]
+      # Weight of the basic obstacle evaluator
+      BaseObstacle.scale : 0.02
+      # Weights of the path alignment evaluator
+      PathAlign.scale : 32.0
+      # Forward point distance of path alignment evaluator
+      PathAlign.forward_point_distance : 0.1
+      # Weights of the target alignment evaluator
+      GoalAlign.scale : 24.0
+      # Forward point distance of target alignment evaluator
+      GoalAlign.forward_point_distance : 0.1
+      # Weight of the path distance evaluator
+      PathDist.scale : 32.0
+      # Weight of target distance evaluator
+      GoalDist.scale : 24.0
+      # Rotate to the target evaluator weights
+      RotateToGoal.scale : 32.0
+      #Deceleration factor for rotating to target evaluator
+      RotateToGoal.slowing_factor : 5.0
+      # Rotate to the look-ahead time of the target evaluator
+      RotateToGoal.lookahead_time : -1.0
+</code></pre>
+<pre><code># Controller server RCLCPP node configuration
+controller_server_rclcpp_node :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+</code></pre>
+<pre><code># Local costmap configuration
+local_costmap :
+  local_costmap :
+    ros__parameters :
+      # Costmap update frequency
+      update_frequency : 5.0
+      # How often the costmap is published
+      publish_frequency : 2.0
+      # Global coordinate system name
+      global_frame : odom
+      # The name of the robot's base coordinate system
+      robot_base_frame : base_link
+      # Whether to use simulation time, False means use real
+time
+</code></pre>
+<pre><code>      use_sim_time : False
+      # Whether to use rolling window
+      rolling_window : true
+      # The width of the costmap
+      width : 3
+      # The height of the costmap
+      height : 3
+      # Costmap resolution
+      resolution : 0.05
+      # The radius of the robot
+      robot_radius : 0.15
+      # List of costmap plugins
+      plugins : [ &quot;obstacle_layer&quot; ,  &quot;voxel_layer&quot; ,
+ &quot;inflation_layer&quot; ]
+      inflation_layer :
+        # Expansion layer plugin type
+        plugin : &quot;nav2_costmap_2d::InflationLayer&quot;
+        # Expansion radius
+        inflation_radius : 0.3
+        # Cost scaling factor
+        cost_scaling_factor : 3.0
+      obstacle_layer :
+        # Obstacle layer plugin type
+        plugin : &quot;nav2_costmap_2d::ObstacleLayer&quot;
+        # Whether to enable the obstacle layer
+        enabled : True
+        # Observation source name
+        observation_sources : scan
+        scan :
+          #Topic name for laser scanning data
+          topic : /scan
+          # Maximum obstacle height
+          max_obstacle_height : 2.0
+          # Whether to clear obstacles
+          clearing : True
+          # Whether to mark obstacles
+          marking : True
+          # Data Types
+          data_type : &quot;LaserScan&quot;
+      voxel_layer :
+        # Voxel layer plugin type
+        plugin : &quot;nav2_costmap_2d::VoxelLayer&quot;
+        # Whether to enable voxel layer
+        enabled : True
+        # Whether to publish voxel map
+        publish_voxel_map : True
+        # Z-origin
+        origin_z : 0.0
+        # Z resolution
+</code></pre>
+<pre><code>        z_resolution : 0.05
+        # Number of voxels in the Z direction
+        z_voxels : 16
+        # Maximum obstacle height
+        max_obstacle_height : 2.0
+        # Marking threshold
+        mark_threshold : 0
+        # Observation source name
+        observation_sources : scan
+        scan :
+          #Topic name for laser scanning data
+          topic : /scan
+          # Maximum obstacle height
+          max_obstacle_height : 2.0
+          # Whether to clear obstacles
+          clearing : True
+          # Whether to mark obstacles
+          marking : True
+          # Data Types
+          data_type : &quot;LaserScan&quot;
+          # Maximum range of ray tracing
+          raytrace_max_range : 3.0
+          # Minimum range for ray tracing
+          raytrace_min_range : 0.0
+          # Maximum detection range of obstacles
+          obstacle_max_range : 2.5
+          # Minimum obstacle detection range
+          obstacle_min_range : 0.0
+      static_layer :
+        # Whether to subscribe to transient local map
+        map_subscribe_transient_local : True
+      # Whether to always send the full costmap
+      always_send_full_costmap : True
+  local_costmap_client :
+    ros__parameters :
+      # Whether to use simulation time, False means use real
+time
+      use_sim_time : False
+  local_costmap_rclcpp_node :
+    ros__parameters :
+      # Whether to use simulation time, False means use real
+time
+      use_sim_time : False
+</code></pre>
+<pre><code># Global costmap configuration
+global_costmap :
+  global_costmap :
+    ros__parameters :
+      # Costmap update frequency
+</code></pre>
+<pre><code>      update_frequency : 1.0
+      # How often the costmap is published
+      publish_frequency : 1.0
+      # Global coordinate system name
+      global_frame : map
+      # The name of the robot's base coordinate system
+      robot_base_frame : base_link
+      # Whether to use simulation time, True means to use
+simulation time
+      use_sim_time : True
+      # The radius of the robot
+      robot_radius : 0.2
+      # Costmap resolution
+      resolution : 0.05
+      # Whether to track unknown space
+      track_unknown_space : false
+      # List of costmap plugins
+      plugins : [ &quot;static_layer&quot; ,  &quot;obstacle_layer&quot; ,
+ &quot;voxel_layer&quot; ,  &quot;inflation_layer&quot; ]
+      obstacle_layer :
+        # Obstacle layer plugin type
+        plugin : &quot;nav2_costmap_2d::ObstacleLayer&quot;
+        # Whether to enable the obstacle layer
+        enabled : True
+        # Observation source name
+        observation_sources : scan
+        scan :
+          #Topic name for laser scanning data
+          topic : /scan
+          # Maximum obstacle height
+          max_obstacle_height : 2.0
+          # Whether to clear obstacles
+          clearing : True
+          # Whether to mark obstacles
+          marking : True
+          # Data Types
+          data_type : &quot;LaserScan&quot;
+          # Maximum range of ray tracing
+          raytrace_max_range : 3.0
+          # Minimum range for ray tracing
+          raytrace_min_range : 0.0
+          # Maximum detection range of obstacles
+          obstacle_max_range : 2.5
+          # Minimum obstacle detection range
+          obstacle_min_range : 0.0
+      voxel_layer :
+        # Voxel layer plugin type
+        plugin : &quot;nav2_costmap_2d::VoxelLayer&quot;
+        # Whether to enable voxel layer
+</code></pre>
+<pre><code>        enabled : True
+        # Whether to publish voxel map
+        publish_voxel_map : True
+        # Z-origin
+        origin_z : 0.0
+        # Z resolution
+        z_resolution : 0.05
+        # Number of voxels in the Z direction
+        z_voxels : 16
+        # Maximum obstacle height
+        max_obstacle_height : 2.0
+        # Marking threshold
+        mark_threshold : 0
+        # Observation source name
+        observation_sources : scan
+        scan :
+          #Topic name for laser scanning data
+          topic : /scan
+          # Maximum obstacle height
+          max_obstacle_height : 2.0
+          # Whether to clear obstacles
+          clearing : True
+          # Whether to mark obstacles
+          marking : True
+          # Data Types
+          data_type : &quot;LaserScan&quot;
+          # Maximum range of ray tracing
+          raytrace_max_range : 3.0
+          # Minimum range for ray tracing
+          raytrace_min_range : 0.0
+          # Maximum detection range of obstacles
+          obstacle_max_range : 2.5
+          # Minimum obstacle detection range
+          obstacle_min_range : 0.0
+      static_layer :
+        # Static layer plugin type
+        plugin : &quot;nav2_costmap_2d::StaticLayer&quot;
+        # Whether to subscribe to transient local map
+        map_subscribe_transient_local : True
+      inflation_layer :
+        # Expansion layer plugin type
+        plugin : &quot;nav2_costmap_2d::InflationLayer&quot;
+        # Cost scaling factor
+        cost_scaling_factor : 3.0
+        # Expansion radius
+        inflation_radius : 0.3
+      # Whether to always send the full costmap
+      always_send_full_costmap : True
+  global_costmap_client :
+</code></pre>
+<pre><code>    ros__parameters :
+      # Whether to use simulation time, False means use real
+time
+      use_sim_time : False
+  global_costmap_rclcpp_node :
+    ros__parameters :
+      # Whether to use simulation time, False means use real
+time
+      use_sim_time : False
+</code></pre>
+<pre><code># Map server configuration
+map_server :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # Name of the map YAML file
+    yaml_filename : &quot;map.yaml&quot;
+</code></pre>
+<pre><code># Map saver configuration
+map_saver :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # Timeout for saving the map
+    save_map_timeout : 5.0
+    # Default idle threshold
+    free_thresh_default : 0.25
+    #Default occupancy threshold
+    occupied_thresh_default : 0.65
+    # Whether to subscribe to transient local map
+    map_subscribe_transient_local : True
+# Planner server configuration
+planner_server :
+  ros__parameters :
+    # Desired planner frequency
+    expected_planner_frequency : 5.0
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # List of planner plugin names
+    planner_plugins : [ &quot;GridBased&quot; ]
+    GridBased :
+      # Grid-based planner plugin types
+      plugin : &quot;nav2_navfn_planner/NavfnPlanner&quot;
+      # Planning tolerance
+      tolerance : 0.5
+      # Whether to use the A* algorithm
+      use_astar : false
+      # Whether to allow unknown space
+</code></pre>
+<pre><code>      allow_unknown : true
+</code></pre>
+<pre><code># Planner server RCLCPP node configuration
+planner_server_rclcpp_node :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+</code></pre>
+<pre><code># Restore server configuration
+recoveries_server :
+  ros__parameters :
+    # The topic name of the costmap
+    costmap_topic : local_costmap/costmap_raw
+    # Topic name of the robot footprint
+    footprint_topic : local_costmap/published_footprint
+    # Loop frequency
+    cycle_frequency : 5.0
+    # Restore plugin name list
+    recovery_plugins : [ &quot;spin&quot; ,  &quot;backup&quot; ,  &quot;wait&quot; ]
+    spin :
+      # Rotation recovery plugin type
+      plugin : &quot;nav2_recoveries/Spin&quot;
+    backup :
+      # Back restore plugin type
+      plugin : &quot;nav2_recoveries/BackUp&quot;
+    wait :
+      # Waiting to restore plugin type
+      plugin : &quot;nav2_recoveries/Wait&quot;
+    # Global coordinate system name
+    global_frame : odom
+    # The name of the robot's base coordinate system
+    robot_base_frame : base_link
+    # Transformation timeout
+    transform_timeout : 0.1
+    # Whether to use simulation time, False means use real time
+    use_sim_time : False
+    # Look-ahead simulation time
+    simulate_ahead_time : 2.0
+    # Maximum rotation speed
+    max_rotational_vel : 1.0
+    # Minimum rotation speed
+    min_rotational_vel : 0.4
+    # Rotational acceleration limit
+    rotational_acc_lim : 3.2
+</code></pre>
+<pre><code># Robot status publisher configuration
+robot_state_publisher :
+  ros__parameters :
+    # Whether to use simulation time, False means use real time
+</code></pre>
+<pre><code>    use_sim_time : False
+</code></pre>
+<pre><code># Waypoint follower configuration
+waypoint_follower :
+  ros__parameters :
+    # Loop rate
+    loop_rate : 2000
+    # Whether to stop on failure
+    stop_on_failure : false
+    #Waypoint task executor plugin name
+    waypoint_task_executor_plugin : &quot;wait_at_waypoint&quot;
+    wait_at_waypoint :
+      #Waypoint wait plugin type
+      plugin : &quot;nav2_waypoint_follower::WaitAtWaypoint&quot;
+      # Whether to enable the plugin
+      enabled : True
+      #Waypoint pause duration
+      waypoint_pause_duration : 200
+</code></pre>
+<p>Выше перечислены настраиваемые параметры Navigation2. Если нужно изменить параметры настроек, после внесения изменений пакет функций M3Pro_navigation необходимо перескомпилировать в рабочей области (workspace) <code>M3Pro_ws</code>, чтобы изменения вступили в силу:</p>
+<pre><code>colcon build --packages-select M3Pro_navigation
+</code></pre>
+<!-- Пустая (полностью белая) страница исходного PDF — текста и изображений нет. -->
+
+<!-- Пустая (полностью белая) страница исходного PDF — текста и изображений нет. -->
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">← 8.slam_toolbox mapping</a> <a class="next" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid →</a></nav>
+</main>
+</body></html>

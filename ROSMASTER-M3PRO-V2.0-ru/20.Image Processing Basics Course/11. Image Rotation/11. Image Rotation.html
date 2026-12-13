@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>create a horizontal box container to place the image widget next to each other — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><div class="sec">20.Image Processing Basics Course</div><a class="pg" href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">1. Introduction to Open Source CV</a><a class="pg" href="../../20.Image Processing Basics Course/2. Image reading and display/1. Introduction to Open Source CV.html">1. Introduction to Open Source CV</a><a class="pg" href="../../20.Image Processing Basics Course/3. Image writing/3. Image writing.html">3. Image writing</a><a class="pg" href="../../20.Image Processing Basics Course/4. Image quality/4. Image quality.html">4. Image quality</a><a class="pg" href="../../20.Image Processing Basics Course/5. Pixel Operation/5. Pixel Operation.html">5. Pixel Operation</a><a class="pg" href="../../20.Image Processing Basics Course/6. Image zoom/6. Image zoom.html">6. Image zoom</a><a class="pg" href="../../20.Image Processing Basics Course/7. Image cutting/7. Image cutting.html">7. Image cutting</a><a class="pg" href="../../20.Image Processing Basics Course/8. Image translation/8. Image translation.html">8. Image translation</a><a class="pg" href="../../20.Image Processing Basics Course/9. Image Mirroring/9. Image Mirroring.html">9. Image Mirroring</a><a class="pg" href="../../20.Image Processing Basics Course/10. Affine Transformation/10. Affine Transformation.html">10. Affine Transformation</a><a class="pg active" href="../../20.Image Processing Basics Course/11. Image Rotation/11. Image Rotation.html">11. Image Rotation</a><a class="pg" href="../../20.Image Processing Basics Course/13. Grayscale processing/13. Grayscale processing.html">13. Grayscale processing</a><a class="pg" href="../../20.Image Processing Basics Course/14. Image Binarization/14. Image Binarization.html">14. Image Binarization</a><a class="pg" href="../../20.Image Processing Basics Course/15. Edge Detection/15. Edge Detection.html">15. Edge Detection</a><a class="pg" href="../../20.Image Processing Basics Course/16. Line drawing/16. Line drawing.html">16. Line drawing</a><a class="pg" href="../../20.Image Processing Basics Course/17. Rectangle and circle drawing/17. Rectangle and circle drawing.html">17. Rectangle and circle drawing</a><a class="pg" href="../../20.Image Processing Basics Course/18. Drawing text and pictures/18. Drawing text and pictures.html">18. Drawing text and pictures</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 20.Image Processing Basics Course</div>
+<h1>create a horizontal box container to place the image widget next to each other</h1>
+<h2 id="_1">Поворот изображения</h2>
+<p>Поворот изображения — это процесс поворота изображения на определённый угол относительно определённой точки при сохранении исходного размера. После поворота изображения могут измениться горизонтальная ось симметрии, вертикальная ось симметрии и координаты центра (начала координат), поэтому координаты изображения при повороте необходимо соответствующим образом преобразовать. Как показано на рисунке ниже:</p>
+<p><img alt="рисунок" src="assets/img_efb81c1e3791a8f8.png" /></p>
+<p>Пусть изображение повёрнуто против часовой стрелки на θ; тогда преобразование поворота можно получить из преобразования координат:</p>
+<p><img alt="рисунок" src="assets/img_8b764ef960d2dbf5.png" /></p>
+<p>и</p>
+<p><img alt="рисунок" src="assets/img_0e923685c11e294c.png" /></p>
+<p>(2) Подставив (1) в (2), получаем:</p>
+<p><img alt="рисунок" src="assets/img_39e510aea19caa9c.png" /></p>
+<p>То есть:</p>
+<p><img alt="рисунок" src="assets/img_0c23eee213d3d5b9.png" /></p>
+<p>Значение оттенка серого повёрнутого изображения равно значению оттенка серого соответствующего положения в исходном изображении:</p>
+<p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msup><mi>x</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo separator="true">,</mo><msup><mi>y</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x&#x27;, y&#x27;) = f(x, y)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mclose">)</span></span></span></span></p>
+<p>Выше описан принцип поворота, а API, предоставляемый OpenCV, позволяет напрямую получить матрицу преобразования с помощью функции. Синтаксис этой функции: <code>matRotate = cv2.getRotationMatrix2D(center, angle, scale)</code></p>
+<p>center: центр поворота. angle: угол поворота. Положительное значение означает поворот против часовой стрелки, отрицательное — по часовой стрелке.</p>
+<p>scale: масштаб преобразования (увеличение или уменьшение). 1 — без изменений, меньше 1 — уменьшение, больше 1 — увеличение.</p>
+<p>Путь к коду:</p>
+<pre><code>opencv/opencv_basic/02_OpenCV Transform/06 pictures rotating.ipynb
+import cv2
+import numpy as np
+img = cv2.imread(yahboom.jpg',1)
+#cv2.imshow('src',img)
+imgInfo = img.shape
+height = imgInfo[0]
+width = imgInfo[1]
+matRotate = cv2.getRotationMatrix2D((height*0.5, width*0.5), 45, 1)# mat rotate 1
+center 2 angle 3 scale
+#100*100 25
+dst = cv2.warpAffine(img, matRotate, (height,width))
+</code></pre>
+<p>Далее в элементах управления JupyterLab будет показано исходное изображение и изображение после поворота.</p>
+<pre><code>#bgr8 to jpeg format
+import enum
+import cv2
+def bgr8_to_jpeg(value, quality=75):
+    return bytes(cv2.imencode('.jpg', value)[1])
+</code></pre>
+<pre><code>import ipywidgets.widgets as widgets
+image_widget1 = widgets.Image(format='jpg', )
+image_widget2 = widgets.Image(format='jpg', )
+# create a horizontal box container to place the image widget next to each other
+image_container = widgets.HBox([image_widget1, image_widget2])
+</code></pre>
+<pre><code># display the container in this cell's output
+display(image_container)
+#display(image_widget2)
+img1 = cv2.imread('image0.jpg',1)
+image_widget1.value = bgr8_to_jpeg(img1)
+</code></pre>
+<pre><code>    image_widget2.value = bgr8_to_jpeg(dst)
+</code></pre>
+<p><img alt="рисунок" src="assets/img_7976404968682cc4.png" /></p>
+<nav class="pager"><a class="prev" href="../../20.Image Processing Basics Course/10. Affine Transformation/10. Affine Transformation.html">← 10. Affine Transformation</a> <a class="next" href="../../20.Image Processing Basics Course/13. Grayscale processing/13. Grayscale processing.html">13. Grayscale processing →</a></nav>
+</main>
+</body></html>

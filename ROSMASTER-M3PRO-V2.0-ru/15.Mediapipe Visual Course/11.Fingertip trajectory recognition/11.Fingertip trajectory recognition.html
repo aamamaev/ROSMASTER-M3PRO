@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11. Распознавание траектории кончика пальца — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><div class="sec">15.Mediapipe Visual Course</div><a class="pg" href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">1.Hand detection</a><a class="pg" href="../../15.Mediapipe Visual Course/2.Posture detection/2.Posture detection.html">2.Posture detection</a><a class="pg" href="../../15.Mediapipe Visual Course/3.Overall detection/3.Overall detection.html">3.Overall detection</a><a class="pg" href="../../15.Mediapipe Visual Course/4.Facial Landmark Detection/4.Facial Landmark Detection.html">4.Facial Landmark Detection</a><a class="pg" href="../../15.Mediapipe Visual Course/5.Face detection/5.Face detection.html">5.Face detection</a><a class="pg" href="../../15.Mediapipe Visual Course/6.Face special effects/6.Face special effects.html">6.Face special effects</a><a class="pg" href="../../15.Mediapipe Visual Course/7.3D object recognition/7.3D object recognition.html">7.3D object recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/8.Brush/8.Brush.html">8.Brush</a><a class="pg" href="../../15.Mediapipe Visual Course/9.Finger control/9.Finger control.html">9.Finger control</a><a class="pg" href="../../15.Mediapipe Visual Course/10.Palm target positioning/10.Palm target positioning.html">10.Palm target positioning</a><a class="pg active" href="../../15.Mediapipe Visual Course/11.Fingertip trajectory recognition/11.Fingertip trajectory recognition.html">11.Fingertip trajectory recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/12.Fingertip gesture control robotic arm/12.Fingertip gesture control robotic arm.html">12.Fingertip gesture control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/13.Gesture grabbing and releasing objects/13.Gesture grabbing and releasing objects.html">13.Gesture grabbing and releasing objects</a><a class="pg" href="../../15.Mediapipe Visual Course/14.Finger control robotic arm/14.Finger control robotic arm.html">14.Finger control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">15.Medipipe gesture control robotic arm action group</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 15.Mediapipe Visual Course</div>
+<h1>11. Распознавание траектории кончика пальца</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Этот курс реализует получение цветных изображений и обнаружение кончика пальца с помощью фреймворка MediaPipe. С помощью жестов запускается и останавливается запись траекторий кончика пальца в изображении. После завершения записи строится карта траектории кончика пальца и распознаётся траектория.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Просто откройте терминал на материнской плате Orin и введите команды из этого раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала в терминале введите следующую команду, чтобы запустить камеру:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>После успешного запуска камеры откройте ещё один терминал и введите в нём следующую команду, чтобы запустить программу распознавания траектории кончика пальца:</p>
+<pre><code>ros2 run yahboomcar_mediapipe 15_FingerTrajectory
+</code></pre>
+<p>После запуска программы, как показано на рисунке ниже, положите ладонь плашкой на экран камеры, раздвиньте пальцы и направьте ладонь к камере — жест должен напоминать цифру 5. На изображении будут нарисованы сочленения всей ладони. Отрегулируйте положение ладони и постарайтесь держать её в верхней средней части экрана.</p>
+<p><img alt="рисунок" src="assets/img_749fdb803aea09ad.png" /></p>
+<p>В этом случае указательный палец остаётся неподвижным, а остальные пальцы согнуты — жест напоминает цифру 1.</p>
+<p><img alt="рисунок" src="assets/img_dc828d61fb4d6175.png" /></p>
+<p>Удерживая жест 1, перемещайте палец — на экране появится красная линия, изображающая путь указательного пальца.</p>
+<p><img alt="рисунок" src="assets/img_a40fd076ec6f627f.png" /></p>
+<p>После того как фигура нарисована, раздвиньте все пальцы и покажите жест, напоминающий цифру 5, — нарисованная фигура будет построена ниже.</p>
+<p><img alt="рисунок" src="assets/img_98149df282f3b837.png" /></p>
+<p><img alt="рисунок" src="assets/img_6dfdd0826faa6407.png" /></p>
+<p>Примечание: нарисованные фигуры должны быть замкнуты, иначе часть содержимого может отсутствовать.</p>
+<p>Сейчас распознаются четыре формы траектории:</p>
+<p>треугольник, прямоугольник, круг и пятиконечная звезда.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к программному коду:</p>
+<p>Плата Raspberry Pi 5: программный код находится в запущенном docker. Путь в docker: <code>/root/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/15_FingerTrajectory.py</code></p>
+<p>Материнская плата Orin: путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/15_FingerTrajectory.py</code></p>
+<p>Импорт используемых библиотек:</p>
+<pre><code>import math
+import time
+import cv2 as cv
+import numpy as np
+import mediapipe as mp
+import rclpy
+from rclpy.node import Node
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
+from arm_msgs.msg import ArmJoints,ArmJoint
+import cv2
+</code></pre>
+<pre><code>import gc
+import threading
+import enum
+</code></pre>
+<p>Инициализируйте данные и определите издателей (publishers) и подписчиков (subscribers):</p>
+<pre><code>def __init__(self,name):
+    super().__init__(name)
+    self.drawing = mp.solutions.drawing_utils
+    self.timer = time.time()
+    self.move_state = False
+    self.state = State.NULL
+    self.points = []
+    self.start_count = 0
+    self.no_finger_timestamp = time.time()
+    self.gc_stamp = time.time()
+    self.hand_detector = mp.solutions.hands.Hands(
+        static_image_mode=False,
+        max_num_hands=1,
+        min_tracking_confidence=0.05,
+        min_detection_confidence=0.6
+    )
+    self.rgb_bridge = CvBridge()
+    #Define the topic for controlling 6 servos and publish the
+detected posture
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.init_joints = [90, 164, 18, 0, 90, 30]
+    self.pubSix_Arm(self.init_joints)
+    #Define subscribers for the color image topic
+    self.sub_rgb =
+self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.ge
+t_RGBImageCallBack,100)
+</code></pre>
+<p>Функция обратного вызова цветного изображения:</p>
+<pre><code>def get_RGBImageCallBack(self,msg):
+    rgb_image = self.rgb_bridge.imgmsg_to_cv2(msg, &quot;bgr8&quot;)
+    rgb_image = cv2.flip(rgb_image, 1) # 水平翻转
+    result_image = np.copy(rgb_image)
+    if self.timer &lt;= time.time() and self.state ==
+State.RUNNING:
+        self.state = State.NULL
+    try:
+        #Call the process function to detect the palm
+        results = self.hand_detector.process(rgb_image) if
+self.state != State.RUNNING else None
+</code></pre>
+<pre><code>        #Judge whether the palm is detected. If results is not
+0, it means that the palm is detected.
+        if results is not None and results.multi_hand_landmarks:
+            gesture = &quot;none&quot;
+            index_finger_tip = [0, 0]
+            #Record the current time for timeout processing
+            self.no_finger_timestamp = time.time()
+            #Traverse the test results
+            for hand_landmarks in results.multi_hand_landmarks:
+                self.drawing.draw_landmarks(
+                    result_image,
+                    hand_landmarks,
+                    mp.solutions.hands.HAND_CONNECTIONS)
+                landmarks = get_hand_landmarks(rgb_image,
+hand_landmarks.landmark)
+                #Call hand_angle to calculate the bending angle
+of each finger
+                angle_list = (hand_angle(landmarks))
+                #Call the h_gesture function to determine the
+gesture made by the finger
+                gesture = (h_gesture(angle_list))
+                index_finger_tip = landmarks[8].tolist()
+</code></pre>
+<pre><code>            if self.state == State.NULL:
+                 # Detect that only the index finger is extended
+and the other fingers are clenched into a fist
+                if gesture == &quot;one&quot;:
+                    self.start_count += 1
+                    if self.start_count &gt; 20:
+                        self.state = State.TRACKING
+                        self.points = []
+                else:
+                    self.start_count = 0
+</code></pre>
+<pre><code>            elif self.state == State.TRACKING:
+                # Stretch out five fingers to end drawing
+                if gesture == &quot;five&quot;:
+                    self.state = State.NULL
+</code></pre>
+<pre><code>                    # Generate black and white trajectory map
+                    track_img = get_track_img(self.points)
+</code></pre>
+<pre><code>                    contours = cv2.findContours(track_img,
+cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[-2]
+</code></pre>
+<pre><code>                    contour = get_area_max_contour(contours,
+300)
+</code></pre>
+<pre><code>                    contour = contour[0]
+</code></pre>
+<pre><code>                    # Identify the drawn graphics according to
+the trajectory graph
+                    # cv2.fillPoly draws and fills polygons on
+the image
+                    track_img = cv2.fillPoly(track_img,
+[contour,], (255, 255, 255))
+</code></pre>
+<pre><code>                    for _ in range(3):
+                        # Corrosion function
+                        track_img = cv2.erode(track_img,
+cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5)))
+</code></pre>
+<pre><code>                        # Expansion function
+                        track_img = cv2.dilate(track_img,
+cv2.getStructuringElement(cv2.MORPH_RECT, (5, 5)))
+</code></pre>
+<pre><code>                    contours = cv2.findContours(track_img,
+cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[-2]
+</code></pre>
+<pre><code>                    contour = get_area_max_contour(contours,
+300)
+</code></pre>
+<pre><code>                    contour = contour[0]
+                    h, w = track_img.shape[:2]
+</code></pre>
+<pre><code>                    track_img = np.full([h, w, 3], 0,
+dtype=np.uint8)
+                    track_img = cv2.drawContours(track_img,
+[contour, ], -1, (0, 255, 0), 2)
+</code></pre>
+<pre><code>                    # Perform polygon fitting on image contour
+points
+                    approx = cv2.approxPolyDP(contour, 0.026 *
+cv2.arcLength(contour, True), True)
+</code></pre>
+<pre><code>                    track_img = cv2.drawContours(track_img,
+[approx, ], -1, (0, 0, 255), 2)
+</code></pre>
+<pre><code>                    graph_name = 'unknown'
+</code></pre>
+<pre><code>                    # Determine the shape based on the number of
+vertices of the outline
+                    if len(approx) == 3:
+                        graph_name = 'Triangle'
+                    if len(approx) == 4 or len(approx) == 5:
+                        graph_name = 'Square'
+                    if 5 &lt; len(approx) &lt; 10:
+                        graph_name = 'Circle'
+                    if len(approx) == 10:
+</code></pre>
+<pre><code>                        graph_name = 'Star'
+                    cv2.putText(track_img, graph_name, (10,
+40),cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 0), 2)
+                    cv2.imshow('track', track_img)
+</code></pre>
+<pre><code>                else:
+                    if len(self.points) &gt; 0:
+                        if distance(self.points[-1],
+index_finger_tip) &gt; 5:
+                            self.points.append(index_finger_tip)
+                    else:
+                        self.points.append(index_finger_tip)
+</code></pre>
+<pre><code>                draw_points(result_image, self.points)
+            else:
+                pass
+        else:
+            if self.state == State.TRACKING:
+                if time.time() - self.no_finger_timestamp &gt; 2:
+                    self.state = State.NULL
+                    self.points = []
+</code></pre>
+<pre><code>    except BaseException as e:
+        print(e)
+</code></pre>
+<pre><code>    #result_image = cv2.cvtColor(result_image,
+cv2.COLOR_RGB2BGR)
+    cv2.imshow('image', result_image)
+    key = cv2.waitKey(1)
+     # Press the spacebar to clear the recorded tracks
+    if key == ord(' '):
+        self.points = []
+    if time.time() &gt; self.gc_stamp:
+        self.gc_stamp = time.time() + 1
+        gc.collect()
+</code></pre>
+<p>Функция hand_angle вычисляет угол сгибания каждого пальца.</p>
+<pre><code>def hand_angle(landmarks):
+    angle_list = []
+    # thumb 大拇指
+    angle_ = vector_2d_angle(landmarks[3] - landmarks[4],
+landmarks[0] - landmarks[2])
+    angle_list.append(angle_)
+    # index 食指
+    angle_ = vector_2d_angle(landmarks[0] - landmarks[6],
+landmarks[7] - landmarks[8])
+    angle_list.append(angle_)
+    # middle 中指
+</code></pre>
+<pre><code>    angle_ = vector_2d_angle(landmarks[0] - landmarks[10],
+landmarks[11] - landmarks[12])
+    angle_list.append(angle_)
+    # ring 无名指
+    angle_ = vector_2d_angle(landmarks[0] - landmarks[14],
+landmarks[15] - landmarks[16])
+    angle_list.append(angle_)
+    # pink 小拇指
+    angle_ = vector_2d_angle(landmarks[0] - landmarks[18],
+landmarks[19] - landmarks[20])
+    angle_list.append(angle_)
+    angle_list = [abs(a) for a in angle_list]
+    return angle_list
+</code></pre>
+<p>Функция h_gesture определяет жест пальца по двумерным признакам.</p>
+<pre><code>def h_gesture(angle_list):
+    thr_angle, thr_angle_thumb, thr_angle_s = 65.0, 53.0, 49.0
+    if (angle_list[0] &lt; thr_angle_s) and (angle_list[1] &lt;
+thr_angle_s) and (angle_list[2] &lt; thr_angle_s) and (
+            angle_list[3] &lt; thr_angle_s) and (angle_list[4] &lt;
+thr_angle_s):
+        gesture_str = &quot;five&quot;
+    elif (angle_list[0] &gt; 5) and (angle_list[1] &lt; thr_angle_s)
+and (angle_list[2] &gt; thr_angle) and (
+            angle_list[3] &gt; thr_angle) and (angle_list[4] &gt;
+thr_angle):
+        gesture_str = &quot;one&quot;
+    else:
+        gesture_str = &quot;none&quot;
+    return gesture_str
+</code></pre>
+<p>Функция get_track_img формирует карту траектории:</p>
+<pre><code>def get_track_img(points):
+    points = np.array(points).astype(dtype=np.int32)
+    x_min, y_min = np.min(points, axis=0).tolist()
+    x_max, y_max = np.max(points, axis=0).tolist()
+    track_img = np.full([y_max - y_min + 100, x_max - x_min +
+100, 1], 0, dtype=np.uint8)
+    points = points - [x_min, y_min]
+    points = points + [50, 50]
+    draw_points(track_img, points, 1, (255, 255, 255))
+    return track_img
+</code></pre>
+<!-- страница 10: полностью белая страница в источнике, содержимое отсутствует -->
+<nav class="pager"><a class="prev" href="../../15.Mediapipe Visual Course/10.Palm target positioning/10.Palm target positioning.html">← 10.Palm target positioning</a> <a class="next" href="../../15.Mediapipe Visual Course/12.Fingertip gesture control robotic arm/12.Fingertip gesture control robotic arm.html">12.Fingertip gesture control robotic arm →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сценарная песочница OpenClaw: комплексный пример — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><div class="sec">10.OpenClaw scenario sandbox</div><a class="pg" href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">Map Description And Prop Placement</a><a class="pg" href="../../10.OpenClaw scenario sandbox/2. Build sand table map/Build Sand Table Map.html">Build Sand Table Map</a><a class="pg" href="../../10.OpenClaw scenario sandbox/3. Visual relocation markers/Visual Relocation Markers.html">Visual Relocation Markers</a><a class="pg" href="../../10.OpenClaw scenario sandbox/4. Map mapping markers/Map Mapping Markers.html">Map Mapping Markers</a><a class="pg active" href="../../10.OpenClaw scenario sandbox/5. OpenClaw scenario sandbox comprehensive case/OpenClaw Scenario Sandbox Comprehensive Case.html">OpenClaw Scenario Sandbox Comprehensive Case</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 10.OpenClaw scenario sandbox</div>
+<h1>Сценарная песочница OpenClaw: комплексный пример</h1>
+<p><strong>Сценарная песочница OpenClaw: комплексный пример</strong></p>
+<ol>
+<li>Содержание курса</li>
+<li>Подготовка
+   - 2.1 Прохождение предварительных курсов
+   - 2.2 Запуск агента шасси MicroROS
+   - 2.3 Запуск контейнера дорожной сети
+   - 2.4 Запуск узлов одометрии, tf, ассистента манипулятора, камеры и обнаружения ArUco
+   - 2.5 Запуск сервиса MCP
+   - 2.6 Запуск навигации по дорожной сети
+   - 2.7 Узлы голосовой функции</li>
+<li>Примеры задач
+   - 3.1 Сортировка мусора
+   - 3.2 Сортировка грузов
+   - 3.3 Инвентаризация и пополнение грузов
+   - 3.4 Транспортировка предметов между стеллажами</li>
+<li>Комплексный пример</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>В этом разделе с помощью OpenClaw робот управляется в сценарии карты песочницы и выполняет сложные многошаговые задачи.</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Прохождение предварительных курсов</h2>
+<p>Пройдите курсы [02-Построение карты песочницы], [03-Визуальные маркеры релокализации] и [04-Маркеры построения карты].</p>
+<h2 id="22-microros">2.2 Запуск агента шасси MicroROS</h2>
+<p>Пропустите, если он уже запущен:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<h2 id="23">2.3 Запуск контейнера дорожной сети</h2>
+<pre><code>roadnet start
+</code></pre>
+<h2 id="24-tf-aruco">2.4 Запуск узлов одометрии, tf, ассистента манипулятора, камеры и обнаружения ArUco</h2>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py relocation:=True
+</code></pre>
+<h2 id="25-mcp">2.5 Запуск сервиса MCP</h2>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<h2 id="26">2.6 Запуск навигации по дорожной сети</h2>
+<p>Запуск внутри контейнера roadnet:</p>
+<pre><code>roadnet bash
+</code></pre>
+<pre><code>ros2 launch road_net_route roadnet_nav2.launch.py
+rviz_config_file:=/root/volumes/code_ws/src/road_net_route/rviz/nav2_relocaton.r
+viz
+</code></pre>
+<h2 id="27">2.7 Узлы голосовой функции</h2>
+<p>Если вам нужно голосовое взаимодействие, дополнительно запустите следующие узлы, в противном случае можно их пропустить. Узел распознавания речи:</p>
+<pre><code>ros2 run multi_brains_pre asr_detect
+</code></pre>
+<p>Узел голосового ответа:</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Примеры задач</h2>
+<p>[!TIP]</p>
+<p>В соответствии с реальными потребностями вы можете задать собственные команды-примеры и сценарии взаимодействия. Ниже приведены некоторые примеры.</p>
+<h2 id="31">3.1 Сортировка мусора</h2>
+<p>Распределить указанный мусор из зоны сортировки мусора по соответствующим мусорным корзинам.</p>
+<h2 id="32">3.2 Сортировка грузов</h2>
+<p>Распределить грузы всех цветов из зоны сортировки грузов по назначенным стеллажам.</p>
+<p><img alt="рисунок" src="assets/img_2390ddc7ecf812dd.png" /></p>
+<h2 id="33">3.3 Инвентаризация и пополнение грузов</h2>
+<p>Проверить, каких грузов не хватает в зоне отгрузки, и пополнить их со склада. Грузовой центр</p>
+<p><img alt="рисунок" src="assets/img_c0152ced366deb79.png" /></p>
+<p>Зона отгрузки</p>
+<p><img alt="рисунок" src="assets/img_7dd135f0ac7453ae.png" /></p>
+<h2 id="34">3.4 Транспортировка предметов между стеллажами</h2>
+<p>Переместить груз с одного стеллажа на назначенное место другого стеллажа.</p>
+<p><img alt="рисунок" src="assets/img_5a2c6e6eeb58cc88.png" /></p>
+<h2 id="4">4. Комплексный пример</h2>
+<p>Вы можете произвольно сочетать приведённые выше примеры или задать собственные команды-примеры в соответствии с реальными потребностями. Ниже приведён ориентировочный комплексный пример: комплексный пример «Завод», вариант 1.</p>
+<p>[!IMPORTANT]</p>
+<p>Описанные здесь многошаговые задачи выполняются долго — примерно 25–40 минут.</p>
+<pre><code>Start today's factory inspection. First, sort all garbage in the garbage area
+into the corresponding trash bins. Then go to the cargo sorting area and sort the
+cargo into the corresponding color areas on shelf 3. After that, go to the
+shipping area to check if any cargo is missing. If cargo is missing, replenish
+from the cargo warehouse. Finally, take a blue cargo from shelf 1 and deliver it
+to the corresponding color tray on shelf 2. After completing the task, return to
+parking lot 1.
+</code></pre>
+<p>Выберите любой способ взаимодействия, чтобы отправить команду.</p>
+<nav class="pager"><a class="prev" href="../../10.OpenClaw scenario sandbox/4. Map mapping markers/Map Mapping Markers.html">← Map Mapping Markers</a> <a class="next" href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">1.AI large model types and principles →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Инструмент команд CLI робота — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg active" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Инструмент команд CLI робота</h1>
+<p>Инструмент команд CLI робота</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Подготовка</strong></li>
+<li><strong>3. Введение в инструменты CLI</strong></li>
+<li>3.1 Что такое инструмент управления роботом через CLI?</li>
+<li>3.2 Зачем нужны командные инструменты CLI?</li>
+<li><strong>4. Архитектура связи робота, управляемого через CLI</strong></li>
+<li><strong>5. Запуск MCP-сервиса</strong></li>
+<li><strong>6. Управление роботом через CLI</strong></li>
+<li>6.1 Обзор команд CLI</li>
+<li>6.2 Формат команд</li>
+<li>6.3 Примеры</li>
+<li><strong>7. Разбор исходного кода</strong></li>
+<li>7.1 MCP-сервис</li>
+<li>7.2 Исходный код CLI</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>В этом разделе рассматривается использование инструмента команд робота на базе CLI (Command Line Interface). С помощью командной строки пользователи могут напрямую управлять различными функциями робота: движением шасси, операциями манипулятора, зрением, навигацией и локализацией, сортировкой отходов. Инструмент команд CLI инкапсулирует все интерфейсы MCP-инструментов (MCP Tool) и позволяет быстро управлять роботом без опоры на AI-модели, что упрощает функциональное тестирование и отладку. По сравнению с косвенным управлением роботом через AI-платформы вроде OpenClaw инструмент команд CLI предоставляет более прямой и эффективный способ взаимодействия и подходит разработчикам для функциональной проверки, тестирования интерфейсов и вторичной разработки.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять функциональное назначение и сценарии применения инструмента команд робота CLI.</p>
+</li>
+<li>
+<p>Знать функции, параметры и форматы использования команд CLI.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторять запуск не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии (odometry), tf, вспомогательный узел манипулятора и узел камеры.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<h2 id="3-cli">3. Введение в инструменты CLI</h2>
+<h2 id="31-cli">3.1 Что такое инструмент управления роботом через CLI?</h2>
+<p>Инструмент управления роботом через CLI (Command Line Interface) — это интерфейс управления роботом на базе командной строки, который использует команду <code>robot_control</code> для вызова различных инструментов управления роботом, зарегистрированных на MCP-сервере. Он инкапсулирует низкоуровневый интерфейс управления роботом и преобразует сложную коммуникацию ROS2 в краткие команды командной строки. Чтобы робот выполнял различные действия, достаточно вводить команды в терминале.</p>
+<p><img alt="рисунок" src="assets/img_9672a4593e6bce88.png" /></p>
+<h2 id="32-cli">3.2 Зачем нужны командные инструменты CLI?</h2>
+<ul>
+<li><strong>Прямое удалённое управление по SSH</strong>: подключаясь к терминалу робота удалённо по SSH, пользователи могут напрямую выполнять команды CLI и управлять роботом.</li>
+<li><strong>Управление без AI</strong>: обходя AI-платформы вроде OpenClaw, пользователи могут быстро управлять роботом напрямую через командную строку, уменьшая зависимости от системы и задержки.</li>
+<li><strong>Независимое тестирование функций</strong>: отдельные функции можно вызывать по одной для тестирования; это избавляет от «чёрного ящика» при управлении со стороны AI и упрощает поиск и устранение проблем.</li>
+<li><strong>Быстрая проверка интерфейсов</strong>: CLI позволяет быстро итерировать и тестировать все интерфейсы управления роботом — проверяя и полноту функций, и диапазоны параметров, — чтобы убедиться в корректной работы каждого модуля.</li>
+<li><strong>Совместимость AI и CLI</strong>: AI-модели изначально совместимы с командной строкой; это позволяет AI напрямую генерировать и выполнять команды CLI для управления роботом, обеспечивая высокоэффективное взаимодействие AI и CLI.</li>
+</ul>
+<h2 id="4-cli">4. Архитектура связи робота, управляемого через CLI</h2>
+<pre><code>┌─────────────┐
+│  CLI Tool   │
+└──────┬──────┘
+</code></pre>
+<pre><code>       │ MCP Protocol
+       ▼
+┌─────────────┐
+│  MCP Server │
+└──────┬──────┘
+       │
+       ▼
+┌──────────────────────────┐
+│ ROS2 Communication Stack │
+│ Topics/Services/Actions  │
+└──────┬───────────────────┘
+       │
+       ▼
+┌───────────────────────┐
+│ Hardware Driver Layer │
+└──────┬────────────────┘
+       │
+       ▼
+┌────────────────┐
+│ Robot Hardware │
+└────────────────┘
+</code></pre>
+<h2 id="5-mcp-">5. Запуск MCP-сервиса</h2>
+<p>Запуск через терминал</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_396bb14544364648.png" /></p>
+<h2 id="6-cli">6. Управление роботом через CLI</h2>
+<h2 id="61-cli">6.1 Обзор команд CLI</h2>
+<p>В этом разделе приведена краткая сводка команд CLI. Полную документацию по использованию CLI см. в документе «CLI Command Summary» в папке руководств этого раздела.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoveWithSpeed</td>
+<td><code>--linear-x</code>, <code>--linear-y</code>, <code>--angular-z</code>, <code>--duration</code></td>
+<td>Управляет движением всенаправленного шасси робота с помощью команд скорости</td>
+</tr>
+<tr>
+<td>Move</td>
+<td><code>--distance</code>, <code>--direction</code></td>
+<td>Управляет шасси робота, двигая его на заданное расстояние</td>
+</tr>
+<tr>
+<td>GetCurrentArmJointAngles</td>
+<td>нет</td>
+<td>Получает текущие углы всех сочленений манипулятора</td>
+</tr>
+<tr>
+<td>GetEndEffectorPose</td>
+<td>нет</td>
+<td>Получает позу (положение и ориентацию) концевого манипулятора (включая захват и камеру)</td>
+</tr>
+<tr>
+<td>ControlSixArmJoint</td>
+<td><code>--arm-joint-1</code> ~ <code>--arm-joint-6</code>, <code>--runtime</code></td>
+<td>Одновременно управляет всеми шестью сочленениями манипулятора; сочленение 6 управляет углом захвата</td>
+</tr>
+<tr>
+<td>ControlSingleArmJoint</td>
+<td><code>--arm-joint-id</code>, <code>--angle</code>, <code>--runtime</code></td>
+<td>Устанавливает одно сочленение манипулятора в заданный угол</td>
+</tr>
+<tr>
+<td>Place</td>
+<td><code>--place-x</code>, <code>--place-y</code>, <code>--place-z</code></td>
+<td>Устанавливает объект в заданной точке координат</td>
+</tr>
+<tr>
+<td>Pick</td>
+<td><code>--x1</code>, <code>--y1</code>, <code>--x2</code>, <code>--y2</code></td>
+<td>Подхватывает объект</td>
+</tr>
+<tr>
+<td>AdjustCameraView</td>
+<td><code>--pitch</code>, <code>--yaw</code></td>
+<td>Изменяет поле зрения камеры с помощью углов тангажа и рыскания</td>
+</tr>
+<tr>
+<td>SeeWhat</td>
+<td>нет</td>
+<td>Делает снимок с камеры и возвращает путь сохранения изображения</td>
+</tr>
+<tr>
+<td>InitArmPose</td>
+<td>нет</td>
+<td>Возвращает манипулятор в заданное исходное положение</td>
+</tr>
+<tr>
+<td>GetBbox</td>
+<td><code>--query</code></td>
+<td>Обнаруживает и возвращает координаты ограничивающей рамки целевого объекта по его описанию</td>
+</tr>
+<tr>
+<td>GetPlacePoint</td>
+<td><code>--query</code></td>
+<td>Получает координаты точки установки и проверяет, лежат ли они в достижимой рабочей области манипулятора</td>
+</tr>
+<tr>
+<td>AdjustChassisFitArmRange</td>
+<td><code>--x</code>, <code>--y</code>, <code>--z</code></td>
+<td>Быстро подстраивает мобильное шасси так, чтобы целевая точка попала в рабочую область манипулятора</td>
+</tr>
+<tr>
+<td>RecordMapLocation</td>
+<td><code>--name</code>, <code>--symbol</code></td>
+<td>Сохраняет текущее положение в файл построения карты</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetMapMapping</td>
+<td>нет</td>
+<td>Получает соответствие между названиями всех местоположений и соответствующими им идентификаторами</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td><code>--location</code></td>
+<td>Переходит к целевому местоположению по его идентификатору</td>
+</tr>
+<tr>
+<td>GetWasteRecognitionResults</td>
+<td>нет</td>
+<td>Получает результаты распознавания отходов от модели YOLO</td>
+</tr>
+<tr>
+<td>GraspWaste</td>
+<td><code>--waste-name</code></td>
+<td>Захватывает объект-отход</td>
+</tr>
+<tr>
+<td>PlaceWaste</td>
+<td>нет</td>
+<td>Устанавливает объект-отход</td>
+</tr>
+<tr>
+<td>TTS</td>
+<td><code>--text</code></td>
+<td>Голосовое вещание робота</td>
+</tr>
+<tr>
+<td>Rotate</td>
+<td><code>--angle</code></td>
+<td>Поворачивается на месте на заданный угол</td>
+</tr>
+<tr>
+<td>TargetTrack</td>
+<td><code>--x1-or-cmd</code>, <code>--y1</code>, <code>--x2</code>, <code>--y2</code></td>
+<td>Визуальное отслеживание целевого объекта</td>
+</tr>
+<tr>
+<td>GetTargetDist</td>
+<td><code>--query</code></td>
+<td>Вычисляет расстояние между целевым объектом и шасси робота по описанию объекта</td>
+</tr>
+<tr>
+<td>GraspArUcoTarget</td>
+<td><code>--target-id</code></td>
+<td>Захватывает цель AprilTag с заданным ID</td>
+</tr>
+<tr>
+<td>GetAprilTagIDs</td>
+<td>нет</td>
+<td>Получает ID меток AprilTag, находящихся в поле зрения в данный момент</td>
+</tr>
+<tr>
+<td>FollowLine</td>
+<td><code>--color</code></td>
+<td>Следует по цветной линии на полу</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="62">6.2 Формат команд</h2>
+<p>Все команды CLI следуют единому формату команды:</p>
+<pre><code>robot_control call-tool &lt;command_name&gt; --param1 &lt;value1&gt; --param2 &lt;value2&gt; ...
+</code></pre>
+<ul>
+<li><code>robot_control</code> — основная команда инструмента CLI.</li>
+<li><code>call-tool</code> — подкоманда, вызывающая конкретный инструмент.</li>
+<li><code>&lt;command_name&gt;</code> — имя конкретного инструмента, зарегистрированного на стороне MCP-сервера (например, <code>Move</code>, <code>SeeWhat</code>, <code>TTS</code> и т. д.).</li>
+<li><code>--param &lt;value&gt;</code> — пары «ключ-значение» параметров, передаваемых по необходимости; число и типы параметров различаются для разных команд.</li>
+</ul>
+<p>Используйте <code>robot_control list-tools</code>, чтобы увидеть список всех доступных команд CLI.</p>
+<h2 id="63">6.3 Примеры</h2>
+<p>Продвинуть шасси робота вперёд на 0.5 метра:</p>
+<pre><code>robot_control call-tool Move --distance 0.5 --direction forward
+</code></pre>
+<p><img alt="рисунок" src="assets/img_28a1ea31779b433e.png" /></p>
+<p>Получить углы всех сочленений манипулятора:</p>
+<pre><code>robot_control call-tool GetCurrentArmJointAngles
+</code></pre>
+<p><img alt="рисунок" src="assets/img_7f8d3f07e5e326d1.png" /></p>
+<p>[!TIP]</p>
+<p>При обращении к MCP-серверу через CLI инструменту CLI при инициализации требуется импортировать библиотеки Python, из-за чего возникает задержка «холодного старта» около 2–3 секунд.</p>
+<h2 id="7">7. Разбор исходного кода</h2>
+<h2 id="71-mcp-">7.1 MCP-сервис</h2>
+<p>Подробнее см. [03-openclaw: Интеграция интерфейсов MCP робота], где эта тема подробно рассмотрена.</p>
+<h2 id="72-cli">7.2 Исходный код CLI</h2>
+<p>Исходный код инструмента CLI регистрирует различные функции управления роботом как «MCP-инструменты» с помощью функции <code>register_actions()</code>, расположенной в <code>mcp_action.py</code>. В качестве примера рассмотрим инструмент <code>Move</code> (перемещает шасси робота на заданное расстояние) и разберём его исходный код:</p>
+<pre><code>@mcp.tool(description='''Control the robot chassis to move a specified
+distance''', timeout=30.0)
+def Move(
+    distance: float=Field(description=&quot;Moving distance in meters&quot;),
+    direction: str=Field(default=&quot;forward&quot;,
+description=&quot;forward/backward/left/right&quot;)
+) -&gt; common_response:
+    action_controller.move_distance(distance, direction)
+    return common_response(execution_result=&quot;success&quot;, reason=&quot;&quot;)
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p><code>@mcp.tool()</code> — декоратор фреймворка FastMCP, который регистрирует эту функцию как «инструмент» (Tool). Параметр <code>description</code> задаёт описание функции инструмента для интерпретации AI-моделью, а <code>timeout</code> — максимально допустимую длительность операции.</p>
+</li>
+<li>
+<p>Параметры функции: <code>distance</code> задаёт расстояние перемещения (в метрах), а <code>direction</code> — направление движения (forward/backward/left/right). Оба параметра используют <code>Field</code> для описания значений по умолчанию и пояснений.</p>
+</li>
+<li>
+<p><code>action_controller</code> — экземпляр контроллера ROS2, созданный через <code>ROSContext</code>; он инкапсулирует интерфейс коммуникации на основе действий (actions) с оборудованием робота.</p>
+</li>
+<li>
+<p><code>common_response</code> — стандартный формат возвращаемого значения. <code>execution_result</code> указывает результат выполнения (успех/сбой), а <code>reason</code> используется для описания деталей в случае сбоя.</p>
+</li>
+</ol>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">← MCP Function Summary</a> <a class="next" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en →</a></nav>
+</main>
+</body></html>

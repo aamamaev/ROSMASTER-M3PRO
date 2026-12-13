@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>19. Конфигурация launch-файлов запуска в ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg active" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>19. Конфигурация launch-файлов запуска в ROS2</h1>
+<h1 id="1-launch">1. Введение в launch</h1>
+<p>До сих пор при каждом запуске узла ROS приходилось открывать новый терминал и выполнять команду. В роботе столько узлов, что делать это каждый раз утомительно. Есть ли способ запустить все узлы разом? Ответ, конечно, — launch-файл: скрипт, который запускает и настраивает несколько узлов в системе ROS.</p>
+<p>В ROS2 launch используется для запуска нескольких узлов и настройки параметров программы. Файлы launch в ROS2 бывают в форматах XML, YAML и Python. В этом уроке в качестве примера взят launch-файл на Python. По сравнению с двумя другими форматами формат Python более гибкий:</p>
+<ul>
+<li>В Python есть множество библиотек функций, которые можно использовать в launch-файлах; общие и частные возможности launch в ROS2 написаны на Python, поэтому доступны функции, которые могут не поддерживаться в XML и YAML;</li>
+<li>Ключ к написанию launch-файлов ROS2 на Python — свести каждый узел, файл, скрипт и т. д. к действию и запускать их через единый интерфейс.</li>
+</ul>
+<p>Источники:</p>
+<p>Документ по проектированию системы launch: ROS 2 Launch System. Официальная документация API запуска: архитектура launch — документация launch 0.4.0.</p>
+<p>Подготовка: создайте пакет для хранения файлов программы</p>
+<pre><code>ros2 pkg create learn_launch --build-type ament_python
+</code></pre>
+<h1 id="2-launch-">2. Написание launch-программы для одного узла</h1>
+<h2 id="21-launch-">2.1. Создание launch-файла</h2>
+<p>Создайте в пакете каталог launch, затем в нём файл <code>single_node_launch.py</code>. Скопируйте в файл следующее содержимое:</p>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+</code></pre>
+<pre><code>def generate_launch_description():
+    node = Node(
+        package='pkg_helloworld_py',
+        executable='helloworld',
+        output='screen'
+    )
+    return LaunchDescription([node])
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c03579622c7fb04c.png" /></p>
+<h2 id="22-setuppy">2.2 Настройка файла setup.py</h2>
+<p>Launch-файл часто называют «LaunchName_launch.py». Имя LaunchName можно менять, а <code>_launch.py</code> считается фиксированным. Нужно изменить файл setup.py в пакете: добавить файлы по пути launch и собрать их, чтобы получить исполняемый файл .py.</p>
+<pre><code>#1. Import related header files
+import os
+from glob import glob
+</code></pre>
+<pre><code>#2. In the data_files list, add the launch path and the launch.py file under
+the path
+(os.path.join('share',package_name,'launch'),glob(os.path.join('launch','*launch
+.py')))
+</code></pre>
+<p><img alt="рисунок" src="assets/img_30656a096e82e428.png" /></p>
+<h2 id="23">2.3. Сборка пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="24">2.4. Запуск программы</h2>
+<p>Обновите переменные окружения и запустите launch-файл:</p>
+<pre><code>ros2 launch learn_launch single_node_launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e1229931a008485e.png" /></p>
+<h2 id="25">2.5. Разбор исходного кода</h2>
+<ol>
+<li>Импорт необходимых библиотек</li>
+</ol>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+</code></pre>
+<ol start="2">
+<li>Определите функцию generate_launch_description, которая возвращает launch_description.</li>
+</ol>
+<pre><code>def generate_launch_description():
+    node = Node(
+        package='pkg_helloworld_py',
+        executable='helloworld',
+    )
+    return LaunchDescription([node])
+</code></pre>
+<p>Мы определяем переменную node как возвращаемое значение запуска узла. Затем вызываем функцию Node с двумя важными параметрами: package и executable.</p>
+<p>package: имя пакета. executable: имя исполняемой программы.</p>
+<p>Наконец, мы вызываем функцию LaunchDescription, передавая в неё параметр node, и выполняем функцию.</p>
+<pre><code>return LaunchDescription([node])
+</code></pre>
+<h1 id="3-launch-">3. Написание launch-программы для нескольких узлов</h1>
+<h2 id="31-launch-">3.1. Создание launch-файла</h2>
+<p>Создайте новый файл <code>multi_node_launch.py</code> и добавьте в него следующее содержимое:</p>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+</code></pre>
+<pre><code>def generate_launch_description():
+    publisher_node = Node(
+        package='pkg_topic',
+        executable='publisher_demo',
+        output='screen'
+    )
+    subscriber_node = Node(
+        package='pkg_topic',
+        executable='subscriber_demo',
+        output='screen'
+    )
+    return LaunchDescription([
+        publisher_node,
+        subscriber_node
+    ])
+</code></pre>
+<h2 id="32">3.2. Сборка пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="33">3.3. Запуск программы</h2>
+<p>Обновите переменные окружения и запустите launch-файл.</p>
+<pre><code>ros2 launch learn_launch multi_node_launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_859dff813fc6d4fb.png" /></p>
+<p>Если терминал ничего не печатает, можно убедиться, что узлы успешно запустились, проверив список запущенных узлов. В терминале введите:</p>
+<pre><code>ros2 node list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_3105f4485a803801.png" /></p>
+<h2 id="34">3.4 Разбор исходного кода</h2>
+<p>Как и в single_node_launch.py, только добавлен ещё один узел.</p>
+<h1 id="4-remapping">4. Пример переназначения топика (remapping)</h1>
+<h2 id="41-launch-">4.1 Создание нового launch-файла</h2>
+<p>Создайте новый файл <code>remap_name_launch.py</code> в том же каталоге, что и multi_node_launch.py, и добавьте следующее содержимое:</p>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+</code></pre>
+<pre><code>def generate_launch_description():
+    publisher_node = Node(
+        package='pkg_topic',
+        executable='publisher_demo',
+        output='screen',
+        remappings=[(&quot;/topic_demo&quot;, &quot;/topic_update&quot;)]
+    )
+    return LaunchDescription([
+        publisher_node
+    ])
+</code></pre>
+<h2 id="42">4.2. Сборка пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="43">4.3. Запуск программы</h2>
+<p>Сначала посмотрим, какие топики публикует узел publisher_demo до переназначения топиков:</p>
+<pre><code>ros2 launch learn_launch multi_node_launch.py
+ros2 topic list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_aff5bfd411c23d4e.png" /></p>
+<p>Здесь топик — [/topic_demo]</p>
+<p>Ещё раз обновите переменные окружения и запустите программу после переназначения топика, чтобы увидеть изменения:</p>
+<pre><code>ros2 launch learn_launch remap_name_launch.py
+ros2 topic list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c726682b95755633.png" /></p>
+<p>Как показано выше, имя топика переназначено в [/topic_update]</p>
+<h2 id="44">4.4 Разбор исходного кода</h2>
+<p>Добавлен следующий раздел:</p>
+<pre><code>remappings=[(&quot;/topic_demo&quot;, &quot;/topic_update&quot;)]
+</code></pre>
+<p>Здесь исходный топик /topic_demo переназначается в /topic_update</p>
+<h1 id="5-launch-launch-">5. Пример запуска другого launch-файла из вложенного launch-файла</h1>
+<h2 id="51-launch-">5.1. Создание нового launch-файла</h2>
+<p>Создайте новый файл <code>include_launch.py</code> в том же каталоге, что и multi_node_launch.py, и добавьте следующее содержимое:</p>
+<pre><code>from launch import LaunchDescription
+from launch_ros.actions import Node
+import os
+from launch.actions import IncludeLaunchDescription
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from ament_index_python.packages import get_package_share_directory
+</code></pre>
+<pre><code>def generate_launch_description():
+    hello_launch = IncludeLaunchDescription(PythonLaunchDescriptionSource(
+        [os.path.join(get_package_share_directory('learn_launch'), 'launch'),
+        '/multi_node_launch.py']),
+    )
+    return LaunchDescription([
+        hello_launch
+    ])
+</code></pre>
+<h2 id="52">5.2. Сборка функционального пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="53">5.3. Запуск программы</h2>
+<p>Обновите переменные окружения и запустите launch-файл</p>
+<pre><code>ros2 launch learn_launch include_launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f8d77c85d3f0103d.png" /></p>
+<h2 id="54">5.4. Разбор исходного кода</h2>
+<p>Во вложенных launch-файлах нужно использовать классы системы запуска IncludeLaunchDescription и PythonLaunchDescriptionSource. os.path.join(get_package_share_directory('learn_launch')): получает расположение пакета, где 'learn_launch' — имя пакета; launch): указывает папку, в которой в пакете хранится launch-файл; /multi_node_launch.py: указывает файл /multi_node_launch.py в папке launch пакета.</p>
+<h1 id="6-launch-">6. Комплексный пример launch-файла</h1>
+<p>В этом примере показано прежде всего, как написать сложный launch-файл; функциональность программы не рассматривается.</p>
+<h2 id="61-launch-">6.1. Создание нового launch-файла</h2>
+<p>Создайте новый файл <code>complex_launch.py</code> в том же каталоге, что и <code>multi_node_launch.py</code>, и добавьте следующее содержимое:</p>
+<pre><code>import os
+from ament_index_python import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+</code></pre>
+<pre><code>from launch.actions import IncludeLaunchDescription
+from launch.actions import GroupAction
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration
+from launch.substitutions import TextSubstitution
+from launch_ros.actions import Node
+from launch_ros.actions import PushRosNamespace
+</code></pre>
+<pre><code>def generate_launch_description():
+</code></pre>
+<pre><code>    # args that can be set from the command line or a default will be used
+    background_r_launch_arg = DeclareLaunchArgument(
+        &quot;background_r&quot;, default_value=TextSubstitution(text=&quot;0&quot;)
+    )
+    background_g_launch_arg = DeclareLaunchArgument(
+        &quot;background_g&quot;, default_value=TextSubstitution(text=&quot;255&quot;)
+    )
+    background_b_launch_arg = DeclareLaunchArgument(
+        &quot;background_b&quot;, default_value=TextSubstitution(text=&quot;0&quot;)
+    )
+    chatter_ns_launch_arg = DeclareLaunchArgument(
+        &quot;chatter_ns&quot;, default_value=TextSubstitution(text=&quot;my/chatter/ns&quot;)
+    )
+</code></pre>
+<pre><code>    # include another launch file
+    launch_include = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            os.path.join(
+                get_package_share_directory('demo_nodes_cpp'),
+                'launch/topics/talker_listener.launch.py'))
+    )
+    # include another launch file in the chatter_ns namespace
+    launch_include_with_namespace = GroupAction(
+        actions=[
+            # push-ros-namespace to set namespace of included nodes
+            PushRosNamespace(LaunchConfiguration('chatter_ns')),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    os.path.join(
+                        get_package_share_directory('demo_nodes_cpp'),
+                        'launch/topics/talker_listener.launch.py'))
+            ),
+        ]
+    )
+</code></pre>
+<pre><code>    # start a turtlesim_node in the turtlesim1 namespace
+    turtlesim_node = Node(
+            package='turtlesim',
+            namespace='turtlesim1',
+            executable='turtlesim_node',
+            name='sim'
+        )
+</code></pre>
+<pre><code>    # start another turtlesim_node in the turtlesim2 namespace
+    # and use args to set parameters
+    turtlesim_node_with_parameters = Node(
+            package='turtlesim',
+</code></pre>
+<pre><code>            namespace='turtlesim2',
+            executable='turtlesim_node',
+            name='sim',
+            parameters=[{
+                &quot;background_r&quot;: LaunchConfiguration('background_r'),
+                &quot;background_g&quot;: LaunchConfiguration('background_g'),
+                &quot;background_b&quot;: LaunchConfiguration('background_b'),
+            }]
+        )
+</code></pre>
+<pre><code>    # perform remap so both turtles listen to the same command topic
+    forward_turtlesim_commands_to_second_turtlesim_node = Node(
+            package='turtlesim',
+            executable='mimic',
+            name='mimic',
+            remappings=[
+                ('/input/pose', '/turtlesim1/turtle1/pose'),
+                ('/output/cmd_vel', '/turtlesim2/turtle1/cmd_vel'),
+            ]
+        )
+</code></pre>
+<pre><code>    return LaunchDescription([
+        background_r_launch_arg,
+        background_g_launch_arg,
+        background_b_launch_arg,
+        chatter_ns_launch_arg,
+        launch_include,
+        launch_include_with_namespace,
+        turtlesim_node,
+        turtlesim_node_with_parameters,
+        forward_turtlesim_commands_to_second_turtlesim_node,
+    ])
+</code></pre>
+<h2 id="62">6.2. Сборка рабочей области</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="63">6.3. Запуск программы</h2>
+<p>Обновите переменные окружения в терминале и запустите launch-файл.</p>
+<pre><code>ros2 launch learn_launch complex_launch.py
+</code></pre>
+<p>На экране VNC ведущей машины появятся две черепахи.</p>
+<p><img alt="рисунок" src="assets/img_c81d5d8afe39efac.png" /></p>
+<p>Запустите узел клавиатурного управления и добавьте пространство имён (namespace) — мы добавляли пространство имён при запуске узла в launch-файле.</p>
+<pre><code>ros2 run turtlesim turtle_teleop_key --ros-args -r __ns:=/turtlesim1
+</code></pre>
+<p>Клавишами вверх, вниз, влево и вправо управляйте движением черепахи 1. Черепаха 2 будет полностью повторять поведение черепахи 1.</p>
+<p><img alt="рисунок" src="assets/img_ccfc39dd976d91d3.png" /></p>
+<h2 id="64">6.4. Описание программы</h2>
+<p>Программа в основном запускает:</p>
+<ol>
+<li>
+<p>Узел talker_listener из demo_nodes_cpp</p>
+</li>
+<li>
+<p>Узел talker_listener в пространстве имён</p>
+</li>
+<li>
+<p>Черепаху 1, переведённую в пространство имён turtlesim1</p>
+</li>
+<li>
+<p>Черепаху 2, переведённую в пространство имён turtlesim2</p>
+</li>
+<li>
+<p>Переназначение топика так, чтобы обе черепахи слушали один и тот же топик команд</p>
+</li>
+</ol>
+<h1 id="7-xml">7. Реализация на XML</h1>
+<h2 id="71-launch-">7.1. Создание launch-файла</h2>
+<p>Создайте файл <code>complex_launch.xml</code> в том же каталоге, что и complex_launch.py, и добавьте следующее содержимое:</p>
+<pre><code>&lt;launch&gt;
+</code></pre>
+<pre><code>    &lt;!-- args that can be set from the command line or a default will be used --
+&gt;
+    &lt;arg name=&quot;background_r&quot; default=&quot;0&quot;/&gt;
+    &lt;arg name=&quot;background_g&quot; default=&quot;255&quot;/&gt;
+    &lt;arg name=&quot;background_b&quot; default=&quot;0&quot;/&gt;
+    &lt;arg name=&quot;chatter_ns&quot; default=&quot;my/chatter/ns&quot;/&gt;
+</code></pre>
+<pre><code>    &lt;!-- include another launch file --&gt;
+    &lt;include file=&quot;$(find-pkg-share
+demo_nodes_cpp)/launch/topics/talker_listener.launch.py&quot;/&gt;
+    &lt;!-- include another launch file in the chatter_ns namespace--&gt;
+    &lt;group&gt;
+      &lt;!-- push-ros-namespace to set namespace of included nodes --&gt;
+      &lt;push-ros-namespace namespace=&quot;$(var chatter_ns)&quot;/&gt;
+      &lt;include file=&quot;$(find-pkg-share
+demo_nodes_cpp)/launch/topics/talker_listener.launch.py&quot;/&gt;
+    &lt;/group&gt;
+</code></pre>
+<pre><code>    &lt;!-- start a turtlesim_node in the turtlesim1 namespace --&gt;
+    &lt;node pkg=&quot;turtlesim&quot; exec=&quot;turtlesim_node&quot; name=&quot;sim&quot;
+namespace=&quot;turtlesim1&quot;/&gt;
+    &lt;!-- start another turtlesim_node in the turtlesim2 namespace
+        and use args to set parameters --&gt;
+    &lt;node pkg=&quot;turtlesim&quot; exec=&quot;turtlesim_node&quot; name=&quot;sim&quot;
+namespace=&quot;turtlesim2&quot;&gt;
+      &lt;param name=&quot;background_r&quot; value=&quot;$(var background_r)&quot;/&gt;
+      &lt;param name=&quot;background_g&quot; value=&quot;$(var background_g)&quot;/&gt;
+      &lt;param name=&quot;background_b&quot; value=&quot;$(var background_b)&quot;/&gt;
+    &lt;/node&gt;
+    &lt;!-- perform remap so both turtles listen to the same command topic --&gt;
+    &lt;node pkg=&quot;turtlesim&quot; exec=&quot;mimic&quot; name=&quot;mimic&quot;&gt;
+      &lt;remap from=&quot;/input/pose&quot; to=&quot;/turtlesim1/turtle1/pose&quot;/&gt;
+      &lt;remap from=&quot;/output/cmd_vel&quot; to=&quot;/turtlesim2/turtle1/cmd_vel&quot;/&gt;
+    &lt;/node&gt;
+&lt;/launch&gt;
+</code></pre>
+<h2 id="72-setuppy">7.2. Настройка файла setup.py</h2>
+<p>Нужно настроить файл сборки: при сборке скопировать наш launch-файл .xml в каталог установки, чтобы система ROS могла его найти.</p>
+<p><img alt="рисунок" src="assets/img_ca8b0cfb846f0cea.png" /></p>
+<h2 id="73">7.3. Сборка функционального пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="74">7.4. Запуск программы</h2>
+<p>Выполните в терминале:</p>
+<pre><code>ros2 launch learn_launch complex_launch.xml
+</code></pre>
+<p>Как и ожидалось, появятся две черепахи, а в терминал будет выведена информация журнала.</p>
+<p><img alt="рисунок" src="assets/img_c81d5d8afe39efac.png" /></p>
+<p>Запустите узел клавиатурного управления и добавьте пространство имён.</p>
+<pre><code>ros2 run turtlesim turtle_teleop_key --ros-args -r __ns:=/turtlesim1
+</code></pre>
+<p>С помощью клавиатурного управления запустите черепаху 1. Черепаха 2 будет полностью повторять поведение черепахи 1.</p>
+<h1 id="8-yaml">8. Реализация на YAML</h1>
+<h2 id="81-launch-">8.1. Создание нового launch-файла</h2>
+<p>Создайте новый файл <code>complex_launch.yaml</code> в том же каталоге, что и complex_launch.py, и добавьте следующее содержимое:</p>
+<pre><code>launch:
+</code></pre>
+<pre><code># args that can be set from the command line or a default will be used
+- arg:
+    name: &quot;background_r&quot;
+    default: &quot;0&quot;
+- arg:
+    name: &quot;background_g&quot;
+    default: &quot;255&quot;
+- arg:
+    name: &quot;background_b&quot;
+    default: &quot;0&quot;
+- arg:
+</code></pre>
+<pre><code>    name: &quot;chatter_ns&quot;
+    default: &quot;my/chatter/ns&quot;
+</code></pre>
+<pre><code># include another launch file
+- include:
+    file: &quot;$(find-pkg-share
+demo_nodes_cpp)/launch/topics/talker_listener.launch.py&quot;
+</code></pre>
+<pre><code># include another launch file in the chatter_ns namespace
+- group:
+    - push-ros-namespace:
+        namespace: &quot;$(var chatter_ns)&quot;
+    - include:
+        file: &quot;$(find-pkg-share
+demo_nodes_cpp)/launch/topics/talker_listener.launch.py&quot;
+</code></pre>
+<pre><code># start a turtlesim_node in the turtlesim1 namespace
+- node:
+    pkg: &quot;turtlesim&quot;
+    exec: &quot;turtlesim_node&quot;
+    name: &quot;sim&quot;
+    namespace: &quot;turtlesim1&quot;
+</code></pre>
+<pre><code># start another turtlesim_node in the turtlesim2 namespace and use args to set
+parameters
+- node:
+    pkg: &quot;turtlesim&quot;
+    exec: &quot;turtlesim_node&quot;
+    name: &quot;sim&quot;
+    namespace: &quot;turtlesim2&quot;
+    param:
+    -
+      name: &quot;background_r&quot;
+      value: &quot;$(var background_r)&quot;
+    -
+      name: &quot;background_g&quot;
+      value: &quot;$(var background_g)&quot;
+    -
+      name: &quot;background_b&quot;
+      value: &quot;$(var background_b)&quot;
+</code></pre>
+<pre><code># perform remap so both turtles listen to the same command topic
+- node:
+    pkg: &quot;turtlesim&quot;
+    exec: &quot;mimic&quot;
+    name: &quot;mimic&quot;
+    remap:
+    -
+        from: &quot;/input/pose&quot;
+        to: &quot;/turtlesim1/turtle1/pose&quot;
+    -
+        from: &quot;/output/cmd_vel&quot;
+        to: &quot;/turtlesim2/turtle1/cmd_vel&quot;
+</code></pre>
+<h2 id="82">8.2. Настройка</h2>
+<p>Нужно настроить файл сборки: при сборке скопировать launch-файл .yaml в каталог установки, чтобы система ROS могла его найти.</p>
+<p><img alt="рисунок" src="assets/img_de22813123256ffb.png" /></p>
+<h2 id="83">8.3. Сборка пакета</h2>
+<pre><code>colcon build --packages-select learn_launch
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cebb3cc98d219d7c.png" /></p>
+<h2 id="84">8.4. Запуск программы</h2>
+<p>Обновите переменные окружения и запустите</p>
+<pre><code>ros2 launch learn_launch complex_launch.yaml
+</code></pre>
+<p>Как и ожидалось, появятся две маленькие черепахи, а в терминал выводится информация журнала.</p>
+<p><img alt="рисунок" src="assets/img_c81d5d8afe39efac.png" /></p>
+<p>Запустите узел клавиатурного управления и добавьте пространство имён.</p>
+<pre><code>ros2 run turtlesim turtle_teleop_key --ros-args -r __ns:=/turtlesim1
+</code></pre>
+<p>Запустите черепаху 1 с помощью клавиатурного управления. Черепаха 2 будет полностью повторять поведение черепахи 1.</p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">← 18.ROS2 rqt toolbox</a> <a class="next" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool →</a></nav>
+</main>
+</body></html>

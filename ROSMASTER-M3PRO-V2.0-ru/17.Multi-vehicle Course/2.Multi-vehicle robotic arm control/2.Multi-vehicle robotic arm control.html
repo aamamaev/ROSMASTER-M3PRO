@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.Multi-vehicle robotic arm control — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><div class="sec">17.Multi-vehicle Course</div><a class="pg" href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">1.Multi-vehicle chassis control</a><a class="pg active" href="../../17.Multi-vehicle Course/2.Multi-vehicle robotic arm control/2.Multi-vehicle robotic arm control.html">2.Multi-vehicle robotic arm control</a><a class="pg" href="../../17.Multi-vehicle Course/3.Multi-vehicle navigation/3.Multi-vehicle navigation.html">3.Multi-vehicle navigation</a><a class="pg" href="../../17.Multi-vehicle Course/4.Multi-vehicle formation/4.Multi-vehicle formation.html">4.Multi-vehicle formation</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 17.Multi-vehicle Course</div>
+<h1>2.Multi-vehicle robotic arm control</h1>
+<h2 id="_1">Управление манипулятором нескольких роботов</h2>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет с помощью пульта управлять манипуляторами нескольких роботов.</p>
+<h3 id="11">1.1 Требования к функции</h3>
+<p>Подробнее см. курс продукта [11. Функции нескольких роботов] → [1. Управление шасси нескольких роботов] → [1.1. Требования к функции]</p>
+<h3 id="12">1.2. Подключение пульта к виртуальной машине</h3>
+<p>После запуска виртуальной машины подключите приёмник пульта к порту USB компьютера, затем выберите [Connect handle receiver] в виртуальной машине, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_1011b08ac1695eae.png" /></p>
+<p>Нажмите [Connect] — подключение будет завершено.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>После настройки пространств имён обоих роботов и успешного переподключения к агенту откройте два терминала в соответствующих виртуальных машинах и введите в них приведённые ниже команды, чтобы запустить пульт и управлять манипулятором (robotic arm).</p>
+<pre><code>#Terminal 1
+ros2 run joy joy_node
+#Terminal 2
+ros2 run yahboomcar_ctrl yahboom_joy_M3Pro
+</code></pre>
+<p>После запуска программы нажмите кнопку [START], чтобы разбудить пульт, затем нажмите кнопку [R2], чтобы разблокировать пульт. В терминале появится сообщение "joy control now". После этого управляйте манипулятором в соответствии с таблицей ниже. Обратите внимание: при управлении сервоприводом (servo) используйте технику короткого нажатия с быстрым отпусканием — это эквивалентно щелчку по кнопке и отпусканию её.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X/B</td>
+<td>Сервопривод № 1: поворот влево/вправо</td>
+</tr>
+<tr>
+<td>Y/A</td>
+<td>Сервопривод № 2: вверх/вниз</td>
+</tr>
+<tr>
+<td>Left/Right</td>
+<td>Сервопривод № 3: вверх/вниз</td>
+</tr>
+<tr>
+<td>Up key/Down key</td>
+<td>Сервопривод № 4: вверх/вниз</td>
+</tr>
+<tr>
+<td>SELECT</td>
+<td>Выбор управления сервоприводом № 5/сервоприводом № 6</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Сервопривод № 5: поворот влево/сервопривод № 6: закрытие</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Сервопривод № 5: поворот вправо/сервопривод № 6: открытие</td>
+</tr>
+</tbody>
+</table></div>
+<p>Помимо манипулятора можно также управлять шасси (chassis).</p>
+<p>Левый стик управляет движением вперёд/назад/влево/вправо, а правый стик — поворотом налево/направо на месте.</p>
+<h2 id="3-node">3. Связь узлов (node)</h2>
+<p>Введите в терминале виртуальной машины следующую команду, чтобы просмотреть схему связи узлов.</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Как показано ниже, выберите [Nodes/Topics (all)] в левом верхнем углу, затем нажмите кнопку обновления слева.</p>
+<p><img alt="рисунок" src="assets/img_221785a6e1ab9757.png" /></p>
+<p>Узел джойстика /joy_ctrl публикует (publish) топики (topic) /cmd_vel и /arm_joint, управляя шасси и манипулятором. Нижнеуровневые узлы /robot1/YB_Node и /robot2/YB_Node двух роботов подписываются на эти топики, получают из них сообщения, обрабатывают их и передают плату управления, которая затем управляет движением робота и манипулятором.</p>
+<!-- страница 3: в оригинале полностью пустая страница (без текста и изображений) -->
+<nav class="pager"><a class="prev" href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">← 1.Multi-vehicle chassis control</a> <a class="next" href="../../17.Multi-vehicle Course/3.Multi-vehicle navigation/3.Multi-vehicle navigation.html">3.Multi-vehicle navigation →</a></nav>
+</main>
+</body></html>

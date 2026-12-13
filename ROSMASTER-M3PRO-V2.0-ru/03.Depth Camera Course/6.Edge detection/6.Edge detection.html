@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обнаружение края — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg active" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>Обнаружение края</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом уроке рассказывается, как использовать глубинные изображения для обнаружения края. В сочетании с шасси (chassis) это позволяет роботу останавливаться на краю и не падать. Задачу можно расширить: использовать глубинные изображения и для обхода препятствий.</p>
+<p>Для работы раздела потребуется вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы; в этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на компьютере хоста и введите команду входа в контейнер Docker. После входа в контейнер вводите команды раздела в терминале. Инструкцию по входу в контейнер Docker с компьютера хоста см. в руководстве этого продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)].</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала введите в терминале следующую команду для запуска камеры:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>После успешного запуска камеры откройте другой терминал и введите в него следующую команду для запуска программы обнаружения края.</p>
+<pre><code>ros2 run yahboom_M3Pro_DepthCam edge_detection
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7e636c79bc8f573.png" /></p>
+<p>На рисунке выше после запуска программы выводится сообщение о том, что текущее состояние — остановка. Нажмите пробел, чтобы изменить состояние. После нажатия пробела: если робот не обнаружил край, он поедет вперёд и выведет «Moving...»; если край обнаружен — остановится и выведет «Stop!!!».</p>
+<p><img alt="рисунок" src="assets/img_77275913cbd941d6.png" /></p>
+<p><img alt="рисунок" src="assets/img_de015ae3da2a28c9.png" /></p>
+<h2 id="3">3. Основной код</h2>
+<p>Путь к коду программы:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Плата</th>
+<th>Путь в Docker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi 5</td>
+<td><code>/root/yahboomcar_ws/src/yahboom_M3Pro_DepthCam/yahboom_M3Pro_DepthCam/Edge_Detection.py</code></td>
+</tr>
+<tr>
+<td>Orin</td>
+<td><code>/home/jetson/yahboomcar_ws/yahboom_M3Pro_DepthCam/yahboom_M3Pro_DepthCam/Edge_Detection.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import Twist
+from arm_msgs.msg import ArmJoints
+from cv_bridge import CvBridge
+import cv2
+import numpy as np
+import threading
+</code></pre>
+<p>Формат декодирования глубинного изображения:</p>
+<pre><code>encoding = ['16UC1', '32FC1']
+</code></pre>
+<p>Инициализация переменных и определение издателей и подписчиков:</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    #Define the posture of the robotic arm to identify the edge downwards
+    self.init_joints = [90, 120, 0, 0, 90, 90]
+    self.pub_vel = self.create_publisher(Twist,'/cmd_vel',1)
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,&quot;arm6_joints&quot;, 10)
+    self.sub_depth = self.create_subscription(Image,&quot;/camera/depth/image_raw&quot;,self.get_DepthImageCallBack,100)
+    self.pubSix_Arm(self.init_joints)
+    #The car's forward speed
+    self.lin_x = 0.1
+    self.depth_bridge = CvBridge()
+    #Parking/Moving signs
+    self.move_flag = False
+</code></pre>
+<p>Функция обратного вызова для топика глубинного изображения и вычисление информации о расстоянии до центральной точки:</p>
+<pre><code>def get_DepthImageCallBack(self,msg):
+    depth_image = self.depth_bridge.imgmsg_to_cv2(msg, encoding[1])
+    #Call the thread to pass in the acquired depth image and calculate the depth information
+    compute_ = threading.Thread(target=self.compute_dist, args=(depth_image,))
+    compute_.start()
+    compute_.join()
+    key = cv2.waitKey(10)
+</code></pre>
+<pre><code>    if key == 32:
+        self.move_flag = True
+    cv2.imshow(&quot;frame&quot;, depth_image)
+</code></pre>
+<pre><code>def compute_dist(self,result_frame):
+    frame = cv2.resize(result_frame, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+    #Judge whether the current state is moving. If so, judge the distance to the center point. If not, call the function, issue a parking instruction, and print the information.
+    if  self.move_flag == True:
+        #Judge whether the depth information of the center point, that is, the point x=320, y=240, is greater than 0.5m. If so, call the function to issue a stop command. If not, call the function to issue a forward command.
+        if depth_image_info[240, 320]/1000&gt;0.5:
+            self.pubVel(0,0,0)
+            self.move_flag = False
+            print(&quot;Stop!!!&quot;)
+        else:
+            self.pubVel(self.lin_x,0,0)
+            print(&quot;Moving....&quot;)
+    else:
+        self.pubVel(0,0,0)
+        print(&quot;Stop status now!Press the SPACEBAR to change the state.&quot;)
+</code></pre>
+<p>Функция выдачи скорости:</p>
+<pre><code>def pubVel(self,vx,vy,vz):
+    vel = Twist()
+    vel.linear.x = float(vx)
+    vel.linear.y = float(vy)
+    vel.angular.z = float(vz)
+    self.pub_vel.publish(vel)
+</code></pre>
+<p>Передаются три переменных: скорость по направлению x, скорость по направлению y и угловая скорость. После присваивания значений вызывается <code>self.pub_vel.publish(vel)</code> — публикация в топик скорости.</p>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">← 5.Mediapipe gesture recognition</a> <a class="next" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection →</a></nav>
+</main>
+</body></html>

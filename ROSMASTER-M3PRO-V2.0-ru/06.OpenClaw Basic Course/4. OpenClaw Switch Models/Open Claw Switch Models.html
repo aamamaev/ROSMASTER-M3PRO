@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переключение моделей OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg active" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Переключение моделей OpenClaw</h1>
+<p>Переключение моделей OpenClaw</p>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Временное переключение модели сессии</p>
+</li>
+</ol>
+<p>2.1 Открытие сессии TUI 2.2 Переключение модели сессии командой /model</p>
+<ol start="3">
+<li>Переключение модели по умолчанию</li>
+</ol>
+<p>3.1 Переключение через CLI 3.2 Переключение через файл конфигурации</p>
+<ol start="4">
+<li>Список доступных моделей</li>
+</ol>
+<p>4.1 Добавление моделей через файл конфигурации 4.2 Добавление моделей командой CLI 4.3 Формат ссылки на модель</p>
+<ol start="5">
+<li>Приложение: быстрый справочник команд CLI</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>В этом курсе систематически рассказывается, как в OpenClaw работает выбор модели, и рассматриваются три способа переключения модели.</p>
+<h2 id="2">2. Временное переключение модели сессии</h2>
+<h2 id="21-tui">2.1 Открытие сессии TUI</h2>
+<p>Введите в терминале</p>
+<pre><code>openclaw tui
+</code></pre>
+<h2 id="22-model">2.2 Переключение модели сессии командой /model</h2>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/model</td>
+<td>Просмотр доступного списка моделей, выбор и переключение модели</td>
+</tr>
+</tbody>
+</table></div>
+<p>Введите <code>/model</code> в окне диалога; например, чтобы выбрать и переключиться на <code>bailian/qwen3.5-plus</code>, выберите модель клавишами со стрелками вверх и вниз и нажмите Enter.</p>
+<p><img alt="рисунок" src="assets/img_c0dcd323ff647fce.png" /></p>
+<h2 id="3">3. Переключение модели по умолчанию</h2>
+<h2 id="31-cli">3.1 Переключение через CLI</h2>
+<p>Простейший способ — напрямую задать модель по умолчанию командой CLI:</p>
+<p>В качестве примера берётся переключение на модель <code>bailian/qwen3.6-plus</code></p>
+<pre><code>openclaw models set bailian/qwen3.6-plus
+</code></pre>
+<p><img alt="рисунок" src="assets/img_bdcc3b1d38051713.png" /></p>
+<h2 id="32">3.2 Переключение через файл конфигурации</h2>
+<p>Отредактируйте файл конфигурации <code>openclaw.json</code> и измените модель агента по умолчанию:</p>
+<pre><code>nano $HOME/.openclaw/openclaw.json
+# Или используйте любимый редактор, например vim, code и т. д.
+</code></pre>
+<p>В <code>openclaw.json</code> задайте модель по умолчанию через элемент конфигурации <code>agents.defaults.model.primary</code>:</p>
+<pre><code>{
+  &quot;agents&quot;: {
+    &quot;defaults&quot;: {
+      &quot;model&quot;: {
+        &quot;primary&quot;: &quot;bailian/qwen3.5-plus&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p><img alt="рисунок" src="assets/img_6f6525fbc99ea67c.png" /></p>
+<p>Проверьте, применяется ли конфигурация:</p>
+<pre><code>openclaw models status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_4967a36dd3fa3b97.png" /></p>
+<h2 id="4">4. Список доступных моделей</h2>
+<p><code>agents.defaults.models</code> — это список разрешённых моделей (allowlist), который в OpenClaw задаёт диапазон доступных моделей. Если этот элемент конфигурации задан, пользователи могут использовать только модели из списка. Этот список служит основой для ограничения диапазона моделей как для команды <code>/model</code>, так и для переопределений в сессии.</p>
+<h2 id="41">4.1 Добавление моделей через файл конфигурации</h2>
+<p>Задайте <code>agents.defaults.models</code> в <code>openclaw.json</code> и добавьте нужные модели в список разрешённых:</p>
+<pre><code>{
+  &quot;agents&quot;: {
+    &quot;defaults&quot;: {
+      &quot;model&quot;: {
+        &quot;primary&quot;: &quot;bailian/qwen3.5-plus&quot;
+      },
+      &quot;models&quot;: {
+        &quot;bailian/qwen3.5-plus&quot;: {},
+</code></pre>
+<pre><code>        &quot;bailian/qwen3.6-plus&quot;: {},
+        &quot;bailian/qwen3-max-2026-01-23&quot;: {},
+        &quot;bailian/qwen3-coder-next&quot;: {},
+        &quot;bailian/qwen3-coder-plus&quot;: {},
+        &quot;bailian/MiniMax-M2.5&quot;: {},
+        &quot;bailian/glm-5&quot;: {},
+        &quot;bailian/glm-4.7&quot;: {},
+        &quot;bailian/kimi-k2.5&quot;: {}
+      }
+    }
+  }
+}
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e48e70a8f93001e2.png" /></p>
+<h2 id="42-cli">4.2 Добавление моделей командой CLI</h2>
+<p>Команда <code>openclaw config set</code> позволяет безопасно редактировать список разрешённых моделей без ручного изменения файла JSON:</p>
+<pre><code>openclaw config set agents.defaults.models '{&quot;openai/gpt-5.4&quot;:{}}' --strict-json --merge
+</code></pre>
+<p>Описание параметров:</p>
+<p><code>--strict-json</code> — строгий режим JSON, гарантирует правильный формат ввода<br />
+<code>--merge</code> — режим слияния: новая конфигурация объединяется с существующей, а не перезаписывает её полностью</p>
+<p><img alt="рисунок" src="assets/img_d671166263b2d29f.png" /></p>
+<h2 id="43">4.3 Формат ссылки на модель</h2>
+<p>В OpenClaw все ссылки на модели используют единый формат:</p>
+<pre><code>Provider/Model ID
+</code></pre>
+<p>Примеры:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Ссылка на модель</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>anthropic/claude-opus-4-6</td>
+<td>Модель Anthropic Claude Opus</td>
+</tr>
+<tr>
+<td>anthropic/claude-sonnet-4-6</td>
+<td>Модель Anthropic Claude Sonnet</td>
+</tr>
+<tr>
+<td>openai/gpt-5.4</td>
+<td>Модель OpenAI GPT-5.4</td>
+</tr>
+<tr>
+<td>openrouter/moonshotai/kimi-k2</td>
+<td>Случай, когда в идентификаторе модели уже есть косая черта</td>
+</tr>
+</tbody>
+</table></div>
+<p>Примечание: если в идентификаторе модели уже содержится <code>/</code> (например, <code>moonshotai/kimi-k2</code>), полную ссылку необходимо указывать в формате <code>openrouter/moonshotai/kimi-k2</code>.</p>
+<h2 id="5-cli">5. Приложение: быстрый справочник команд CLI</h2>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>openclaw onboard</td>
+<td>Начальное руководство, помогает быстро выполнить первоначальную настройку</td>
+</tr>
+<tr>
+<td>openclaw models list</td>
+<td>Просмотр всех настроенных списков моделей</td>
+</tr>
+<tr>
+<td>openclaw models status</td>
+<td>Просмотр подробных сведений о текущей конфигурации моделей</td>
+</tr>
+<tr>
+<td>openclaw config set agents.defaults.models '<json>' --strict-json --merge</td>
+<td>Безопасное добавление моделей в список разрешённых</td>
+</tr>
+<tr>
+<td>/model</td>
+<td>Просмотр доступного списка моделей в чате</td>
+</tr>
+<tr>
+<td>/model status</td>
+<td>Просмотр подробных сведений о текущем состоянии модели в чате</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">← Open Claw API-KEY Configuration</a> <a class="next" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Введение в планирование дорожной сети — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><div class="sec">05.Road network planning and navigation</div><a class="pg active" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning</a><a class="pg" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map</a><a class="pg" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">Road Network Annotation</a><a class="pg" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints</a><a class="pg" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose</a><a class="pg" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 05.Road network planning and navigation</div>
+<h1>Введение в планирование дорожной сети</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Введение в планирование дорожной сети</p>
+</li>
+<li>
+<p>Команды контейнера дорожной сети</p>
+</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<p>Понять функцию планирования и навигации по дорожной сети.</p>
+<h2 id="2">2. Введение в планирование дорожной сети</h2>
+<p>Ядром функции навигации с планированием по дорожной сети (road network) является route server из Nav2 — он помогает пользователям создавать, редактировать и управлять картой маршрутов для навигации робота. Карта маршрутов представляет собой допустимые пути, по которым робот может двигаться в окружающей среде; она состоит из узлов (node) — путевых точек (waypoint) — и рёбер (связей между путевыми точками). В отличие от обычного планирования в свободном пространстве, навигация по путям гарантирует, что робот будет двигаться по конкретным заранее определённым путям.</p>
+<p>Навигация с планированием по дорожной сети обычно применяется в следующих сценариях:</p>
+<ul>
+<li>Промышленные объекты, на которых необходимо соблюдать определённые маршруты.</li>
+</ul>
+<p>Пример: заводские AGV-роботы транспортируют детали по заранее заданным дорожным сетям; маршруты обходят производственные линии, проходы для персонала и зоны с тяжёлым оборудованием.</p>
+<ul>
+<li>Складские операции, требующие структурированных схем движения.</li>
+</ul>
+<p>Пример: склад деталей — дорожная сеть разбита на зоны по типам материалов; роботы подъезжают к деталям по фиксированным маршрутам, обеспечивая FIFO (First In, First Out) и избегая столкновений со стеллажами.</p>
+<p>Пример: отельные сервисные роботы — при доставке товаров в разные номера они двигаются только по определённой сети маршрутов.</p>
+<ul>
+<li>Объекты с зонами ограниченного доступа или приоритетными путями, а также большие внешние городские и природные пространства.</li>
+</ul>
+<p>Пример: построение маршрутов в навигационном программном обеспечении основано на городских дорожных сетях; автономные экскурсионные транспортные средства в парках двигаются только по фиксированным дорожным сетям внутри парка, обходя зоны экологической защиты и опасные участки дорог.</p>
+<h2 id="3">3. Команды контейнера дорожной сети</h2>
+<p>Запустите контейнер дорожной сети (Примечание: запускать нужно в терминале VNC; на главной плате Raspberry Pi запуск также выполняется на хост-машине).</p>
+<pre><code>roadnet start
+</code></pre>
+<p><img alt="рисунок" src="assets/img_8b241e4540184861.png" /></p>
+<p>Откройте терминал контейнера дорожной сети:</p>
+<pre><code>roadnet bash
+</code></pre>
+<p><img alt="рисунок" src="assets/img_be5fdb94ca70b1f9.png" /></p>
+<p>Остановка контейнера дорожной сети</p>
+<p><strong>Совет.</strong> Если при использовании навигации по дорожной сети контейнер нельзя сразу остановить, его можно просто выключить:</p>
+<pre><code>roadnet off
+</code></pre>
+<p><img alt="рисунок" src="assets/img_733b834c3542ec65.png" /></p>
+<p>Настройка DDS</p>
+<p>При использовании навигации по дорожной сети необходимо переключить коммуникационное middleware ROS по умолчанию (Fast DDS) на cycloneDDS. Подробное описание приведено в последующих уроках. Когда навигация по дорожной сети не используется, cycloneDDS можно отключить.</p>
+<p><strong>Примечание.</strong> Известно, что при использовании cycloneDDS в качестве middleware после построения карты методом Gmapping-SLAM сетчатую карту сохранить нельзя; на остальные функции это не влияет.</p>
+<p>Проверьте, используется ли сейчас cycloneDDS:</p>
+<pre><code>roadnet DDS status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_508a485b64a71e48.png" /></p>
+<p>Отключите cycloneDDS:</p>
+<pre><code>roadnet DDS off
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c2e943dd9a104a33.png" /></p>
+<p>Включите cycloneDDS:</p>
+<pre><code>roadnet DDS on
+</code></pre>
+<p><img alt="рисунок" src="assets/img_3c6382c3009e9d0e.png" /></p>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">← 15.Line patrol and obstacle removal</a> <a class="next" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map →</a></nav>
+</main>
+</body></html>

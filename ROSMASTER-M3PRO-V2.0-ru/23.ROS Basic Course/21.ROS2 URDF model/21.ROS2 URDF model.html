@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>21. Модель URDF в ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg active" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>21. Модель URDF в ROS2</h1>
+<h2 id="1-urdf">1. Введение в URDF</h2>
+<p>Метод моделирования в ROS называется URDF — Unified Robot Description Format (унифицированный формат описания робота). Он не только наглядно описывает саму модель робота, но и его внешнюю среду. Файлы модели URDF используют формат XML.</p>
+<p>Плагин экспорта модели SolidWorks в URDF: sw_urdf_exporter — ROS Wiki</p>
+<h2 id="2">2. Компоненты робота</h2>
+<p>Прежде чем моделировать и описывать робота, нужно познакомиться с его компонентами и параметрами. Например, робот обычно состоит из четырёх основных компонентов: аппаратной структуры, системы привода, системы датчиков и системы управления. Все роботы на рынке — будь то мобильные роботы или манипуляторы — можно разложить на эти четыре компонента.</p>
+<p><img alt="рисунок" src="assets/img_4b6f54c0dadeb0b3.png" /></p>
+<p>Аппаратная структура — это материальные детали: шасси, корпус, двигатели. Система привода — оборудование, благодаря которому эти детали работают: драйверы двигателей и система управления питанием. Система датчиков включает энкодеры двигателей, встроенный IMU, установленные камеры, радар и т. д. — она позволяет роботу оценивать собственное состояние и внешнюю среду. Система управления — основная площадка для нашей разработки: обычно это вычислительная платформа вроде Raspberry Pi или компьютера вместе с операционной системой и прикладным ПО.</p>
+<p>Моделирование робота идёт по похожему принципу: сначала модельным языком наглядно описывают каждый компонент робота, а затем собирают их вместе.</p>
+<h2 id="3-urdf">3. Синтаксис URDF</h2>
+<h2 id="31-link">3.1. Описание link</h2>
+<p>Тег <code>&lt;link&gt;</code> используется для описания внешнего вида и физических свойств твёрдого тела робота. К внешнему виду относятся размер, цвет и форма, а к физическим свойствам — масса, матрица инерции, параметры столкновений и т. д.</p>
+<p><img alt="рисунок" src="assets/img_85c31912e5b10f53.png" /></p>
+<p>На примере link этого манипулятора описание link выглядит так:</p>
+<p><img alt="рисунок" src="assets/img_37eeeaa9c9bef077.png" /></p>
+<p>Атрибут name в теге link задаёт имя link. Его можно задать произвольно, и это имя будет использоваться при соединении joint и link в дальнейшем.</p>
+<p>Раздел <code>&lt;visual&gt;</code> link описывает внешний вид робота. Например:</p>
+<ul>
+<li><code>&lt;geometry&gt;</code> описывает геометрическую форму. <code>&lt;material&gt;</code> используется для вызова предзаданного синего оформления в 3D-программе. Это файл STL, который выглядит идентично реальному роботу.</li>
+</ul>
+<p><code>&lt;origin&gt;</code> описывает смещение системы координат относительно начального положения: перенос по осям x, y и z, а также повороты roll, pitch и yaw. Если смещение не нужно, все значения равны 0.</p>
+<p>Второй раздел, <code>&lt;collision&gt;</code>, описывает параметры столкновений. Хотя содержимое похоже на <code>&lt;visual&gt;</code> — там тоже есть <code>&lt;geometry&gt;</code> и <code>&lt;origin&gt;</code> — на самом деле различия значительны.</p>
+<p><code>&lt;visual&gt;</code> описывает внешний вид робота, то есть его визуальное оформление. А <code>&lt;collision&gt;</code> описывает состояние робота при движении: как засчитывается столкновение с окружающим миром.</p>
+<p>В этой модели робота синяя часть описана с помощью <code>&lt;visual&gt;</code>. В реальном управлении такое сложное оформление требует больших вычислительных затрат на обнаружение столкновений. Чтобы упростить расчёты, модель обнаружения столкновений упрощена до цилиндра, обведённого зелёным, — это форма, описываемая <code>&lt;cylinder&gt;</code> в <code>&lt;geometry&gt;</code>. Смещение системы координат задаётся аналогично и описывает смещение центра масс твёрдого тела.</p>
+<p><img alt="рисунок" src="assets/img_ad62a888173615b6.png" /></p>
+<p>Для мобильных роботов link также описывают корпус, колёса и другие компоненты робота.</p>
+<h2 id="32-joint">3.2. Описание joint</h2>
+<p>Твёрдые тела в модели робота в итоге должны быть соединены с помощью joint, чтобы возникало относительное движение.</p>
+<p>В URDF у joint шесть типов движения.</p>
+<p><img alt="рисунок" src="assets/img_6a05185a6afbddc4.png" /></p>
+<ol>
+<li>Continuous: вращательное движение. Может вращаться бесконечно вокруг заданной оси.</li>
+</ol>
+<p>Например, колёса тележки относятся к этому типу.</p>
+<ol start="2">
+<li>
+<p>Revolute: тоже вращательный joint. В отличие от типа continuous, он не может вращаться бесконечно, а имеет угловые ограничения. Например, два link в манипуляторе относятся к этому типу.</p>
+</li>
+<li>
+<p>Prismatic: скользящий joint. Может перемещаться вдоль заданной оси и также имеет ограничения положения. Линейные двигатели обычно используют именно этот тип движения.</p>
+</li>
+<li>
+<p>Fixed: единственный тип joint, не допускающий движения, но он всё равно довольно распространён. Например, link камеры, закреплённой на роботе, не меняет своего относительного положения — в этом случае используется тип соединения Fixed.</p>
+</li>
+<li>
+<p>Floating: плавающий joint. Шестой тип, Planar, — планарный joint. Оба встречаются относительно реже.</p>
+</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_0b2ac4de7d74b9ed.png" /></p>
+<p>В модели URDF каждый link описывается в XML-файле; в нём задаются, например, имя joint и тип движения.</p>
+<p><img alt="рисунок" src="assets/img_cdcc13194b784af5.png" /></p>
+<p>Тег parent: описывает родительский link; тег child: описывает дочерний link, который движется относительно родительского; origin: задаёт связь между системами координат двух link — на рисунке она показана красным вектором, и её можно понимать как способ монтажа двух link вместе; axis: задаёт единичный вектор оси движения joint. Например, если z равно 1, вращение идёт вокруг положительной оси z; limit: задаёт ограничения движения — минимальное и максимальное положение, максимальную скорость.</p>
+<h2 id="4">4. Полная модель робота</h2>
+<p><img alt="рисунок" src="assets/img_81c43b333b4d6b66.png" /></p>
+<p>Наконец, все теги link и joint описывают и объединяют части робота. Помещённые внутрь единого тега robot, они образуют полную модель робота.</p>
+<p><img alt="рисунок" src="assets/img_56f0a752a6c21473.png" /></p>
+<p>Поэтому, рассматривая модель URDF, не спешите вдаваться в детали каждого блока кода. Сначала найдите link и joint и поймите, из чего состоит робот. Разобравшись с общей картиной, переходите к деталям.</p>
+<h2 id="41">4.1. Создание модели робота</h2>
+<p>На примере модели muto скопируйте пакет <code>yahboomcar_description</code> из папки этого руководства в каталог <code>src</code> вашей рабочей области:</p>
+<p><img alt="рисунок" src="assets/img_c684b68c39655c5b.png" /></p>
+<ul>
+<li><code>urdf</code> — хранит файл URDF или xacro модели робота</li>
+<li><code>meshes</code> — хранит файлы рендера модели, на которые ссылается URDF</li>
+<li><code>launch</code> — хранит соответствующие launch-файлы</li>
+<li><code>rviz</code> — хранит файл конфигурации Rviz</li>
+</ul>
+<p>Затем соберите пакет.</p>
+<pre><code>colcon build --packages-select yahboomcar_description
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ccbc467e9e300b8d.png" /></p>
+<h2 id="42">4.2. Визуализация модели</h2>
+<p>Обновите переменные окружения и выполните команду launch.</p>
+<pre><code>ros2 launch yahboomcar_description display.launch.py
+</code></pre>
+<p>Rviz запустится автоматически и покажет модель робота:</p>
+<p><img alt="рисунок" src="assets/img_1d669b1922a1dbea.png" /></p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">← 20.ROS2 recording and playback tool</a> <a class="next" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform →</a></nav>
+</main>
+</body></html>

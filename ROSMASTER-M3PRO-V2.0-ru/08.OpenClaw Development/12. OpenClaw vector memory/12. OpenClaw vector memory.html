@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Векторная память OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg active" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Векторная память OpenClaw</h1>
+<p>Векторная память OpenClaw</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Что такое векторная память?</li>
+<li>Как она работает</li>
+<li>Области применения</li>
+<li>Рабочий процесс</li>
+<li>Возможности</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Демонстрация функции памяти</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Поиск памяти через векторный поиск</li>
+</ol>
+</li>
+<li>4.1 Подготовка</li>
+<li>4.2 Настройка API-KEY модели встраивания</li>
+<li>4.3 Проверка векторной памяти</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>OpenClaw обладает мощными возможностями памяти: робот запоминает важную информацию во время диалога и затем разумно извлекает и использует её при последующем взаимодействии. В этом разделе представлена система векторной памяти (vector memory) OpenClaw — семантической памяти, механизм извлечения информации, основанный на понимании смысла.</p>
+<h3 id="_2">Что такое векторная память?</h3>
+<p>Векторная память OpenClaw — встроенная система семантического поиска по памяти. Она обеспечивает разумное извлечение воспоминаний с помощью следующих ключевых технологий:</p>
+<p>Векторные представления (embeddings): преобразуют документы памяти в многомерные векторные представления, позволяя компьютеру понимать смысл текста. Семантический поиск: сопоставляет запросы по семантической близости, а не просто по совпадению ключевых слов, поэтому понимает синонимы и связанные понятия.</p>
+<h3 id="_3">Как это работает</h3>
+<ol>
+<li>Векторизация</li>
+</ol>
+<p>Преобразует содержимое <code>MEMORY.md</code> и файлов из каталога <code>memory/*.md</code> в векторные представления. Поддерживает семантическое понимание, а не только простое сопоставление ключевых слов.</p>
+<ol start="2">
+<li>Семантический поиск</li>
+</ol>
+<p>Сопоставляет запросы по их смыслу, а не по точным ключевым словам. Возвращает наиболее релевантные фрагменты текста вместе с информацией об их расположении.</p>
+<h3 id="_4">Области применения</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вспоминание прошлых решений</td>
+<td>«Ранее принятое решение по порядку сортировки»</td>
+</tr>
+<tr>
+<td>Поиск подходящего опыта</td>
+<td>«Как действовать при сбое захвата манипулятором»</td>
+</tr>
+<tr>
+<td>Контекст задачи</td>
+<td>«Проект, о котором пользователь говорил на прошлой неделе»</td>
+</tr>
+<tr>
+<td>Личные предпочтения</td>
+<td>«Предпочтительный стиль общения пользователя»</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_5">Рабочий процесс</h3>
+<pre><code>User Query → memory_search(Semantic Query) → Return Relevant Snippets →
+memory_get(Read Specific Location) → Generate Response
+</code></pre>
+<h3 id="_6">Возможности</h3>
+<p>Интеллектуальное сопоставление: понимает синонимы и связанные понятия. Автоматическое цитирование: результаты поиска содержат путь к файлу и номер строки. Дополнение файловой памяти: векторная память используется для поиска, а файловая память — для постоянного хранения.</p>
+<h2 id="2">2. Подготовка</h2>
+<p>Сначала изучите раздел [Разработка навыков OpenClaw], чтобы освоить процесс создания новых навыков. Запустите агент шасси MicroROS (если он уже запущен, повторно запускать не нужно).</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы одометрии, TF, вспомогательный узел манипулятора, узлы камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите службу MCP.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1e90b3f7a9f8026f.png" /></p>
+<p>Если нужен голосовой ответ, необходимо дополнительно запустить <code>openclaw_bridge</code>; иначе этот шаг можно опустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Демонстрация функции памяти</h2>
+<p>[!TIP]</p>
+<p>Приведённый пример служит лишь демонстрацией; общаться можно в соответствии с вашими собственными задачами. Ниже показан демонстрационный сценарий на примере WebChat.</p>
+<p><img alt="рисунок" src="assets/img_67320a234dd95cf1.png" /></p>
+<p>В этом примере мы поручаем роботу запомнить текущий процесс сортировки. Впоследствии, в последующих диалогах, мы можем попросить робота выполнять задачи сортировки по этому ранее установленному процессу. А при встрече похожих задач робот будет извлекать релевантные фрагменты памяти из своего хранилища и учитывать их в комплексном рассуждении.</p>
+<p><img alt="рисунок" src="assets/img_f67f68170415abc5.png" /></p>
+<p>Содержимое памяти OpenClaw хранится в файле по следующему пути; этот файл можно открыть и посмотреть, что именно запомнилось в демонстрации выше:</p>
+<pre><code>cat $HOME/.openclaw/workspace/MEMORY.md
+</code></pre>
+<p><img alt="рисунок" src="assets/img_280573702d85ca3e.png" /></p>
+<h2 id="4">4. Поиск памяти через векторный поиск</h2>
+<p>OpenClaw поддерживает нарезание и извлечение документов памяти векторными методами. Этот подход особенно хорошо подходит для семантического поиска в больших архивах памяти.</p>
+<p>[!TIP]</p>
+<p>По умолчанию в OpenClaw используется режим полнотекстового поиска, который подходит для большинства сценариев применения. Если требования к возможностям памяти выше, воспользуйтесь приведённым ниже руководством и включите режим векторной памяти, подключив внешнюю модель встраивания (embedding-модель).</p>
+<h2 id="41">4.1 Подготовка</h2>
+<p>Необходимо зарегистрировать аккаунт у провайдера, предлагающего модели встраивания. В демонстрации ниже в качестве примера используется платформа OpenRouter; инструкции по регистрации аккаунта и получению ключа API см. в руководстве: [Разработка на больших ИИ-моделях — Регистрация учётных записей служб моделей — 3. Платформа OpenRouter].</p>
+<h2 id="42-api-key">4.2 Настройка API-KEY модели встраивания</h2>
+<p>Задайте провайдера модели (используется протокол API OpenAI):</p>
+<pre><code>openclaw config set agents.defaults.memorySearch.provider &quot;openai&quot;
+</code></pre>
+<p>Задайте <code>baseUrl</code>. Здесь в качестве примера используется OpenRouter; если вы применяете модель встраивания от другого провайдера, укажите фактический <code>baseUrl</code> этого провайдера:</p>
+<pre><code>openclaw config set agents.defaults.memorySearch.remote.baseUrl
+&quot;https://openrouter.ai/api/v1&quot;
+</code></pre>
+<p>Задайте имя модели встраивания. Здесь в качестве примера используется <code>"openai/text-embedding-3-small"</code>; если вы используете другую модель встраивания, укажите фактическое имя модели:</p>
+<pre><code>openclaw config set agents.defaults.memorySearch.model &quot;openai/text-embedding-3-small&quot;
+</code></pre>
+<p>Задайте API Key модели встраивания:</p>
+<pre><code>openclaw config set agents.defaults.memorySearch.remote.apiKey &quot;sk-or-v1-133949f96bec556343539a587f53d077xxxxxxxxxxxxxxxx&quot;
+</code></pre>
+<p>Перезапустите шлюз OpenClaw, чтобы изменения вступили в силу:</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<h2 id="43">4.3 Проверка векторной памяти</h2>
+<p>Проверьте состояние конфигурации векторной памяти и убедитесь, что она активна. Если вывод выглядит как показано ниже, конфигурация выполнена успешно (поле «Vector» содержит путь к файлам нарезанных данных):</p>
+<pre><code>openclaw memory status --deep
+</code></pre>
+<p><img alt="рисунок" src="assets/img_541fbd4b35b3905f.png" /></p>
+<p>После завершения первоначальной настройки можно один раз вручную обновить индекс:</p>
+<pre><code>openclaw memory index --force
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1d58d7c7cfe62302.png" /></p>
+<p>Проверьте, успешно ли функция поиска по памяти извлекает фрагменты из демонстрационного примера выше.</p>
+<pre><code>openclaw memory search &quot;Machine Code&quot;
+</code></pre>
+<p>Здесь <code>0.415</code> — оценка семантической релевантности; чем выше оценка, тем выше степень семантического сходства. Как правило, результаты с оценкой выше 0,3 считаются достаточно релевантными.</p>
+<p><img alt="рисунок" src="assets/img_14fe74513a1913d7.png" /></p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">← 11. OpenClaw active interaction</a> <a class="next" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions →</a></nav>
+</main>
+</body></html>

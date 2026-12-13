@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обход препятствий с помощью лидара — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg active" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Обход препятствий с помощью лидара</h1>
+<ul>
+<li>Обход препятствий с помощью лидара</li>
+<li>
+<ol>
+<li>Описание содержания</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Запуск программы</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Анализ основного кода</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе описывается, как программа сочетает управление шасси с объединёнными данными лидара, чтобы в реальном времени обнаруживать препятствия при движении машины вперёд и отклонять машину для их обхода в зависимости от расположения препятствий.</p>
+<p>Для этого раздела нужно вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы; ниже в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал и введите команды входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале внутри Docker. Инструкции по входу в контейнер Docker см. в руководстве продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для плат Orin просто откройте терминал и введите команды из этого раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить программы слияния и фильтрации данных лидара:</p>
+<pre><code>ros2 launch yahboom_M3Pro_laser laser_driver.launch.py
+</code></pre>
+<p>Затем можно воспользоваться руководством продукта [5. Управление шасси] → [2. Управление контроллером], чтобы запустить управление с помощью контроллера и удобно управлять машиной. Нажмите кнопку R2 на контроллере, чтобы отменить и запустить функцию обхода препятствий с помощью лидара. Если управление контроллером не запущено, это не повлияет на работу этой программы. Введите в терминале следующую команду, чтобы запустить программу обхода препятствий с помощью лидара:</p>
+<pre><code>ros2 run yahboom_M3Pro_laser laser_Avoidance
+</code></pre>
+<p>После запуска, как показано на рисунке ниже, лидар будет выводить сведения об обнаруженных препятствиях вокруг и управлять движением машины.</p>
+<p><img alt="рисунок" src="assets/img_76eba845c87cbeed.png" /></p>
+<p>Если препятствий нет, машина едет прямо вперёд; если препятствие слева, машина поворачивает вправо, обходит препятствие и продолжает движение вперёд; если препятствие справа, машина поворачивает влево, обходит препятствие и продолжает движение вперёд.</p>
+<p>Дистанция обнаружения препятствий, заданная в программе, составляет 0.825 метра, а угол обнаружения лидара — 45 градуса влево и вправо от 0 градусов.</p>
+<p>После слияния данных двух лидаров данные под 0 градусов соответствуют передней части машины, левая половина машины — от 0 до 180 градусов, а правая половина — от -180 до 0 градусов. Лидар начинает отсчёт с 0 градусов и вращается против часовой стрелки, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_02dacf3357d31d5a.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к коду программы:</p>
+<p>Плата Raspberry Pi 5</p>
+<p>Код программы выполняется в запущенном docker; путь внутри docker: /root/yahboomcar_ws/src/yahboom_M3Pro_laser/yahboom_M3Pro_laser/laser_Avoidance.py</p>
+<p>Плата Orin</p>
+<p>Путь к коду программы: /home/jetson/yahboomcar_ws/src/yahboom_M3Pro_laser/yahboom_M3Pro_laser/laser_Avoidance.py</p>
+<p>Подключите необходимые библиотеки:</p>
+<pre><code>#ros lib import rclpy from rclpy.node import Node from geometry_msg
+s.msg import Twist from sensor_msgs.msg import LaserScan #commom li
+b import math import numpy as np import time from time import sleep
+from yahboom_M3Pro_laser.common import * import os
+</code></pre>
+<p>Программа инициализируется и создаёт издателей и подписчиков:</p>
+<pre><code>def __init__(self,name): super().__init__(name) #create a sub #Crea
+te a subscriber to subscribe to the fused radar topic message self.
+sub_laser=self.create_subscription(LaserScan,&quot;/scan&quot;,self.registerS
+can,1) #Create a subscriber to subscribe to the handle remote contr
+ol topic message self.sub_JoyState = self.create_subscription(Bool
+,'/JoyState',self.JoyStateCallback,1) #create a pub #Create a publ
+isher to publish speed topic message self.pub_vel = self.create_pub
+lisher(Twist,'/cmd_vel',1) #declareparam #Forward linear speed sel
+f.declare_parameter(&quot;linear&quot;,0.3) self.linear = self.get_parameter
+('linear').get_parameter_value().double_value # Rotational angular
+velocity self.declare_parameter(&quot;angular&quot;,1.0) self.angular = self.
+get_parameter('angular').get_parameter_value().double_value # Radar
+detection angle self.declare_parameter(&quot;LaserAngle&quot;,45.0) self.Lase
+rAngle = self.get_parameter('LaserAngle').get_parameter_value().dou
+ble_value #The detection distance of the obstacle. If it is less th
+an this value, it means there is an obstacle. self.declare_paramete
+r(&quot;ResponseDist&quot;,0.55) self.ResponseDist = self.get_parameter('Resp
+onseDist').get_parameter_value().double_value #The right obstacle c
+ount value self.Right_warning = 0 #Left obstacle count value self.L
+eft_warning = 0 #Count of obstacles ahead self.front_warning = 0 #H
+andle control flag, the value is True means the handle controls the
+car, you need to press the R2 key on the handle to take handle cont
+rol or enable handle control self.Joy_active = False #Obstacle coun
+ting threshold. Exceeding this value indicates that there is an obs
+tacle ahead within the detection range. self.conut = 10
+</code></pre>
+<p>Функция обратного вызова registerScan для топика лидара:</p>
+<pre><code>def registerScan(self, scan_data): if not isinstance(scan_data, Las
+erScan): return ranges = np.array(scan_data.ranges) self.Right_warn
+ing = 0 self.Left_warning = 0 self.front_warning = 0 for i in range
+(len(ranges)): #Convert the radians in the radar topic data into de
+grees angle = (scan_data.angle_min + scan_data.angle_increment * i)
+* RAD2DEG #If it is greater than 0 degrees and less than 45 degrees
+or less than -45 degrees and greater than 0 degrees, and the distan
+ce corresponding to the angle is less than 1.5 times the set distan
+ce, it is considered that there is an obstacle ahead. if abs(angle)
+&lt; self.LaserAngle and ranges[i] !=0.0: if ranges[i] &lt;= self.Respons
+eDist*1.5: self.front_warning += 1 #If it is greater than 45 degree
+s and less than 90 degrees, and the distance corresponding to the a
+ngle is less than 1.5 times the set distance, it is considered that
+there is an obstacle on the left. if angle &lt; ( 90 - self . LaserAng
+le ) &lt; 90 and angle &gt; 0 and ranges [ i ] ! = 0.0 : if ranges [ i ]
+&lt; = self . ResponseDist * 1.5 : self . Left_warning += 1 #If it is
+greater than -90 degrees and less than -45 degrees, and the distanc
+e corresponding to the angle is less than 1.5 times the set distanc
+e, it is considered that there is an obstacle on the right. if angl
+e &lt; (90 - self.LaserAngle) &lt; 90 and angle&gt;0 and ranges[i] !=0.0: if
+ranges[i] &lt;= self.ResponseDist*1.5: self.Left_warning += 1 #If sel
+f.Joy_active is True, publish the parking speed and exit this callb
+ack function if self.Joy_active: self.pub_vel.publish(Twist()) retu
+rn twist = Twist() #Based on the obstacle count values in front, le
+ft, and right, determine which direction has obstacles and publish
+the speed topic based on the judgment results. if self.front_warnin
+g &gt; self.conut and self.Left_warning &gt; self.conut and self.Right_wa
+rning &gt; self.conut: print ('1, there are obstacles in the left and
+right, turn right') twist.linear.x = self.linear twist.angular.z =
+-self.angular self.pub_vel.publish(twist) sleep(0.2) elif self.fron
+t_warning &gt; self.conut and self.Left_warning &lt;= self.conut and sel
+f.Right_warning &gt; self.conut: print ('2, there is an obstacle in th
+e middle right, turn left') twist.linear.x = 0.0 twist.angular.z =
+self.angular self.pub_vel.publish(twist) sleep(0.2) if self.Left_wa
+rning &gt; self.conut and self.Right_warning &lt;= self.conut: twist.line
+ar.x = 0.0 twist.angular.z = -self.angular self.pub_vel.publish(twi
+st) sleep(0.5) elif self.front_warning &gt; self.conut and self.Left_w
+arning &gt; self.conut and self.Right_warning &lt;= self.conut: print
+('4. There is an obstacle in the middle left, turn right') twist.li
+near.x = 0.0 twist.angular.z = -self.angular self.pub_vel.publish(t
+wist) sleep(0.2) if self.Left_warning &lt;= self.conut and self.Right_
+warning &gt; self.conut: twist.linear.x = 0.0 twist.angular.z = self.a
+ngular self.pub_vel.publish(twist) sleep(0.5) elif self.front_warni
+ng &gt; self.conut and self.Left_warning &lt; self.conut and self.Right_w
+arning &lt; self.conut: print ('6, there is an obstacle in the middle,
+turn left') twist.linear.x = 0.0 twist.angular.z = self.angular sel
+f.pub_vel.publish(twist) sleep(0.2) elif self.front_warning &lt; self.
+conut and self.Left_warning &gt; self.conut and self.Right_warning &gt; s
+elf.conut: print ('7. There are obstacles on the left and right, tu
+rn right') twist.linear.x = 0.0 twist.angular.z = -self.angular sel
+f.pub_vel.publish(twist) sleep(0.4) elif self.front_warning &lt; self.
+conut and self.Left_warning &gt; self.conut and self.Right_warning &lt;=
+self.conut: print ('8, there is an obstacle on the left, turn righ
+t') twist.linear.x = 0.0 twist.angular.z = -self.angular self.pub_v
+el.publish(twist) sleep(0.2) elif self.front_warning &lt; self.conut a
+nd self.Left_warning &lt;= self.conut and self.Right_warning &gt; self.co
+</code></pre>
+<pre><code>nut: print ('9, there is an obstacle on the right, turn left') twis
+t.linear.x = 0.0 twist.angular.z = self.angular self.pub_vel.publis
+h(twist) sleep(0.2) elif self.front_warning &lt;= self.conut and self.
+Left_warning &lt;= self.conut and self.Right_warning &lt;= self.conut: pr
+int ('10, no obstacles, go forward') twist.linear.x = self.linear t
+wist.angular.z = 0.0 self.pub_vel.publish(twist)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">← 2.Dual Lidar fusion</a> <a class="next" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking →</a></nav>
+</main>
+</body></html>

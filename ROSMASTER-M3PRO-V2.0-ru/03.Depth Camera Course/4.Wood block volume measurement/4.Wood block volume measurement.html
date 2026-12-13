@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Измерение объёма деревянного бруска — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg active" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>Измерение объёма деревянного бруска</h1>
+<ol>
+<li>Описание содержания</li>
+<li>Запуск программы</li>
+<li>Разбор основного кода</li>
+</ol>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом уроке рассказывается, как объединить информацию о глубине и преобразование системы координат (transform), чтобы вычислить объём деревянного бруска.</p>
+<p>Для работы раздела потребуется вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы; в этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на компьютере хоста и введите команду входа в контейнер Docker. После входа в контейнер вводите команды раздела в терминале. Инструкцию по входу в контейнер Docker с компьютера хоста см. в руководстве этого продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)].</p>
+<p>Если у вас плата Orin — просто откройте терминал на плате и введите команды раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала введите в терминале следующую команду для запуска камеры и программы обратных кинематических решений манипулятора. Об обратных решениях рассказывается в курсе этого продукта [9. Манипулятор и захват в трёхмерном пространстве] → [Обратное решение манипулятора]. Здесь достаточно понять, что обратное решение нужно для расчёта значения координат.</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>После запуска камеры и программы обратных кинематических решений манипулятора введите следующую команду для запуска программы измерения объёма деревянного бруска. Ввод в терминале:</p>
+<pre><code>ros2 run M3Pro_demo estimate_volume
+</code></pre>
+<p>После запуска поместите прямоугольный деревянный брусок как можно ближе к камере (так информация о глубине будет максимально точной), затем щёлкните по кадру изображения и, наконец, нажмите пробел. Программа вычислит координаты центральной точки и вершин фигуры в мировой системе координат по распознанной информации о глубине и положению собственного манипулятора. Обычно это значение записывается как (x, y, z) в метрах и обозначает расстояние от базовой системы координат <code>base_link</code> (0,0,0); затем с учётом распознанной формы бруска вычисляется объём. На рисунке ниже распознанная форма бруска — прямоугольный параллелепипед, а вычисленный объём выводится в терминале.</p>
+<p><img alt="рисунок" src="assets/img_a55a44b67bf7732d.png" /></p>
+<p>Размеры параллелепипеда: 2.8cm x 2.8cm x 5.8cm. Теоретический объём — 45.472 кубических сантиметра. Вычисленное значение — 4.87, что укладывается в ±1 кубический сантиметр. Погрешность связана с информацией о глубине и виртуальным положением сервопривода.</p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к коду программы:</p>
+<p>Плата Raspberry Pi 5: код программы находится в запущенном Docker. Путь в Docker:</p>
+<pre><code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/estimate_volume.py
+</code></pre>
+<p>Плата Orin — путь к коду программы:</p>
+<pre><code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/estimate_volume.py
+</code></pre>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import cv2
+import os
+</code></pre>
+<pre><code>import numpy as np
+from sensor_msgs.msg import Image, CameraInfo
+import message_filters
+from cv_bridge import CvBridge
+import cv2 as cv
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,CurJoints
+from arm_msgs.msg import ArmJoints
+from std_msgs.msg import Float32,Bool,Int16
+encoding = ['16UC1', '32FC1']
+import time
+import transforms3d as tfs
+import tf_transformations as tf
+import yaml
+import math
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+</code></pre>
+<p>Загрузка смещения манипулятора для компенсации ошибки, вызванной виртуальным положением:</p>
+<pre><code>#The robotic arm offset parameter file address in the docker of Raspberry Pi 5 motherboard:
+/root/yahboomcar_ws/src/arm_kin/param/offset_value.yaml
+#Orin mainboard docker robot arm offset parameter file address:
+/home/jetson/yahboomcar_ws/src/arm_kin/param/offset_value.yaml
+offset_file = &quot;/root/yahboomcar_ws/src/arm_kin/param/offset_value.yaml&quot;
+with open(offset_file, 'r') as file:
+    offset_config = yaml.safe_load(file)
+print(offset_config)
+print(&quot;----------------------------&quot;)
+print(&quot;x_offset: &quot;,offset_config.get('x_offset'))
+print(&quot;y_offset: &quot;,offset_config.get('y_offset'))
+print(&quot;z_offset: &quot;,offset_config.get('z_offset'))
+</code></pre>
+<p>Подписка на топики (topic) глубинного и цветного изображений и синхронизация двух топиков. Когда времена сообщений двух топиков совпадают, вызывается функция обратного вызова для обработки сообщения изображения.</p>
+<pre><code>self.depth_image_sub = Subscriber(self, Image,'/camera/depth/image_raw')
+self.rgb_image_sub = Subscriber(self, Image,'/camera/color/image_raw')
+self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,self.depth_image_sub], 1, 0.5)
+self.ts.registerCallback(self.callback)
+</code></pre>
+<p>Создаём издателя (publisher), который публикует сообщения для управления шестью сервоприводами, и клиент, который запрашивает сервис обратного решения:</p>
+<pre><code>self.pub_SixTargetAngle = self.create_publisher(ArmJoints,&quot;arm6_joints&quot;, 10)
+self.client = self.create_client(ArmKinemarics,'get_kinemarics')
+</code></pre>
+<p>Перемещение манипулятора в распознанное положение и вычисление текущего положения конца манипулятора:</p>
+<pre><code>self.pubSixArm(self.init_joints)
+self.get_current_end_pos()
+def get_current_end_pos(self):
+    request = ArmKinemarics.Request()
+    request.cur_joint1 = float(self.init_joints[0])
+    request.cur_joint2 = float(self.init_joints[1])
+    request.cur_joint3 = float(self.init_joints[2])
+    request.cur_joint4 = float(self.init_joints[3])
+    request.cur_joint5 = float(self.init_joints[4])
+    request.kin_name = &quot;fk&quot;
+    #Request to call the inverse solution fk service, that is, calculate the end pose from the joint of each joint, and the incoming request is the joint value of each servo of the current robot arm
+    future = self.client.call_async(request)
+    future.add_done_callback(self.get_fk_respone_callback)
+</code></pre>
+<pre><code>def get_fk_respone_callback(self, future):
+    try:
+        response = future.result()
+        #Get the end position of the robot arm, including xyz representing the position and rpy representing the posture, and assign them to the self.CurEndPos array
+        #self.get_logger().info(f'Response received: {response.x}')
+        self.CurEndPos[0] = response.x
+        self.CurEndPos[1] = response.y
+        self.CurEndPos[2] = response.z
+</code></pre>
+<pre><code>        self.CurEndPos[3] = response.roll
+        self.CurEndPos[4] = response.pitch
+        self.CurEndPos[5] = response.yaw
+        print(&quot;self.CurEndPose: &quot;,self.CurEndPos)
+    except Exception as e:
+        self.get_logger().error(f'Service call failed: {e}')
+</code></pre>
+<p>В функции обратного вызова по изображению после ряда операций обработки изображения получается форма деревянного бруска. Содержимое следующее:</p>
+<pre><code>rgb_image = self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+rgb_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+result_image = np.copy(rgb_image)
+#depth_image
+depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,encoding[1])
+frame = cv.resize(depth_image, (640, 480))
+depth_to_color_image = cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0), cv2.COLORMAP_JET)
+depth_image_info = frame.astype(np.float32)
+#cv2.cvtColor converts the image from BGR to grayscale for subsequent image processing
+gray_image = cv2.cvtColor(depth_to_color_image, cv2.COLOR_BGR2GRAY)
+#Create an all-zero array with exactly the same shape and data type as gray_image
+black_image = np.zeros_like(gray_image)
+#Assign values to the array and copy the pixel values of the first 420 rows × the first 640 columns of the grayscale image to the same position in black_image
+black_image[0:420, 0:640] = gray_image[0:420, 0:640]
+#Threshold black_image and set all pixels with values &lt; 90 to 0 (pure black).
+black_image[black_image &lt; 90] = 0
+cv2.circle(black_image, (320,240), 1, (255,255,255), 1)
+#Gaussian filter to reduce image noise and details
+gauss_image = cv2.GaussianBlur(black_image, (3, 3), 1)
+#Convert the grayscale image to a binary image (black and white image)
+_,threshold_img = cv2.threshold(gauss_image, 0, 255, cv2.THRESH_BINARY)
+#Perform corrosion operation on the image to remove noise
+erode_img = cv2.erode(threshold_img, np.ones((5, 5), np.uint8))
+#Dilution operation on the image to connect the broken edges
+dilate_img = cv2.dilate(erode_img, np.ones((5, 5), np.uint8))
+#Find the contour according to the image and perform shape analysis. The returned contours are a list of contour points.
+</code></pre>
+<pre><code>contours, hierarchy = cv2.findContours(dilate_img, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+#Traverse each contour point list
+for obj in contours:
+    area = cv2.contourArea(obj)
+    if area &lt; 2000 :
+        continue
+    #Draw the contour function to visualize the detected object contours
+    cv2.drawContours(depth_to_color_image, obj, -1, (255, 255, 0), 4)
+    #Calculate the perimeter of the object
+    perimeter = cv2.arcLength(obj, True)
+    #Approximate the contour into a simpler polygon
+    approx = cv2.approxPolyDP(obj, 0.035 * perimeter, True)
+    self.corners = approx
+    #print(&quot;self.corners: &quot;,self.corners)
+    cv2.drawContours(depth_to_color_image, approx, -1, (255, 0, 0), 4)
+    # Calculate the number of edges
+    CornerNum = len(approx)
+    #print(CornerNum)
+    x, y, w, h = cv2.boundingRect(approx)
+    #4 sides indicate a rectangle, determine whether it is a rectangle or a square
+    if CornerNum == 4:
+        side_lengths = []
+        for i in range(4):
+            p1 = approx[i]
+            p2 = approx[(i + 1) % 4]
+            side_lengths.append(np.linalg.norm(p1 - p2))  # Calculate the distance between two points
+        #Calculate the length of adjacent edges
+        side_lengths = np.array(side_lengths)
+#Judge the error of two adjacent sides. If the error is within the range, the adjacent sides are considered equal, which is a square, otherwise it is a rectangle
+        if np.allclose(side_lengths[1], side_lengths[0], atol=50):  # Allow some small errors
+            objType = &quot;Square&quot;
+        else:
+            objType = &quot;Rectangle&quot;
+    #According to actual needs, if the number of sides is greater than 5, it is considered a circle, that is, the top of the cylinder
+    elif CornerNum &gt; 5:
+        objType = &quot;Cylinder&quot;
+    else:
+        objType = &quot;None&quot;
+</code></pre>
+<p>Получаем минимальный описывающий прямоугольник контура фигуры и возвращаем центральную точку прямоугольника минимальной площади:</p>
+<pre><code>rect = cv2.minAreaRect(obj)
+center = rect[0]
+</code></pre>
+<p>Вычисляем положение центральной точки — значение этой точки в мировой системе координат:</p>
+<pre><code>cx = int(center[0])
+cy = int(center[1])
+dist = depth_image_info[int(cy),int(cx)]/1000
+pose = self.compute_heigh(cx,cy,dist)
+</code></pre>
+<pre><code>def compute_heigh(self,x,y,z):
+    #Conversion from plane to camera coordinate system
+    camera_location = self.pixel_to_camera_depth((x,y),z)
+    #print(&quot;camera_location: &quot;,camera_location)
+    #Conversion from camera coordinate system to end coordinate system
+    PoseEndMat = np.matmul(self.EndToCamMat, self.xyz_euler_to_mat(camera_location, (0, 0, 0)))
+    #PoseEndMat = np.matmul(self.xyz_euler_to_mat(camera_location, (0, 0, 0)),self.EndToCamMat)
+    #Get the end pose
+    EndPointMat = self.get_end_point_mat()
+    #Conversion from the end coordinate system to the world coordinate system
+    WorldPose = np.matmul(EndPointMat, PoseEndMat)
+    #Convert the 4*4 matrix representing the pose into translation and orientation, where pose_T stores the xyz values, and the actual values also include the offset of the robotic arm
+    pose_T, pose_R = self.mat_to_xyz_euler(WorldPose)
+    pose_T[0] = pose_T[0] + self.x_offset
+    pose_T[1] = pose_T[1] + self.y_offset
+    pose_T[2] = pose_T[2] + self.z_offset
+    #print(&quot;pose_T: &quot;,pose_T)
+    #print(&quot;pose_R: &quot;,pose_R)
+    return pose_T
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Значение</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>координата точки относительно <code>base_link</code> по оси x</td>
+</tr>
+<tr>
+<td>y</td>
+<td>координата точки относительно <code>base_link</code> по оси y</td>
+</tr>
+<tr>
+<td>z</td>
+<td>координата точки относительно <code>base_link</code> по оси z, её можно считать высотой</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если удаётся получить положение каждой точки в мировой системе координат, длину стороны можно вычислить по распознанной форме. Например, для простого куба достаточно значения z, чтобы определить объём: стороны куба равны, а объём — это сторона в кубе.</p>
+<pre><code>if objType == &quot;Square&quot;:
+    volume = pose[2]**3* 100000 # cubic centimeters
+    print(&quot;volume: &quot;,volume)
+    print(&quot;------------------&quot;)
+</code></pre>
+<p>Чтобы вычислить объём параллелепипеда, сначала нужно найти длину одной стороны. Длину стороны можно получить по расстоянию между двумя вершинами: расстояние считается по теореме Пифагора — по координатам двух точек вычисляется расстояние между ними. Здесь рекомендуется брать расстояние от вершины до противоположной (диагональ), то есть получать 1/2 длины диагонали. Объём вычисляется по длине диагонали и высоте.</p>
+<pre><code>elif objType == &quot;Rectangle&quot;:
+    corn_x = self.corners[0][0][0] *1.01
+    corn_y = self.corners[0][0][1] *1.01
+    cv2.circle(rgb_image, (int(corn_x),int(corn_y)), 5, (0,0,255), 5)
+    cv2.circle(rgb_image, (int(center[0]),int(center[1])), 5, (0,255,255), 5)
+    dist_corn = depth_image_info[int(corn_y),int(corn_x)]/1000
+    print(&quot;dist_corn: &quot;,dist_corn)
+    if dist_corn!=0:
+        pose_corn = self.compute_heigh(corn_x,corn_y,dist_corn)
+        print(&quot;pose_corn: &quot;,pose_corn)
+        diagonal = math.sqrt((pose[1] - pose_corn[1]) ** 2 + (pose[0] - pose_corn[0])** 2) * 2 #diagonal meters
+        print(&quot;diagonal: &quot;,diagonal)
+        volume = pose_corn[2]**2 * math.sqrt(diagonal**2 - pose_corn[2]**2)* 100000 # cubic centimeters
+        print(&quot;volume: &quot;,volume)
+        print(&quot;------------------&quot;)
+</code></pre>
+<p>Объём цилиндра вычисляется так: по расстоянию от вершины до центральной точки находится радиус окружности верха цилиндра, а затем объём считается по формуле объёма цилиндра.</p>
+<pre><code>elif objType == &quot;Cylinder&quot;:
+    corn_x = self.corners[0][0][0] *1.01
+</code></pre>
+<pre><code>    corn_y = self.corners[0][0][1] *1.01
+    cv2.circle(rgb_image, (int(corn_x),int(corn_y)), 5, (0,0,255), 5)
+    cv2.circle(rgb_image, (int(center[0]),int(center[1])), 5, (0,255,255), 5)
+    dist_corn = depth_image_info[int(corn_y),int(corn_x)]/1000
+    print(&quot;dist_corn: &quot;,dist_corn)
+    if dist_corn!=0:
+        pose_corn = self.compute_heigh(corn_x,corn_y,dist_corn)
+        print(&quot;pose_corn: &quot;,pose_corn)
+        radius = math.sqrt((pose[1] - pose_corn[1]) ** 2 + (pose[0] - pose_corn[0])** 2)  #radius meters
+        print(&quot;radius: &quot;,radius)
+        volume = pose_corn[2] * radius **2 *math.pi * 100000 #cubic centimeters
+        print(&quot;volume: &quot;,volume)
+        print(&quot;------------------&quot;)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">← 3.Depth camera distance measurement</a> <a class="next" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition →</a></nav>
+</main>
+</body></html>

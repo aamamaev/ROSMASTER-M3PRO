@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2. Log in to the car and view the code — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><div class="sec">00.Configuration and Operation Guide</div><a class="pg" href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">1. Quick start handle to control the car</a><a class="pg active" href="../../00.Configuration and Operation Guide/2. Log in to the car and view the code/2. Log in to the car and view the code.html">2. Log in to the car and view the code</a><a class="pg" href="../../00.Configuration and Operation Guide/3. Robotic Arm Calibration/3. Robotic Arm Calibration.html">3. Robotic Arm Calibration</a><a class="pg" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">4. Enter the Docker (Raspberry Pi 5 users, see here)</a><a class="pg" href="../../00.Configuration and Operation Guide/6. Modify the firmware parameters of the car control board/6. Modify the firmware parameters of the car control board.html">6. Modify the firmware parameters of the car control board</a><a class="pg" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">7. Frequently Asked Questions and Precautions</a><a class="pg" href="../../00.Configuration and Operation Guide/9. instruction manual/9.instruction manual.html">9.instruction manual</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 00.Configuration and Operation Guide</div>
+<h1>2. Log in to the car and view the code</h1>
+<h2 id="_1">Подключение к машине и просмотр кода</h2>
+<p>В этом разделе описано несколько способов подключить машину к компьютеру, а также как просмотреть код.</p>
+<p>Рекомендуемый порядок действий в этом разделе: подключение к точке доступа машины или подключение сетевого кабеля для получения IP → проверка IP на экране OLED → вход через VNC → отключение собственной точки доступа машины и подключение к своей wifi-сети (чтобы в дальнейшем удобно работать с функциями больших моделей) → проверка обновлённого IP на экране OLED → повторное подключение к VNC → просмотр исходного кода.</p>
+<p>Имя точки доступа по умолчанию в заводской прошивке — ROSMASTER, пароль — 12345678, IP-адрес по умолчанию — 192.168.8.88.</p>
+<h2 id="1">1. Подключение к машине</h2>
+<p>Независимо от способа подключения к машине компьютер и машина должны находиться в одной локальной сети. Простейший способ оказаться в одной локальной сети — подключиться к одной и той же WiFi-сети или точке доступа. Сначала подключитесь к точке доступа машины ROSMASTER, пароль WiFi — 12345678. После успешного подключения можно воспользоваться любым из описанных ниже способов входа.</p>
+<p>Материнскую плату можно также подключить напрямую сетевым кабелем. После подключения кабеля экран OLED автоматически обновит IP-адрес. Далее различные операции будут показаны на примере IP-адреса после подключения кабеля.</p>
+<h3 id="11-ssh">1.1. Подключение по SSH (необязательно, только для тех, кому оно необходимо)</h3>
+<p>Для подключения к машине можно использовать putty, MobaXterm или другие инструменты для входа по SSH. В качестве примера возьмём putty. Адрес загрузки putty: <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">Скачать PuTTY: последняя версия (0.83)</a></p>
+<p>Выберите установку в соответствии с версией вашего компьютера. После успешной установки дважды нажмите на значок, чтобы открыть программу. Интерфейс putty показан ниже.</p>
+<p><img alt="рисунок" src="assets/img_c5623d30025dec1c.png" /></p>
+<p>Выберите здесь SSH и введите в поле Host Name (или IP-адрес) тот IP-адрес, который отображается на экране OLED. Здесь мой IP-адрес — 192.168.2.92, поэтому введите IP-адрес, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_87ebc91d6a9c4294.png" /></p>
+<p>Затем нажмите Open: откроется интерфейс терминала и всплывающее окно — нажмите Accept, чтобы принять подключение, как показано ниже:</p>
+<p><img alt="рисунок" src="assets/img_70d3d355c2253d18.png" /></p>
+<p>Затем в терминале появится строка <code>login as</code> — введите имя пользователя материнской платы машины и нажмите Enter; после этого система попросит ввести пароль — введите пароль. Имя пользователя и пароль для каждой материнской платы приведены ниже:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Материнская плата</th>
+<th>Имя пользователя</th>
+<th>Пароль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orin-Nano</td>
+<td>jetson</td>
+<td>yahboom</td>
+</tr>
+<tr>
+<td>Orin-NX</td>
+<td>jetson</td>
+<td>yahboom</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пусть здесь у меня материнская плата Orin-Nano: введите <code>jetson</code>, нажмите Enter, затем введите пароль. При вводе пароля на экране ничего не отображается. Введите <code>yahboom</code> и нажмите Enter.</p>
+<p><img alt="рисунок" src="assets/img_0612325bff47e6f7.png" /></p>
+<p>Интерфейс после успешного подключения к машине выглядит так:</p>
+<p><img alt="рисунок" src="assets/img_5d7f575482ec5353.png" /></p>
+<p>Здесь откроется только один терминал, графический интерфейс отобразить нельзя. Поэтому ssh подходит для входа, когда не нужно запускать графическую программу.</p>
+<h3 id="12-vnc">1.2. Вход через VNC</h3>
+<p>1.2.1 Материнская плата Orin без экрана (этот раздел нужно настроить пользователям материнской платы Orin без экрана, чтобы работать с графическим интерфейсом. Остальным пользователям настраивать этот раздел не нужно — сразу переходите к 1.2.2)</p>
+<p>Поскольку система материнской платы Orin — Ubuntu 22.04, чтобы войти в графический интерфейс, к ней нужно подключить монитор. Пользователи, не купившие комплект с монитором, могут не открыть графический интерфейс. Ниже описан способ вывести графический интерфейс на виртуальный рабочий стол. Он предназначен только для пользователей, к плате Orin которых не подключён монитор. Пользователи Orin, купившие монитор, и пользователи Raspberry Pi 5 могут пропустить этот шаг.</p>
+<p>Откройте документ 19 «Вложение — файлы виртуального рабочего стола» и скопируйте файлы <code>xorg.conf.backup_dp</code> и <code>xorg.conf.backup_vnc</code> в каталог <code>/etc/X11</code>.</p>
+<p>Установите окружение виртуального рабочего стола <code>xserver-xorg-video-dummy</code>:</p>
+<pre><code>sudo apt-get install xserver-xorg-video-dummy
+</code></pre>
+<p>Откройте терминал и введите следующую команду, чтобы включить виртуальный рабочий стол и переключиться в режим VNC.</p>
+<pre><code>sudo cp /etc/X11/xorg.conf.backup_vnc /etc/X11/xorg.conf
+</code></pre>
+<p>Перезагрузите систему — вы сможете войти в рабочий стол без монитора (продолжайте с руководства 1.2.2, чтобы подключиться к VNC).</p>
+<pre><code>sudo reboot
+</code></pre>
+<p>Примечание: после переключения в режим VNC подключение по DP перестанет работать (даже если монитор подключён к плате, изображения не будет). Чтобы снова нормально использовать интерфейс DP для подключения дисплея, нужно вернуть исходную конфигурацию.</p>
+<p>Чтобы отключить виртуальный рабочий стол:</p>
+<p>Если нужно подключить дисплей по DP, откройте терминал и введите следующую команду, чтобы переключиться в режим подключения дисплея через интерфейс DP.</p>
+<pre><code>sudo cp /etc/X11/xorg.conf.backup_dp /etc/X11/xorg.conf
+</code></pre>
+<p>Перезагрузите систему — вы сможете подключить дисплей кабелем DP.</p>
+<pre><code>sudo reboot
+</code></pre>
+<p>1.2.2</p>
+<p>VNC позволяет пользователям удалённо обращаться к рабочему столу другого компьютера по сети. Поэтому, когда нужно получить доступ к рабочему столу машины — например, чтобы запустить показ изображения, — можно подключиться к машине и войти в неё через VNC. Адрес загрузки VNC: <a href="https://www.realvnc.com/en/connect/download/viewer/">Скачать VNC Viewer от RealVNC®</a></p>
+<p>Скачайте и установите программу в соответствии с версией вашего компьютера. После успешной установки дважды нажмите на значок, чтобы открыть её. Отобразится следующий экран:</p>
+<p><img alt="рисунок" src="assets/img_59e1a1140d2785d6.png" /></p>
+<p>Введите IP-адрес машины. Здесь мой IP-адрес — 192.168.2.92, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_658161c5c6ab5a5b.png" /></p>
+<p>Затем нажмите Enter:</p>
+<p><img alt="рисунок" src="assets/img_5fb8f9209d34a47b.png" /></p>
+<p>В поле Username введите имя пользователя, в поле Password — пароль. См. таблицу в разделе 1.1. Пароль для всех материнских плат — <code>yahboom</code>. Затем нажмите OK, чтобы войти в рабочий стол, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_3159e86805103eee.png" /></p>
+<p>Если отображается некорректный экран, например такая ситуация:</p>
+<p><img alt="рисунок" src="assets/img_4a376249e6733df3.png" /></p>
+<p>Если окно постоянно мигает и возвращается, настройте его, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_5ba8577feb7d3024.png" /></p>
+<p>Затем подключитесь заново. Материнская плата Orin может подключаться только к одному удалённому рабочему столу за раз. Если подключение не удалось, проверьте, не подключён ли удалённый рабочий стол уже.</p>
+<p>После подключения учтите: для работы AI-большой модели нужен доступ в сеть, а точка доступа даёт только локальную сеть без реального выхода в интернет, поэтому нужно переключить сеть, чтобы в дальнейшем удобно пользоваться функциями AI-большой модели.</p>
+<h2 id="2">2. Просмотр кода</h2>
+<p>Код для материнской платы Orin находится в каталоге <code>/home/jetson</code>, поэтому, как только получится подключиться к машине, код будет виден; код для материнской платы Raspberry Pi 5 находится в запущенном контейнере Docker, поэтому сначала нужно войти в контейнер, чтобы увидеть код.</p>
+<p>Далее описаны несколько способов просмотра кода, что облегчит последующее редактирование и изменение кода.</p>
+<h3 id="21-jupyter-lab">2.1. jupyter-lab</h3>
+<p>2.1.1 Материнская плата Orin (не рекомендуется использовать jupyter-lab для просмотра и изменения кода)</p>
+<p>Jupyter-lab запускается сразу после загрузки системы, поэтому достаточно ввести в браузере <code>IP:8888</code>, чтобы использовать jupyter для просмотра кода. Здесь мой IP-адрес — 192.168.2.92, поэтому я ввожу следующее в браузер:</p>
+<p><img alt="рисунок" src="assets/img_dd8e268258cd2d25.png" /></p>
+<p>Затем нажмите Enter — появится запрос пароля. Аналогично введите <code>yahboom</code>, и вы попадёте в интерфейс jupyter-lab, как показано ниже:</p>
+<p><img alt="рисунок" src="assets/img_ffc48f914f431efa.png" /></p>
+<p>Слева выберите содержимое папок, чтобы просматривать код.</p>
+<p>2.1.2 Материнская плата Raspberry Pi 5:</p>
+<p>Нужно войти в контейнер docker и ввести команду <code>jupyter-lab --allow-root</code>, затем в браузере ввести <code>IP:8888</code> машины, чтобы запустить jupyter-lab и просмотреть код машины. Как показано ниже: я захожу в контейнер машины, выполняю <code>cd</code> в каталог <code>/root</code>, а затем в терминале ввожу <code>jupyter-lab --allow-root</code>.</p>
+<p><img alt="рисунок" src="assets/img_1437cbca581126da.png" /></p>
+<p>Затем в браузере введите IP машины с портом 8888. IP моей материнской платы Raspberry Pi — 192.168.2.22, поэтому введите 192.168.2.22:8888, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_c44f4df1d19f3152.png" /></p>
+<p>Нажмите Enter. Если потребуется введите пароль — введите <code>yahboom</code>, и вы попадёте в jupyter-lab и сможете просматривать код.</p>
+<nav class="pager"><a class="prev" href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">← 1. Quick start handle to control the car</a> <a class="next" href="../../00.Configuration and Operation Guide/3. Robotic Arm Calibration/3. Robotic Arm Calibration.html">3. Robotic Arm Calibration →</a></nav>
+</main>
+</body></html>

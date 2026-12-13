@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1、Обзор Docker и установка Docker — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><div class="sec">19.Docker Course</div><a class="pg active" href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">1、Docker overview and docker installation</a><a class="pg" href="../../19.Docker Course/2.Common commands for docker image containers/2、Common commands for docker image containers.html">2、Common commands for docker image containers</a><a class="pg" href="../../19.Docker Course/3.Docker images deeply understand and publish images/3、Docker images deeply understand and publish images.html">3、Docker images deeply understand and publish images</a><a class="pg" href="../../19.Docker Course/4.Docker hardware interaction and data processing/4、Docker hardware interaction and data processing.html">4、Docker hardware interaction and data processing</a><a class="pg" href="../../19.Docker Course/5.Enter the bot's docker container/5、Enter the bot's docker container.html">5、Enter the bot&#x27;s docker container</a><a class="pg" href="../../19.Docker Course/6.Robot development environment construction in Docker/6、Robot development environment construction in Docker.html">6、Robot development environment construction in Docker</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 19.Docker Course</div>
+<h1>1、Обзор Docker и установка Docker</h1>
+<p>В настоящее время все курсы ROS2 размещены в контейнерах Docker, поэтому заказчики могут освоить контейнерные методы разработки.</p>
+<ol>
+<li>Обзор Docker и установка Docker</li>
+</ol>
+<p>1.1 Обзор Docker</p>
+<p>1.1.1 Почему появился Docker · 1.1.2 Основная идея Docker · 1.1.3 Сравнение виртуальных машин и Docker · 1.1.4 Архитектура Docker · 1.1.5 Основные объекты Docker · 1.1.6 Образы, контейнеры, репозитории · 1.1.7 Принцип работы Docker</p>
+<p>1.2 Установка Docker</p>
+<p>Китайский сайт Docker: https://www.docker-cn.com Официальный сайт Docker Hub (репозитория образов): https://hub.docker.com Рекомендуемая конфигурация окружения и программно-аппаратного обеспечения:</p>
+<p>ЭТАЛОННАЯ МОДЕЛЬ: робот ROSMASTER X3. Аппаратная конфигурация робота: контроллер управления серии Arm, лидар Silan A1, глубинная камера AstraPro Plus. Система робота: Ubuntu (версия не требуется) + docker (версия 20.10.21 и выше)</p>
+<p>Виртуальная машина ПК: Ubuntu (20.04) + ROS2 (Foxy)</p>
+<p>Сценарий использования: применение на относительно ровной 2D-поверхности</p>
+<h2 id="11-docker">1.1 Обзор Docker</h2>
+<p>Docker — это проект контейнерного движка приложений, разработанный на языке Go с открытым исходным кодом.</p>
+<h2 id="111-docker">1.1.1 Почему появился Docker</h2>
+<p>Рассмотрим несколько типичных ситуаций:</p>
+<ol>
+<li>
+<p>Отдел эксплуатации размещает разработанный вами проект на сервере и сообщает, что в нём есть проблема и его не удаётся запустить. Вы проверяли всё локально и проблем не нашли...</p>
+</li>
+<li>
+<p>Проект, который нужно запустить, недоступен из-за обновления версий некоторых компонентов окружения...</p>
+</li>
+<li>
+<p>В проекте задействовано множество компонентов окружения: разное промежуточное ПО, всевозможные конфигурации, развёртывание на нескольких серверах...</p>
+</li>
+</ol>
+<p>На самом деле все эти проблемы так или иначе связаны с окружением. Чтобы избежать проблем, вызванных различием окружений, лучше всего разворачивать проект вместе со всеми необходимыми ему окружениями. Например, проект использует окружения вроде REDIS, MYSQL, JDK, ES, и при развёртывании JAR-пакета вместе с ним переносится всё окружение. Значит, возникает вопрос: как перенести проект вместе с окружением?</p>
+<p>Docker создан для решения этой задачи!</p>
+<h2 id="112-docker">1.1.2 Основная идея Docker</h2>
+<p><img alt="рисунок" src="assets/img_be570cc7ff021ee7.png" /></p>
+<p>Это логотип Docker — кит, гружёный контейнерами; контейнеры на спине кита изолированы друг от друга — в этом и заключается основная идея Docker. Например, если раньше на одном сервере работало несколько приложений, могли возникать конфликты занятости портов программ, а после изоляции они работают отдельно. Кроме того, Docker максимально эффективно использует ресурсы сервера.</p>
+<h2 id="113-docker">1.1.3 Сравнение виртуальных машин и Docker</h2>
+<p><img alt="рисунок" src="assets/img_9d03c900a48238cc.png" /></p>
+<p>Демон Docker может напрямую взаимодействовать с основной операционной системой и распределять ресурсы между отдельными контейнерами Docker; он также умеет изолировать контейнеры от основной операционной системы и друг от друга. Виртуальным машинам на запуск требуются минуты, тогда как контейнеры Docker запускаются за миллисекунды. Поскольку в них нет громоздкости операционной системы, Docker ещё и экономит много места на диске и другие системные ресурсы.</p>
+<p>Виртуальные машины лучше полностью изолируют всю рабочую среду. Например, облачные провайдеры часто используют технологию виртуальных машин, чтобы разделять разных пользователей. Docker обычно применяется для изоляции разных приложений — фронтенда, бэкенда и базы данных.</p>
+<p>Контейнеры Docker экономнее расходуют ресурсы и работают быстрее (запуск, остановка, создание, удаление), чем виртуальные машины.</p>
+<h2 id="114-docker">1.1.4 Архитектура Docker</h2>
+<p>Docker использует клиент-серверную архитектуру. Клиент Docker взаимодействует с демоном Docker, который отвечает за сборку, запуск и распространение контейнеров Docker. Клиент и демон Docker могут работать в одной системе, а также можно подключить клиент Docker к удалённому демону Docker. Клиент и демон общаются по REST API через сокеты UNIX или сетевые интерфейсы. Ещё один клиент Docker — Docker Compose, который позволяет работать с приложениями, состоящими из набора контейнеров.</p>
+<p><img alt="рисунок" src="assets/img_eef19eaf4afabf1d.jpeg" /></p>
+<p>Клиент Docker (docker client) — это команда <code>docker</code>, которая используется сразу после установки Docker.</p>
+<p>Хост Docker (Docker host) — это наш хост Docker (то есть операционная система, в которой установлен Docker).</p>
+<p>Демон Docker (Docker Daemon) — фоновый демон Docker, который слушает и обрабатывает команды клиента Docker и управляет объектами Docker: образами, контейнерами, сетями и томами.</p>
+<p>Реестр (registry) — удалённый репозиторий, из которого Docker загружает образы; он предоставляет множество образов для скачивания, а после скачивания сохраняет их в локальном репозитории образов.</p>
+<p>Образы (Images) — это локальный репозиторий образов Docker; список образов можно посмотреть командой <code>docker images</code>.</p>
+<h2 id="115-docker">1.1.5 Основные объекты Docker</h2>
+<p><img alt="рисунок" src="assets/img_8634cc34da9a7175.png" /></p>
+<h2 id="116">1.1.6 Образы, контейнеры, репозитории</h2>
+<p>Образ:</p>
+<pre><code>Образ Docker (docker image) — это шаблон только для чтения. Образы используются для
+создания контейнеров Docker, и из одного образа можно создать множество контейнеров.
+Так же, как классы и объекты в Java: класс — это образ, а объект — контейнер.
+</code></pre>
+<p>Контейнер:</p>
+<pre><code>Docker использует контейнеры для независимого запуска приложения или набора
+приложений. Контейнер — это запущенный экземпляр, созданный из образа. Его можно
+запускать, останавливать и удалять. Каждый контейнер — изолированная платформа
+для безопасности. Представьте контейнер как упрощённую версию окружения Linux
+(включая привилегии root, пространство процессов, пользовательское пространство,
+сетевое пространство и т. д.) и работающих в нём приложений. Определение
+контейнера почти совпадает с определением образа: это тоже единое представление
+набора слоёв, единственное различие в том, что верхний слой контейнера
+доступен на чтение и запись.
+</code></pre>
+<p>Репозиторий:</p>
+<pre><code>Репозиторий — это место, где централизованно хранятся файлы образов.
+Репозитории бывают двух видов: публичные и приватные.
+Крупнейший публичный репозиторий — Docker Hub (https://hub.docker.com/),
+в котором собрано огромное количество образов для скачивания пользователями.
+Среди отечественных публичных репозиториев — Alibaba Cloud, NetEase Cloud и др.
+</code></pre>
+<p>Нужно правильно понимать понятия репозитория/образа/контейнера:</p>
+<p>Сам Docker — это среда исполнения контейнеров, или движок управления. Мы упаковываем приложение и конфигурационные зависимости, получая переносимое окружение исполнения, а эта упакованная среда исполнения похожа на файл образа. Только из такого файла образа можно сгенерировать контейнер Docker. Файл образа можно считать шаблоном контейнера: Docker создаёт экземпляр контейнера из файла образа. Из одного файла образа можно получить несколько экземпляров контейнера, работающих одновременно.</p>
+<p>Контейнер, порождённый файлом образа, сам по себе представляет собой образ (образец) и называется файлом образа.</p>
+<p>Контейнер исполняет сервис; когда он нам нужен, мы создаём соответствующий запущенный экземпляр через клиент Docker — это и есть наш контейнер.</p>
+<p>Репозиторий — это место, где лежит набор образов: мы можем публиковать образы в репозиторий и загружать их оттуда, когда это понадобится.</p>
+<h2 id="117-docker">1.1.7 Принцип работы Docker</h2>
+<p>Процесс выполнения <code>docker pull</code>:</p>
+<ol>
+<li>
+<p>Клиент отправляет команду демону Docker</p>
+</li>
+<li>
+<p>Docker Daemon сначала проверяет, есть ли нужные образы в локальном репозитории образов</p>
+</li>
+<li>
+<p>Если локально нужного образа нет, запрашивает у сервера зеркал удалённый образ</p>
+</li>
+</ol>
+<p>для загрузки на локальный компьютер</p>
+<p>Процесс выполнения <code>docker run</code>:</p>
+<ol>
+<li>
+<p>Проверить, существует ли указанный образ локально, и при необходимости загрузить его из публичного репозитория</p>
+</li>
+<li>
+<p>Создать и запустить контейнер из образа</p>
+</li>
+<li>
+<p>Назначить файловую систему (облегчённую систему Linux) и смонтировать слой чтения-записи поверх слоя</p>
+</li>
+</ol>
+<p>только для чтения</p>
+<ol start="4">
+<li>
+<p>Подмостить виртуальный интерфейс от интерфейса-моста, настроенного на хосте, к контейнеру</p>
+</li>
+<li>
+<p>Назначить контейнеру IP-адрес из пула адресов</p>
+</li>
+<li>
+<p>Выполнить приложение, указанное пользователем</p>
+</li>
+</ol>
+<h2 id="12-docker">1.2 Установка Docker</h2>
+<ol>
+<li>
+<p>Справка по установке с официального сайта: https://docs.docker.com/engine/install/ubuntu/</p>
+</li>
+<li>
+<p>Можно установить одной командой следующим образом:</p>
+</li>
+</ol>
+<pre><code>curl -fsSL https://get.docker.com | bash -s docker --mirror Aliyun
+</code></pre>
+<ol start="3">
+<li>Проверить версию Docker</li>
+</ol>
+<pre><code>sudo docker version
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0697727befcfe8cc.png" /></p>
+<ol start="4">
+<li>Проверить работу командой</li>
+</ol>
+<pre><code>sudo docker run hello-world
+</code></pre>
+<p>Следующий вывод означает, что Docker установлен успешно</p>
+<p><img alt="рисунок" src="assets/img_e6c5e3dede5a3d49.png" /></p>
+<p>Перевод текста на скриншоте (вывод команды <code>sudo docker run hello-world</code>):</p>
+<pre><code>jetson@ubuntu:~$ sudo docker run hello-world
+[sudo] password for jetson:
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+7050e35b49f5: Pull complete
+Digest: sha256:4e83453afed1b4fa1a3500525091dbfca6ce1e66903fd4c01ff015dcb1ba33e
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+</code></pre>
+<p>Русский перевод: «Привет из Docker! Это сообщение показывает, что ваша установка работает правильно».</p>
+<p>Далее Docker перечисляет шаги, с помощью которых сгенерировано это сообщение:</p>
+<ol>
+<li>Клиент Docker связался с демоном Docker.</li>
+<li>Демон Docker загрузил образ «hello-world» из Docker Hub (arm64v8).</li>
+<li>Демон Docker создал новый контейнер из этого образа, который запускает исполняемый файл, выводящий читаемое вами сообщение.</li>
+<li>Демон Docker передал этот вывод клиенту Docker, а тот отправил его в ваш терминал.</li>
+</ol>
+<p>Что можно попробовать: запустить контейнер Ubuntu командой <code>$ docker run -it ubuntu bash</code>.</p>
+<p>Совет: публикуйте образы, автоматизируйте рабочие процессы и многое другое с бесплатным идентификатором Docker: https://hub.docker.com/</p>
+<p>Больше примеров и идей: https://docs.docker.com/get-started/</p>
+<nav class="pager"><a class="prev" href="../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">← 9.Publish radar data topic</a> <a class="next" href="../../19.Docker Course/2.Common commands for docker image containers/2、Common commands for docker image containers.html">2、Common commands for docker image containers →</a></nav>
+</main>
+</body></html>

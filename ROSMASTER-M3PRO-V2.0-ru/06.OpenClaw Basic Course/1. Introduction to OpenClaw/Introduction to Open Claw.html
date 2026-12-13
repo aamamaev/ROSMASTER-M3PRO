@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Введение в OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg active" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Введение в OpenClaw</h1>
+<h2 id="_1">Обзор курса</h2>
+<p>В этом курсе рассматриваются базовые концепции OpenClaw: вы быстро поймёте, что такое OpenClaw, какие у него основные функции и в чём его особые преимущества. После курса вы получите первое представление об OpenClaw и заложите основу для дальнейшего углублённого изучения.</p>
+<h2 id="_2">Содержание курса</h2>
+<p>Понять определение и ключевую ценность OpenClaw; освоить основные функции и особенности OpenClaw.</p>
+<h2 id="1-openclaw">1. Что такое OpenClaw</h2>
+<p><img alt="рисунок" src="assets/img_ecfc47fb6105e0be.png" /></p>
+<p>OpenClaw — это самостоятельно размещаемый шлюз (gateway), который связывает ваши любимые мессенджеры и каналы обмена сообщениями — встроенные каналы, а также встроенные или внешние плагины каналов, такие как Discord, Google Chat, iMessage, Matrix, Microsoft Teams, Signal, Slack, Telegram, WhatsApp, Zalo и другие — с ИИ-агентами для программирования. Вы запускаете один процесс шлюза на собственном компьютере (или на сервере), и он становится мостом между вашими мессенджерами и всегда доступным ИИ-ассистентом.</p>
+<p><img alt="рисунок" src="assets/img_59651280485a3be6.png" /></p>
+<h2 id="2">2. Основные функции</h2>
+<p>Поддержка нескольких каналов: один шлюз может одновременно подключаться к нескольким каналам обмена сообщениями. Управление сессиями: для каждого отправителя создаётся отдельная сессия с сохранением связного контекста. Ориентация на агентов: разработан специально для ИИ-агентов программирования и поддерживает использование инструментов, сессии, память и маршрутизацию между несколькими агентами. Самостоятельное размещение: работает на локальном оборудовании, и вы полностью контролируете свои данные.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Возможность</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Самостоятельное размещение</td>
+<td>работает на вашем оборудовании и по вашим правилам</td>
+</tr>
+<tr>
+<td>Поддержка нескольких каналов</td>
+<td>один шлюз обслуживает встроенные каналы и встроенные или внешние плагины каналов одновременно</td>
+</tr>
+<tr>
+<td>Ориентация на агентов</td>
+<td>создан для ИИ-агентов программирования: использование инструментов, сессии, память и маршрутизация между несколькими агентами</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="рисунок" src="assets/img_f225fbbdf2d2629e.png" /></p>
+<h2 id="3">3. Особые преимущества</h2>
+<h2 id="4">4. Итоги</h2>
+<p>OpenClaw даёт разработчикам и продвинутым пользователям удобный, безопасный и полностью контролируемый способ работы с ИИ-ассистентами. Подключая различные каналы обмена сообщениями, он позволяет общаться с ИИ-агентами в любое время и в любом месте, сохраняя при этом полный контроль над своими данными.</p>
+<nav class="pager"><a class="prev" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">← Path Re-planning</a> <a class="next" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts →</a></nav>
+</main>
+</body></html>

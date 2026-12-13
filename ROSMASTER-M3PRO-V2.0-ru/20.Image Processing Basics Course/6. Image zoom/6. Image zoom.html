@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Масштабирование изображения — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><div class="sec">20.Image Processing Basics Course</div><a class="pg" href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">1. Introduction to Open Source CV</a><a class="pg" href="../../20.Image Processing Basics Course/2. Image reading and display/1. Introduction to Open Source CV.html">1. Introduction to Open Source CV</a><a class="pg" href="../../20.Image Processing Basics Course/3. Image writing/3. Image writing.html">3. Image writing</a><a class="pg" href="../../20.Image Processing Basics Course/4. Image quality/4. Image quality.html">4. Image quality</a><a class="pg" href="../../20.Image Processing Basics Course/5. Pixel Operation/5. Pixel Operation.html">5. Pixel Operation</a><a class="pg active" href="../../20.Image Processing Basics Course/6. Image zoom/6. Image zoom.html">6. Image zoom</a><a class="pg" href="../../20.Image Processing Basics Course/7. Image cutting/7. Image cutting.html">7. Image cutting</a><a class="pg" href="../../20.Image Processing Basics Course/8. Image translation/8. Image translation.html">8. Image translation</a><a class="pg" href="../../20.Image Processing Basics Course/9. Image Mirroring/9. Image Mirroring.html">9. Image Mirroring</a><a class="pg" href="../../20.Image Processing Basics Course/10. Affine Transformation/10. Affine Transformation.html">10. Affine Transformation</a><a class="pg" href="../../20.Image Processing Basics Course/11. Image Rotation/11. Image Rotation.html">11. Image Rotation</a><a class="pg" href="../../20.Image Processing Basics Course/13. Grayscale processing/13. Grayscale processing.html">13. Grayscale processing</a><a class="pg" href="../../20.Image Processing Basics Course/14. Image Binarization/14. Image Binarization.html">14. Image Binarization</a><a class="pg" href="../../20.Image Processing Basics Course/15. Edge Detection/15. Edge Detection.html">15. Edge Detection</a><a class="pg" href="../../20.Image Processing Basics Course/16. Line drawing/16. Line drawing.html">16. Line drawing</a><a class="pg" href="../../20.Image Processing Basics Course/17. Rectangle and circle drawing/17. Rectangle and circle drawing.html">17. Rectangle and circle drawing</a><a class="pg" href="../../20.Image Processing Basics Course/18. Drawing text and pictures/18. Drawing text and pictures.html">18. Drawing text and pictures</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 20.Image Processing Basics Course</div>
+<h1>Масштабирование изображения</h1>
+<p>В OpenCV функция масштабирования изображения имеет вид: <code>cv2.resize(InputArray src, OutputArray dst, Size, fx, fy, interpolation)</code></p>
+<p>Путь к коду:</p>
+<pre><code>opencv/opencv_basic/02_OpenCV Transform/01 pixel operation.ipynb
+</code></pre>
+<p>Пояснение параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>InputArray src</td>
+<td>входное изображение</td>
+</tr>
+<tr>
+<td>OutputArray dst</td>
+<td>выходное изображение</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>размер выходного изображения</td>
+</tr>
+<tr>
+<td>fx, fy</td>
+<td>коэффициент масштабирования по осям x и y</td>
+</tr>
+<tr>
+<td>interpolation</td>
+<td>метод интерполяции</td>
+</tr>
+</tbody>
+</table></div>
+<p>Доступные методы интерполяции:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INTER_NEAREST</td>
+<td>интерполяция ближайшим соседом</td>
+</tr>
+<tr>
+<td>INTER_LINEAR</td>
+<td>билинейная интерполяция (по умолчанию)</td>
+</tr>
+<tr>
+<td>INTER_AREA</td>
+<td>перемасштабирование с учётом связей областей пикселей</td>
+</tr>
+<tr>
+<td>INTER_CUBIC</td>
+<td>бикубическая интерполяция в окрестности 4x4 пикселей</td>
+</tr>
+<tr>
+<td>INTER_LANCZOS4</td>
+<td>интерполяция Ланцоша в окрестности 8x8 пикселей</td>
+</tr>
+</tbody>
+</table></div>
+<p>Замечания:</p>
+<ol>
+<li>Формат выходного размера — (ширина, высота)</li>
+<li>Метод интерполяции по умолчанию: билинейная интерполяция</li>
+</ol>
+<p>Основной код приведён ниже:</p>
+<pre><code># 1 load 2 info 3 resize 4 check
+import cv2
+import matplotlib.pyplot as plt # Python 2D plotting library
+</code></pre>
+<pre><code># Read in the original image
+img = cv2.imread('yahboom.jpg')
+# Print out the image size
+print(img.shape)
+# Assign the image height and width to x and y respectively
+x, y = img.shape[0:2]
+</code></pre>
+<pre><code># Scale to half of the original size, output size format is (width, height)
+img_test1 = cv2.resize(img, (int(y / 2), int(x / 2)))
+</code></pre>
+<pre><code># cv2.imshow('resize0', img_test1)
+# cv2.waitKey()
+</code></pre>
+<pre><code># Nearest neighbor interpolation scaling
+</code></pre>
+<pre><code># Scale to one-quarter of its original size
+img_test2 = cv2.resize(img, (0, 0), fx=0.25, fy=0.25,
+interpolation=cv2.INTER_NEAREST)
+# cv.imshow('resize1', img_test2)
+# cv2.waitKey()
+# cv2.destroyAllWindows()
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+dst1 = cv2.cvtColor(img_test1, cv2.COLOR_BGR2RGB)
+dst2 = cv2.cvtColor(img_test2, cv2.COLOR_BGR2RGB)
+# Display the original image
+plt.imshow(img)
+plt.show()
+</code></pre>
+<p>После выполнения вы увидите, что изображение имеет размер 800*800</p>
+<p><img alt="рисунок" src="assets/img_efd7508699a3f3a9.png" /></p>
+<pre><code># Display zoom 1/2
+plt.imshow(dst1)
+plt.show()
+</code></pre>
+<p>После выполнения вы увидите, что изображение имеет размер 400*400, то есть уменьшено вдвое.</p>
+<p><img alt="рисунок" src="assets/img_12ce3a964b4fe2e5.png" /></p>
+<pre><code># Display zoom 1/4 neighbor interpolation zoom
+plt.imshow(dst2)
+plt.show()
+</code></pre>
+<p>После выполнения вы увидите, что изображение имеет размер 200*200, то есть уменьшено в четыре раза.</p>
+<p><img alt="рисунок" src="assets/img_ea833328b1e095dc.png" /></p>
+<p>Теперь поговорим о matplotlib: это 2D-библиотека построения графиков на Python.</p>
+<p>Справочный учебник: https://www.runoob.com/numpy/numpy-matplotlib.html</p>
+<pre><code>import numpy as np
+from matplotlib import pyplot as plt
+x = np.arange(1,11)
+y = 2 * x + 5
+plt.title(&quot;Matplotlib demo&quot;)
+plt.xlabel(&quot;x axis caption&quot;)
+plt.ylabel(&quot;y axis caption&quot;)
+plt.plot(x,y)
+plt.show()
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a0eb2363821a4ee2.png" /></p>
+<nav class="pager"><a class="prev" href="../../20.Image Processing Basics Course/5. Pixel Operation/5. Pixel Operation.html">← 5. Pixel Operation</a> <a class="next" href="../../20.Image Processing Basics Course/7. Image cutting/7. Image cutting.html">7. Image cutting →</a></nav>
+</main>
+</body></html>

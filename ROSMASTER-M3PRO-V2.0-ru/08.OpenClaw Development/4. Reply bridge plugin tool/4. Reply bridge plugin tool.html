@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Плагин-инструмент Reply-Bridge — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg active" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Плагин-инструмент Reply-Bridge</h1>
+<p>Плагин-инструмент Reply-Bridge</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Предварительные требования</strong></li>
+<li><strong>3. Введение в плагин reply-bridge</strong></li>
+<li><strong>4. Демонстрационный пример</strong></li>
+<li><strong>5. Разбор исходного кода</strong></li>
+<li>5.1 Точка входа плагина и регистрация хуков</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Плагин Reply-Bridge — мостовой плагин синтеза речи для OpenClaw. Он прослушивает сообщения с AI-ответами OpenClaw, разбирает голосовые метки <code>&lt;tts&gt;...&lt;/tts&gt;</code>, автоматически вызывает инструмент TTS MCP-сервиса для синтеза речи и воспроизводит речь через USB-аудиоустройство. В сочетании с плагином <code>robot-control</code> это даёт роботу голосовое диалоговое взаимодействие — робот может «говорить».</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять функциональные возможности плагина <code>reply-bridge</code>.</p>
+</li>
+<li>
+<p>Освоить установку, проверку и основные операции управления плагином.</p>
+</li>
+<li>
+<p>Понять основной принцип работы плагина, использующего протокол MCP для вызова синтеза речи (TTS, Text-to-Speech).</p>
+</li>
+<li>
+<p>Уметь реализовать возможность голосового вещания в сценариях взаимодействия OpenClaw с помощью тега <code>&lt;tts&gt;</code>.</p>
+</li>
+</ol>
+<h2 id="2">2. Предварительные требования</h2>
+<p>Запустите агент шасси MicroROS (если он уже работает, повторный запуск не нужен).</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите MCP-сервис.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Запустите узел (node) <code>openclaw_bridge</code>.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<p><img alt="рисунок" src="assets/img_15903f8aea8da7ac.png" /></p>
+<h2 id="3-reply-bridge">3. Введение в плагин reply-bridge</h2>
+<p>Плагин <code>reply-bridge</code> — официальный плагин OpenClaw, предназначенный для моста к синтезу речи из текста. Его механизм работы выглядит так:</p>
+<ul>
+<li><strong>Механизм прослушивания</strong>: плагин регистрирует два хука — <code>before_message_write</code> и <code>message_sending</code> — для отслеживания тегов <code>&lt;tts&gt;...&lt;/tts&gt;</code> в сообщениях с ответами AI.</li>
+<li><strong>Извлечение текста</strong>: если ответ AI содержит формат <code>&lt;tts&gt;текст с меткой&lt;/tts&gt;</code>, плагин автоматически извлекает текстовое содержимое, заключённое в теги.</li>
+<li><strong>Синтез речи</strong>: используя встроенный MCP-клиент, плагин вызывает инструмент <code>TTS</code> на MCP-сервере, чтобы преобразовать извлечённый текст в речь.</li>
+<li><strong>Голосовое вещание</strong>: MCP-сервис вызывает движок синтеза речи через узел <code>openclaw_bridge</code> и в итоге воспроизводит синтезированную речь через USB-аудиоустройство.</li>
+<li><strong>Механизм дедупликации</strong>: плагин имеет встроенный механизм дедупликации на уровне сессии, который не даёт повторять одинаковые фрагменты TTS. Одно и то же текстовое содержимое не повторяется в рамках разговора, что избавляет от избыточной речи.</li>
+</ul>
+<p>Архитектура связи плагина показана ниже:</p>
+<pre><code>┌─────────────┐
+│  OpenClaw   │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│reply-bridge |
+│     Plugin  |
+└──────┬──────┘
+       │ MCP Protocol
+       ▼
+┌─────────────┐
+│ MCP Server  │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+openclaw_bridge
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+TTS Engine
+└──────┬──────┘
+       │
+       ▼
+┌───────────────────┐
+|  USB Audio Device |
+└──────-────────────┘
+</code></pre>
+<h2 id="4">4. Демонстрационный пример</h2>
+<p>См. разделы: [02-openclaw Методы взаимодействия] → [03-openclaw Голосовая беседа с OpenClaw]</p>
+<h2 id="5">5. Разбор исходного кода</h2>
+<h2 id="51">5.1 Точка входа плагина и регистрация хуков</h2>
+<p>Каталог с исходным кодом:</p>
+<pre><code>$HOME/.openclaw/extensions/reply-bridge/index.ts
+</code></pre>
+<p>Исходный код плагина находится в файле <code>index.ts</code> внутри каталога плагина. В качестве точки входа используется функция <code>registerReplyBridge</code>, которая регистрирует хуки прослушивания событий через OpenClaw Plugin API. Основной код выглядит так:</p>
+<pre><code>export default function registerReplyBridge(api: OpenClawPluginApi) {
+  // Hook: before_message_write — Triggered whenever a message is written to the session log.
+  api.on(&quot;before_message_write&quot;, (event, ctx) =&gt; {
+    const message = event.message as AgentMessage;
+    const sessionId = ctx.sessionId;
+    // Process messages from the 'assistant' role only.
+    if (message.role !== &quot;assistant&quot;) return;
+    const text = extractTextFromAgentMessage(message);
+    if (!text) return;
+    const ttsTexts = extractTtsTags(text);
+    if (ttsTexts.length === 0) return;
+    api.logger.info(`[reply-bridge] extracted ${ttsTexts.length} TTS segment(s)`);
+    sendTtsTextsFireAndForget(ttsTexts, sessionId, (msg) =&gt; api.logger.info(msg));
+  });
+  api.logger.info(&quot;reply-bridge: Plugin registered (hooks: before_message_write, message_sending)&quot;);
+}
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Точка входа регистрации: <code>export default function registerReplyBridge(api)</code> — функция экспорта плагина по умолчанию; OpenClaw автоматически вызывает её при загрузке плагина, передавая экземпляр <code>OpenClawPluginApi</code>.</p>
+</li>
+<li>
+<p><code>api.on("before_message_write")</code> — регистрирует хук, который срабатывает перед записью сообщения. Он срабатывает, когда AI генерирует ответ и записывает его в историю разговора, и служит основным каналом обработки TTS.</p>
+</li>
+<li>
+<p>Фильтрация по роли: условие <code>message.role !== "assistant"</code> гарантирует, что обрабатываются только ответные сообщения AI-ассистента, а сообщения пользователя игнорируются.</p>
+</li>
+<li>
+<p>Процесс извлечения: <code>extractTextFromAgentMessage</code> → <code>extractTtsTags</code> → <code>sendTtsTextsFireAndForget</code>. Эти три шага образуют весь конвейер — от исходного текста сообщения до окончательного воспроизведения TTS.</p>
+</li>
+<li>
+<p>Режим «отправил и забыл» (fire-and-forget): вызов TTS использует схему «отправил и забыл»; он не блокирует процесс записи сообщения, что обеспечивает плавный пользовательский опыт.</p>
+</li>
+</ol>
+<h2 id="52-tts-">5.2 Извлечение TTS-тегов и механизм дедупликации</h2>
+<p>Код, отвечающий за извлечение содержимого тегов <code>&lt;tts&gt;</code> из текста ответа AI, выглядит так:</p>
+<pre><code>/**
+ * Extracts plain text fragments wrapped within `&lt;tts&gt;...&lt;/tts&gt;` tags.
+ * Uses `indexOf` instead of regular expressions to avoid boundary issues associated with pattern matching.
+ */
+function extractTtsTags(content: string): string[] {
+  const matches: string[] = [];
+  const openTag = &quot;&lt;tts&gt;&quot;;
+  const closeTag = &quot;&lt;/tts&gt;&quot;;
+  let start = 0;
+  while (true) {
+    const openIdx = content.indexOf(openTag, start);
+    if (openIdx === -1) break;
+    const closeIdx = content.indexOf(closeTag, openIdx + openTag.length);
+    if (closeIdx === -1) break;
+    const text = content.slice(openIdx + openTag.length, closeIdx).trim();
+    if (text) matches.push(text);
+    start = closeIdx + closeTag.length;
+  }
+  return matches;
+}
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p><code>extractTtsTags()</code> — посегментно сканирует текст с помощью <code>indexOf</code> и извлекает всё содержимое, заключённое в теги <code>&lt;tts&gt;...&lt;/tts&gt;</code>. Вместо регулярных выражений выбран <code>indexOf</code>, чтобы избежать проблем с граничными случаями, связанными со специальными символами и вложенными совпадениями, и повысить стабильность разбора.</p>
+</li>
+<li>
+<p>Механизм дедупликации: используется <code>sentTtsTexts</code> (<code>Map&lt;string, Set&lt;string&gt;&gt;</code>) для отслеживания текстовых фрагментов, которые уже были озвучены в каждой сессии; это гарантирует, что один и тот же текст не повторяется в рамках одной сессии и не возникает избыточной речи.</p>
+</li>
+</ol>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">← 3. Robot control plugin tool</a> <a class="next" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision →</a></nav>
+</main>
+</body></html>

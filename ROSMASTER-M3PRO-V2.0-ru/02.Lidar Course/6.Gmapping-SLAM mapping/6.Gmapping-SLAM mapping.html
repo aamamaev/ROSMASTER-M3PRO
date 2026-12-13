@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Построение карты методом Gmapping-SLAM — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg active" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Построение карты методом Gmapping-SLAM</h1>
+<ul>
+<li>Построение карты методом Gmapping-SLAM</li>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Введение в gmapping</li>
+<li>2.1 Введение</li>
+<li>2.2 Дополнительные материалы</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Подготовка</li>
+<li>3.1 Описание содержания</li>
+<li>3.2 Запуск агента</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Запуск примера</li>
+<li>4.1 Процесс построения карты</li>
+<li>4.2 Сохранение карты</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Разбор узлов</li>
+<li>5.1 Отображение графа вычислений узлов</li>
+<li>5.2 Преобразование TF</li>
+<li>5.3 Подробности об узле gmapping</li>
+<li>5.4 Файлы конфигурации</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<p>Изучите алгоритм построения карты gmapping для функции SLAM-маппинга (mapping).</p>
+<p>После запуска программы управляйте роботом с помощью клавиатуры или пульта, чтобы выполнить построение карты методом SLAM, и сохраните результат в виде растровой карты.</p>
+<h2 id="2-gmapping">2. Введение в gmapping</h2>
+<h2 id="21">2.1 Введение</h2>
+<p>Gmapping работает, только если число 2D-лазерных точек в одном кадре меньше 1440. Если число лазерных точек в одном кадре превысит 1440, возникает ошибка [[mapping-4] process has died]. Gmapping — распространённый открытый алгоритм SLAM, основанный на фильтрационной архитектуре SLAM. Gmapping использует алгоритм RBPF — фильтр частиц, который разделяет процессы локализации (localization) и построения карты в реальном времени: сначала выполняется локализация, затем — построение карты. Gmapping вносит два важных улучшения в алгоритм RBPF: улучшение распределения-предложения (proposal distribution) и выборочное пересэмплирование (selective resampling).</p>
+<p>Преимущества: gmapping может строить карту помещений в реальном времени, вычислительные затраты на построение карты небольшой сцены невелики, а точность высокая.</p>
+<p>Недостатки: по мере роста сцены увеличивается число необходимых частиц, поскольку каждая частица хранит карту, поэтому растут и объём памяти, и вычислительные затраты. Поэтому алгоритм не подходит для построения карт больших сцен. Кроме того, в нём нет обнаружения петель (loop closure), из-за чего карта может получиться несовместной — со сдвигами; хотя увеличение числа частиц позволяет «замкнуть» карту, это происходит ценой роста вычислительных затрат и памяти.</p>
+<p><img alt="рисунок" src="assets/img_5dbe2c03b6d55cba.png" /></p>
+<h2 id="22">2.2 Дополнительные материалы</h2>
+<ul>
+<li>Репозиторий gmapping</li>
+<li>Документация ros-wiki</li>
+</ul>
+<h2 id="3">3. Подготовка</h2>
+<h2 id="31">3.1 Описание содержания</h2>
+<p>В этом уроке в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 откройте терминал и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого урока в терминале внутри Docker. Инструкции по входу в контейнер Docker см. в руководстве продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)]. Для плат Orin и NX просто откройте терминал и введите команды из этого урока.</p>
+<h2 id="32">3.2 Запуск агента</h2>
+<p>Примечание: чтобы протестировать все примеры, сначала нужно запустить агент Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите команду в терминале машины:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале появится следующая информация, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="4">4. Запуск примера</h2>
+<h2 id="41">4.1 Процесс построения карты</h2>
+<p>Обратите внимание:</p>
+<p>при построении карты чем медленнее скорость, тем лучше результат (важнее всего медленнее вращаться). Если скорость слишком велика, результат будет очень плохим.</p>
+<p>Для контроллеров на базе Raspberry Pi 5 сначала нужно войти в контейнер Docker (шаги см. в разделе [Docker — вход в контейнер Docker робота]).</p>
+<p>В терминале машины запустите команду построения карты:</p>
+<pre><code>ros2 launch slam_mapping gmapping.launch.py
+</code></pre>
+<p>Визуализацию rviz можно запустить как на стороне машины, так и на стороне виртуальной машины — выберите любой из способов. Запрещается запускать её одновременно на стороне виртуальной машины и на стороне машины:</p>
+<p>На примере конфигурации виртуальной машины откройте терминал и запустите интерфейс визуализации rviz:</p>
+<pre><code>ros2 launch slam_view slam_view.launch.py
+</code></pre>
+<p>Команда запуска интерфейса визуализации rviz на машине:</p>
+<pre><code>ros2 launch slam_mapping slam_view.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_b5410104973510e2.png" /></p>
+<p>Откройте ещё один терминал в виртуальной машине и запустите узел (node) управления с клавиатуры (можно также использовать пульт: заранее запустите узел управления контроллером, см. [5. Управление шасси] → [2. Управление контроллером]):</p>
+<pre><code>ros2 run yahboomcar_ctrl yahboom_keyboard
+</code></pre>
+<p>Щёлкните по окну терминала и нажмите клавишу z, чтобы соответствующим образом уменьшить скорость.</p>
+<p><img alt="рисунок" src="assets/img_2aafbda37d6efdf3.png" /></p>
+<p>Нажимайте I, &lt;, J и L, чтобы управлять движением машины вперёд, назад, поворотом влево и поворотом вправо соответственно; управляйте движением машины, чтобы выполнить построение карты.</p>
+<p><img alt="рисунок" src="assets/img_eb99d01fffae3cd4.png" /></p>
+<h2 id="42">4.2 Сохранение карты</h2>
+<p>Откройте новый терминал на машине и сохраните карту:</p>
+<pre><code>ros2 launch slam_mapping save_map.launch.py
+</code></pre>
+<p>Если в терминале появится сообщение "Map saved successfully", значит карта сохранена успешно. Если сохранить карту не удалось, попробуйте сохранить её ещё раз.</p>
+<p><img alt="рисунок" src="assets/img_871a41e167ff7f1f.png" /></p>
+<p>Путь для сохранения карты:</p>
+<p>Платы Jetson Orin Nano и Jetson Orin NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/install/M3Pro_navigation/share/M3Pro_navigation/map
+</code></pre>
+<p>Платы Jetson Orin Nano и Raspberry Pi:</p>
+<p>сначала нужно войти в docker</p>
+<pre><code>/root/M3Pro_ws/install/M3Pro_navigation/share/M3Pro_navigation/map/
+</code></pre>
+<p>Здесь лежат изображение pgm и файл yaml — yahboom_map.yaml:</p>
+<pre><code>image: yahboom_map.pgm
+mode: trinary
+resolution: 0.05
+origin: [-10, -10, 0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25
+</code></pre>
+<p>Разбор параметров:</p>
+<ul>
+<li>image — путь к файлу карты, может быть абсолютным или относительным;</li>
+<li>
+<p>mode — один из вариантов trinary, scale или raw в зависимости от выбранного режима; режим trinary используется по умолчанию.</p>
+</li>
+<li>
+<p>resolution — разрешение карты, метров на пиксель;</p>
+</li>
+<li>origin — двумерная позиция (x, y, yaw) левого нижнего угла карты, где yaw — поворот против часовой стрелки (yaw=0 означает отсутствие поворота); в настоящее время многие части системы игнорируют значение yaw;</li>
+<li>negate — нужно ли инвертировать смысл белого/чёрного, свободного/занятого (интерпретация порогов при этом не меняется);</li>
+<li>occupied_thresh — пиксели с вероятностью занятости выше этого порога считаются полностью занятыми;</li>
+<li>free_thresh — пиксели с вероятностью занятости ниже этого порога считаются полностью свободными.</li>
+</ul>
+<h2 id="5">5. Разбор узлов</h2>
+<h2 id="51">5.1 Отображение графа вычислений узлов</h2>
+<p>В терминале виртуальной машины выполните:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p><img alt="рисунок" src="assets/img_76df6a5908e4438d.png" /></p>
+<h2 id="52-tf">5.2 Преобразование TF</h2>
+<p>В терминале виртуальной машины выполните:</p>
+<pre><code>ros2 run rqt_tf_tree rqt_tf_tree
+</code></pre>
+<p>Размер изображения слишком велик. Оригинальное изображение можно посмотреть в папке этого курса.</p>
+<p><img alt="рисунок" src="assets/img_7ce0bdab516c21b5.png" /></p>
+<h2 id="53-gmapping">5.3 Подробности об узле gmapping</h2>
+<pre><code>ros2 node info /slam_gmapping
+</code></pre>
+<p>Введите приведённую выше команду в терминале, чтобы посмотреть топики подписки и публикации, связанные с узлом gmapping.</p>
+<pre><code>/slam_gmapping
+  Subscribers:
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /scan: sensor_msgs/msg/LaserScan
+  Publishers:
+    /entropy: std_msgs/msg/Float64
+    /map: nav_msgs/msg/OccupancyGrid
+    /map_metadata: nav_msgs/msg/MapMetaData
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /tf: tf2_msgs/msg/TFMessage
+  Service Servers:
+    /slam_gmapping/describe_parameters:
+rcl_interfaces/srv/DescribeParameters
+    /slam_gmapping/get_parameter_types:
+rcl_interfaces/srv/GetParameterTypes
+    /slam_gmapping/get_parameters:
+rcl_interfaces/srv/GetParameters
+    /slam_gmapping/list_parameters:
+rcl_interfaces/srv/ListParameters
+    /slam_gmapping/set_parameters:
+rcl_interfaces/srv/SetParameters
+    /slam_gmapping/set_parameters_atomically:
+rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+</code></pre>
+<pre><code>  Action Servers:
+</code></pre>
+<pre><code>  Action Clients:
+</code></pre>
+<h2 id="54">5.4 Файлы конфигурации</h2>
+<p>Путь к файлу конфигурации:</p>
+<p>Платы Jetson Orin Nano и Jetson Orin NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/src/M3Pro_core/slam_gmapping/params/slam_gmapping.yaml
+</code></pre>
+<p>Платы Jetson Orin Nano и Raspberry Pi:</p>
+<p>сначала нужно войти в docker</p>
+<pre><code>/root/M3Pro_ws/src/M3Pro_core/slam_gmapping/params/slam_gmapping.yaml
+</code></pre>
+<p>Параметры конфигурации по умолчанию:</p>
+<pre><code>slam_gmapping:
+  ros__parameters:
+    # Angular update threshold (radians): update the map when
+the robot rotates beyond this angle
+    angularUpdate: 0.25
+    # Angle sampling step (radians): step size for angular
+search in scan matching
+    astep: 0.05
+    # Robot base frame name
+    base_frame: base_footprint
+    # Map frame name
+    map_frame: map
+    # Odometry frame name
+    odom_frame: odom
+    # Termination condition for scan matching iteration: stop
+when parameter change is smaller than this value
+    delta: 0.05
+    # Maximum number of iterations for scan matching
+    iterations: 5
+    # Kernel size used in scan matching, affects the smoothness
+of matching
+    kernelSize: 1
+</code></pre>
+<pre><code>    # Large-scale scan matching sampling range (meters)
+</code></pre>
+<pre><code>    lasamplerange: 0.005
+    # Large-scale scan matching sampling step (meters)
+    lasamplestep: 0.005
+    # Linear update threshold (meters): update the map when the
+robot moves beyond this distance
+    linearUpdate: 0.5
+    # Small-scale scan matching sampling range (meters)
+    llsamplerange: 0.01
+    # Small-scale scan matching sampling step (meters)
+    llsamplestep: 0.01
+</code></pre>
+<pre><code>    # Measurement noise covariance for laser scan
+    lsigma: 0.075
+    # Number of laser beams to skip: 0 means use all laser
+points
+    lskip: 0
+    # Linear sampling step (meters): step size for linear search
+in scan matching
+    lstep: 0.05
+    # Map update interval (seconds)
+    map_update_interval: 3.0
+    # Maximum laser range (meters): points beyond this distance
+will be ignored
+    maxRange: 6.0
+    # Maximum usable laser range (meters): maximum distance used
+for mapping
+    maxUrange: 4.0
+    # Minimum score threshold for scan matching: matches below
+this value will be discarded
+    minimum_score: 0.0
+    # Occupancy probability threshold: cells above this value
+are considered occupied
+    occ_thresh: 0.25
+    # Gain factor: affects the speed of map updates
+    ogain: 3.0
+    # Number of particles in the particle filter
+    particles: 30
+    # QoS (Quality of Service) parameter settings
+    qos_overrides:
+      /parameter_events:
+        publisher:
+          depth: 1000          # Message queue depth
+          durability: volatile # Durability policy
+          history: keep_all    # History policy
+          reliability: reliable # Reliability policy
+      /tf:
+        publisher:
+          depth: 1000
+          durability: volatile
+</code></pre>
+<pre><code>          history: keep_last   # Keep only the latest message
+          reliability: reliable
+    # Resample threshold: resampling is triggered when the
+effective particle count drops below this ratio
+    resampleThreshold: 0.5
+    # Angular noise covariance for scan matching
+    sigma: 0.05
+    # Odometry model parameter: linear error ratio caused by
+linear motion
+    srr: 0.1
+    # Odometry model parameter: angular error ratio caused by
+linear motion
+    srt: 0.2
+    # Odometry model parameter: linear error ratio caused by
+angular motion
+    str: 0.1
+    # Odometry model parameter: angular error ratio caused by
+angular motion
+    stt: 0.2
+    # Temporal update interval (seconds): update map even when
+the robot is stationary
+    temporalUpdate: 1.0
+    # Transform publish period (seconds)
+    transform_publish_period: 0.05
+    # Use simulation time
+    use_sim_time: false
+    # Map maximum range on x-axis (meters)
+    xmax: 100.0
+    # Map minimum range on x-axis (meters)
+    xmin: -100.0
+    # Map maximum range on y-axis (meters)
+    ymax: 100.0
+    # Map minimum range on y-axis (meters)
+    ymin: -100.0
+</code></pre>
+<p>Выше перечислены настраиваемые параметры gmapping. Если нужно изменить параметры конфигурации, после внесения изменений необходимо заново собрать пакет gmapping в рабочей области (workspace) M3Pro_ws, чтобы изменения вступили в силу:</p>
+<pre><code>colcon build --packages-select slam_gmapping
+</code></pre>
+<!-- страница 12: пустая страница в оригинале (ни текста, ни изображений) -->
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">← 5.Lidar guard</a> <a class="next" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping →</a></nav>
+</main>
+</body></html>

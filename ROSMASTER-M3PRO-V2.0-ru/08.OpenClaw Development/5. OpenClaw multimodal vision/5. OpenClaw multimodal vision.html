@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мультимодальное зрение OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg active" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Мультимодальное зрение OpenClaw</h1>
+<p>Мультимодальное зрение OpenClaw</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Подготовка</strong></li>
+<li><strong>3. Интерфейсы управления, связанные со зрением</strong></li>
+<li><strong>4. Демонстрация примера</strong></li>
+<li>4.1 Запуск взаимодействия с OpenClaw</li>
+<li>4.2 Визуальное наблюдение и понимание</li>
+<li>4.3 Настройка каналов автовыдачи SeeWhat<ul>
+<li>4.3.1 Настройка канала WhatsApp</li>
+</ul>
+</li>
+<li>4.4 Получение координат ограничивающей рамки цели</li>
+<li>4.5 Получение координат точки установки</li>
+<li><strong>5. Разбор исходного кода</strong></li>
+<li>5.1 <code>SeeWhat()</code> — съёмка изображений с камеры</li>
+<li>5.2 <code>GetBbox()</code> — получение координат ограничивающей рамки цели</li>
+<li>5.3 <code>GetPlacePoint()</code> — получение координат точки установки</li>
+<li>5.4 <code>_request_dify_agent()</code> — общение с Dify Agent (внутренний метод)</li>
+<li><strong>6. Вопросы и ответы по функциям</strong></li>
+<li>6.1 Что делать, если визуальная модель не может точно выбрать целевой объект?</li>
+<li><strong>7. Частые проблемы и их решения</strong></li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Мультимодальное зрение OpenClaw предоставляет возможности зрительного восприятия через интерфейс MCP и позволяет роботу «понимать» окружающую среду. Оно описывает 3 основных инструмента зрения: SeeWhat (съёмка изображений), GetBbox (определение ограничивающих рамок) и GetPlacePoint (получение координат точки установки). Поддерживает настройку каналов автовыдачи SeeWhat для автоматической отправки наблюдаемых роботом изображений в каналы связи Lark, WeChat и WhatsApp.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять функции и назначение трёх интерфейсов управления зрением, предоставляемых OpenClaw.</p>
+</li>
+<li>
+<p>Освоить способ настройки каналов автовыдачи SeeWhat.</p>
+</li>
+<li>
+<p>Освоить способ прямого вызова инструментов зрения через CLI.</p>
+</li>
+<li>
+<p>Понять роль инструментов зрения в процессе захвата объектов манипулятором.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Настроен API-KEY поставщика модели в Dify. Сервис Dify запущен и доступен нормально. Запустите агент шасси MicroROS (если он уже работает, повторять этот процесс не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии (odometry), TF, вспомогательный узел манипулятора, узел камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите MCP-сервис</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, необходимо отдельно запустить openclaw_bridge; иначе этот шаг можно пропустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Интерфейсы управления, связанные со зрением</h2>
+<p>[!NOTE]</p>
+<p>Подробные функции, параметры и использование интерфейсов см. в руководствах 【01-Openclaw Доступ к интерфейсу MCP робота】 и 【02-Инструменты команд CLI робота】</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Имя инструмента</th>
+<th>Описание функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>SeeWhat</td>
+<td>Снимок с камеры и возврат пути сохранения</td>
+</tr>
+<tr>
+<td>2</td>
+<td>GetBbox</td>
+<td>Определение координат ограничивающей рамки целевого объекта</td>
+</tr>
+<tr>
+<td>3</td>
+<td>GetPlacePoint</td>
+<td>Получение координат точки установки и проверка достижимости</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4">4. Демонстрация примера</h2>
+<h2 id="41-openclaw">4.1 Запуск взаимодействия с OpenClaw</h2>
+<p>Используйте любой доступный способ взаимодействия, чтобы разговаривать с OpenClaw; в этой демонстрации используется веб-чат.</p>
+<p><img alt="рисунок" src="assets/img_f34fe47b0922cfac.png" /></p>
+<p>[!TIP]</p>
+<p>Формулируйте промпты для разговора в соответствии с вашими задачами; далее приведена демонстрация примера.</p>
+<h2 id="42">4.2 Визуальное наблюдение и понимание</h2>
+<p>Наблюдайте за цветными блоками, расположенными перед вами.</p>
+<p><img alt="рисунок" src="assets/img_5bcdb85f3ba88b38.png" /></p>
+<p>Когда инструмент <code>SeeWhat</code> на MCP-сервере вызывается, он автоматически сохраняет изображение, чтобы можно было просмотреть наблюдаемое содержимое. Путь к изображению:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/image.png
+</code></pre>
+<p>Также можно вызвать <code>SeeWhat</code> напрямую через CLI <code>robot_control</code>:</p>
+<pre><code>robot_control call-tool SeeWhat
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2c38c48b00b3f437.png" /></p>
+<h2 id="43-seewhat">4.3 Настройка каналов автовыдачи SeeWhat</h2>
+<p>Эта возможность позволяет роботу автоматически отправлять изображения со своего наблюдательного поля зрения в заданные каналы мобильной связи всякий раз, когда он вызывает <code>SeeWhat</code> для наблюдения за средой.</p>
+<p>Путь к конфигурационному параметру: <code>$HOME/.openclaw/openclaw.json</code>. Конфигурационный файл можно изменить напрямую либо настроить с помощью команд CLI; в следующем примере показана настройка через команды CLI.</p>
+<p>[!IMPORTANT]</p>
+<p><code>SeeWhat_channels</code> задаёт каналы для автоматической отправки; изображения будут отправляться только в каналы, перечисленные в этом массиве.</p>
+<pre><code>...
+&quot;robot-control&quot;: {
+&quot;enabled&quot;: true,
+&quot;config&quot;: {
+&quot;SeeWhat_channels&quot;: [
+&quot;whatsapp&quot;,
+&quot;feishu&quot;,
+&quot;weixin&quot;
+],
+&quot;feishu_chat_id&quot;: &quot;oc_c10ce0aa182cb3f6162d003cxxxxxxx&quot;,
+&quot;weixin_user_id&quot;: &quot;o9cq80xtFjBWHAEzyxxxxxxx@im.wechat&quot;,
+&quot;whatsapp_number&quot;: &quot;+8615338xxxxxxx&quot;
+}
+}
+...
+</code></pre>
+<h3 id="431-whatsapp">4.3.1 Настройка канала WhatsApp</h3>
+<pre><code>openclaw config set plugins.entries.robot-control.config.SeeWhat_channels '[&quot;feishu&quot;,&quot;weixin&quot;,&quot;whatsapp&quot;]'
+</code></pre>
+<p>Задайте номер телефона для конфигурации WhatsApp в <code>SeeWhat_channels</code>.</p>
+<pre><code>openclaw config set plugins.entries.robot-control.config.whatsapp_number &quot;+861533xxxxx&quot;
+</code></pre>
+<p>Перезапустите шлюз, чтобы изменения вступили в силу.</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<p>После перезапуска логи OpenClaw укажут канал, используемый для автоматической отправки сообщений.</p>
+<p><img alt="рисунок" src="assets/img_999bd216e5e8e9b7.png" /></p>
+<p>[!NOTE]</p>
+<p>Теперь можно разговаривать с OpenClaw; при вызове функций, связанных со зрением, изображения будут автоматически отправляться в настроенный канал связи.</p>
+<h2 id="44">4.4 Получение координат ограничивающей рамки цели</h2>
+<p>Возвращает ограничивающую рамку целевого объекта. Эта функция вызывается автоматически, когда манипулятор выполняет захват объекта или задачи отслеживания цели. Инструмент <code>GetBbox</code> позволяет получать координаты ограничивающей рамки цели по описанию на естественном языке. Вызвать <code>GetBbox</code> напрямую через CLI <code>robot_control</code> можно так:</p>
+<pre><code>robot_control call-tool GetBbox --query &quot;The yellow square on the table&quot;
+</code></pre>
+<p>Если целевой объект находится в поле зрения камеры, система вернёт координаты ограничивающей рамки, а также путь к изображению с нанесённой рамкой. Эти координаты далее используются инструментом <code>OpenClaw</code> для определения дальнейшего хода действий.</p>
+<p><img alt="рисунок" src="assets/img_32352d320cce588f.png" /></p>
+<p>Путь к автоматически сохранённому изображению:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/verify_image.png
+</code></pre>
+<p>С помощью изображения с рамками (показано здесь) можно проверить, точно ли визуальная модель определила целевой объект и обвела его рамкой.</p>
+<p>[!IMPORTANT]</p>
+<p>Точность выбора визуальной рамки зависит от возможностей визуальной модели; это напрямую влияет на функции захвата и визуального отслеживания манипулятора. Если визуальная модель часто не может точно выбрать цель, обратитесь к разделу «6. Устранение неисправностей функций» и измените модель зрения в приложении Robot Vision в Dify.</p>
+<h2 id="45">4.5 Получение координат точки установки</h2>
+<p>Этот инструмент используется для определения пространственных координат целевой точки установки — по описанию на естественном языке, — когда манипулятору нужно поместить объект в конкретное место. Он также проверяет, лежит ли указанная точка в рабочей области манипулятора. Вызвать инструмент <code>GetPlacePoint</code> напрямую через CLI <code>robot_control</code> можно так:</p>
+<pre><code>robot_control call-tool GetPlacePoint --query &quot;Place it to the right of the yellow cube on the table&quot;
+</code></pre>
+<p>Если в поле зрения камеры есть точка, соответствующая описанию, инструмент вернёт пространственные координаты целевой точки (относительно системы координат <code>base_link</code> машины), путь к проверочному изображению и указание на то, попадает ли точка в рабочую область манипулятора.</p>
+<p><img alt="рисунок" src="assets/img_72fb1267520e589d.png" /></p>
+<p>Путь сохранения проверочного изображения:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/place_verify_image.png
+</code></pre>
+<h2 id="5">5. Разбор исходного кода</h2>
+<p>Путь к исходному коду</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<p>Ниже приведено объяснение исходного кода трёх основных функций, связанных со зрением, в классе <code>ActionController</code>.</p>
+<h2 id="51-seewhat">5.1 SeeWhat() — съёмка изображений с камеры</h2>
+<pre><code>def SeeWhat(self)-&gt;list[bool,str]:
+'''To capture the scene before your eyes'''
+response:Trigger.Response=self.image_cllient.call(Trigger.Request())
+if response.success:
+result=[True,response.message]
+self.image_path=response.message
+else:
+self.image_path=None
+result=[False,response.message]
+self.get_logger().error(response.message)
+return result
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Вызов службы изображений: вызывает сервис <code>/save_image</code> через <code>image_cllient</code> (клиент Trigger в ROS2), чтобы заставить камеру сделать снимок.</p>
+</li>
+<li>
+<p>Обработка результата: при успехе путь к изображению сохраняется в <code>self.image_path</code>, при сбое пишется сообщение об ошибке в лог.</p>
+</li>
+<li>
+<p>Возвращаемое значение: возвращает <code>[True, image_path]</code> или <code>[False, error_message]</code> для использования функциями верхнего уровня.</p>
+</li>
+<li>
+<p>Путь к изображению: <code>$HOME/M3Pro_ws/multi_brains_file/image.png</code></p>
+</li>
+</ol>
+<h2 id="52-getbbox">5.2 GetBbox() — получение координат ограничивающей рамки цели</h2>
+<pre><code>def GetBbox(self,query:str)-&gt;list[bool,str]:
+    &quot;&quot;&quot;Get the bounding box of an object in the scene&quot;&quot;&quot;
+    res=self.SeeWhat() #Automatic image refresh
+    if not res[0]: return [False,res[1],&quot;&quot;]
+    img=draw_grid_overlay(image=cv2.imread(self.image_path),grid_size=30)
+    cv2.imwrite(self.grid_images_path, img)
+    agent_result=self._request_dify_agent(query,self.grid_images_path,TYPE=&quot;BBOX&quot;)
+    if not agent_result[0]:
+        return [False, f&quot;Dify Agent error:{agent_result[1]}&quot;,&quot;&quot;]
+    bbox_list = agent_result[1].get(&quot;bbox&quot;, [])
+    if not bbox_list:
+        return [False, &quot;The bbox is empty, indicating that the target object may not exist in the frame.&quot;, &quot;&quot;]
+    bbox_data = bbox_list[0]
+    x1 = bbox_data.get(&quot;x1&quot;)
+    y1 = bbox_data.get(&quot;y1&quot;)
+    x2 = bbox_data.get(&quot;x2&quot;)
+    y2 = bbox_data.get(&quot;y2&quot;)
+    img = cv2.imread(self.image_path)
+    cv2.rectangle(img, (x1, y1), (x2, y2), (0, 255, 0), 2)
+    cv2.imwrite(self.verify_image_path, img)
+    return [True, str({&quot;x1&quot;: x1, &quot;y1&quot;: y1, &quot;x2&quot;: x2, &quot;y2&quot;: y2})]
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Автообновление изображения: сначала вызывается <code>SeeWhat()</code> для съёмки последнего кадра, чтобы последующая детекция выполнялась по текущей сцене.</p>
+</li>
+<li>
+<p>Отрисовка сетки: <code>draw_grid_overlay(grid_size=30)</code> накладывает сетку на изображение, помогая визуальной модели Dify выполнять локализацию на уровне пикселей.</p>
+</li>
+<li>
+<p>Инференс Dify Agent: вызывается <code>_request_dify_agent()</code> для отправки изображения с сеткой вместе с историей диалога; параметр <code>TYPE="BBOX"</code> указывает Agent вернуть координаты ограничивающей рамки.</p>
+</li>
+<li>
+<p>Разбор результата: из JSON-ответа Agent извлекается список <code>bbox</code> и получаются координаты четырёх вершин: <code>x1</code>, <code>y1</code>, <code>x2</code> и <code>y2</code>.</p>
+</li>
+<li>
+<p>Проверка изображения: на исходное изображение наносится зелёная прямоугольная рамка и сохраняется как <code>verify_image.png</code>, что позволяет вручную проверить точность рамки.</p>
+</li>
+</ol>
+<h2 id="53-getplacepoint">5.3 GetPlacePoint() — получение координат точки установки</h2>
+<pre><code>def GetPlacePoint(self,query:str)-&gt;list[bool,str]:
+    save_result=self.SeeWhat()
+    if  not save_result[0]:
+        return [False, f&quot;SeeWhat error:{save_result[1]}&quot;,&quot;&quot;]
+    img=draw_grid_overlay(image=cv2.imread(self.image_path),grid_size=20)
+    cv2.imwrite(self.grid_images_path, img)
+    agent_result=self._request_dify_agent(query,self.grid_images_path,TYPE=&quot;POINT&quot;)
+    if not agent_result[0]:
+        return [False, f&quot;Dify Agent error:{agent_result[1]}&quot;,&quot;&quot;]
+    point_data = agent_result[1].get(&quot;point&quot;, {})
+    x = point_data.get(&quot;x&quot;)
+    y = point_data.get(&quot;y&quot;)
+    if x==-1 and y==-1:
+        return [False, &quot;point is empty; the target point may not exist in the frame.&quot;, &quot;&quot;]
+    img=cv2.imread(self.image_path)
+    cv2.circle(img, (x, y), self.target_circle, (0, 0, 0), 2) #circle
+    cv2.circle(img, (x, y), 3, (0, 0, 255), -1)               #center
+    cv2.imwrite(self.place_verify_image_path, img)
+    request = GetTargetPose.Request(x=float(x), y=float(y),
+radius=self.target_circle)
+    result:GetTargetPose.Response = self.get_pose_client.call(request)
+    if not result.success:
+        self.get_logger().error(f&quot;GetTargetPose failed: {result.message}&quot;)
+        return [False, str(result.message),&quot;&quot;]
+    point = str({&quot;x&quot;: round(result.pose.position.x, 2),
+                 &quot;y&quot;: round(result.pose.position.y, 2),
+                 &quot;z&quot;: round(result.pose.position.z, 2)
+                 })
+    if result.pose.position.x&lt;=self.place_distance[2] and result.pose.position.y
+&lt;= self.place_distance[3]:
+</code></pre>
+<pre><code>        msg=&quot;✅ The target point is within the working range of the robotic arm&quot;
+    else:
+        msg=&quot;❌ The target point is outside the working range of the robotic arm&quot;
+    return [True,msg,point]
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Обновление изображения: как и раньше, сначала вызывается <code>SeeWhat()</code> для съёмки последней сцены.</p>
+</li>
+<li>
+<p>Наложение сетки: используется сетка с <code>grid_size=20</code> (плотнее, чем <code>30</code> в <code>GetBbox</code>), поскольку задача установки требует более точной локализации в пикселях.</p>
+</li>
+<li>
+<p>Инференс Dify Agent: параметр <code>TYPE="POINT"</code> указывает Agent вернуть координаты одной точки.</p>
+</li>
+<li>
+<p>Проверка отсутствия цели: возвращаемое значение <code>(-1, -1)</code> означает, что целевое место установки не найдено в текущем поле зрения.</p>
+</li>
+<li>
+<p>Генерация проверочного изображения: чёрная окружность (<code>target_circle</code>) обозначает радиус выборки, а сплошная красная точка — обнаруженный центр; полученное изображение сохраняется как <code>place_verify_image.png</code>.</p>
+</li>
+<li>
+<p>Преобразование 3D-координат: <code>get_pose_client</code> (использующий сервис <code>/get_target_pose</code>) преобразует 2D-пиксельные координаты <code>(x, y)</code> в 3D-пространственные координаты <code>(x, y, z)</code> в системе координат <code>base_link</code>.</p>
+</li>
+<li>
+<p>Проверка рабочего диапазона: преобразованные 3D-координаты проверяются на попадание в рабочий диапазон, заданный <code>place_distance[2]/[3]</code>, и возвращается понятное человеку сообщение о статусе.</p>
+</li>
+</ol>
+<h2 id="54-_request_dify_agent-dify-agent">5.4 _request_dify_agent() — общение с Dify Agent (внутренний метод)</h2>
+<pre><code>def _request_dify_agent(self, query:str, image_path: str, TYPE:str):
+    with open(image_path, &quot;rb&quot;) as file:
+        files = {&quot;file&quot;: (&quot;image&quot;, file, &quot;image/png&quot;)}
+        response = self.dify_client.file_upload(&quot;yahboom&quot;, files)
+        file_id = response.json().get(&quot;id&quot;)
+    kwargs = {
+        &quot;inputs&quot;:{&quot;TYPE&quot;: TYPE},
+        &quot;query&quot;:query,
+        &quot;user&quot;:&quot;yahboom&quot;,
+        &quot;response_mode&quot;:&quot;blocking&quot;
+    }
+    image = [
+        {
+            &quot;type&quot;: &quot;image&quot;,
+            &quot;transfer_method&quot;: &quot;local_file&quot;,
+            &quot;upload_file_id&quot;: file_id,
+        }
+    ]
+    kwargs[&quot;files&quot;] = image
+    try:
+        chat_response = self.dify_client.create_chat_message(**kwargs)
+        chat_response.raise_for_status()
+        result:dict = chat_response.json()
+        parsed_answer = json.loads(result.get(&quot;answer&quot;))
+</code></pre>
+<pre><code>        res = [True, parsed_answer]
+    except Exception as e:
+        self.get_logger().error(f&quot;Error: {e}&quot;)
+        res= [False, str(e)]
+    return res
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Загрузка файла: загружает изображение в файловую службу Dify, чтобы получить <code>file_id</code> для последующего использования в сообщениях.</p>
+</li>
+<li>
+<p>Построение сообщения: передаёт параметр <code>TYPE</code> (<code>BBOX</code>/<code>POINT</code>) через <code>inputs</code>, чтобы указать Agent вернуть либо координаты ограничивающей рамки, либо координаты точки.</p>
+</li>
+<li>
+<p>Ссылка на изображение: ссылается на ранее загруженное изображение в сообщении с типом <code>local_file</code>.</p>
+</li>
+<li>
+<p>Блокирующий режим: задаёт <code>response_mode="blocking"</code>, чтобы синхронно ждать завершения инференса Agent.</p>
+</li>
+<li>
+<p>Разбор результата: поле <code>answer</code>, возвращаемое Agent, — это JSON-строка; с помощью <code>json.loads</code> она преобразуется в словарь Python перед возвратом.</p>
+</li>
+</ol>
+<h2 id="6">6. Вопросы и ответы по функциям</h2>
+<h2 id="61">6.1 Что делать, если визуальная модель не может точно выбрать целевой объект?</h2>
+<p>Смените визуальную модель, которая используется в Dify. Войдите в консоль администрирования Dify и обновите визуальную модель, настроенную для «Robot Vision».</p>
+<p><img alt="рисунок" src="assets/img_69c9897ef64c6703.png" /></p>
+<h2 id="7">7. Частые проблемы и их решения</h2>
+<p>См. приложение к этой главе: [Частые проблемы и решения по устранению неполадок].</p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">← 4. Reply bridge plugin tool</a> <a class="next" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control →</a></nav>
+</main>
+</body></html>

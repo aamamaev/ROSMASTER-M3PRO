@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Навыки OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg active" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Навыки OpenClaw</h1>
+<p>Навыки OpenClaw</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Цели обучения</li>
+<li>
+<ol start="2">
+<li>Введение в навыки</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>Заводские навыки робота</li>
+</ol>
+</li>
+<li>🦾 ① arm-pick-and-place (захват и установка манипулятором)</li>
+<li>♻ ② waste-sorting (сортировка отходов)</li>
+<li>🧭 ③ robot-navigation (навигация и локализация)</li>
+<li>👁 ④ visual-functions (визуальные функции)</li>
+<li>⚙ ⑤ comprehensive-task (комплексная задача)</li>
+<li>
+<ol start="4">
+<li>Управление навыками агента</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Разработка собственных навыков</li>
+</ol>
+</li>
+<li>5.1 Как разработать собственный навык</li>
+<li>5.2 Создание навыка</li>
+<li>5.3 Формат документации навыка</li>
+<li>5.4 Написание содержимого навыка</li>
+<li>5.5 Включение навыков в OpenClaw</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Навыки OpenClaw — это набор расширенных инструкций по выполнению задач для разработчиков. Он объединяет несколько инструментов MCP (MCP Tools) в единый рабочий процесс (workflow) согласно бизнес-логике, направляя модель ИИ вызывать нужный инструмент в нужный момент для выполнения сложных задач. На роботе предустановлено 5 ключевых навыков: захват и установка манипулятором, сортировка отходов, навигация и позиционирование, визуальное отслеживание и комплексные задачи, охватывающие основные сценарии применения робота.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять концепцию, принципы и назначение навыков OpenClaw.</p>
+</li>
+<li>
+<p>Знать функции и способы использования 5 ключевых навыков, предустановленных на роботе.</p>
+</li>
+<li>
+<p>Освоить операции включения и отключения навыков в агенте (Agent).</p>
+</li>
+</ol>
+<h2 id="2">2. Введение в навыки</h2>
+<p>Навык (skill) — это набор инструкций рабочего процесса на уровне задачи. Каждый навык содержит полную информацию: ключевые слова-триггеры, зависимости от инструментов, описание системы координат, пошаговый порядок выполнения и правила обработки исключительных ситуаций. На основе рабочего процесса, определённого в файлах навыков, модель ИИ пошагово вызывает инструменты MCP и замыкает весь цикл: восприятие окружения → планирование решений → выполнение действия → проверка результата. Файлы навыков хранятся в каталоге <code>$HOME/.openclaw/workspace/skills</code>, каждый навык соответствует отдельному подкаталогу. Файл <code>SKILL.md</code> внутри него задаёт полные инструкции навыка.</p>
+<p><img alt="рисунок" src="assets/img_ebb7c729b856e034.png" /></p>
+<h2 id="3">3. Заводские навыки робота</h2>
+<p>О текущих навыках робота можно просто спросить OpenClaw в диалоге.</p>
+<p><img alt="рисунок" src="assets/img_bd3fdf1a2d28f0ee.png" /></p>
+<p>Путь к файлам навыков:</p>
+<pre><code>$HOME/.openclaw/workspace/skills
+</code></pre>
+<p><img alt="рисунок" src="assets/img_19d51a055a237088.png" /></p>
+<p>На роботе предустановлены следующие 5 ключевых навыков:</p>
+<h3 id="1-arm-pick-and-place">🦾 ① arm-pick-and-place (захват и установка манипулятором)</h3>
+<p>Назначение: с помощью манипулятора выполняет захват и установку объектов. Ключевые слова-триггеры: grasp / pick / place / grab / move. Основные инструменты: Pick / Place / SeeWhat / AdjustCameraView / GetPlacePoint / GetBbox. Рабочий процесс: наблюдение за сценой → поиск цели → выполнение захвата → проверка результата → установка в целевую точку.</p>
+<h3 id="2-waste-sorting">♻ ② waste-sorting (сортировка отходов)</h3>
+<p>Назначение: с помощью зрительного распознавания определяет тип отходов и раскладывает их по соответствующим контейнерам; переезжает к каждому контейнеру для завершения утилизации. Ключевые слова-триггеры: sort / grasp / pick up / collect waste / waste classification / observe waste. Основные инструменты: GetWasteRecognitionResults / GraspWaste / Navigation / PlaceWaste. Рабочий процесс: получение результатов распознавания → захват отходов → навигация к соответствующему контейнеру → помещение отходов в контейнер.</p>
+<h3 id="3-robot-navigation">🧭 ③ robot-navigation (навигация и локализация)</h3>
+<p>Назначение: выполняет переезд в целевую точку на карте в соответствии с заданными правилами маршрута; поддерживает сохранение и повторный поиск заданных точек карты. Основные инструменты: Navigation / GetMapMapping / RecordMapLocation. Рабочий процесс: получение карты → определение целевого места → выполнение навигации (допускается до 3 повторных попыток). Дополнительная функция: с помощью <code>RecordMapLocation</code> можно сохранить текущее положение в карту.</p>
+<h3 id="4-visual-functions">👁 ④ visual-functions (визуальные функции)</h3>
+<p>Назначение: наблюдает за окружением и выполняет визуальное отслеживание целевых объектов. Ключевые слова-триггеры: наблюдение за окружением / визуальное отслеживание цели. Основные инструменты: SeeWhat / AdjustCameraView / GetBbox / TargetTrack. Рабочий процесс: съёмка изображения → определение цели → вызов TargetTrack для отслеживания цели.</p>
+<h3 id="5-comprehensive-task">⚙ ⑤ comprehensive-task (комплексная задача)</h3>
+<p>Назначение: охватывает множество комплексных сценариев, включая сортировку отходов, сортировку грузов, перекладку между стеллажами и инвентаризацию с пополнением запасов. Ключевые слова-триггеры: сортировка грузов / пополнение запасов / утилизация отходов / операции со стеллажами / инвентаризация и пополнение. Подпроцессы: сортировка отходов → см. <code>waste</code>-<code>sorting</code>; сортировка грузов → навигация + захват + транспортировка + установка; перекладка → навигация → захват → навигация → установка; инвентаризация и пополнение → проверка → навигация → захват → возврат → установка.</p>
+<p>Указанные файлы навыков хранятся в каталоге <code>$HOME/.openclaw/workspace/skills</code>. Каждый навык расположен в отдельном подкаталоге; файл <code>SKILL.md</code> внутри подкатала можно просмотреть или изменить напрямую.</p>
+<h2 id="4">4. Управление навыками агента</h2>
+<p>Введите в интерфейс OpenClaw WebChat и перейдите в раздел Agent → Skills. На вкладке Workspace Skills отображаются заводские навыки, доступные в рабочей области. Чтобы включить или отключить отдельный навык, достаточно переключить тумблер и нажать</p>
+<p>Save, чтобы применить изменения.</p>
+<p><img alt="рисунок" src="assets/img_e54ffa1925443bd4.png" /></p>
+<h2 id="5">5. Разработка собственных навыков</h2>
+<h2 id="51">5.1 Как разработать собственный навык</h2>
+<p>Разработка собственного навыка по сути сводится к созданию файла <code>SKILL.md</code>, соответствующего определённым правилам оформления, и размещению его в каталоге</p>
+<pre><code>$HOME/.openclaw/workspace/skills
+</code></pre>
+<p>Для разработки навыка выполните следующие шаги:</p>
+<ol>
+<li>
+<p>Создайте каталог навыка: создайте новый подкаталог внутри каталога <code>skills</code>. Название этого каталога станет именем навыка (рекомендуется использовать строчные латинские буквы через дефис).</p>
+</li>
+<li>
+<p>Создайте <code>SKILL.md</code>: создайте файл <code>SKILL.md</code> внутри подкатала и запишите в него содержимое навыка в указанном формате.</p>
+</li>
+<li>
+<p>Перезапустите OpenClaw: перезапустите приложение OpenClaw; шлюз (Gateway) активирует новые навыки.</p>
+</li>
+<li>
+<p>Включите навык в агенте: активируйте новый навык в разделе управления навыками агента (Agent Skills) в WebChat.</p>
+</li>
+</ol>
+<h2 id="52">5.2 Создание навыка</h2>
+<p>Шаг 1. Создайте каталог и файлы навыка</p>
+<pre><code>mkdir -p $HOME/.openclaw/workspace/skills/my-custom-skill
+touch $HOME/.openclaw/workspace/skills/my-custom-skill/SKILL.md
+</code></pre>
+<p>Шаг 2. Запишите содержимое SKILL.md (правила оформления см. в разделе 5.3)</p>
+<h2 id="53">5.3 Формат документации навыка</h2>
+<p>Каждый файл <code>SKILL.md</code> состоит из двух частей:</p>
+<p>① Заголовок метаданных в формате YAML (frontmatter)</p>
+<pre><code>---
+name: my-custom-skill          # Skill Name (Unique Identifier)
+description: Skill Function Description # A brief explanation of the skill's
+purpose
+version: 1.0.0                 # Version Number
+author: &quot;Your Name&quot;             # Author Information
+trigger_keywords:              # Trigger Keywords (The AI ••uses these words to
+invoke the skill)
+- keyword1
+- keyword2
+---
+</code></pre>
+<p>② Тело документа в формате Markdown. Раздел тела описывает рабочий процесс навыка в формате Markdown. Обычно он включает:</p>
+<p>Используемые инструменты: список инструментов MCP, необходимых данному навыку. Описание правил: все необходимые ограничения и правила. Рабочий процесс: пошаговое описание процесса выполнения, включая конкретные примеры команд. Обработка исключительных ситуаций: стратегии решения типичных ошибок.</p>
+<h2 id="54">5.4 Написание содержимого навыка</h2>
+<p>При написании содержимого навыка придерживайтесь следующих принципов:</p>
+<p>Чёткое разделение на шаги: разбейте задачу на отдельные шаги (Шаг 1 / Шаг 2 / …); у каждого шага должна быть ясная цель выполнения и конкретные критерии завершения. Полные примеры вызова инструментов: для любого инструмента MCP, вызываемого на шаге, приведите полный синтаксис команды и описание параметров. Механизмы обработки исключительных ситуаций: опишите чёткие стратегии для возможных ошибок (например, цель не найдена, сбой вызова инструмента и т. п.). Условная логика и циклы: для шагов, требующих итеративных операций, явно задайте условия завершения; для шагов с условной логикой укажите критерии принятия решений.</p>
+<p>При написании можно ориентироваться на файл <code>SKILL.md</code> заводского навыка как на образец. Путь к нему:</p>
+<pre><code>$HOME/.openclaw/workspace/skills/&lt;skill-name&gt;/SKILL.md
+</code></pre>
+<h2 id="55-openclaw">5.5 Включение навыков в OpenClaw</h2>
+<p>Смотрите раздел 4 «Управление навыками агента»: там описано включение и отключение навыков.</p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">← 7. OpenClaw robotic arm control</a> <a class="next" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks →</a></nav>
+</main>
+</body></html>

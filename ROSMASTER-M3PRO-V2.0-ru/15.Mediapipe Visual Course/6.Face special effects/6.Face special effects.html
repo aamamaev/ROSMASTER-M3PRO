@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.Face special effects — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><div class="sec">15.Mediapipe Visual Course</div><a class="pg" href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">1.Hand detection</a><a class="pg" href="../../15.Mediapipe Visual Course/2.Posture detection/2.Posture detection.html">2.Posture detection</a><a class="pg" href="../../15.Mediapipe Visual Course/3.Overall detection/3.Overall detection.html">3.Overall detection</a><a class="pg" href="../../15.Mediapipe Visual Course/4.Facial Landmark Detection/4.Facial Landmark Detection.html">4.Facial Landmark Detection</a><a class="pg" href="../../15.Mediapipe Visual Course/5.Face detection/5.Face detection.html">5.Face detection</a><a class="pg active" href="../../15.Mediapipe Visual Course/6.Face special effects/6.Face special effects.html">6.Face special effects</a><a class="pg" href="../../15.Mediapipe Visual Course/7.3D object recognition/7.3D object recognition.html">7.3D object recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/8.Brush/8.Brush.html">8.Brush</a><a class="pg" href="../../15.Mediapipe Visual Course/9.Finger control/9.Finger control.html">9.Finger control</a><a class="pg" href="../../15.Mediapipe Visual Course/10.Palm target positioning/10.Palm target positioning.html">10.Palm target positioning</a><a class="pg" href="../../15.Mediapipe Visual Course/11.Fingertip trajectory recognition/11.Fingertip trajectory recognition.html">11.Fingertip trajectory recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/12.Fingertip gesture control robotic arm/12.Fingertip gesture control robotic arm.html">12.Fingertip gesture control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/13.Gesture grabbing and releasing objects/13.Gesture grabbing and releasing objects.html">13.Gesture grabbing and releasing objects</a><a class="pg" href="../../15.Mediapipe Visual Course/14.Finger control robotic arm/14.Finger control robotic arm.html">14.Finger control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">15.Medipipe gesture control robotic arm action group</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 15.Mediapipe Visual Course</div>
+<h1>6.Face special effects</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этой программе реализуются захват цветного изображения и обнаружение лица со спецэффектами с помощью библиотеки dlib.</p>
+<p>В этом разделе нужно вводить команды в терминале (terminal). Какой терминал открыть, зависит от типа вашей материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве этого продукта: [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Либо просто откройте терминал на материнской плате Orin и введите команды, указанные в этом разделе.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала в терминале введите следующую команду для запуска камеры:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>После успешного запуска камеры откройте другой терминал и введите следующую команду для запуска программы спецэффектов лица:</p>
+<pre><code>ros2 run yahboomcar_mediapipe 06_FaceLandmarks
+</code></pre>
+<p>После запуска программы, как показано на рисунке ниже, сначала обнаруживается лицо, а затем выполняется обработка спецэффектами областей бровей, глаз и рта.</p>
+<p><img alt="рисунок" src="assets/img_49e795205ad4f00a.png" /></p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к коду программы:</p>
+<p><strong>Плата Raspberry Pi 5.</strong> Код программы находится в запущенном Docker; путь в Docker: <code>/root/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/06_FaceLandmarks.py</code>.</p>
+<p><strong>Материнская плата Orin.</strong></p>
+<p>Путь к коду программы: <code>/home/jetson/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/06_FaceLandmarks.py</code>.</p>
+<p>Импортируйте используемые библиотеки:</p>
+<pre><code>import time
+#Import dlib library
+import dlib
+import cv2 as cv
+import numpy as np
+import rclpy
+from rclpy.node import Node
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
+from arm_msgs.msg import ArmJoints
+import cv2
+</code></pre>
+<p>О библиотеке dlib:</p>
+<p>Библиотека dlib — это современный набор инструментов на C++, включающий алгоритмы машинного обучения и средства создания сложного программного обеспечения на C++ для решения реальных задач. Она широко применяется в промышленности и науке: в робототехнике, встраиваемых устройствах, мобильных телефонах и масштабных вычислительных системах с высокой производительностью. Библиотека dlib отмечает важные черты лица с помощью 68 точек: например, точки 18–22 — правая бровь, точки 51–68 — рот. Обнаружение лиц выполняется модулем get_frontal_face_detector библиотеки dlib, а значения черт лица предсказываются с помощью файла данных shape_predictor_68_face_landmarks.dat.</p>
+<p>68 ключевых точек лица dlib расположены в следующем порядке:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Диапазон точек</th>
+<th>Область лица</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–16</td>
+<td>контур подбородка</td>
+</tr>
+<tr>
+<td>17–21</td>
+<td>правая бровь</td>
+</tr>
+<tr>
+<td>22–26</td>
+<td>левая бровь</td>
+</tr>
+<tr>
+<td>27–35</td>
+<td>переносица и кончик носа</td>
+</tr>
+<tr>
+<td>36–41</td>
+<td>правый глаз</td>
+</tr>
+<tr>
+<td>42–47</td>
+<td>левый глаз</td>
+</tr>
+<tr>
+<td>48–67</td>
+<td>контур губ</td>
+</tr>
+</tbody>
+</table></div>
+<p>Инициализация данных и определение издателей (publishers) и подписчиков (subscribers):</p>
+<pre><code>def __init__(self,name):
+    super().__init__(name)
+    #Import database
+    self.dat_file  =
+&quot;/root/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapi
+pe/file/shape_predictor_68_face_landmarks.dat&quot;
+</code></pre>
+<pre><code>    #Define face detection object
+    self.hog_face_detector = dlib.get_frontal_face_detector()
+    self.dlib_facelandmark = dlib.shape_predictor(self.dat_file)
+</code></pre>
+<pre><code>    self.rgb_bridge = CvBridge()
+    #Define the topic for controlling 6 servos and publish the
+detected posture
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.init_joints = [90, 150, 10, 20, 90, 90]
+    self.pubSix_Arm(self.init_joints)
+    #Define subscribers for the color image topic
+    self.sub_rgb =
+self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.ge
+t_RGBImageCallBack,100)
+</code></pre>
+<p>Функция обратного вызова (callback) топика (topic) цветного изображения:</p>
+<pre><code>def get_RGBImageCallBack(self,msg):
+    rgb_image = self.rgb_bridge.imgmsg_to_cv2(msg, &quot;bgr8&quot;)
+    #Put the obtained image into the defined get_face function
+and return the detected image
+    frame = self.get_face(rgb_image, draw=False)
+    #Call the prettify_face function to perform special effects
+processing on the image
+    frame = self.prettify_face(frame, eye=True, lips=True,
+eyebrow=True, draw=True)
+    key = cv2.waitKey(1)
+    cv.imshow('frame', frame)
+</code></pre>
+<p>Функция get_face обнаруживает лицо:</p>
+<pre><code>def get_face(self, frame, draw=True):
+    #Convert the image space and convert bgr into grayscale
+image to facilitate subsequent image processing
+    gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+    #Input grayscale image and detect faces
+    self.faces = self.hog_face_detector(gray)
+    for face in self.faces:
+        self.face_landmarks = self.dlib_facelandmark(gray, face)
+        if draw:
+            for n in range(68):
+                x = self.face_landmarks.part(n).x
+                y = self.face_landmarks.part(n).y
+                cv.circle(frame, (x, y), 2, (0, 255, 255), 2)
+                cv.putText(frame, str(n), (x, y),
+cv.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 255), 2)
+    return frame
+</code></pre>
+<p>Функция prettify_face добавляет лицу спецэффекты:</p>
+<pre><code>def prettify_face(self, frame, eye=True, lips=True,
+eyebrow=True, draw=True):
+    #Eye
+    if eye:
+        leftEye = self.get_lmList(frame, 36, 42)
+        rightEye = self.get_lmList(frame, 42, 48)
+        if draw:
+            if len(leftEye) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(leftEye), (0, 0, 0))
+            if len(rightEye) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(rightEye), (0, 0, 0))
+    #lips
+    if lips:
+        lipIndexlistA = [51, 52, 53, 54, 64, 63, 62]
+        lipIndexlistB = [48, 49, 50, 51, 62, 61, 60]
+        lipsUpA = self.get_lipList(frame, lipIndexlistA,
+draw=True)
+        lipsUpB = self.get_lipList(frame, lipIndexlistB,
+draw=True)
+        lipIndexlistA = [57, 58, 59, 48, 67, 66]
+        lipIndexlistB = [54, 55, 56, 57, 66, 65, 64]
+        lipsDownA = self.get_lipList(frame, lipIndexlistA,
+draw=True)
+        lipsDownB = self.get_lipList(frame, lipIndexlistB,
+draw=True)
+        if draw:
+            if len(lipsUpA) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(lipsUpA), (249, 0, 226))
+            if len(lipsUpB) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(lipsUpB), (249, 0, 226))
+            if len(lipsDownA) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(lipsDownA), (249, 0, 226))
+            if len(lipsDownB) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(lipsDownB), (249, 0, 226))
+    #Eyebrow
+    if eyebrow:
+        lefteyebrow = self.get_lmList(frame, 17, 22)
+        righteyebrow = self.get_lmList(frame, 22, 27)
+        if draw:
+            if len(lefteyebrow) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(lefteyebrow), (255, 255, 255))
+            if len(righteyebrow) != 0: frame =
+cv.fillConvexPoly(frame, np.mat(righteyebrow), (255, 255, 255))
+    return frame
+</code></pre>
+<p>Функция get_lmList получает координаты лица:</p>
+<pre><code>def get_lmList(self, frame, p1, p2, draw=True):
+    #Define an empty list
+    lmList = []
+    # Determine whether a face is detected
+    if len(self.faces) != 0:
+         #Traverse the face list and get the xy coordinates of
+each point in the interval
+        for n in range(p1, p2):
+            x = self.face_landmarks.part(n).x
+            y = self.face_landmarks.part(n).y
+            #Add the coordinates of the points on the face to
+the list
+            lmList.append([x, y])
+            if draw:
+                next_point = n + 1
+                if n == p2 - 1: next_point = p1
+                x2 = self.face_landmarks.part(next_point).x
+                y2 = self.face_landmarks.part(next_point).y
+                cv.line(frame, (x, y), (x2, y2), (0, 255, 0), 1)
+    return lmList
+</code></pre>
+<nav class="pager"><a class="prev" href="../../15.Mediapipe Visual Course/5.Face detection/5.Face detection.html">← 5.Face detection</a> <a class="next" href="../../15.Mediapipe Visual Course/7.3D object recognition/7.3D object recognition.html">7.3D object recognition →</a></nav>
+</main>
+</body></html>

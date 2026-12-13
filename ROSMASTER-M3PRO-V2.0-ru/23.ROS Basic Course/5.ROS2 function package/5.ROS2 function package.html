@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5. Функциональные пакеты ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg active" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>5. Функциональные пакеты ROS2</h1>
+<h2 id="1">1. Введение в функциональные пакеты</h2>
+<p>У робота может быть много функций: управление движением, зрительное восприятие, автономная навигация и т. д. Исходный код всех этих функций можно сложить в одну кучу, но когда мы захотим поделиться некоторыми из них с другими, часто окажется, что весь код перемешан, и разделить его трудно.</p>
+<p>Именно так работают функциональные пакеты (package). Мы разделяем код разных функций на отдельные пакеты, сводя к минимуму связность между ними. При обмене с другими участниками сообщества ROS достаточно объяснить, как использовать пакет, — и другие смогут быстро его применить.</p>
+<p>Таким образом, механизм функциональных пакетов — один из ключевых способов повысить повторное использование программного обеспечения в ROS.</p>
+<h2 id="2">2. Создание функциональных пакетов</h2>
+<p>Как создать функциональный пакет в ROS2? Можно использовать такую команду:</p>
+<pre><code>ros2 pkg create &lt;package_name&gt; --build-type &lt;build-type&gt; --dependencies
+&lt;dependencies&gt; --node-name &lt;node-name&gt;
+</code></pre>
+<p>В команде ros2:</p>
+<p>pkg — указывает функции, связанные с пакетом; create — создаёт пакет; package_name — обязательно: имя нового пакета; build-type — обязательно: указывает, создаваемый пакет на C++ или на Python. Для C++ или C используйте ament_cmake, для Python — ament_python; dependencies — необязательно: зависимости пакета. Пакет на C++ должен включать rclcpp, пакет на Python — rclpy, а также другие необходимые зависимости; node-name — необязательно: имя исполняемой программы. Соответствующие исходные файлы и файлы конфигурации будут созданы автоматически.</p>
+<p>Например, чтобы создать версии пакета на C++ и на Python, в терминале:</p>
+<p>Перейдите в каталог src рабочей области. Замените "workspace" на фактический путь к вашей папке.</p>
+<pre><code>cd workspace/src
+</code></pre>
+<p>Пример создания пакета на C++</p>
+<pre><code>ros2 pkg create pkg_helloworld_cpp --build-type ament_cmake --dependencies
+rclcpp --node-name helloworld
+</code></pre>
+<p>Пример создания пакета на Python</p>
+<pre><code>ros2 pkg create pkg_helloworld_py --build-type ament_python --dependencies rclpy
+--node-name helloworld
+</code></pre>
+<h2 id="3">3. Сборка пакета</h2>
+<p>В созданном пакете можно продолжать писать код. Затем его нужно скомпилировать и настроить переменные окружения для корректной работы:</p>
+<p>Перейдите в каталог рабочей области. Скомпилируйте все пакеты</p>
+<pre><code>colcon build
+</code></pre>
+<p>Скомпилируйте конкретный пакет</p>
+<pre><code>colcon build --packages-select pkg1 pkg2
+</code></pre>
+<h2 id="4">4. Полная структура рабочей области с функциональными пакетами</h2>
+<p>Структура каталогов рабочей области ROS2 выглядит так:</p>
+<pre><code>WorkSpace --- Настраиваемая рабочая область.
+    |--- build: каталог для хранения промежуточных файлов. Для каждого
+функционального пакета в нём создаётся отдельный подкаталог.
+    |--- install: каталог установки. Для каждого функционального пакета
+в нём создаётся отдельный подкаталог.
+    |--- log: каталог журналов для хранения файлов журналов.
+    |--- src: каталог для хранения исходного кода функциональных пакетов.
+        |-- Функциональный пакет на C++
+            |-- package.xml: информация о пакете — имя, версия,
+автор и зависимости.
+            |-- CMakeLists.txt: настройка правил компиляции —
+исходные файлы, зависимости и целевые файлы.
+            |-- src: каталог с исходными файлами на C++.
+            |-- include: каталог с файлами заголовков.
+            |-- msg: каталог с файлами интерфейсов сообщений.
+            |-- srv: каталог с файлами интерфейсов сервисов.
+            |-- action: каталог с файлами интерфейсов action.
+        |-- Пакет на Python
+            |-- package.xml: информация о пакете — имя, версия,
+автор и зависимости.
+            |-- setup.py: аналог файла CMakeLists.txt в пакете на C++.
+            |-- setup.cfg: основной файл конфигурации пакета.
+            |-- resource: каталог ресурсов.
+            |-- test: хранит файлы, связанные с тестами.
+            |-- Каталог с тем же именем, что и пакет:
+каталог исходных файлов на Python.
+</code></pre>
+<p>Кроме того, и пакеты на Python, и пакеты на C++ могут иметь пользовательские каталоги, связанные с файлами конфигурации.</p>
+<pre><code>|-- Пакет на C++ или Python
+    |-- launch: хранит launch-файлы.
+    |-- rviz: хранит файлы конфигурации rviz2.
+    |-- urdf: хранит файлы модели робота.
+    |-- params: хранит файлы параметров.
+    |-- world: хранит файлы, связанные с средой моделирования.
+    |-- map: хранит файлы карт, необходимые для навигации.
+    |-- ......
+</code></pre>
+<p>Эти каталоги можно называть иначе, а при необходимости создавать дополнительные.</p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">← 4.ROS2 workspace</a> <a class="next" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node →</a></nav>
+</main>
+</body></html>

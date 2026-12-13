@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление ROS — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><div class="sec">01.Chassis Control Course</div><a class="pg active" href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">1.ROS control</a><a class="pg" href="../../01.Chassis Control Course/2.Handle control/2.Handle control.html">2.Handle control</a><a class="pg" href="../../01.Chassis Control Course/3.Keyboard control/3.Keyboard control.html">3.Keyboard control</a><a class="pg" href="../../01.Chassis Control Course/4.Angular velocity calibration/4.Angular velocity calibration.html">4.Angular velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/5.Line velocity calibration/5.Line velocity calibration.html">5.Line velocity calibration</a><a class="pg" href="../../01.Chassis Control Course/6.Line patrol automatic driving/6.Line patrol automatic driving.html">6.Line patrol automatic driving</a><a class="pg" href="../../01.Chassis Control Course/7.Patrol/7.Patrol.html">7.Patrol</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 01.Chassis Control Course</div>
+<h1>Управление ROS</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Подготовка
+   - 2.1 Описание содержания
+   - 2.2 Запуск агента</p>
+</li>
+<li>
+<p>Команды запуска
+   - 3.1 Описание функций
+   - 3.2 Запуск программы</p>
+<ul>
+<li>3.2.1 Подключение к агенту</li>
+<li>3.2.2 Просмотр информации об узлах</li>
+<li>3.3 Публикация команд управления</li>
+<li>3.3.1 Управление скоростью машины</li>
+<li>3.3.2 Управление зуммером машины</li>
+<li>3.3.3 Управление световой лентой машины</li>
+<li>3.3.4 Управление шестью сервоприводами</li>
+<li>3.3.5 Управление одним сервоприводом</li>
+<li>3.4 Подписка на данные машины</li>
+<li>3.4.1 Подписка на данные лидара</li>
+<li>3.4.2 Подписка на данные об уровне заряда батареи</li>
+<li>3.4.3 Подписка на данные IMU</li>
+<li>3.4.4 Подписка на данные одометрии</li>
+</ul>
+</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<ol>
+<li>Изучите основы управления роботом с помощью ROS.</li>
+</ol>
+<p>Эта функция позволяет управлять скоростью робота, зуммером и манипулятором с помощью инструментов топиков ROS2 (ROS2 topic tools), а также считывать данные нижнего уровня — данные лидара, данные IMU и данные одометрии (odometry).</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом курсе в качестве примера используется плата Jetson Orin NX. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого курса в терминале внутри Docker. Инструкции по входу в контейнер Docker с хост-компьютера см. в разделе [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)] данного руководства. Для плат Orin и NX просто откройте терминал и введите команды из этого курса.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: перед тестированием всех примеров необходимо запустить агент Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите следующую команду в терминале машины:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале появится следующее сообщение, что означает успешное подключение.</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Команды запуска</h2>
+<h2 id="31">3.1 Описание функций</h2>
+<p>Эта функция позволяет управлять скоростью машины, зуммером и манипулятором с помощью инструментов топиков ROS2, а также считывать данные нижнего уровня — данные лидара, данные IMU и данные одометрии.</p>
+<h2 id="32">3.2 Запуск программы</h2>
+<h3 id="321">3.2.1 Подключение к агенту</h3>
+<p>После включения откройте терминал и введите следующую команду для подключения к агенту:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Как показано ниже, после успешного запуска агента,</p>
+<p><img alt="рисунок" src="assets/img_6aedeb9094010b3e.png" /></p>
+<p>Если запустить не удалось, проверьте надёжность соединений и убедитесь, что последовательный порт /dev/myserial распознаётся, выполнив <code>ls /dev/myserial</code>.</p>
+<h3 id="322">3.2.2 Просмотр информации об узлах</h3>
+<p>После успешного подключения к агенту можно использовать команду <code>ros2 node list</code> в терминале, чтобы просмотреть узлы (nodes).</p>
+<p>Здесь терминал нужно открывать в зависимости от платы. Пользователям Raspberry Pi 5 необходимо войти в Docker и ввести команду. Инструкции по запуску Docker см. в разделе [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)] раздела «0. Инструкции и этапы установки» данного руководства; пользователи плат Orin могут открыть терминал и ввести команду напрямую. Здесь в качестве примера используется рабочий интерфейс Raspberry Pi 5. После входа в Docker введите команду в терминале Docker:</p>
+<pre><code>ros2 node list
+</code></pre>
+<p>Скриншот показан ниже.</p>
+<p><img alt="рисунок" src="assets/img_ddcf8dbc37f2d2ae.png" /></p>
+<p>Здесь присутствует /YB_Node — это означает, что узел управления нижнего уровня запущен. Чтобы получить информацию об этом узле, введите в терминале следующую команду:</p>
+<pre><code>ros2 node info /YB_Node
+</code></pre>
+<p>Скриншот показан ниже.</p>
+<p><img alt="рисунок" src="assets/img_ad18bf622eb240ac.png" /></p>
+<p>Здесь составлена таблица, которая показывает, какие топики этот узел публикует и на какие подписывается, а также тип данных сообщения для каждого топика.</p>
+<p>Таблица подписок на топики</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Подписываемые топики</th>
+<th>Тип сообщения топика</th>
+<th>Назначение топика</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/arm6_joints</td>
+<td>arm_msgs/msg/ArmJoints</td>
+<td>Управление шестью сервоприводами</td>
+</tr>
+<tr>
+<td>/arm_joint</td>
+<td>arm_msgs/msg/ArmJoint</td>
+<td>Управление одним сервоприводом</td>
+</tr>
+<tr>
+<td>/beep</td>
+<td>std_msgs/msg/UInt16</td>
+<td>Управление зуммером</td>
+</tr>
+<tr>
+<td>/cmd_vel</td>
+<td>geometry_msgs/msg/Twist</td>
+<td>Управление скоростью машины</td>
+</tr>
+<tr>
+<td>/rgb</td>
+<td>std_msgs/msg/ColorRGBA</td>
+<td>Управление световой лентой</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица публикуемых топиков</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Публикуемый топик</th>
+<th>Тип сообщения топика</th>
+<th>Назначение топика</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/battery</td>
+<td>std_msgs/msg/Float32</td>
+<td>Публикует данные об уровне заряда батареи</td>
+</tr>
+<tr>
+<td>/imu/data_raw</td>
+<td>sensor_msgs/msg/Imu</td>
+<td>Публикует данные IMU</td>
+</tr>
+<tr>
+<td>/odom_raw</td>
+<td>nav_msgs/msg/Odometry</td>
+<td>Публикует данные одометрии</td>
+</tr>
+<tr>
+<td>/scan0</td>
+<td>sensor_msgs/msg/LaserScan</td>
+<td>Публикует данные левого заднего лидара</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="33">3.3 Публикация команд управления</h2>
+<p>Согласно таблице подписанных топиков, используйте следующий формат команды: <code>ros2 topic pub topic name topic message data type message data --once</code> — для публикации одного кадра управляющих данных.</p>
+<h3 id="331">3.3.1 Управление скоростью машины</h3>
+<p>При первом тесте рекомендуется установить машину и тестировать её так, чтобы колёса не касались земли. Заставим машину двигаться вперёд с линейной скоростью 0.1 m/s. Введите следующую команду в терминале:</p>
+<pre><code>ros2 topic pub /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x:
+0.1, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}&quot; --once
+</code></pre>
+<p>После запуска машина поедет вперёд со скоростью 0.1 m/s. Аналогично, чтобы машина двигалась с угловой скоростью 1.0 rad/s, задайте z-компоненту angular в следующей команде:</p>
+<pre><code>ros2 topic pub /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x:
+0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.0}}&quot;
+--once
+</code></pre>
+<p>После запуска робот начнёт вращаться. Чтобы остановиться, достаточно опубликовать и линейную, и угловую скорости равными 0. Команда выглядит так:</p>
+<pre><code>ros2 topic pub /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x:
+0.0, y: 0.0, z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}&quot; --once
+</code></pre>
+<p>Флаг <code>--once</code> означает, что будет отправлен только один кадр данных сообщения. О других параметрах команды <code>ros2 topic pub</code> см. раздел [19. Общие инструменты команд ROS2] раздела [15. Основы ROS2] данного курса.</p>
+<h3 id="332">3.3.2 Управление зуммером машины</h3>
+<p>Чтобы включить зуммер, введите в терминале следующую команду:</p>
+<pre><code>ros2 topic pub /beep std_msgs/msg/UInt16 &quot;data: 1&quot; --once
+</code></pre>
+<p>Чтобы выключить зуммер, введите в терминале следующую команду:</p>
+<pre><code>ros2 topic pub /beep std_msgs/msg/UInt16 &quot;data: 0&quot; --once
+</code></pre>
+<h3 id="333">3.3.3 Управление световой лентой машины</h3>
+<p>Чтобы опубликовать красный цвет, введите в терминале следующую команду:</p>
+<pre><code>ros2 topic pub /rgb std_msgs/msg/ColorRGBA &quot;{r: 1.0, g: 0.0, b:
+0.0, a: 1.0}&quot; --once
+</code></pre>
+<h3 id="334">3.3.4 Управление шестью сервоприводами</h3>
+<p>Задайте углы шести сервоприводов (servo) равными 90 градусам — манипулятор примёт вертикальное прямое положение. Примечание: держитесь в стороне от манипулятора, чтобы не быть задетым. Введите следующую команду в терминале:</p>
+<pre><code>ros2 topic pub /arm6_joints arm_msgs/msg/ArmJoints {&quot;joint1: 90,
+joint2: 90, joint3: 90, joint4: 90, joint5: 90, joint6: 90,
+time: 1500&quot;} --once
+</code></pre>
+<p>Значение time здесь — время работы сервопривода, в миллисекундах.</p>
+<h3 id="335">3.3.5 Управление одним сервоприводом</h3>
+<p>Задайте угол сервопривода №6 (захват) равным 150 градусам — это положение сжатия. Введите следующую команду в терминале:</p>
+<pre><code>ros2 topic pub /arm_joint arm_msgs/msg/ArmJoint &quot;{id: 6,joint:
+150,time: 2000}&quot; --once
+</code></pre>
+<h2 id="34">3.4 Подписка на данные машины</h2>
+<p>Согласно таблице публикуемых топиков, используйте команду в формате <code>ros2 topic echo topic name</code>, чтобы принять данные датчиков, публикуемые узлом машины.</p>
+<h3 id="341">3.4.1 Подписка на данные лидара</h3>
+<p>Согласно таблице публикуемых топиков, используйте команду в формате <code>ros2 topic echo topic name</code>, чтобы принять данные датчиков, публикуемые узлом машины.</p>
+<p>В этом продукте два лидара. Имя топика левого заднего лидара — /scan0, имя топика правого переднего лидара — /scan1. Например, чтобы использовать данные правого переднего лидара, введите в терминале следующую команду:</p>
+<pre><code>ros2 topic echo /scan1
+</code></pre>
+<p>Принятые данные показаны на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_b37fd63843e48331.png" /></p>
+<p>Подробнее о данных лидара см. раздел [6. Лидар] в этом курсе.</p>
+<h3 id="342">3.4.2 Подписка на данные об уровне заряда батареи</h3>
+<p>Теоретически напряжение батареи для нормальной работы этого продукта должно быть выше 10.3V и ниже 12V. Если оно опустится ниже 10.3V, зуммер подаст звуковой сигнал, что означает слишком низкое напряжение батареи и необходимость зарядки. Чтобы запросить напряжение батареи, введите в терминале следующую команду:</p>
+<pre><code>ros2 topic echo /battery
+</code></pre>
+<p>Принятые данные показаны на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_4f3b08fa8416a3a5.png" /></p>
+<p>Здесь напряжение батареи составляет 11.8V.</p>
+<h3 id="343-imu">3.4.3 Подписка на данные IMU</h3>
+<p>На плате управления установлен 9-осевой IMU, который передаёт данные о положении машины. Введите в терминале следующую команду, чтобы получить данные IMU:</p>
+<pre><code>ros2 topic echo /imu/data_raw
+</code></pre>
+<p>Принятые данные IMU показаны на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_414f137fa409882f.png" /></p>
+<h3 id="344">3.4.4 Подписка на данные одометрии</h3>
+<p>На четырёх двигателях этого продукта установлены энкодеры (encoder). Плата управления ROS считывает информацию с энкодеров и публикует вычисленные данные одометрии. Введите в терминале следующую команду, чтобы прочитать данные одометрии:</p>
+<pre><code>ros2 topic echo /odom_raw
+</code></pre>
+<p>Принятые данные одометрии показаны ниже:</p>
+<p><img alt="рисунок" src="assets/img_682b1532f2c10e04.png" /></p>
+<p>Принятые данные одометрии отображаются в терминале (вывод команды <code>ros2 topic echo /odom_raw</code>):</p>
+<pre><code class="language-text">header:
+  stamp:
+    sec: 1749726281
+    nanosec: 816000000
+  frame_id: odom
+child_frame_id: base_footprint
+pose:
+  pose:
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+  covariance:
+    - 0.001
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.001
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+</code></pre>
+<nav class="pager"><a class="prev" href="../../00.Configuration and Operation Guide/9. instruction manual/9.instruction manual.html">← 9.instruction manual</a> <a class="next" href="../../01.Chassis Control Course/2.Handle control/2.Handle control.html">2.Handle control →</a></nav>
+</main>
+</body></html>

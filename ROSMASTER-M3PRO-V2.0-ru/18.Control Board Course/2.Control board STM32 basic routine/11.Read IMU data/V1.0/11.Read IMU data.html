@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Считывание данных IMU — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../../index.html">📜 Оглавление</a><a href="../../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg active" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Считывание данных IMU</h1>
+<ul>
+<li>Считывание данных IMU</li>
+</ul>
+<ol>
+<li>Цель эксперимента</li>
+<li>Подключение оборудования</li>
+<li>Анализ основного кода</li>
+<li>Компиляция, загрузка и прошивка</li>
+<li>Результаты эксперимента</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Используем чип датчика ориентации IMU платы управления STM32 для считывания сырых данных устройства IMU.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, на плате управления STM32 интегрирован чип датчика ориентации IMU. Подключать дополнительные внешние устройства не нужно. Достаточно подключить кабель Type-C к компьютеру и к интерфейсу Connect платы управления STM32.</p>
+<p><img alt="рисунок" src="assets/img_3d16696fc7dffb53.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/Read_IMU
+</code></pre>
+<p>Чип датчика IMU — ICM20948, передача данных выполняется по интерфейсу SPI. Согласно распределению выводов необходимо сначала инициализировать SPI2 в режиме ведущего (master).</p>
+<p><img alt="рисунок" src="assets/img_7570fcca6ce21a1c.png" /></p>
+<p><img alt="рисунок" src="assets/img_5c0a3c3d3fea32f9.png" /></p>
+<p><img alt="рисунок" src="assets/img_fae0a61bb0e12c99.png" /></p>
+<p><img alt="рисунок" src="assets/img_be0aa61b87936ebf.png" /></p>
+<pre><code>void MX_SPI2_Init(void)
+{
+  hspi2.Instance = SPI2;
+  hspi2.Init.Mode = SPI_MODE_MASTER;
+  hspi2.Init.Direction = SPI_DIRECTION_2LINES;
+  hspi2.Init.DataSize = SPI_DATASIZE_8BIT;
+  hspi2.Init.CLKPolarity = SPI_POLARITY_HIGH;
+  hspi2.Init.CLKPhase = SPI_PHASE_2EDGE;
+  hspi2.Init.NSS = SPI_NSS_SOFT;
+  hspi2.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_256;
+  hspi2.Init.FirstBit = SPI_FIRSTBIT_MSB;
+  hspi2.Init.TIMode = SPI_TIMODE_DISABLE;
+  hspi2.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+  hspi2.Init.CRCPolynomial = 0x0;
+  hspi2.Init.NSSPMode = SPI_NSS_PULSE_ENABLE;
+  hspi2.Init.NSSPolarity = SPI_NSS_POLARITY_LOW;
+  hspi2.Init.FifoThreshold = SPI_FIFO_THRESHOLD_01DATA;
+  hspi2.Init.TxCRCInitializationPattern =
+SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  hspi2.Init.RxCRCInitializationPattern =
+SPI_CRC_INITIALIZATION_ALL_ZERO_PATTERN;
+  hspi2.Init.MasterSSIdleness = SPI_MASTER_SS_IDLENESS_00CYCLE;
+  hspi2.Init.MasterInterDataIdleness = SPI_MASTER_INTERDATA_IDLENESS_00CYCLE;
+</code></pre>
+<pre><code>  hspi2.Init.MasterReceiverAutoSusp = SPI_MASTER_RX_AUTOSUSP_DISABLE;
+  hspi2.Init.MasterKeepIOState = SPI_MASTER_KEEP_IO_STATE_DISABLE;
+  hspi2.Init.IOSwap = SPI_IO_SWAP_DISABLE;
+  if (HAL_SPI_Init(&amp;hspi2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+</code></pre>
+<p>Включение и выключение функции обмена по SPI с чипом ICM20948.</p>
+<pre><code>static void ICM20948_Active()
+{
+    HAL_GPIO_WritePin(ICM20948_CS_PORT, ICM20948_CS_PIN, RESET);
+}
+static void ICM20948_NoActive()
+{
+    HAL_GPIO_WritePin(ICM20948_CS_PORT, ICM20948_CS_PIN, SET);
+}
+</code></pre>
+<p>Считывание одного байта из регистра reg.</p>
+<pre><code>static uint8_t read_single_reg(userbank_t ub, uint8_t reg)
+{
+    uint8_t read_reg = READ | reg;
+    uint8_t reg_val;
+    select_user_bank(ub);
+</code></pre>
+<pre><code>    ICM20948_Active();
+    HAL_SPI_Transmit(ICM20948_SPI, &amp;read_reg, 1, 1000);
+    HAL_SPI_Receive(ICM20948_SPI, ®_val, 1, 1000);
+    ICM20948_NoActive();
+    return reg_val;
+}
+</code></pre>
+<p>Считывание нескольких байт данных из регистра reg.</p>
+<pre><code>static uint8_t* read_multiple_reg(userbank_t ub, uint8_t reg, uint8_t len)
+{
+    uint8_t read_reg = READ | reg;
+    static uint8_t reg_val[MAX_RX_BUF];
+    if (len &gt; MAX_RX_BUF) return NULL;
+    select_user_bank(ub);
+</code></pre>
+<pre><code>    ICM20948_Active();
+    HAL_SPI_Transmit(ICM20948_SPI, &amp;read_reg, 1, 1000);
+    HAL_SPI_Receive(ICM20948_SPI, reg_val, len, 1000);
+    ICM20948_NoActive();
+</code></pre>
+<pre><code>    return reg_val;
+}
+</code></pre>
+<p>Запись одного байта в регистр reg.</p>
+<pre><code>static void write_single_reg(userbank_t ub, uint8_t reg, uint8_t val)
+{
+    uint8_t write_reg[2];
+    write_reg[0] = WRITE | reg;
+    write_reg[1] = val;
+</code></pre>
+<pre><code>    select_user_bank(ub);
+</code></pre>
+<pre><code>    ICM20948_Active();
+    HAL_SPI_Transmit(ICM20948_SPI, write_reg, 2, 1000);
+    ICM20948_NoActive();
+}
+</code></pre>
+<p>Запись нескольких байт данных в регистр reg.</p>
+<pre><code>static void write_multiple_reg(userbank_t ub, uint8_t reg, uint8_t* val, uint8_t
+len)
+{
+    uint8_t write_reg = WRITE | reg;
+    select_user_bank(ub);
+</code></pre>
+<pre><code>    ICM20948_Active();
+    HAL_SPI_Transmit(ICM20948_SPI, &amp;write_reg, 1, 1000);
+    HAL_SPI_Transmit(ICM20948_SPI, val, len, 1000);
+    ICM20948_NoActive();
+}
+</code></pre>
+<p>Считывание значения who am i чипа ICM20948 и проверка, отвечает ли оно требованиям.</p>
+<pre><code>bool ICM20948_who_am_i()
+{
+    uint8_t ICM20948_id = read_single_reg(ub_0, B0_WHO_AM_I);
+</code></pre>
+<pre><code>    if(ICM20948_id == ICM20948_ID)
+        return true;
+    else
+        return false;
+}
+</code></pre>
+<p>Сброс и пробуждение чипа ICM20948.</p>
+<pre><code>static void ICM20948_device_reset()
+{
+    write_single_reg(ub_0, B0_PWR_MGMT_1, 0x80 | 0x41);
+    ICM20948_Delay_Ms(100);
+}
+static void ICM20948_wakeup()
+{
+    uint8_t new_val = read_single_reg(ub_0, B0_PWR_MGMT_1);
+    new_val &amp;= 0xBF;
+</code></pre>
+<pre><code>    write_single_reg(ub_0, B0_PWR_MGMT_1, new_val);
+    ICM20948_Delay_Ms(100);
+}
+</code></pre>
+<p>Функция самокалибровки гироскопа.</p>
+<pre><code>static void ICM20948_gyro_calibration()
+{
+    raw_data_t temp;
+    int32_t gyro_bias[3] = {0};
+    uint8_t gyro_offset[6] = {0};
+</code></pre>
+<pre><code>    for(int i = 0; i &lt; 100; i++)
+    {
+        ICM20948_gyro_read(&amp;temp);
+        gyro_bias[0] += temp.x;
+        gyro_bias[1] += temp.y;
+        gyro_bias[2] += temp.z;
+    }
+</code></pre>
+<pre><code>    gyro_bias[0] /= 100;
+    gyro_bias[1] /= 100;
+    gyro_bias[2] /= 100;
+</code></pre>
+<pre><code>    // Construct the gyro biases for push to the hardware gyro bias registers,
+    // which are reset to zero upon device startup.
+    // Divide by 4 to get 32.9 LSB per deg/s to conform to expected bias input
+format.
+    // Biases are additive, so change sign on calculated average gyro biases
+    gyro_offset[0] = (-gyro_bias[0] / 4 &gt;&gt; 8) &amp; 0xFF;
+    gyro_offset[1] = (-gyro_bias[0] / 4) &amp; 0xFF;
+    gyro_offset[2] = (-gyro_bias[1] / 4 &gt;&gt; 8) &amp; 0xFF;
+    gyro_offset[3] = (-gyro_bias[1] / 4) &amp; 0xFF;
+    gyro_offset[4] = (-gyro_bias[2] / 4 &gt;&gt; 8) &amp; 0xFF;
+    gyro_offset[5] = (-gyro_bias[2] / 4) &amp; 0xFF;
+</code></pre>
+<pre><code>    write_multiple_reg(ub_2, B2_XG_OFFS_USRH, gyro_offset, 6);
+}
+</code></pre>
+<p>Функция самокалибровки акселерометра.</p>
+<pre><code>static void ICM20948_accel_calibration()
+{
+    raw_data_t temp;
+    uint8_t* temp2;
+    uint8_t* temp3;
+    uint8_t* temp4;
+</code></pre>
+<pre><code>    int32_t accel_bias[3] = {0};
+    int32_t accel_bias_reg[3] = {0};
+    uint8_t accel_offset[6] = {0};
+</code></pre>
+<pre><code>    for(int i = 0; i &lt; 100; i++)
+    {
+        ICM20948_accel_read(&amp;temp);
+        accel_bias[0] += temp.x;
+        accel_bias[1] += temp.y;
+        accel_bias[2] += temp.z;
+    }
+</code></pre>
+<pre><code>    accel_bias[0] /= 100;
+</code></pre>
+<pre><code>    accel_bias[1] /= 100;
+    accel_bias[2] /= 100;
+</code></pre>
+<pre><code>    uint8_t mask_bit[3] = {0, 0, 0};
+</code></pre>
+<pre><code>    temp2 = read_multiple_reg(ub_1, B1_XA_OFFS_H, 2);
+    accel_bias_reg[0] = (int32_t)(temp2[0] &lt;&lt; 8 | temp2[1]);
+    mask_bit[0] = temp2[1] &amp; 0x01;
+</code></pre>
+<pre><code>    temp3 = read_multiple_reg(ub_1, B1_YA_OFFS_H, 2);
+    accel_bias_reg[1] = (int32_t)(temp3[0] &lt;&lt; 8 | temp3[1]);
+    mask_bit[1] = temp3[1] &amp; 0x01;
+</code></pre>
+<pre><code>    temp4 = read_multiple_reg(ub_1, B1_ZA_OFFS_H, 2);
+    accel_bias_reg[2] = (int32_t)(temp4[0] &lt;&lt; 8 | temp4[1]);
+    mask_bit[2] = temp4[1] &amp; 0x01;
+</code></pre>
+<pre><code>    accel_bias_reg[0] -= (accel_bias[0] / 8);
+    accel_bias_reg[1] -= (accel_bias[1] / 8);
+    accel_bias_reg[2] -= (accel_bias[2] / 8);
+</code></pre>
+<pre><code>    accel_offset[0] = (accel_bias_reg[0] &gt;&gt; 8) &amp; 0xFF;
+    accel_offset[1] = (accel_bias_reg[0]) &amp; 0xFE;
+    accel_offset[1] = accel_offset[1] | mask_bit[0];
+</code></pre>
+<pre><code>    accel_offset[2] = (accel_bias_reg[1] &gt;&gt; 8) &amp; 0xFF;
+    accel_offset[3] = (accel_bias_reg[1]) &amp; 0xFE;
+    accel_offset[3] = accel_offset[3] | mask_bit[1];
+</code></pre>
+<pre><code>    accel_offset[4] = (accel_bias_reg[2] &gt;&gt; 8) &amp; 0xFF;
+    accel_offset[5] = (accel_bias_reg[2]) &amp; 0xFE;
+    accel_offset[5] = accel_offset[5] | mask_bit[2];
+</code></pre>
+<pre><code>    write_multiple_reg(ub_1, B1_XA_OFFS_H, &amp;accel_offset[0], 2);
+    write_multiple_reg(ub_1, B1_YA_OFFS_H, &amp;accel_offset[2], 2);
+    write_multiple_reg(ub_1, B1_ZA_OFFS_H, &amp;accel_offset[4], 2);
+}
+</code></pre>
+<p>Установка диапазона гироскопа 2000 dps.</p>
+<pre><code>ICM20948_gyro_full_scale_select(_2000dps);
+static void ICM20948_gyro_full_scale_select(gyro_scale_t full_scale)
+{
+    uint8_t new_val = read_single_reg(ub_2, B2_GYRO_CONFIG_1);
+</code></pre>
+<pre><code>    switch(full_scale)
+    {
+        case _250dps :
+            new_val |= 0x00;
+            g_scale_gyro = 131.0;
+            break;
+        case _500dps :
+            new_val |= 0x02;
+            g_scale_gyro = 65.5;
+            break;
+        case _1000dps :
+            new_val |= 0x04;
+</code></pre>
+<pre><code>            g_scale_gyro = 32.8;
+            break;
+        case _2000dps :
+            new_val |= 0x06;
+            g_scale_gyro = 16.4;
+            break;
+    }
+</code></pre>
+<pre><code>    write_single_reg(ub_2, B2_GYRO_CONFIG_1, new_val);
+}
+</code></pre>
+<p>Установка диапазона акселерометра 16g.</p>
+<pre><code>ICM20948_accel_full_scale_select(_16g);
+static void ICM20948_accel_full_scale_select(accel_scale_t full_scale)
+{
+    uint8_t new_val = read_single_reg(ub_2, B2_ACCEL_CONFIG);
+</code></pre>
+<pre><code>    switch(full_scale)
+    {
+        case _2g :
+            new_val |= 0x00;
+            g_scale_accel = 16384;
+            break;
+        case _4g :
+            new_val |= 0x02;
+            g_scale_accel = 8192;
+            break;
+        case _8g :
+            new_val |= 0x04;
+            g_scale_accel = 4096;
+            break;
+        case _16g :
+            new_val |= 0x06;
+            g_scale_accel = 2048;
+            break;
+    }
+</code></pre>
+<pre><code>    write_single_reg(ub_2, B2_ACCEL_CONFIG, new_val);
+}
+</code></pre>
+<p>Считывание сырых данных гироскопа.</p>
+<pre><code>void ICM20948_gyro_read(raw_data_t* data)
+{
+    uint8_t* temp = read_multiple_reg(ub_0, B0_GYRO_XOUT_H, 6);
+</code></pre>
+<pre><code>    data-&gt;x = (int16_t)(temp[0] &lt;&lt; 8 | temp[1]);
+    data-&gt;y = (int16_t)(temp[2] &lt;&lt; 8 | temp[3]);
+    data-&gt;z = (int16_t)(temp[4] &lt;&lt; 8 | temp[5]);
+}
+</code></pre>
+<p>Считывание сырых данных акселерометра.</p>
+<pre><code>void ICM20948_accel_read(raw_data_t* data)
+{
+    uint8_t* temp = read_multiple_reg(ub_0, B0_ACCEL_XOUT_H, 6);
+</code></pre>
+<pre><code>    data-&gt;x = (int16_t)(temp[0] &lt;&lt; 8 | temp[1]);
+    data-&gt;y = (int16_t)(temp[2] &lt;&lt; 8 | temp[3]);
+    // data-&gt;z = (int16_t)(temp[4] &lt;&lt; 8 | temp[5]);
+    data-&gt;z = (int16_t)(temp[4] &lt;&lt; 8 | temp[5]) + g_scale_accel;
+    // Add scale factor because calibraiton function offset gravity
+acceleration.
+}
+</code></pre>
+<p>Получение данных акселерометра в физических единицах.</p>
+<pre><code>void ICM20948_accel_read_g(axises_t* data)
+{
+    ICM20948_accel_read(&amp;g_raw_accel);
+</code></pre>
+<pre><code>    data-&gt;x = (float)(g_raw_accel.x / g_scale_accel);
+    data-&gt;y = (float)(g_raw_accel.y / g_scale_accel);
+    data-&gt;z = (float)(g_raw_accel.z / g_scale_accel);
+}
+</code></pre>
+<p>Получение данных гироскопа в физических единицах.</p>
+<pre><code>void ICM20948_gyro_read_dps(axises_t* data)
+{
+    ICM20948_gyro_read(&amp;g_raw_gyro);
+</code></pre>
+<pre><code>    data-&gt;x = (float)(g_raw_gyro.x / g_scale_gyro);
+    data-&gt;y = (float)(g_raw_gyro.y / g_scale_gyro);
+    data-&gt;z = (float)(g_raw_gyro.z / g_scale_gyro);
+}
+</code></pre>
+<p>Сбор и считывание данных IMU.</p>
+<pre><code>void ICM20948_Read_Data_Handle(void)
+{
+    ICM20948_gyro_read_dps(&amp;g_axises_gyro);
+    ICM20948_accel_read_g(&amp;g_axises_accel);
+    AK09916_mag_read_uT(&amp;g_axises_mag);
+}
+</code></pre>
+<p>Инициализация магнитометра.</p>
+<pre><code>void AK09916_init()
+{
+    ICM20948_i2c_master_reset();
+    ICM20948_i2c_master_enable();
+    ICM20948_i2c_master_clk_frq(7);
+</code></pre>
+<pre><code>    while(!AK09916_who_am_i());
+</code></pre>
+<pre><code>    AK09916_soft_reset();
+    AK09916_operation_mode_setting(continuous_measurement_100hz);
+}
+</code></pre>
+<p>Считывание и проверка идентификатора магнитометра.</p>
+<pre><code>bool AK09916_who_am_i()
+{
+    uint8_t AK09916_id = read_single_mag_reg(MAG_WIA2);
+</code></pre>
+<pre><code>    if(AK09916_id == AK09916_ID)
+        return true;
+    else
+        return false;
+}
+</code></pre>
+<p>Считывание сырых данных магнитометра.</p>
+<pre><code>bool AK09916_mag_read(raw_data_t* data)
+{
+    uint8_t* temp;
+    uint8_t drdy, hofl;
+</code></pre>
+<pre><code>    drdy = read_single_mag_reg(MAG_ST1) &amp; 0x01;
+    if(!drdy)    return false;
+</code></pre>
+<pre><code>    temp = read_multiple_mag_reg(MAG_HXL, 6);
+</code></pre>
+<pre><code>    hofl = read_single_mag_reg(MAG_ST2) &amp; 0x08;
+    if(hofl)     return false;
+</code></pre>
+<pre><code>    data-&gt;x = (int16_t)(temp[1] &lt;&lt; 8 | temp[0]);
+    data-&gt;y = (int16_t)(temp[3] &lt;&lt; 8 | temp[2]);
+    data-&gt;z = (int16_t)(temp[5] &lt;&lt; 8 | temp[4]);
+</code></pre>
+<pre><code>    return true;
+}
+</code></pre>
+<p>Считывание данных магнитометра в физических единицах.</p>
+<pre><code>bool AK09916_mag_read_uT(axises_t* data)
+{
+    bool new_data = AK09916_mag_read(&amp;g_raw_mag);
+    if(!new_data)    return false;
+</code></pre>
+<pre><code>    data-&gt;x = (float)(g_raw_mag.x * 0.15);
+    data-&gt;y = (float)(g_raw_mag.y * 0.15);
+    data-&gt;z = (float)(g_raw_mag.z * 0.15);
+    return true;
+}
+</code></pre>
+<p>Вызов ICM20948_Read_Data_Handle для считывания и вывода соответствующих данных.</p>
+<pre><code>void ICM20948_Read_Data_Handle(void)
+{
+    ICM20948_gyro_read_dps(&amp;g_axises_gyro);
+    ICM20948_accel_read_g(&amp;g_axises_accel);
+    AK09916_mag_read_uT(&amp;g_axises_mag);
+</code></pre>
+<pre><code>     static uint16_t print_count = 0;
+    print_count++;
+    if (print_count &gt; 5)
+    {
+        print_count = 0;
+</code></pre>
+<pre><code>// printf(&quot;RAW Accel:%d,\t%d,\t%d\n&quot;, g_raw_accel.x, g_raw_accel.y,
+g_raw_accel.z);
+// printf(&quot;RAW Gyro:%d,\t%d,\t%d\n&quot;, g_raw_gyro.x, g_raw_gyro.y, g_raw_gyro.z);
+</code></pre>
+<pre><code>// printf(&quot;RAW Mag:%d,\t%d,\t%d\n&quot;, g_raw_mag.x, g_raw_mag.y, g_raw_mag.z);
+</code></pre>
+<pre><code>        printf(&quot;Axises Accel:%f,\t%f,\t%f\n&quot;, g_axises_accel.x, g_axises_accel.y,
+g_axises_accel.z);
+        printf(&quot;Axises Gyro:%f,\t%f,\t%f\n&quot;, g_axises_gyro.x, g_axises_gyro.y,
+g_axises_gyro.z);
+        printf(&quot;Axises Mag:%f,\t%f,\t%f\n&quot;, g_axises_mag.x, g_axises_mag.y,
+g_axises_mag.z);
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и прошивка</h2>
+<p>Выберите компилируемый проект в интерфейсе управления файлами STM32CUBEIDE и нажмите кнопку компиляции на панели инструментов, чтобы запустить процесс.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, компиляция завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, затем нажмите кнопку RESET для сброса и отпустите BOOT0 — плата перейдёт в режим прошивки через последовательный порт. После этого с помощью инструмента прошивки через последовательный порт запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, прошить плату можно и через STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>Подключите плату управления к компьютеру кабелем Type-C, откройте мастер последовательного порта (точные параметры показаны на рисунке ниже) — в нём отобразятся и будут напечатаны соответствующие данные Accel, Gyro и Mag.</p>
+<p><img alt="рисунок" src="assets/img_beaab22071a5ae80.png" /></p>
+<nav class="pager"><a class="prev" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">← 10.Robot kinematics analysis theory</a> <a class="next" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data →</a></nav>
+</main>
+</body></html>

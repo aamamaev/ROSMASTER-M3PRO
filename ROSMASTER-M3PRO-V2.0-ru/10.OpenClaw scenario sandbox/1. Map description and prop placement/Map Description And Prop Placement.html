@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Описание карты и размещение реквизита — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><div class="sec">10.OpenClaw scenario sandbox</div><a class="pg active" href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">Map Description And Prop Placement</a><a class="pg" href="../../10.OpenClaw scenario sandbox/2. Build sand table map/Build Sand Table Map.html">Build Sand Table Map</a><a class="pg" href="../../10.OpenClaw scenario sandbox/3. Visual relocation markers/Visual Relocation Markers.html">Visual Relocation Markers</a><a class="pg" href="../../10.OpenClaw scenario sandbox/4. Map mapping markers/Map Mapping Markers.html">Map Mapping Markers</a><a class="pg" href="../../10.OpenClaw scenario sandbox/5. OpenClaw scenario sandbox comprehensive case/OpenClaw Scenario Sandbox Comprehensive Case.html">OpenClaw Scenario Sandbox Comprehensive Case</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 10.OpenClaw scenario sandbox</div>
+<h1>Описание карты и размещение реквизита</h1>
+<p><strong>Описание карты и размещение реквизита</strong></p>
+<ol>
+<li>Обзор карты</li>
+<li>Описание областей</li>
+<li>Описание реквизита
+   - 3.1 Код метки
+   - 3.2 Стеллажи и паллеты
+   - 3.3 Синий мат
+   - 3.4 Мусорная корзина
+   - 3.5 Цветной блок</li>
+</ol>
+<h2 id="1">1. Обзор карты</h2>
+<p><img alt="рисунок" src="assets/img_309e1ad1a266a18e.png" /></p>
+<h2 id="2">2. Описание областей</h2>
+<p>Названия областей выбираются произвольно — вы можете задать их в соответствии с реальными потребностями. Приведённое ниже наименование и размещение областей приведено лишь в качестве примера:</p>
+<ul>
+<li>1, 2, 7 — зона стеллажей (разместить стеллажи и паллеты)</li>
+<li>
+<p>3 — парковочное место 1</p>
+</li>
+<li>
+<p>12 — парковочное место 2</p>
+</li>
+<li>4 — грузовой склад (разместить синие маты, цветные блоки)</li>
+<li>6 — зона сортировки грузов (разместить синие маты, цветные блоки)</li>
+<li>8 — зона сортировки мусора (разместить мусорные блоки)</li>
+<li>9 — зона мусорных корзин (разместить мусорные корзины)</li>
+<li>10 — выход</li>
+<li>11 — зона пожарного оборудования</li>
+<li>13 — зона обслуживания оборудования</li>
+</ul>
+<p><img alt="рисунок" src="assets/img_f21607909db676c2.png" /></p>
+<h2 id="3">3. Описание реквизита</h2>
+<h2 id="31">3.1 Код метки</h2>
+<p>Используется для улучшения визуальной релокализации (visual relocation): исправляет ошибки позиционирования, вызванные различными причинами, и обеспечивает устойчивость глобальной локализации робота.</p>
+<p><img alt="рисунок" src="assets/img_5d4df757b1841abe.png" /></p>
+<h2 id="32">3.2 Стеллажи и паллеты</h2>
+<p>Используются для размещения грузовых блоков.</p>
+<p><img alt="рисунок" src="assets/img_269f25c0c3ac0b97.png" /></p>
+<h2 id="33">3.3 Синий мат</h2>
+<p>Имитирует грузовые паллеты на реальном складе.</p>
+<p><img alt="рисунок" src="assets/img_05fd79937c23cd13.png" /></p>
+<h2 id="34">3.4 Мусорная корзина</h2>
+<p>Используется в задачах сортировки мусора, когда робот раскладывает мусор по соответствующим корзинам.</p>
+<p><img alt="рисунок" src="assets/img_4ad008656a8b5477.png" /></p>
+<h2 id="35">3.5 Цветной блок</h2>
+<p>Имитирует грузы различного цвета для задач захвата манипулятором, таких как сортировка и транспортировка грузов.</p>
+<p><img alt="рисунок" src="assets/img_3a2456e65dbd2e63.png" /></p>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">← Summary of Common Errors and Solutions</a> <a class="next" href="../../10.OpenClaw scenario sandbox/2. Build sand table map/Build Sand Table Map.html">Build Sand Table Map →</a></nav>
+</main>
+</body></html>

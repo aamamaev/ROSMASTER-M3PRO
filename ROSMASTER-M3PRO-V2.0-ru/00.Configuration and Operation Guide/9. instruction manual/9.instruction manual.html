@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9.instruction manual — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><div class="sec">00.Configuration and Operation Guide</div><a class="pg" href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">1. Quick start handle to control the car</a><a class="pg" href="../../00.Configuration and Operation Guide/2. Log in to the car and view the code/2. Log in to the car and view the code.html">2. Log in to the car and view the code</a><a class="pg" href="../../00.Configuration and Operation Guide/3. Robotic Arm Calibration/3. Robotic Arm Calibration.html">3. Robotic Arm Calibration</a><a class="pg" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">4. Enter the Docker (Raspberry Pi 5 users, see here)</a><a class="pg" href="../../00.Configuration and Operation Guide/6. Modify the firmware parameters of the car control board/6. Modify the firmware parameters of the car control board.html">6. Modify the firmware parameters of the car control board</a><a class="pg" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">7. Frequently Asked Questions and Precautions</a><a class="pg active" href="../../00.Configuration and Operation Guide/9. instruction manual/9.instruction manual.html">9.instruction manual</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 00.Configuration and Operation Guide</div>
+<h1>9.instruction manual</h1>
+<p><img alt="Страница 1" src="assets/img_c5f134fecc6833d6.png" /></p>
+<h2 id="_1">Список комплектации</h2>
+<h3 id="_2">Комплект «Корпус машины» (стандарт)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Основной корпус машины (предустановлены световая лента, OLED, плата управления)</td>
+<td>Акриловая крышка платы управления</td>
+</tr>
+<tr>
+<td>Плата расширения USB HUB</td>
+<td>Беспроводной геймпад USB + батарейки AAA</td>
+</tr>
+<tr>
+<td>Зарядное устройство 12.6V (2A, DC4017)</td>
+<td>Аккумулятор (12.6V, 9600mah)</td>
+</tr>
+<tr>
+<td>Кабель XH2.54, 10cm</td>
+<td>Боковой угловой кабель Type-C (data), 25cm</td>
+</tr>
+<tr>
+<td>Угловой кабель USB–USB, 30cm</td>
+<td>Липучка (Velcro)</td>
+</tr>
+<tr>
+<td>Крестовая отвёртка, отвёртка с прозрачной ручкой</td>
+<td>Комплект аксессуаров</td>
+</tr>
+<tr>
+<td>Блок 30<em>30</em>60 (красный/зелёный/синий/жёлтый)</td>
+<td>Деревянный блок 30<em>30</em>30 (красный/зелёный/синий/жёлтый)</td>
+</tr>
+<tr>
+<td>Блок 40<em>40</em>40 *1</td>
+<td>Цилиндрический блок φ30*30 (красный/зелёный/синий/жёлтый)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_3">Комплект «Двойной лидар» (стандарт)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Лидар T-mini Plus *2</td>
+<td>Кабель лидара 15cm</td>
+</tr>
+<tr>
+<td>Кабель лидара 30cm</td>
+<td>Держатель лидара *2</td>
+</tr>
+<tr>
+<td>Г-образный кронштейн *2</td>
+<td>Комплект аксессуаров</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6dof">Комплект «Манипулятор 6DOF» (стандарт)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Манипулятор 6DOF</td>
+<td>Глубинная камера DABAI DCW2</td>
+</tr>
+<tr>
+<td>Держатель глубинной камеры DABAI DCW2</td>
+<td>Верхний угловой кабель Type-C (data), 1m</td>
+</tr>
+<tr>
+<td>Комплект аксессуаров</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_4">Комплект «Модуль голосового ИИ» (стандарт)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Модуль голосового ИИ (AI large model voice module)</td>
+<td>Колонка 3070</td>
+</tr>
+<tr>
+<td>Боковой угловой кабель Type-C (data), 25cm</td>
+<td>Комплект аксессуаров</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Страница 2" src="assets/img_b6f0c431194ac835.png" /></p>
+<h3 id="7-">Комплект «7-дюймовый экран» (опция)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-дюймовый экран</td>
+<td>Кронштейны для 7-дюймового экрана *2</td>
+</tr>
+<tr>
+<td>Комплект аксессуаров</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="raspberry-pi">Комплект «Плата Raspberry Pi» (опция)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Плата Raspberry Pi</td>
+<td>Радиатор-кулер Cool Cooler Pi5</td>
+</tr>
+<tr>
+<td>Карта TF</td>
+<td>Двойной угловой кабель type-C–type-C (data), 15cm</td>
+</tr>
+<tr>
+<td>Комплект аксессуаров</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="jetson-orin-nano">Комплект «Плата Jetson Orin NANO» (опция)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Плата Jetson Orin NANO</td>
+<td>SSD</td>
+</tr>
+<tr>
+<td>Акриловая крышка печатной антенны</td>
+<td>Печатная антенна на плате (PCB patch antenna) *2</td>
+</tr>
+<tr>
+<td>Кабель питания DC5.5*2.5 to XH2.54 2p</td>
+<td>Комплект аксессуаров</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="jetson-orin-nx">Комплект «Плата Jetson Orin NX» (опция)</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Плата Jetson Orin NX</td>
+<td>SSD</td>
+</tr>
+<tr>
+<td>Акриловая крышка печатной антенны</td>
+<td>Печатная антенна на плате (PCB patch antenna) *2</td>
+</tr>
+<tr>
+<td>Кабель питания DC5.5*2.5 to XH2.54 2p</td>
+<td>Комплект аксессуаров</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Страница 3" src="assets/img_f95fe1d0dc123c35.png" /></p>
+<h2 id="_5">Этапы сборки</h2>
+<ol>
+<li><strong>Снимите верхнюю крышку</strong> (винты с круглой головкой M2.5*5mm ①)</li>
+</ol>
+<p>Подпись на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="2">
+<li><strong>Снимите крышку аккумулятора</strong> (винты с круглой головкой M2.5*5mm ①)</li>
+</ol>
+<p>Подпись на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="3">
+<li><strong>Установите аккумулятор</strong></li>
+</ol>
+<p>На рисунке показана липучка (Velcro); состояние «Completed» — <strong>Готово</strong>.</p>
+<p><strong>Примечание:</strong> аккумулятор должен располагаться как можно ближе к краю крышки аккумулятора.</p>
+<p><img alt="Страница 4" src="assets/img_3aef30f9c3ea73bf.png" /></p>
+<ol start="4">
+<li><strong>Установите крышку аккумулятора</strong> (винты с круглой головкой M2.5*5mm ①)</li>
+</ol>
+<p>Подпись на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><strong>Примечание:</strong> T-штекер выходит из этого порта.</p>
+<ol start="5">
+<li><strong>Схема подключения платы HUB</strong></li>
+</ol>
+<p><strong>Примечания:</strong></p>
+<ul>
+<li>Переключатель платы управления робота должен быть в положении 【OFF】.</li>
+<li>Переключатель платы HUB должен быть в положении 【ON】.</li>
+<li>Двусторонний кабель XH2.542P используется для питания платы HUB.</li>
+<li>Угловой кабель USB3.0 подключается к плате HUB для связи с главной платой управления.</li>
+</ul>
+<p><img alt="Страница 5" src="assets/img_78fe141ceb1b963b.png" /></p>
+<h2 id="raspberry-pi_1">Этапы сборки платы Raspberry Pi</h2>
+<p>(только для версии на Raspberry Pi)</p>
+<ol>
+<li><strong>Установите плату USB HUB на плату Raspberry Pi</strong></li>
+</ol>
+<p>(Медная стойка сквозного типа M2.5*22+6mm ⑦)</p>
+<p>Подписи на рисунке: медная стойка сквозного типа M2.5*22+6mm ⑦; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="2">
+<li><strong>Установите радиатор на плату Raspberry Pi</strong></li>
+</ol>
+<p>(Винты нейлоновые M2.5*5mm)</p>
+<p>Подписи на рисунке: карта TF, винты нейлоновые M2.5*5mm; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="3">
+<li><strong>Установите радиатор и плату Raspberry Pi на машину робота</strong></li>
+</ol>
+<p>(Винты с круглой головкой M2.5*5mm ⑦)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ⑦; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="4">
+<li><strong>Схема подключения платы Raspberry Pi</strong></li>
+</ol>
+<ul>
+<li>Двойной угловой кабель Type-C (data) используется для питания платы Raspberry Pi.</li>
+<li>Боковой угловой кабель Type-C (data) используется для связи платы Raspberry Pi.</li>
+<li>Верхний угловой кабель USB3.0 подключается к плате Raspberry Pi для связи с платой USB HUB.</li>
+<li>Красный провод OLED подключается к контакту 3.3V на плате Raspberry Pi.</li>
+</ul>
+<p><img alt="Страница 6" src="assets/img_027413636e5ebd47.png" /></p>
+<h2 id="jetson-orin-nanonx">Этапы сборки платы Jetson Orin NANO/NX</h2>
+<p>(только для версии на Jetson Orin NANO/NX)</p>
+<ol>
+<li><strong>Установите плату USB HUB</strong></li>
+</ol>
+<p>(Винт с круглой головкой M2.5*5mm ①)</p>
+<p>(Медная стойка сквозного типа M2.5*22+6mm ⑥)</p>
+<p>Подписи на рисунке: медная стойка сквозного типа M2.5<em>22+6mm ⑥; винт с круглой головкой M2.5</em>5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="2">
+<li><strong>Снимите винты с SSD</strong></li>
+</ol>
+<p>Состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="3">
+<li><strong>Установите SSD и печатную антенну на плату Jetson Orin Nano/NX</strong></li>
+</ol>
+<p>(Примечание: твёрдотельный накопитель нужно вставлять под углом 45°.)</p>
+<p>Состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="4">
+<li><strong>Установите плату Jetson Orin NANO/NX на машину робота</strong></li>
+</ol>
+<p>(Винт с круглой головкой M2.5*5mm ⑥)</p>
+<p>Подписи на рисунке: винт с круглой головкой M2.5*5mm ⑥; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><img alt="Страница 7" src="assets/img_8aea0a81376c33a9.png" /></p>
+<ol start="5">
+<li><strong>Установите акриловую плиту для печатной антенны</strong></li>
+</ol>
+<p>(Винт с круглой головкой M2.5*5mm ⑥)</p>
+<p>(Медная стойка сквозного типа M2.5*16+6mm ⑥)</p>
+<p>Подписи на рисунке: медная стойка сквозного типа M2.5<em>16+6mm ⑥; винт с круглой головкой M2.5</em>5mm ⑥; антенна крепится с обеих сторон акриловой плиты; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="6">
+<li><strong>Схема подключения платы Jetson Orin Nano/NX</strong></li>
+</ol>
+<ul>
+<li>Кабель питания DC5.5*2.5 to XH2.54-2p используется для питания платы Jetson Orin Nano/NX.</li>
+<li>Кабель Type-C (data) с боковым угловым разъёмом используется для связи платы Jetson Orin Nano/NX.</li>
+<li>Верхний угловой кабель USB3.0 подключается к плате Jetson Orin Nano/NX для связи с платой USB HUB.</li>
+<li>Красный провод экрана OLED подключается к контакту 3.3V на плате Jetson Orin Nano/NX.</li>
+</ul>
+<h2 id="_6">Этапы сборки (общие)</h2>
+<ol>
+<li><strong>Схема подключения двойного лидара и линии сервопривода</strong></li>
+</ol>
+<p>(Примечание: длинный кабель лидара подключается к левому разъёму, короткий кабель лидара — к правому разъёму.)</p>
+<ol start="2">
+<li><strong>Снимите винт с платы драйвера</strong></li>
+</ol>
+<p>(Винты с круглой головкой M2.5*5mm ①)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><img alt="Страница 8" src="assets/img_4737d36f5caac8c1.png" /></p>
+<ol start="3">
+<li><strong>Установите медные стойки акриловой плиты</strong></li>
+</ol>
+<p>(Медная стойка сквозного типа M2.5*20+6mm ①)</p>
+<p>Подписи на рисунке: медная стойка сквозного типа M2.5*20+6mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="4">
+<li><strong>Установите акриловую крышку платы драйвера</strong></li>
+</ol>
+<p>(Винты с круглой головкой M2.5*5mm ①)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="5">
+<li><strong>Установите медные стойки для модуля голосового ИИ и колонки</strong></li>
+</ol>
+<p>(Медная стойка сквозного типа M2.5*5+6mm ⑤)</p>
+<p>(Медная стойка сквозного типа M2.5*16+6mm ⑤)</p>
+<p>Подписи на рисунке: медная стойка сквозного типа M2.5<em>6mm ⑤; медная стойка сквозного типа M2.5</em>16+6mm ⑤; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="6">
+<li><strong>Установите модуль голосового ИИ и колонку</strong></li>
+</ol>
+<p>(Винты с круглой головкой M2.5*5mm ⑤)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ⑤; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><img alt="Страница 9" src="assets/img_a5fe69b17968109a.png" /></p>
+<p><strong>Фото собранного результата</strong> (на плате подписи MIC_L, MIC_R, SPK, USB control — маркировка на печатной плате).</p>
+<ol start="7">
+<li><strong>Установите кронштейн 7-дюймового экрана</strong></li>
+</ol>
+<p>(Если у вас нет 7-дюймового дисплея, пропустите этот шаг.)</p>
+<p>(Винты с круглой головкой M2.5*5mm ③)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ③; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="8">
+<li><strong>Установите 7-дюймовый экран</strong></li>
+</ol>
+<p>(Если у вас нет 7-дюймового дисплея, пропустите этот шаг.)</p>
+<p>(Винты с круглой головкой M2.5*5mm ③)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ③; состояние «Completed» — <strong>Готово</strong>.</p>
+<ol start="9">
+<li><strong>Установите кронштейн глубинной камеры</strong></li>
+</ol>
+<p>(Винты с круглой головкой M3*6mm ⑧)</p>
+<p>Подписи на рисунке: винты с круглой головкой M3*6mm ⑧; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><img alt="Страница 10" src="assets/img_f960ebf919448cde.png" /></p>
+<ol start="10">
+<li>
+<p><strong>Установите глубинную камеру</strong> (винты с круглой головкой M3*6mm ⑧)</p>
+<p>Подписи на рисунке: винты с круглой головкой M3*6mm ⑧; состояние «Completed» — <strong>Готово</strong>.</p>
+</li>
+<li>
+<p><strong>Установите манипулятор</strong></p>
+<p>(Винт с круглой головкой с резьбой M3*6mm ⑧)</p>
+<p>Подписи на рисунке: винт с круглой головкой M3*6mm ⑧; состояние «Completed» — <strong>Готово</strong>.</p>
+<p>(Примечание: сначала протяните кабель питания платы драйвера через прямоугольное отверстие верхней крышки, а затем вставьте его в разъём сервопривода №1 манипулятора, как показано ниже.)</p>
+</li>
+<li>
+<p><strong>Установите деталь верхней крышки</strong></p>
+<p>(Винты с круглой головкой M2.5*5mm ①)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2.5*5mm ①; состояние «Completed» — <strong>Готово</strong>.</p>
+</li>
+</ol>
+<p><img alt="Страница 11" src="assets/img_418565688754a06f.png" /></p>
+<ol start="13">
+<li>
+<p><strong>Установите кронштейн двойного лидара</strong></p>
+<p>(Чёрные винты с потайной головкой M2.5*8mm ④)</p>
+<p>Подписи на рисунке: чёрные винты с потайной головкой M2.5*8mm ④; состояние «Completed» — <strong>Готово</strong>.</p>
+</li>
+<li>
+<p><strong>Установите лидар T-mini Plus</strong></p>
+<p>(Медная стойка сквозного типа M2*10+4mm ④)</p>
+<p>(Винты с круглой головкой M2*8mm ④)</p>
+<p>Подписи на рисунке: винты с круглой головкой M2<em>8mm ④; медная стойка сквозного типа M2</em>10+4mm ④; <strong>примечание:</strong> убедитесь, что интерфейс лидара развёрнут, как показано ниже; состояние «Completed» — <strong>Готово</strong>.</p>
+</li>
+<li>
+<p><strong>Установите кронштейн двойного лидара на машину робота</strong></p>
+<p>(Чёрные винты с потайной головкой M2.5*8mm ④)</p>
+<p>Подписи на рисунке: чёрные винты с потайной головкой M2.5*8mm ④; состояние «Completed» — <strong>Готово</strong>.</p>
+<p><strong>Схема направления стрелок лидара:</strong></p>
+<ul>
+<li>направление стрелки правого переднего лидара;</li>
+<li>направление стрелки левого заднего лидара.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Схема индикатора выключателя питания:</strong> на первом фото кнопка питания выключена, на втором — включена (индикатор подсвечен зелёным).</p>
+<p><img alt="Страница 12" src="assets/img_f73351b3ffff5ab6.png" /></p>
+<h2 id="raspberry-pi-5">Описание интерфейсов платы Raspberry Pi 5</h2>
+<ul>
+<li>Подключение OLED</li>
+<li>Вентилятор охлаждения</li>
+<li>Питание</li>
+<li>Карта Micro SD</li>
+<li>Кабель данных HDM 7-дюймового дисплея</li>
+<li>
+<ol>
+<li>Подключите камеру DABAI DCW2</li>
+<li>Подключите плату расширения USB HUB</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>Подключите плату управления роботом</li>
+<li>Подключите кабель данных дисплея</li>
+</ol>
+</li>
+</ul>
+<h2 id="hub">Описание интерфейсов платы расширения HUB</h2>
+<ul>
+<li>Вход DC 5V</li>
+<li>Вход DC 12V</li>
+<li>Подключите главную плату управления</li>
+<li>Выключатель питания</li>
+<li>Подключите плату управления роботом (подходит как для материнской платы, так и для HUB)</li>
+<li>
+<ol>
+<li>Подключите приёмник геймпада</li>
+<li>Подключите кабель данных голосового модуля</li>
+</ol>
+</li>
+</ul>
+<h2 id="jetson-orin-nanoorin-nx">Описание интерфейсов платы Jetson Orin Nano/Orin NX</h2>
+<ul>
+<li>SSD вставляется в верхний слот для карт</li>
+<li>Антенна</li>
+<li>Вентилятор охлаждения</li>
+<li>Подключение OLED по I2C</li>
+<li>Подключите кабель данных дисплея DP</li>
+<li>
+<ol>
+<li>Подключите камеру DABAI DCW2</li>
+<li>Подключите кабель данных дисплея</li>
+</ol>
+</li>
+<li>
+<ol>
+<li>Подключите плату управления роботом</li>
+<li>Подключите плату расширения USB HUB</li>
+</ol>
+</li>
+</ul>
+<h2 id="tf">Установка карты TF</h2>
+<p>Способ установки карты TF для платы Raspberry Pi.</p>
+<p><img alt="Страница 13" src="assets/img_8f40eae9fc615c80.png" /></p>
+<h2 id="_7">Описание интерфейсов платы управления роботом</h2>
+<p>Вид спереди (Front) / вид сзади (Back).</p>
+<ol>
+<li>Интерфейс левого лидара</li>
+<li>Отладочный интерфейс последовательного порта 7</li>
+<li>Интерфейс правого лидара</li>
+<li>Интерфейс управления последовательным портом 6</li>
+<li>Интерфейс CAN</li>
+<li>Интерфейс OLED</li>
+<li>Интерфейс световой ленты RGB</li>
+<li>Интерфейс SBUS</li>
+<li>Интерфейс сервопривода PWM</li>
+<li>Переключатель напряжения сервопривода PWM</li>
+<li>Интерфейс последовательного сервопривода 6.8V</li>
+<li>Интерфейс последовательного сервопривода 12V</li>
+<li>Интерфейс последовательного сервопривода 12V</li>
+<li>Интерфейс записи прошивки и связи</li>
+<li>Интерфейс приёмника геймпада</li>
+<li>Интерфейс двигателя M3</li>
+<li>Интерфейс двигателя M4</li>
+<li>Интерфейс двигателя M1</li>
+<li>Интерфейс двигателя M2</li>
+<li>Интерфейс выхода 5V Type-C</li>
+<li>Интерфейс выхода DC 5V</li>
+<li>Интерфейс входа питания DC 12V типа T</li>
+<li>Интерфейс выхода питания DC 12V</li>
+<li>Интерфейс выхода питания DC 12V</li>
+<li>Выключатель питания</li>
+<li>Интерфейс зарядки</li>
+<li>Отладочный интерфейс SWD</li>
+<li>Интерфейс зарядки</li>
+<li>Интерфейс самоблокирующегося выключателя</li>
+</ol>
+<p><img alt="Страница 14" src="assets/img_2855c61c64b71e73.png" /></p>
+<h2 id="raspberry-pi-5_1">Схема подключения платы Raspberry Pi 5</h2>
+<p>Подписи на схеме:</p>
+<ul>
+<li>левый задний лидар;</li>
+<li>правый передний лидар;</li>
+<li>световая лента;</li>
+<li>аккумулятор;</li>
+<li>сервопривод;</li>
+<li>двигатель M1, двигатель M2, двигатель M3, двигатель M4;</li>
+<li>плата управления роботом;</li>
+<li>плата USB HUB;</li>
+<li>приёмник геймпада;</li>
+<li>дисплей OLED;</li>
+<li>колонка;</li>
+<li>глубинная камера;</li>
+<li>кабель данных HDMI–microHDMI;</li>
+<li>плата Raspberry Pi 5;</li>
+<li>модуль голосового ИИ (AI large model voice module);</li>
+<li>сенсорный экран;</li>
+<li>радиатор.</li>
+</ul>
+<p>В рамке в правом нижнем углу показано расположение двигателей машины: M1 — левый передний, M3 — правый передний, M2 — левый задний, M4 — правый задний.</p>
+<p><img alt="Страница 15" src="assets/img_3874c9b4b4277147.png" /></p>
+<h2 id="jetson-orin-nanonx_1">Схема подключения платы Jetson Orin NANO/NX</h2>
+<p>Подписи на схеме:</p>
+<ul>
+<li>левый задний лидар;</li>
+<li>правый передний лидар;</li>
+<li>световая лента;</li>
+<li>аккумулятор;</li>
+<li>сервопривод;</li>
+<li>двигатель M1, двигатель M2, двигатель M3, двигатель M4;</li>
+<li>плата управления роботом;</li>
+<li>плата USB HUB;</li>
+<li>приёмник геймпада;</li>
+<li>дисплей OLED;</li>
+<li>колонка;</li>
+<li>глубинная камера;</li>
+<li>плата Jetson Orin NANO/NX;</li>
+<li>модуль голосового ИИ (AI large model voice module);</li>
+<li>сенсорный экран;</li>
+<li>подключение экрана: HDMI → DP.</li>
+</ul>
+<p>В рамке в правом нижнем углу показано расположение двигателей машины: M1 — левый передний, M3 — правый передний, M2 — левый задний, M4 — правый задний.</p>
+<p><img alt="Страница 16" src="assets/img_5accc47c3927bce2.png" /></p>
+<h2 id="_8">Быстрый старт: руководства</h2>
+<h3 id="01">01 Режим примера</h3>
+<p><strong>Схема принципа рассуждения двух моделей:</strong></p>
+<ol>
+<li><strong>Начало</strong> → <strong>Голосовое пробуждение</strong> (слово-триггер: Hi, Yahboom).</li>
+<li>По стрелке «VAD — определение активности голоса» → <strong>Локальная динамическая запись</strong>.</li>
+<li>«Загрузка аудио в облако» → <strong>Распознавание речи в облаке</strong>.</li>
+<li>«Загрузка результатов распознавания в облако» → <strong>Слой принятия решений: текстовая большая модель разбирает инструкции и планирует шаги</strong>.</li>
+<li>→ <strong>Слой исполнения: мультимодальная большая модель генерирует управляющие инструкции и ответы</strong>.</li>
+<li>«Облако возвращает содержимое инструкции» → <strong>Анализ возвращённых инструкций: разделение на выполняемые действия и текстовый ответ пользователю</strong>.</li>
+<li>«Локально возвращаются результаты выполнения действий» → обратно в слой исполнения (цикл).</li>
+<li>Вниз от блока анализа: «Вызов функции действия» → <strong>Выполнение действия</strong> → <strong>Конец</strong>.</li>
+<li>И «Загрузка текста в облако» → <strong>Синтез речи в облаке</strong> → <strong>Воспроизведение аудио</strong> → <strong>Конец</strong>.</li>
+<li>Слева обратная связь подписана «Ещё один цикл» — возврат к голосовому пробуждению.</li>
+</ol>
+<p><img alt="Страница 17" src="assets/img_f8c69ec15770c2bf.png" /></p>
+<h2 id="02-llm">02 Использование LLM</h2>
+<p>Для первых пользователей: зарегистрируйте аккаунт у поставщика модели и настройте свой API-KEY в соответствии с разделами 1 и 2 главы 2 («2. Разработка ИИ-модели»), чтобы начать использовать возможности и функции большой модели.</p>
+<p><strong>Семантическое понимание и выполнение инструкций:</strong> можно реализовать диалог на естественном языке. Например: после запуска соответствующей программы произнесите «Hi, Yahboom», чтобы разбудить робота, дождитесь сигнала зуммера и скажите роботу: «Please tell me a joke, and then perform a dance» — робот поймёт смысл, выполнит соответствующее действие и ответит голосом.</p>
+<p><strong>Мультимодальное зрительное понимание:</strong> робот понимает визуальную информацию в реальной среде. Например: после запуска соответствующей программы произнесите «Hi, Yahboom», чтобы разбудить робота, дождитесь сигнала зуммера и скажите роботу: «Please describe what you see» — робот наблюдателен за средой перед собой и ответит пользователю.</p>
+<p><strong>Мультимодальное зрительное понимание + хват манипулятора:</strong> робот понимает информацию об окружении и с помощью манипулятора выполняет действие по инструкции. Например: после запуска соответствующей программы произнесите «Hi, Yahboom», чтобы разбудить робота, дождитесь сигнала зуммера и скажите роботу: «Please grab the red square in front of you» — робот найдёт красный квадрат в окружающей среде перед собой, захватит его манипулятором и ответит пользователю.</p>
+<p><strong>Мультимодальное зрительное понимание + навигация по SLAM:</strong> робот понимает область реальной среды и выполняет визуальное наблюдение и осмысление. Например: после запуска соответствующей программы произнесите «Hi, Yahboom», чтобы разбудить робота, дождитесь сигнала зуммера и скажите роботу: «Please go to "point A" and describe the environment you see» — робот наблюдает за средой перед собой, затем использует манипулятор, чтобы схватить объект, и отвечает пользователю.</p>
+<p><img alt="Страница 18" src="assets/img_2a705cac4853ab3e.png" /></p>
+<p><strong>Понимание намерений и планирование + мультимодальное зрительное понимание + хват манипулятора + навигация по SLAM:</strong> настройте собственную функцию понимания намерений, расширив базу знаний. Например: после запуска соответствующей программы произнесите «Hi, Yahboom», чтобы разбудить робота, дождитесь сигнала зуммера и скажите роботу: «I am at point B now, I'm thirsty». Робот сочетает намерение и сведения о хранении предметов в базе знаний, находит предмет на карте и приносит его пользователю.</p>
+<h2 id="03">03 Обзор управления с геймпада</h2>
+<ul>
+<li>После подключения проводов включите питание машины робота.</li>
+<li>После запуска машины автоматически стартует узел (node) управления геймпадом, а на рабочем столе появится всплывающее окно «joy controller is running...».</li>
+<li>Включите тумблер геймпада, чтобы активировать функцию управления. Если управление не реагирует, нажмите кнопку [Start] на геймпаде.</li>
+</ul>
+<h3 id="_9">Таблица кнопок и функций</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Кнопка</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Левый джойстик вверх/вниз</td>
+<td>Машина движется вперёд/назад</td>
+</tr>
+<tr>
+<td>Левый джойстик влево/вправо</td>
+<td>Машина движется прямо влево/вправо</td>
+</tr>
+<tr>
+<td>Правый джойстик влево/вправо</td>
+<td>Машина поворачивает влево/вправо</td>
+</tr>
+<tr>
+<td>Кнопка START</td>
+<td>Выход из режима сна</td>
+</tr>
+<tr>
+<td>Левый джойстик нажат</td>
+<td>Регулировка линейной скорости оси X/Y</td>
+</tr>
+<tr>
+<td>Правый джойстик нажат</td>
+<td>Регулировка угловой скорости</td>
+</tr>
+<tr>
+<td>Кнопка вверх</td>
+<td>Сервопривод No.4 манипулятора — вверх</td>
+</tr>
+<tr>
+<td>Кнопка вниз</td>
+<td>Сервопривод No.4 манипулятора — вниз</td>
+</tr>
+<tr>
+<td>Кнопка влево</td>
+<td>Сервопривод No.3 манипулятора — вниз</td>
+</tr>
+<tr>
+<td>Кнопка вправо</td>
+<td>Сервопривод No.3 манипулятора — вверх</td>
+</tr>
+<tr>
+<td>Кнопка X</td>
+<td>Сервопривод No.1 манипулятора — влево</td>
+</tr>
+<tr>
+<td>Кнопка B</td>
+<td>Сервопривод No.1 манипулятора — вправо</td>
+</tr>
+<tr>
+<td>Кнопка Y</td>
+<td>Сервопривод No.2 манипулятора — вверх</td>
+</tr>
+<tr>
+<td>Кнопка A</td>
+<td>Сервопривод No.2 манипулятора — вниз</td>
+</tr>
+<tr>
+<td>Левая кнопка "1"</td>
+<td>Сервопривод No.6 манипулятора, захват (зажать) / сервопривод No.5 — поворот вправо</td>
+</tr>
+<tr>
+<td>Левая кнопка "2"</td>
+<td>Сервопривод No.6 манипулятора, захват (отпустить) / сервопривод No.5 — поворот влево</td>
+</tr>
+<tr>
+<td>Кнопка SELECT</td>
+<td>Переключение управления сервоприводом No.6 / No.5 манипулятора</td>
+</tr>
+<tr>
+<td>Правая кнопка "1"</td>
+<td>Переключение светового эффекта</td>
+</tr>
+<tr>
+<td>Правая кнопка "2"</td>
+<td>Кнопка разблокировки</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_10">Имя учётной записи и пароль</h2>
+<p><strong>Учётная запись Raspberry Pi:</strong></p>
+<ul>
+<li>Имя пользователя: pi</li>
+<li>Пароль: yahboom</li>
+</ul>
+<p><strong>Учётная запись Jetson Orin Nano и Jetson Orin NX:</strong></p>
+<ul>
+<li>Имя пользователя: jetson</li>
+<li>Пароль: yahboom</li>
+</ul>
+<p><img alt="Страница 19" src="assets/img_d659cd03e07c441e.png" /></p>
+<h2 id="jetson-orin-nanonx_2">Схема подключения платы Jetson Orin NANO/NX</h2>
+<p>Подписи на схеме:</p>
+<ul>
+<li>левый задний лидар;</li>
+<li>правый передний лидар;</li>
+<li>световая лента;</li>
+<li>аккумулятор;</li>
+<li>сервопривод;</li>
+<li>двигатель M1, двигатель M2, двигатель M3, двигатель M4;</li>
+<li>плата управления роботом;</li>
+<li>плата USB HUB;</li>
+<li>приёмник геймпада;</li>
+<li>дисплей OLED;</li>
+<li>колонка;</li>
+<li>глубинная камера;</li>
+<li>плата Jetson Orin NANO/NX;</li>
+<li>модуль голосового ИИ (AI large model voice module);</li>
+<li>сенсорный экран;</li>
+<li>подключение экрана: HDMI → DP.</li>
+</ul>
+<p>В рамке в правом нижнем углу показано расположение двигателей машины: M1 — левый передний, M3 — правый передний, M2 — левый задний, M4 — правый задний.</p>
+<p><img alt="Страница 20" src="assets/img_8f2d3d6823a27365.png" /></p>
+<h2 id="_11">О зарядке</h2>
+<ul>
+<li>Включите зарядное устройство, входящее в комплект, в розетку: индикатор зарядного устройства загорится зелёным.</li>
+<li>Выключите выключатель питания машины робота. Найдите порт зарядки на плате расширения робота и подключите зарядное устройство к порту зарядки на плате расширения.</li>
+<li>Когда зарядное устройство заряжает аккумулятор, его индикатор горит красным.</li>
+<li>Дождитесь полной зарядки аккумулятора — индикатор загорится зелёным. Отключите зарядное устройство от сети и уберите его в безопасное место.</li>
+</ul>
+<h2 id="faq">Часто задаваемые вопросы (FAQ)</h2>
+<ol>
+<li>
+<p><strong>Нельзя запросить узел (node) в терминале после подключения прокси?</strong>
+   Ответ: проверьте, совпадает ли ROS_DOMAIN_ID в терминале с настройкой машины робота.</p>
+</li>
+<li>
+<p><strong>Виртуальная машина не может связаться с машиной?</strong>
+   Ответ: проверьте, находятся ли виртуальная машина и машина в одной локальной сети и совпадают ли их ROS_DOMAIN_ID.</p>
+</li>
+<li>
+<p><strong>Что делать, если не работают распознавание речи и инференс модели?</strong>
+   Ответ: проверьте, не исчерпан ли бесплатный квота на использование модели в вашей аккаунте, и замените модель согласно руководствам Yahboom.</p>
+</li>
+<li>
+<p><strong>Что делать, если не работает управление геймпадом?</strong>
+   Ответ: проверьте, определяется ли приёмник геймпада в системе и постоянно ли горит индикатор состояния геймпада.</p>
+</li>
+<li>
+<p><strong>Как обновить прошивку MCU на плате управления роботом? Зачем нужно обновлять прошивку MCU?</strong>
+   Ответ: MCU, интегрированный в плате расширения, уже прошит на заводе. Не обновляйте прошивку без необходимости. Если обновление требуется, обратитесь к руководству по обновлению прошивки, чтобы обновить прошивку MCU.</p>
+</li>
+</ol>
+<h2 id="-">Требования безопасности к литий-ионному аккумулятору</h2>
+<ol>
+<li>Строго запрещается подключать оборудование, превышающее нагрузку, используемую продуктом.</li>
+<li>Используйте только оригинальный аккумулятор и адаптер питания от Yahboom.</li>
+<li>Когда напряжение аккумулятора опускается ниже 10.3V, плата расширения...</li>
+</ol>
+<p><img alt="Страница 21" src="assets/img_2ae5c17896061430.png" /></p>
+<p>(продолжение п.3) ...зуммер издаёт сигнал тревоги «beep beep», а индикаторная лампа MCU быстро мигает. В этом случае нужно выключить питание, а затем зарядить аккумулятор.</p>
+<ol start="4">
+<li>
+<p>Перед зарядкой выключайте выключатель питания. По соображениям безопасности робот нельзя использовать во время зарядки.</p>
+</li>
+<li>
+<p>Во время зарядки индикатор зарядного устройства горит красным; когда индикатор становится зелёным — аккумулятор полностью заряжен. Во время зарядки аккумулятора за ним нужно присматривать. После зарядки своевременно отключайте зарядное устройство, чтобы избежать перезарядки.</p>
+</li>
+<li>
+<p>После использования выключайте выключатель питания. При длительном неиспользовании устройства напряжение аккумулятора должно поддерживаться в диапазоне 11.1V–11.7V. Снимите нижний бокс аккумулятора, отключите кабель аккумулятора, извлеките литий-ионный аккумулятор и поместите его в безопасное место. Не смешивайте его с металлическими предметами; изолирующую плёнку снаружи нельзя снимать.</p>
+</li>
+<li>
+<p>Держите аккумулятор вдали от тепла, огня и любых жидкостей. Не используйте его во время дождя и во влажной среде. Влажная среда может привести к возгоранию или даже взрыву аккумулятора.</p>
+</li>
+<li>
+<p>Если литий-ионный аккумулятор или зарядное устройство загорелись или дымятся, используйте песок или огнетушитель с сухим порошком, чтобы потушить пожар, и быстро эвакуируйтесь в безопасное место.</p>
+</li>
+<li>
+<p>Не используйте аккумулятор, если он течёт, повреждён, перегрет, деформирован, обесцвечен, источает запах или ведёт себя иным ненормальным образом; своевременно свяжитесь с Yahboom или другими агентами.</p>
+</li>
+<li>
+<p>Используйте аккумулятор при температуре 0℃~35℃. При других температурах аккумулятор будет повреждён или характеристика разряда крайне снизится.</p>
+</li>
+<li>
+<p>Строго запрещены намеренное прокалывание, короткое замыкание, обратное подключение, несанкционированная пайка, удары, сжатие и сбрасывание аккумуляторов.</p>
+</li>
+<li>
+<p>Не используйте аккумулятор в сильном статическом и магнитном поле, иначе он может потечь, загореться или даже взорваться.</p>
+</li>
+<li>
+<p>Строго запрещается без разрешения модифицировать аппаратную плату.</p>
+</li>
+<li>
+<p>Не позволяйте детям заменять аккумуляторы без надзора взрослых. Храните аккумуляторы вне досягаемости детей.</p>
+</li>
+<li>
+<p>Если зарядное устройство или аккумулятор дымятся, нагреваются (в тяжёлых случаях упаковка трескается) или аккумулятор течёт, отключите сетевую полосу или главный рубильник, быстро выньте зарядное устройство, извлеките аккумулятор и уберите его в открытое место.</p>
+</li>
+</ol>
+<p><strong>Официальное заявление:</strong> внимательно прочитайте это спецификацию, особенно параметры, меры предосторожности и т.д., чтобы понять область применения и использования продукта. Неправильное использование продукта, неправильное подключение цепи, входное питание, параметры нагрузки, не соответствующие параметрам производительности, указанным в спецификации продукта, и т.д. считаются ненадлежащим использованием. Yahboom не несёт никакой ответственности за повреждение продукта, нагрузки и периферийных подключений, вызванные ненадлежащим использованием.</p>
+<p><strong>Ссылка на руководства:</strong>
+http://www.yahboom.net/study/ROSMASTER-M3PRO</p>
+<p><strong>Стать дистрибьютором:</strong>
+- Электронная почта: sales@yahboom.com
+- мессенджер WhatsApp: +86 13163737198</p>
+<p><strong>Техническая поддержка:</strong> support@yahboom.com</p>
+<p><strong>Веб-сайт:</strong> www.yahboom.net</p>
+<nav class="pager"><a class="prev" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">← 7. Frequently Asked Questions and Precautions</a> <a class="next" href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">1.ROS control →</a></nav>
+</main>
+</body></html>

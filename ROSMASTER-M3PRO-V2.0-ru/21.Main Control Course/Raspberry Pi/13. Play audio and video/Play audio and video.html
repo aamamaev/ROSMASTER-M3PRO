@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Воспроизведение аудио и видео — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><div class="sec">21.Main Control Course</div><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">1.Jetson Orin board introduction</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/2.Restore the factory image system/2.Restore the factory image system.html">2.Restore the factory image system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/3.Backup SSD system/3.Backup SSD system.html">3.Backup SSD system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/4.SSD expansion/4.SSD expansion.html">4.SSD expansion</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/5.Network configuration/5.Network configuration.html">5.Network configuration</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/6.SSH remote login/SSH remote login.html">SSH remote login</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/7.VNC remote control/VNC remote control.html">VNC remote control</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/8.Remote file transfer/Remote file transfer.html">Remote file transfer</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/9.Jtop tool/Jtop tool.html">Jtop tool</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/10.Exchange space expansion/Exchange space expansion.html">Exchange space expansion</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/1. Introduction to Raspberry PI 5/1. Introduction to Raspberry PI 5.html">1. Introduction to Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/2. Raspberry PI system installation and backup/2. Raspberry PI system installation and backup.html">2. Raspberry PI system installation and backup</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/3. Powering the Raspberry PI 5/3. Powering the Raspberry PI 5.html">3. Powering the Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/4. Startup of Raspberry PI 5/4.Startup of Raspberry PI 5.html">4.Startup of Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/5. Update and upgrade operating system/Update and upgrade operating system.html">Update and upgrade operating system</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/6. Introduction to raspi-config tool/Introduction to raspi-config tool.html">Introduction to raspi-config tool</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/7. config.txt file description/config.txt file description.html">config.txt file description</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/8. Network Configuration/Network Configuration.html">Network Configuration</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/9. remote access/remote access.html">remote access</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/10. Transfer files remotely/Transfer files remotely.html">Transfer files remotely</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/11. Set display resolution and rotation/Set display resolution and rotation.html">Set display resolution and rotation</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/12. Set screen to sleep/Set screen to sleep.html">Set screen to sleep</a><a class="pg active" href="../../../21.Main Control Course/Raspberry Pi/13. Play audio and video/Play audio and video.html">Play audio and video</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/14. Using USB camera/Using USB camera.html">Using USB camera</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/15. Using MIPI camera/Using MIPI camera.html">Using MIPI camera</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/16. Get real-time temperature of Raspberry Pi/Get real-time temperature of Raspberry Pi.html">Get real-time temperature of Raspberry Pi</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 21.Main Control Course</div>
+<h1>Воспроизведение аудио и видео</h1>
+<p>Воспроизведение аудио и видео</p>
+<ul>
+<li>Графический интерфейс</li>
+<li>Командная строка</li>
+<li>Воспроизведение видео</li>
+<li>Воспроизведение звука</li>
+</ul>
+<p>Простейший способ воспроизвести аудио и видео на Raspberry Pi — использовать предустановленное приложение VLC; программа VLC использует аппаратное ускорение и может воспроизводить многие популярные форматы аудио- и видеофайлов.</p>
+<h2 id="_1">Графический интерфейс</h2>
+<p>Выберите нужный файл, щёлкните по нему правой кнопкой мыши и выберите «VLC Media Player».</p>
+<p><img alt="рисунок" src="assets/img_0ef1c72d6efde52a.png" /></p>
+<h2 id="_2">Командная строка</h2>
+<p>Примечание: чтобы воспроизвести аудио или видео из командной строки, необходимо перейти в каталог, в котором находится файл.</p>
+<h2 id="_3">Воспроизведение видео</h2>
+<pre><code>vlc &lt;video_name&gt;
+</code></pre>
+<p>Пример: воспроизвести файл Test.mp4</p>
+<pre><code>vlc Test.mp4
+</code></pre>
+<pre><code>vlc --play-and-exit &lt;video_name&gt;
+</code></pre>
+<p>Пример: после воспроизведения файла Test.mp4 выйти из приложения</p>
+<pre><code>vlc --play-and-exit Test.mp4
+</code></pre>
+<pre><code>vlc --play-and-exit --fullscreen &lt;video_name&gt;
+</code></pre>
+<p>Пример: воспроизвести файл Test.mp4 во весь экран и выйти из приложения после воспроизведения</p>
+<pre><code>vlc --play-and-exit --fullscreen Test.mp4
+</code></pre>
+<pre><code>cvlc --play-and-exit &lt;video_name&gt;
+</code></pre>
+<p>Пример: воспроизвести файл Test.mp4 без отображения графического интерфейса VLC</p>
+<pre><code>cvlc --play-and-exit Test.mp4
+</code></pre>
+<pre><code>cvlc --play-and-exit --drm-vout-display &lt;video_name&gt;
+</code></pre>
+<p>Замените <code>&lt;video_name&gt;</code> на нужное значение. Пример: вывод видео через HDMI1</p>
+<pre><code>cvlc --play-and-exit --drm-vout-display HDMI-A-1 Test.mp4
+</code></pre>
+<p>Получить список всех устройств DRM на Raspberry Pi: <code>kmsprint | grep Connector</code></p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Устройство DRM</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Разъём HDMI-A-1</td>
+<td>Вывод HDMI на Raspberry Pi Zero или Raspberry Pi Model 1, 2 или 3; <strong>или</strong> вывод HDMI400 на Raspberry Pi 0 или 4</td>
+</tr>
+<tr>
+<td>Разъём HDMI-A-2</td>
+<td>Вывод HDMI400 на Raspberry Pi 1 или 4</td>
+</tr>
+<tr>
+<td>DSI-1 type</td>
+<td>Сенсорный дисплей Raspberry Pi</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_4">Воспроизведение звука</h2>
+<p>Raspberry Pi 5 работает нормально только при подключённом аудиоустройстве.</p>
+<p>Единственное отличие команды воспроизведения звука от команды воспроизведения видео — имя файла: воспроизвести файл Test.mp3</p>
+<pre><code>cvlc --play-and-exit Test.mp3
+</code></pre>
+<pre><code>cvlc --play-and-exit -A alsa --alsa-audio-device &lt;video_name&gt;
+</code></pre>
+<p>Замените <code>&lt;video_name&gt;</code> на нужное значение. Пример: вывод звука через HDMI</p>
+<pre><code>cvlc --play-and-exit -A alsa --alsa-audio-device vc4hdmi0 Test.mp3
+</code></pre>
+<p>Получить аудиоустройство ALSA на Raspberry Pi: <code>aplay -L | grep sysdefault</code></p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Устройство ALSA</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Системное по умолчанию: CARD=vc4hdmi0</td>
+<td>Вывод HDMI400 на Raspberry Pi 0 или 4</td>
+</tr>
+<tr>
+<td>Системное по умолчанию: CARD=vc4hdmi1</td>
+<td>Вывод HDMI400 на Raspberry Pi 1 или 4</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../../21.Main Control Course/Raspberry Pi/12. Set screen to sleep/Set screen to sleep.html">← Set screen to sleep</a> <a class="next" href="../../../21.Main Control Course/Raspberry Pi/14. Using USB camera/Using USB camera.html">Using USB camera →</a></nav>
+</main>
+</body></html>

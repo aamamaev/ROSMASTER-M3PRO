@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обнаружение кисти (Hand detection) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><div class="sec">15.Mediapipe Visual Course</div><a class="pg active" href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">1.Hand detection</a><a class="pg" href="../../15.Mediapipe Visual Course/2.Posture detection/2.Posture detection.html">2.Posture detection</a><a class="pg" href="../../15.Mediapipe Visual Course/3.Overall detection/3.Overall detection.html">3.Overall detection</a><a class="pg" href="../../15.Mediapipe Visual Course/4.Facial Landmark Detection/4.Facial Landmark Detection.html">4.Facial Landmark Detection</a><a class="pg" href="../../15.Mediapipe Visual Course/5.Face detection/5.Face detection.html">5.Face detection</a><a class="pg" href="../../15.Mediapipe Visual Course/6.Face special effects/6.Face special effects.html">6.Face special effects</a><a class="pg" href="../../15.Mediapipe Visual Course/7.3D object recognition/7.3D object recognition.html">7.3D object recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/8.Brush/8.Brush.html">8.Brush</a><a class="pg" href="../../15.Mediapipe Visual Course/9.Finger control/9.Finger control.html">9.Finger control</a><a class="pg" href="../../15.Mediapipe Visual Course/10.Palm target positioning/10.Palm target positioning.html">10.Palm target positioning</a><a class="pg" href="../../15.Mediapipe Visual Course/11.Fingertip trajectory recognition/11.Fingertip trajectory recognition.html">11.Fingertip trajectory recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/12.Fingertip gesture control robotic arm/12.Fingertip gesture control robotic arm.html">12.Fingertip gesture control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/13.Gesture grabbing and releasing objects/13.Gesture grabbing and releasing objects.html">13.Gesture grabbing and releasing objects</a><a class="pg" href="../../15.Mediapipe Visual Course/14.Finger control robotic arm/14.Finger control robotic arm.html">14.Finger control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">15.Medipipe gesture control robotic arm action group</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 15.Mediapipe Visual Course</div>
+<h1>Обнаружение кисти (Hand detection)</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом курсе с помощью фреймворка MediaPipe реализуются захват цветного изображения и обнаружение суставов кисти.</p>
+<p>В этом разделе нужно вводить команды в терминале (terminal). Какой терминал открыть, зависит от типа вашей материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве этого продукта: [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Либо просто откройте терминал на материнской плате Orin и введите команды, указанные в этом разделе.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала в терминале введите следующую команду для запуска камеры:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>После успешного запуска камеры откройте другой терминал и введите следующую команду для запуска программы обнаружения кисти.</p>
+<pre><code>ros2 run yahboomcar_mediapipe 01_HandDetector
+</code></pre>
+<p>После запуска программы будет показан рисунок ниже. Обнаруженные суставные точки кисти отображаются с правой стороны изображения.</p>
+<p><img alt="рисунок" src="assets/img_fb7c035910c6d0c5.png" /></p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к коду программы:</p>
+<p><strong>Плата Raspberry Pi 5.</strong> Код программы находится в запущенном Docker; путь в Docker: <code>/root/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/01_HandDetector.py</code>.</p>
+<p><strong>Материнская плата Orin.</strong> Путь к коду программы: <code>/home/jetson/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/01_HandDetector.py</code>.</p>
+<p>Импортируйте используемые библиотеки:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+import mediapipe as mp
+import cv2 as cv
+import numpy as np
+import time
+import os
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
+from arm_msgs.msg import ArmJoints
+import cv2
+</code></pre>
+<p>Инициализация данных и определение издателей (publishers) и подписчиков (subscribers):</p>
+<pre><code>def __init__(self,name, mode=False, maxHands=2, detectorCon=0.5,
+trackCon=0.5):
+    super().__init__(name)
+    self.mpHand = mp.solutions.hands
+</code></pre>
+<pre><code>    self.mpDraw = mp.solutions.drawing_utils
+    self.hands = self.mpHand.Hands(
+    static_image_mode=mode,
+    max_num_hands=maxHands,
+    min_detection_confidence=detectorCon,
+    min_tracking_confidence=trackCon)
+    self.lmDrawSpec =
+mp.solutions.drawing_utils.DrawingSpec(color=(0, 0, 255),
+thickness=-1, circle_radius=6)
+    self.drawSpec =
+mp.solutions.drawing_utils.DrawingSpec(color=(0, 255, 0),
+thickness=2, circle_radius=2)
+    #create a publisher
+    self.rgb_bridge = CvBridge()
+    #Define the topic for controlling 6 servos and publish the
+hand detection posture
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.init_joints = [90, 150, 10, 20, 90, 90]
+    self.pubSix_Arm(self.init_joints)
+    #Define subscribers for the color image topic
+    self.sub_rgb =
+self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.ge
+t_RGBImageCallBack,100)
+</code></pre>
+<p>Функция обратного вызова (callback) цветного изображения:</p>
+<pre><code>def get_RGBImageCallBack(self,msg):
+    #Use CvBridge to convert color image message data into image
+data
+    rgb_image = self.rgb_bridge.imgmsg_to_cv2(msg, &quot;bgr8&quot;)
+    #Put the obtained image into the defined pubHandsPoint
+function, draw=False means not to draw the joint points on the
+original color image
+    frame, img = self.pubHandsPoint(rgb_image, draw=False)
+    dist = self.frame_combine(frame, img)
+    key = cv2.waitKey(1)
+    cv.imshow('dist', dist)
+</code></pre>
+<p>Функция pubHandsPoint:</p>
+<pre><code>def pubHandsPoint(self, frame, draw=True):
+    #Create a new image based on the incoming image size. The
+image data type is uint8
+    img = np.zeros(frame.shape, np.uint8)
+    #Convert the color space of the incoming image from BGR to
+RGB to facilitate subsequent image processing
+    img_RGB = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
+</code></pre>
+<pre><code>    #Call the process function in the mediapipe library for
+image processing. During init, the self.hands object is created
+and initialized.
+    self.results = self.hands.process(img_RGB)
+    #Judge whether self.results.multi_hand_landmarks exists,
+that is, whether the palm is recognized
+    if self.results.multi_hand_landmarks:
+        #Traverse the palm list and get the information of each
+point
+        for i in range(len(self.results.multi_hand_landmarks)):
+            if draw: self.mpDraw.draw_landmarks(frame,
+self.results.multi_hand_landmarks[i],
+self.mpHand.HAND_CONNECTIONS, self.lmDrawSpec, self.drawSpec)
+            #Connect each joint point on the blank image created
+previously
+            self.mpDraw.draw_landmarks(img,
+self.results.multi_hand_landmarks[i],
+self.mpHand.HAND_CONNECTIONS, self.lmDrawSpec, self.drawSpec)
+    return frame, img
+</code></pre>
+<p>Функция объединения изображений frame_combine:</p>
+<pre><code>def frame_combine(slef,frame, src):
+    #Judge whether the image is a 3-channel, that is, RGB image
+    if len(frame.shape) == 3:
+        #Get the size of the two images and stitch them together
+        frameH, frameW = frame.shape[:2]
+        srcH, srcW = src.shape[:2]
+        dst = np.zeros((max(frameH, srcH), frameW + srcW, 3),
+np.uint8)
+        dst[:, :frameW] = frame[:, :]
+        dst[:, frameW:] = src[:, :]
+    else:
+        src = cv.cvtColor(src, cv.COLOR_BGR2GRAY)
+        frameH, frameW = frame.shape[:2]
+        imgH, imgW = src.shape[:2]
+        dst = np.zeros((frameH, frameW + imgW), np.uint8)
+        dst[:, :frameW] = frame[:, :]
+        dst[:, frameW:] = src[:, :]
+    return dst
+</code></pre>
+<nav class="pager"><a class="prev" href="../../14.AI Model - Text Version/6.Intention estimation/Intention estimation.html">← Intention estimation</a> <a class="next" href="../../15.Mediapipe Visual Course/2.Posture detection/2.Posture detection.html">2.Posture detection →</a></nav>
+</main>
+</body></html>

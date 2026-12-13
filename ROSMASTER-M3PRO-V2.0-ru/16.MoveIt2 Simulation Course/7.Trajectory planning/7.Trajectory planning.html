@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планирование траектории — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><div class="sec">16.MoveIt2 Simulation Course</div><a class="pg" href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">1.MovelT2 configuration</a><a class="pg" href="../../16.MoveIt2 Simulation Course/2.MovelT2 simulation-reality linkage/2.MovelT2 simulation-reality linkage.html">2.MovelT2 simulation-reality linkage</a><a class="pg" href="../../16.MoveIt2 Simulation Course/3.Random movement/3.Random movement.html">3.Random movement</a><a class="pg" href="../../16.MoveIt2 Simulation Course/4.Forward kinematics design/4.Forward kinematics design.html">4.Forward kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/5.Inverse kinematics design/5.Inverse kinematics design.html">5.Inverse kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/6.Cartesian path/6.Cartesian path.html">6.Cartesian path</a><a class="pg active" href="../../16.MoveIt2 Simulation Course/7.Trajectory planning/7.Trajectory planning.html">7.Trajectory planning</a><a class="pg" href="../../16.MoveIt2 Simulation Course/8.Collision detection/8.Collision detection.html">8.Collision detection</a><a class="pg" href="../../16.MoveIt2 Simulation Course/9.Scene design/9.Scene design.html">9.Scene design</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 16.MoveIt2 Simulation Course</div>
+<h1>Планирование траектории</h1>
+<p>Введение: ROS на Raspberry Pi 5 и Jetson-nano запускается в Docker, поэтому производительность при запуске MoveIt2 средняя. Пользователям плат Raspberry Pi 5 и Jetson-nano рекомендуется запускать примеры, связанные с MoveIt2, в виртуальной машине. ROS на плате Orin запускается напрямую на плате, поэтому пользователи платы Orin могут запускать примеры, связанные с MoveIt2, прямо на плате. Инструкции те же, что и при запуске в виртуальной машине.</p>
+<p>Далее на примере рассматривается запуск в виртуальной машине.</p>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе объясняется, как отобразить путь, запланированный MoveIt. Манипулятор движется вдоль запланированной траектории пути.</p>
+<h2 id="2">2. Запуск</h2>
+<p>Откройте терминал в виртуальной машине и введите следующую команду для запуска MoveIt2.</p>
+<pre><code>ros2 launch test_moveit_config demo.launch.py
+</code></pre>
+<p>После запуска программы, когда в терминале появится сообщение "You can start planning now!", это означает, что программа успешно запущена, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_856c3a0244818abf.png" /></p>
+<p>Далее нужно добавить плагин для отображения запланированной траектории и настроить его, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_6e360d644ed983f4.png" /></p>
+<p>Далее изменим топики, которые нужно отображать, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_36ae3cc66142678f.png" /></p>
+<p>В конце введите в терминале виртуальной машины следующую команду, чтобы запустить программу планирования траектории:</p>
+<pre><code>ros2 run MoveIt_demo multi_track_motion
+</code></pre>
+<p>После запуска программы траектория отображается в rviz, а манипулятор движется вдоль неё, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_c559f841994eb39a.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к коду в виртуальной машине: /home/yahboom/moveit2_ws/src/MoveIt_demo/src/multi_track_motion.cpp</p>
+<pre><code>#include &lt;rclcpp/rclcpp.hpp&gt;
+#include &lt;moveit/move_group_interface/move_group_interface.h&gt;
+#include &lt;moveit/planning_scene_interface/planning_scene_interface.h&gt;
+#include &lt;moveit_visual_tools/moveit_visual_tools.h&gt;
+#include &lt;moveit_msgs/msg/display_trajectory.hpp&gt;
+#include &lt;vector&gt;
+#include &lt;moveit/robot_trajectory/robot_trajectory.h&gt;
+#include &lt;moveit/robot_state/robot_state.h&gt;
+#include &lt;moveit/robot_model/robot_model.h&gt;
+#include &lt;moveit/robot_model_loader/robot_model_loader.h&gt;
+</code></pre>
+<pre><code>class  RandomMoveIt2Control : public  rclcpp::Node
+{
+public :
+  RandomMoveIt2Control ()
+    : Node ( &quot;random_moveit2_control&quot; )
+  {
+    // Initialize other content
+    RCLCPP_INFO ( this -&gt; get_logger (), &quot;Initializing RandomMoveIt2Control.&quot; );
+  }
+</code></pre>
+<pre><code>  void  initialize ()
+  {
+        // Use RobotModelLoader to load the robot model
+    robot_model_loader::RobotModelLoader  robot_model_loader ( shared_from_this
+(), &quot;robot_description&quot; );
+    const  moveit::core::RobotModelPtr &amp;  robot_model  =  robot_model_loader .
+getModel ();
+    // Initialize move_group_interface_ in this function and create a planning
+group named arm_group
+</code></pre>
+<pre><code>    move_group_interface_  =  std::make_shared &lt;
+moveit::planning_interface::MoveGroupInterface &gt; ( shared_from_this (),
+&quot;arm_group&quot; );
+</code></pre>
+<pre><code>    const  moveit::core::JointModelGroup *  joint_model_group  =  robot_model -&gt;
+getJointModelGroup ( &quot;arm_group&quot; );
+    // Initialize the coordinate system of the trajectory display to base_link,
+the trajectory topic to plan_point, and the robot model to the planning group
+model
+    moveit_visual_tools::MoveItVisualTools  visual_tools_ ( shared_from_this (),
+&quot;base_link&quot; , &quot;plan_point&quot; , move_group_interface_ -&gt; getRobotModel ());
+    move_group_interface _-&gt; setNumPlanningAttempts ( 10 );   // Set the maximum
+number of planning attempts to 10
+    move_group_interface _-&gt; setPlanningTime ( 5.0 );          // Set the maximum
+time for each planning to 5 seconds
+</code></pre>
+<pre><code>    // First target joint angle (unit: radians)
+    std::vector &lt; double &gt;  target_joints  = { 1.57 , - 1.00 , - 0.61 , 0.20 ,
+0.0 };
+    //Set the joint angles of the first pose
+    move_group_interface_ -&gt; setJointValueTarget ( target_joints );
+</code></pre>
+<pre><code>    // Plan the path
+    moveit::planning_interface::MoveGroupInterface::Plan  my_plan ;
+    bool  success  = ( move_group_interface_ -&gt; plan ( my_plan ) ==
+moveit::core::MoveItErrorCode::SUCCESS );
+    //If the first path planning is successful, execute the planning
+    if ( success )
+    {
+      // Visualize the trajectory in RViz. The trajectory parameters are the
+planned path. Set the end execution link to Gripping. The point color of the
+robot trajectory is green.
+        visual_tools_ . publishTrajectoryLine ( my_plan . trajectory_ ,
+move_group_interface_ -&gt; getRobotModel () -&gt; getLinkModel ( &quot;Gripping&quot; ),
+joint_model_group , rviz_visual_tools::LIME_GREEN );
+        visual_tools_ . trigger ();
+        RCLCPP_INFO ( this -&gt; get_logger (), &quot;Planning succeeded, moving the
+arm.&quot; );
+        moveit::planning_interface::MoveItErrorCode  execute_result  =
+move_group_interface_ -&gt; execute ( my_plan );
+        //If the first execution is successful, then execute the second plan
+        if ( execute_result  ==  moveit::core::MoveItErrorCode::SUCCESS )
+        {
+            RCLCPP_INFO ( this -&gt; get_logger (), &quot;Trajectory executed
+successfully.&quot; );
+            // First target joint angle (unit: radians)
+            std::vector &lt; double &gt;  target_joints  = { 0 ,      0 ,      0 ,
+0 ,      0 };
+            //Set the joint angles of the second pose
+            move_group_interface_ -&gt; setJointValueTarget ( target_joints );
+            moveit::planning_interface::MoveGroupInterface::Plan  my_plan ;
+            bool  success_two  = ( move_group_interface_ -&gt; plan ( my_plan ) ==
+moveit::core::MoveItErrorCode::SUCCESS );
+            //If the second planning path is successful, execute the planning
+            if ( success_two )
+            {
+</code></pre>
+<pre><code>                // Visualize the trajectory in RViz. The trajectory parameters
+are the planned path. Set the end execution link to Gripping and the point color
+of the trajectory is green.
+                visual_tools_ . publishTrajectoryLine ( my_plan . trajectory_ ,
+move_group_interface_ -&gt; getRobotModel () -&gt; getLinkModel ( &quot;Gripping&quot; ),
+joint_model_group , rviz_visual_tools::LIME_GREEN );
+                visual_tools_ . trigger ();
+                RCLCPP_INFO ( this -&gt; get_logger (), &quot;Planning succeeded, moving
+the arm 2nd.&quot; );
+                moveit::planning_interface::MoveItErrorCode  execute_result_2nd
+=  move_group_interface_ -&gt; execute ( my_plan );
+                //If the second execution is successful, then execute the third
+plan
+                if ( execute_result_2nd  ==
+moveit::core::MoveItErrorCode::SUCCESS )
+                {
+                    RCLCPP_INFO ( this -&gt; get_logger (), &quot;Trajectory executed
+successfully 2nd.&quot; );
+                    std::vector &lt; double &gt;  target_joints  = { - 1.16 , - 0.97 ,
+- 0.81 , - 0.79 , 1.57 };
+                    move_group_interface_ -&gt; setJointValueTarget ( target_joints
+);
+                    moveit::planning_interface::MoveGroupInterface::Plan  my_plan
+;
+                    bool  success_three  = ( move_group_interface_ -&gt; plan (
+my_plan ) ==  moveit::core::MoveItErrorCode::SUCCESS );
+                    //If the third planning path is successful, execute the
+planning
+                    if ( success_three )
+                    {
+                          // Visualize the trajectory in RViz. The trajectory
+parameters are the planned path. Set the end execution link to Gripping and the
+point color of the trajectory is green.
+                        visual_tools_ . publishTrajectoryLine ( my_plan .
+trajectory_ , move_group_interface_ -&gt; getRobotModel () -&gt; getLinkModel (
+&quot;Gripping&quot; ), joint_model_group , rviz_visual_tools::LIME_GREEN );
+                        visual_tools_ . trigger ();
+                        RCLCPP_INFO ( this -&gt; get_logger (), &quot;Planning succeeded,
+moving the arm 3rd.&quot; );
+                        moveit::planning_interface::MoveItErrorCode
+execute_result_3rd  =  move_group_interface_ -&gt; execute ( my_plan );
+                        if ( execute_result_3rd  ==
+moveit::core::MoveItErrorCode::SUCCESS )
+                        {
+                            RCLCPP_INFO ( this -&gt; get_logger (), &quot;Trajectory
+executed successfully 3rd.&quot; );
+                        }
+                }
+            }
+        }
+      }
+      else
+      {
+        RCLCPP_ERROR ( this -&gt; get_logger (), &quot;Trajectory execution failed with
+error code: %d&quot; , execute_result . val );
+      }
+    }
+    else
+</code></pre>
+<pre><code>    {
+        RCLCPP_ERROR ( this -&gt; get_logger (), &quot;Planning failed!&quot; );
+    }
+</code></pre>
+<pre><code>  }
+</code></pre>
+<pre><code>private :
+  std::shared_ptr &lt; moveit::planning_interface::MoveGroupInterface &gt;
+move_group_interface_ ;
+  std::shared_ptr &lt; moveit_visual_tools::MoveItVisualTools &gt;  visual_tools_ ;
+};
+</code></pre>
+<pre><code>int  main ( int  argc , char  ** argv )
+{
+  rclcpp::init ( argc , argv );
+  auto  node  =  std::make_shared &lt; RandomMoveIt2Control &gt; ();
+</code></pre>
+<pre><code>  // Initialization
+  node- &gt; initialize ();
+</code></pre>
+<pre><code>  rclcpp::spin ( node );
+  rclcpp::shutdown ();
+  return  0 ;
+}
+</code></pre>
+<nav class="pager"><a class="prev" href="../../16.MoveIt2 Simulation Course/6.Cartesian path/6.Cartesian path.html">← 6.Cartesian path</a> <a class="next" href="../../16.MoveIt2 Simulation Course/8.Collision detection/8.Collision detection.html">8.Collision detection →</a></nav>
+</main>
+</body></html>

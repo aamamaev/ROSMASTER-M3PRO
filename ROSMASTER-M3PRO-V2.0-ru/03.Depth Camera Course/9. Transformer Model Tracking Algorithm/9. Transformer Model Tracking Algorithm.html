@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алгоритм отслеживания на модели Transformer — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg active" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>Алгоритм отслеживания на модели Transformer</h1>
+<ol>
+<li>Содержание курса</li>
+<li>Подготовка</li>
+<li>Запуск задачи отслеживания</li>
+<li>Разбор исходного кода</li>
+<li>Вложения</li>
+</ol>
+<h1 id="1">1. Содержание курса</h1>
+<p>Знакомство с отслеживанием цели на основе глубокого обучения (deep learning) с использованием Transformer.</p>
+<h1 id="2">2. Подготовка</h1>
+<p>Запустите агент microROS и подключитесь к шасси следующей командой:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_921dc68b96a965ee.png" /></p>
+<p>Запустите базовые узлы (node): камеру, вспомогательные узлы манипулятора и слияние данных лидара:</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<h1 id="3">3. Запуск задачи отслеживания</h1>
+<pre><code>ros2 launch m3pro_bringup super_tracker.launch.py
+</code></pre>
+<p>После запуска программы откроются окно <strong>Super Tracker</strong> и интерфейс rviz2.</p>
+<p><img alt="рисунок" src="assets/img_dd38c27dc224d296.png" /></p>
+<p><img alt="рисунок" src="assets/img_74dcbc2a9113a69e.png" /></p>
+<p>В окне Super Tracker нажмите <code>c</code>, чтобы войти в режим выбора. Мышью выберите целевой объект, который хотите отслеживать, и нажмите Enter для подтверждения.</p>
+<p><img alt="рисунок" src="assets/img_c834d810cd54c0db.png" /></p>
+<p>Далее программа перейдёт в режим отслеживания. В режиме отслеживания облако точек целевого объекта сегментируется с помощью PCL — результат можно посмотреть в RViz.</p>
+<p><img alt="рисунок" src="assets/img_46a581e69ff74ebe.png" /></p>
+<p><img alt="рисунок" src="assets/img_12038886f801132a.png" /></p>
+<p>Когда перспектива камеры относительно отслеживаемого объекта меняется, рамка отслеживания адаптивно деформируется соответственно.</p>
+<p><img alt="рисунок" src="assets/img_07c9488625c4885d.png" /></p>
+<p>Если оценка уверенности в цели слишком сильно падает во время отслеживания, рамка становится красной, и система начинает искать цель.</p>
+<p><img alt="рисунок" src="assets/img_f080379d3369627e.png" /></p>
+<p>Когда цель снова появляется в поле зрения, система автоматически захватывает её снова.</p>
+<p><img alt="рисунок" src="assets/img_b9f24eaa16029831.png" /></p>
+<p>Во время отслеживания узел публикует координаты ROI-рамки и оценку уверенности целевого объекта в топик <code>/tracking_bbox</code>. Посмотреть эти данные можно следующей командой:</p>
+<pre><code>ros2 topic echo /tracking_bbox
+</code></pre>
+<p><img alt="рисунок" src="assets/img_6b53dcd91f446bdc.png" /></p>
+<p>Если нужно получить координаты центра масс облака точек целевого объекта — а именно в системе координат <code>base_link</code> транспортного средства — запросите их следующей командой:</p>
+<pre><code>ros2 run tf2_ros tf2_echo base_link roi_object
+</code></pre>
+<p>В выводе «Translation» — это координаты x, y и z центра масс облака точек целевого объекта в системе координат <code>base_link</code>.</p>
+<p><img alt="рисунок" src="assets/img_bd3f9f49c0c0c173.png" /></p>
+<p>Когда нужно остановить отслеживание объекта, сделайте запрос к сервису (service):</p>
+<pre><code>ros2 service call /cancel_track smart_tracker/srv/CancelTrack &quot;{}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_177dc7f4bf434a3f.png" /></p>
+<p>[!IMPORTANT]</p>
+<p>В главе [Образцовый интеллект OpenClaw на практике] рассматриваемый здесь модуль отслеживания на основе глубокого обучения будет использован для отслеживания целей манипулятором и задач захвата объектов.</p>
+<h1 id="4">4. Разбор исходного кода</h1>
+<p>Путь к launch-файлу <code>super_tracker</code>:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/launch/super_tracker.launch.py
+</code></pre>
+<pre><code>import os
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+def generate_launch_description():
+</code></pre>
+<pre><code>commom_param_file=os.path.join(get_package_share_directory('m3pro_bringup'),'config','common.yaml')
+super_track_model=os.path.join(os.path.expanduser('~'),'MODELS','tracker','super_track_sim.onnx')
+rviz_config=os.path.join(get_package_share_directory('m3pro_bringup'),'rviz','super_tracker.rviz')
+declared_arguments = []
+</code></pre>
+<pre><code>declared_arguments.append(
+DeclareLaunchArgument(
+&quot;display_windows_only_track&quot;,
+default_value='false',
+description=&quot;&quot;,
+)
+)
+declared_arguments.append(
+DeclareLaunchArgument(
+&quot;display_windows&quot;,
+default_value='true',
+description=&quot;&quot;,
+)
+)
+</code></pre>
+<pre><code># tracker node
+tracker_node = Node(
+package='smart_tracker',
+executable='super_tracker',
+name='super_tracker',
+parameters=[{
+'display_windows_only_track': LaunchConfiguration('display_windows_only_track'),
+'display_windows': LaunchConfiguration('display_windows'),
+'model_path': super_track_model,
+}],
+remappings=[('/image_raw', '/camera/color/image_raw') ],
+output='screen'
+# prefix='gdb -ex run --args'
+)
+</code></pre>
+<pre><code># PCL segmentation node for ROI point cloud segmentation
+pclsegment_node = Node(
+package='smart_tracker',
+executable='pcl_segment',
+name='pcl_segment',
+parameters=[commom_param_file],
+output='screen'
+)
+rviz_node = Node(
+package = 'rviz2',
+executable = 'rviz2',
+name='rviz2',
+arguments=['-d', rviz_config],
+output='screen',
+)
+# Create launch description
+return LaunchDescription([
+*declared_arguments,
+tracker_node,
+pclsegment_node,
+rviz_node
+])
+</code></pre>
+<h1 id="5">5. Вложения</h1>
+<p>Пакет <code>.deb</code>, необходимый для работы <code>super_tracker</code> (Приложение — функциональный пакет .deb), и файл модели ONNX (Приложение — файл модели) можно найти во вложениях руководства. Функциональный пакет: <code>ros-humble-smart-tracker_0.0.0-0jammy_arm64.deb</code> (устанавливается командой <code>apt install</code>)</p>
+<p>Файл модели: <code>super_track.onnx</code></p>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">← 8.Deep learning object tracking</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution →</a></nav>
+</main>
+</body></html>

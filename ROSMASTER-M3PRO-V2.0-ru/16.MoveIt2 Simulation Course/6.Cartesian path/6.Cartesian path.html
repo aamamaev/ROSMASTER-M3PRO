@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Декартовы пути — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><div class="sec">16.MoveIt2 Simulation Course</div><a class="pg" href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">1.MovelT2 configuration</a><a class="pg" href="../../16.MoveIt2 Simulation Course/2.MovelT2 simulation-reality linkage/2.MovelT2 simulation-reality linkage.html">2.MovelT2 simulation-reality linkage</a><a class="pg" href="../../16.MoveIt2 Simulation Course/3.Random movement/3.Random movement.html">3.Random movement</a><a class="pg" href="../../16.MoveIt2 Simulation Course/4.Forward kinematics design/4.Forward kinematics design.html">4.Forward kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/5.Inverse kinematics design/5.Inverse kinematics design.html">5.Inverse kinematics design</a><a class="pg active" href="../../16.MoveIt2 Simulation Course/6.Cartesian path/6.Cartesian path.html">6.Cartesian path</a><a class="pg" href="../../16.MoveIt2 Simulation Course/7.Trajectory planning/7.Trajectory planning.html">7.Trajectory planning</a><a class="pg" href="../../16.MoveIt2 Simulation Course/8.Collision detection/8.Collision detection.html">8.Collision detection</a><a class="pg" href="../../16.MoveIt2 Simulation Course/9.Scene design/9.Scene design.html">9.Scene design</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 16.MoveIt2 Simulation Course</div>
+<h1>Декартовы пути</h1>
+<p>Введение: ROS на Raspberry Pi 5 и Jetson-nano запускается в Docker, поэтому производительность при запуске MoveIt2 средняя. Пользователям плат Raspberry Pi 5 и Jetson-nano рекомендуется запускать примеры, связанные с MoveIt2, в виртуальной машине. ROS на плате Orin запускается напрямую на плате, поэтому пользователи платы Orin могут запускать примеры, связанные с MoveIt2, прямо на плате. Инструкции те же, что и при запуске в виртуальной машине.</p>
+<p>Далее на примере рассматривается запуск в виртуальной машине.</p>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе объясняется, как использовать функции MoveIt2 для реализации декартовых путей (Cartesian path). Планирование декартова пути — важная возможность управления манипулятором. Она позволяет задавать траекторию концевого эффектора в декартовом пространстве (то есть в трёхмерном пространстве), а не задавать движение непосредственно в пространстве сочленений. MoveIt предоставляет мощные возможности планирования декартовых путей.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>После запуска программы, когда в терминале появится сообщение "You can start planning now!", это означает, что программа успешно запущена, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_35012a2c181ee6ad.png" /></p>
+<p>Далее нужно добавить плагин для отображения запланированной траектории и настроить его, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_9c04f3eba3c1efa4.png" /></p>
+<p>Далее изменим топики, которые нужно отображать, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_fde1ea34039df74b.png" /></p>
+<p>Затем введите в терминале виртуальной машины следующую команду, чтобы запустить программу декартовых путей:</p>
+<pre><code>ros2 run MoveIt_demo cartesian_path
+</code></pre>
+<p>После запуска манипулятор перейдёт в заданную позу и будет отображён запланированный декартов путь в виде зелёной линии с точками, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_e346e50fb955002e.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к коду в виртуальной машине:</p>
+<pre><code>/home/yahboom/moveit2_ws/src/MoveIt_demo/src/cartesian_path.cpp
+</code></pre>
+<pre><code>#include &lt;rclcpp/rclcpp.hpp&gt;
+#include &lt;moveit/move_group_interface/move_group_interface.h&gt;
+#include &lt;moveit/planning_scene_interface/planning_scene_interface.h&gt;
+#include &lt;moveit_msgs/msg/display_trajectory.hpp&gt;
+#include &lt;moveit_visual_tools/moveit_visual_tools.h&gt;
+#include &lt;geometry_msgs/msg/pose.hpp&gt;
+#include &lt;vector&gt;
+#include &lt;moveit/robot_trajectory/robot_trajectory.h&gt;
+#include &lt;moveit/robot_state/robot_state.h&gt;
+#include &lt;moveit/robot_model/robot_model.h&gt;
+#include &lt;moveit/robot_model_loader/robot_model_loader.h&gt;
+</code></pre>
+<pre><code>class  CartesianPathPlanning : public  rclcpp::Node
+{
+public :
+  CartesianPathPlanning ()
+    : Node ( &quot;cartesian_path_planning&quot; )
+    {
+        RCLCPP_INFO ( this -&gt; get_logger (), &quot;Initializing
+CartesianPathPlanning.&quot; );
+    }
+  void  initialize ()
+  {
+    int  max_attempts  =  5 ;   // Maximum number of planning attempts
+    int  attempt_count  =  0 ;   // Current number of attempts
+    // Use RobotModelLoader to load the robot model
+    robot_model_loader::RobotModelLoader  robot_model_loader ( shared_from_this
+(), &quot;robot_description&quot; );
+    const  moveit::core::RobotModelPtr &amp;  robot_model  =  robot_model_loader .
+getModel ();
+</code></pre>
+<pre><code>    //Initialize move_group_interface_ in this function and create a planning
+group named arm_group
+    move_group_interface_  =  std::make_shared &lt;
+moveit::planning_interface::MoveGroupInterface &gt; (
+      shared_from_this (), &quot;arm_group&quot; );
+    planning_scene_interface_  =  std::make_shared &lt;
+moveit::planning_interface::PlanningSceneInterface &gt; ();
+    move_group_interface _-&gt; setNumPlanningAttempts ( 10 );   // Set the maximum
+number of planning attempts to 10
+    move_group_interface _-&gt; setPlanningTime ( 5.0 );          // Set the maximum
+time for each planning to 5 seconds
+    const  moveit::core::JointModelGroup *  joint_model_group  =  robot_model -&gt;
+getJointModelGroup ( &quot;arm_group&quot; );
+</code></pre>
+<pre><code>    // Initialize the coordinate system of the trajectory display to base_link,
+the trajectory topic to plan_point, and the robot model to the planning group
+model
+    moveit_visual_tools::MoveItVisualTools  visual_tools_ ( shared_from_this (),
+&quot;base_link&quot; , &quot;plan_point&quot; ,
+                                                    move_group_interface_ -&gt;
+getRobotModel ());
+</code></pre>
+<pre><code>    moveit::planning_interface::MoveGroupInterface::Plan  up_plan ;
+    // Set the predefined target position
+    move_group_interface_ -&gt; setNamedTarget ( &quot;up&quot; );
+    //Start planning the robot arm to the up position
+    bool  success  = ( move_group_interface_ -&gt; plan ( up_plan ) ==
+moveit::core::MoveItErrorCode::SUCCESS );
+    //If the plan is successful, execute the plan
+    if ( success )
+    {
+        RCLCPP_INFO ( this -&gt; get_logger (), &quot;Init arm successful.&quot; );
+        move_group_interface_ -&gt; execute ( up_plan );
+    }
+    else
+    {
+        RCLCPP_ERROR ( this -&gt; get_logger (), &quot;Init arm failed!&quot; );
+    }
+</code></pre>
+<pre><code>    // Define a series of target poses
+    std::vector &lt; geometry_msgs::msg::Pose &gt;  waypoints ;
+</code></pre>
+<pre><code>    geometry_msgs::msg::Pose  target_pose ;
+    target_pose . position . x  =  0.111475 ;
+    target_pose . position . y  =  - 0.00398619 ;
+    target_pose . position . z  =  0.381269 ;
+    target_pose . orientation . x  =  2.14803e - 05 ;
+    target_pose . orientation . y  =  - 0.000202467 ;
+    target_pose . orientation . z  =  - 6.38068e - 05 ;
+    target_pose . orientation . w  =  1 ;
+    waypoints . push_back ( target_pose );
+</code></pre>
+<pre><code>    geometry_msgs::msg::Pose  target_pose_2 ;
+    target_pose_2 . position . x  =  - 0.10527 ;
+    target_pose_2 . position . y  =  0.00216908 ;
+    target_pose_2 . position . z  =  0.385409 ;
+    target_pose_2 . orientation . x  =  2.5884e - 05 ;
+    target_pose_2 . orientation . y  =  4.08345e - 05 ;
+    target_pose_2 . orientation . z  =  - 0.161976 ;
+    target_pose_2 . orientation . w  =  0.986795 ;
+    waypoints . push_back ( target_pose_2 );
+</code></pre>
+<pre><code>    //Define some necessary parameters for the Cartesian path
+    moveit_msgs::msg::RobotTrajectory  trajectory_msg ;
+    double  jump_threshold  =  0.0 ;
+    double  eef_step  =  0.25 ;
+    int  maxtries  =  1000 ;    //maximum number of attempts to plan
+    int  attempts  =  0 ;      //Number of attempts already made
+    double  fraction  =  0.0 ;
+</code></pre>
+<pre><code> while ( attempts  &lt;  maxtries )
+    {
+        //Call computeCartesianPath to calculate the Cartesian path. waypoints
+represents the target pose, eef_step represents the maximum step size between
+waypoints, jump_threshold represents the allowed joint space jump threshold (in
+radians), trajectory_msg represents the output trajectory, and the fraction
+returned is the path fraction. A fraction of 1.0 indicates that the path planning
+was successful and can be executed safely. A fraction of 0.0 indicates a complete
+failure and requires checking for collisions, workspace restrictions, etc. A
+fraction between 0.0 and 1.0 indicates partial success and may require adjustment
+of the path or optimization parameters.
+        fraction  =  move_group_interface_ -&gt; computeCartesianPath ( waypoints ,
+eef_step , jump_threshold , trajectory_msg );
+        if ( fraction  &gt;  0.0 )
+        {
+                RCLCPP_INFO ( this -&gt; get_logger (), &quot;Cartesian path planned
+successfully (%.2f%% achieved)&quot; , fraction  *  100.0 );
+</code></pre>
+<pre><code>              robot_trajectory::RobotTrajectory  trajectory (
+move_group_interface_ -&gt; getRobotModel (), move_group_interface_ -&gt; getName ());
+</code></pre>
+<pre><code>              // Visualize the trajectory in RViz. The trajectory parameters are
+the planned path. Set the end execution link to Gripping. The point color of the
+robot trajectory is green.
+              visual_tools_ . publishTrajectoryLine ( trajectory_msg ,
+move_group_interface_ -&gt; getRobotModel () -&gt; getLinkModel ( &quot;Gripping&quot; ),
+joint_model_group , rviz_visual_tools::LIME_GREEN );
+              visual_tools_ . trigger ();
+</code></pre>
+<pre><code>              moveit::planning_interface::MoveGroupInterface::Plan  plan ;
+              plan . trajectory_  =  trajectory_msg ;
+              move_group_interface_ -&gt; execute ( plan );
+              break ;
+        }
+        else
+        {
+</code></pre>
+<pre><code>             RCLCPP_ERROR ( this -&gt; get_logger (), &quot;Failed to compute Cartesian
+path&quot; );
+             attempts ++ ;
+        }
+  }
+}
+private :
+  std::shared_ptr &lt; moveit::planning_interface::MoveGroupInterface &gt;
+move_group_interface_ ;
+  std::shared_ptr &lt; moveit::planning_interface::PlanningSceneInterface &gt;
+planning_scene_interface_ ;
+  std::shared_ptr &lt; moveit_visual_tools::MoveItVisualTools &gt;  visual_tools_ ;
+};
+</code></pre>
+<pre><code>int  main ( int  argc , char  ** argv )
+{
+  rclcpp::init ( argc , argv );
+  auto  node  =  std::make_shared &lt; CartesianPathPlanning &gt; ();
+</code></pre>
+<pre><code>  rclcpp::executors::SingleThreadedExecutor  executor ;
+  executor . add_node ( node );
+  // Start asynchronous Spinner
+  node- &gt; initialize ();
+  executor.spin ( ) ;
+</code></pre>
+<pre><code>  //rclcpp::spin(node);
+  rclcpp::shutdown ();
+  return  0 ;
+}
+</code></pre>
+<nav class="pager"><a class="prev" href="../../16.MoveIt2 Simulation Course/5.Inverse kinematics design/5.Inverse kinematics design.html">← 5.Inverse kinematics design</a> <a class="next" href="../../16.MoveIt2 Simulation Course/7.Trajectory planning/7.Trajectory planning.html">7.Trajectory planning →</a></nav>
+</main>
+</body></html>

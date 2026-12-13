@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Read IMU data — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../../index.html">📜 Оглавление</a><a href="../../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg active" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Read IMU data</h1>
+<h2 id="imu">Считывание данных IMU и магнитометра</h2>
+<p>Версия v2.0 платы управления STM32H743.</p>
+<h2 id="i">I. Цели эксперимента</h2>
+<ol>
+<li>Понять, как два датчика используют общий аппаратный интерфейс I2C4.</li>
+<li>Определить чипы QMI8658B и QMC5883P и выполнить конфигурацию при запуске.</li>
+<li>Считать трёхосевое ускорение, трёхосевую угловую скорость, температуру и трёхосевое магнитное поле.</li>
+<li>Преобразовать сырые целые числа в g, °/s и μT и наблюдать данные через последовательный порт.</li>
+</ol>
+<p>Этот пример выводит сырые значения в системе координат чипа и не выполняет калибровку нулевого смещения, преобразование осей установки, слияние ориентации (attitude fusion) и калибровку магнитометра.</p>
+<h2 id="ii">II. Подключение оборудования</h2>
+<p>Датчики уже установлены на плате, поэтому внешние датчики не нужны. Подключите компьютер к порту Connect платы управления кабелем Type-C, затем в последовательном терминале выберите COM-порт, соответствующий этому интерфейсу.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Сигнал</th>
+<th>Вывод STM32 / конфигурация</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2C4_SCL</td>
+<td>PB8, AF6, open-drain</td>
+<td>Общая линия тактирования обоих датчиков</td>
+</tr>
+<tr>
+<td>I2C4_SDA</td>
+<td>PB9, AF6, open-drain</td>
+<td>Общая линия данных обоих датчиков</td>
+</tr>
+<tr>
+<td>Передача данных последовательного порта</td>
+<td>PA9, LPUART1_TX</td>
+<td>Повторно использует выход последовательного порта Connect из старого примера</td>
+</tr>
+<tr>
+<td>Приём данных последовательного порта</td>
+<td>PA10, LPUART1_RX</td>
+<td>В этом примере не нужно отправлять команды управления</td>
+</tr>
+<tr>
+<td>Светодиод состояния</td>
+<td>PC13, LED_MCU</td>
+<td>Переключается примерно каждые 200 мс</td>
+</tr>
+</tbody>
+</table></div>
+<p>Параметры последовательного порта: 115200 бод, 8 бит данных, 1 стоповый бит, без проверки чётности, без управления потоком, текстовый режим приёма. Не настраивайте его на скорость 2000000 бод, как в полной прошивке micro-ROS.</p>
+<p>I2C4 использует внешние подтягивающие резисторы на плате, внутренние подтягивания GPIO не включаются. Тактовая частота ядра — 120 МГц, TIMINGR равен <code>0xB0D33131</code>, а целевая частота в стандартном режиме не превышает 100 кГц; на реальную скорость влияют подтягивания, тайминг переходов и задержка фильтра.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Чип</th>
+<th>Основной 7-битный адрес для опроса</th>
+<th>Альтернативный адрес</th>
+<th>Регистр идентификации / ожидаемое значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>QMI8658B</td>
+<td>0x6B</td>
+<td>0x6A</td>
+<td>0x00 / 0x05</td>
+</tr>
+<tr>
+<td>QMC5883P</td>
+<td>0x2C</td>
+<td>0x0D</td>
+<td>0x00 / 0x80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все приведённые выше адреса являются 7-битными. При вызове STM32 HAL функция шины сдвигает адрес на один бит влево для всех устройств; слой приложения не должен сдвигать его повторно.</p>
+<h2 id="iii">III. Анализ основного кода</h2>
+<h3 id="31">3.1 Структура проекта и порядок выполнения</h3>
+<pre><code>Read_IMU_MAG/
+  APP/
+    app.c                  main loop, acquisition scheduling, serial printing
+    imu_config.h           bus timing, timeouts and polling periods
+    imu_bus.c / .h         register access, delays and bus recovery
+    bsp_qmi8658.c / .h     QMI8658B initialization and sync frame reading
+    bsp_qmc5883p.c / .h    QMC5883P initialization and magnetic field reading
+  Core/                    startup, clock, GPIO, I2C4 and UART
+  Drivers/                 HAL and CMSIS dependencies bundled with the project
+  Debug/Read_IMU_MAG.hex   experiment firmware that can be flashed directly
+  Read_IMU_MAG.ioc         CubeMX configuration
+  .project / .cproject     CubeIDE project configuration
+</code></pre>
+<p>После того как <code>main()</code> завершит инициализацию HAL, системных часов, GPIO, LPUART1 и I2C4, вызывается <code>App_Handle()</code>. При запуске приложения инициализируются оба датчика, затем в одном цикле последовательно выполняются шестизисловое считывание, считывание магнитного поля, индикация состояния и вывод в последовательный порт.</p>
+<pre><code>MX_GPIO_Init();
+MX_LPUART1_UART_Init();
+MX_I2C4_Init();
+App_Handle();
+</code></pre>
+<p>Оба датчика обслуживаются из одного цикла, поэтому шина никогда не управляется двумя задачами одновременно.</p>
+<h3 id="32-i2c4">3.2 Инициализация I2C4</h3>
+<p><code>Core/Src/i2c.c</code> использует аппаратный I2C4 со следующими основными параметрами:</p>
+<pre><code>hi2c4.Instance = I2C4;
+hi2c4.Init.Timing = IMU_I2C4_TIMING; /* 0xB0D33131 */
+hi2c4.Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
+hi2c4.Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
+</code></pre>
+<pre><code>/* PB8 / PB9 */
+gpio.Mode = GPIO_MODE_AF_OD;
+gpio.Pull = GPIO_NOPULL;
+gpio.Alternate = GPIO_AF6_I2C4;
+</code></pre>
+<p>В проекте включён аналоговый фильтр при коэффициенте цифрового фильтра 0. При изменении частоты необходимо одновременно проверять тактирование, TIMINGR, файл <code>.ioc</code> и измеренную осциллограмму; одного изменения текста «100 кГц» в руководстве недостаточно.</p>
+<h3 id="33">3.3 Чтение и запись регистров</h3>
+<p>В обоих чипах используются 8-битные адреса регистров. <code>ImuBusRead()</code> и <code>ImuBusWrite()</code> единообразно обрабатывают адрес устройства и тайм-аут передачи:</p>
+<pre><code>HAL_I2C_Mem_Read(&amp;hi2c4, (uint16_t)address &lt;&lt; 1,
+    reg, I2C_MEMADD_SIZE_8BIT, data, length, 3u);
+</code></pre>
+<pre><code>HAL_I2C_Mem_Write(&amp;hi2c4, (uint16_t)address &lt;&lt; 1,
+    reg, I2C_MEMADD_SIZE_8BIT, &amp;value, 1u, 3u);
+</code></pre>
+<p><code>address</code> — 7-битный адрес, <code>reg</code> — адрес регистра, <code>length</code> — число байт, считываемых подряд. Если вызов завершился неудачно, данные не фиксируются. Входящий в пример исходный код HAL I2C следует бюджету тайм-аута основного проекта; 3 мс — это настройка бюджета передачи и не означает, что весь главный цикл и восстановление после всех ошибок строго укладываются в 3 мс.</p>
+<h3 id="34-qmi8658b">3.4 Конфигурация QMI8658B при запуске</h3>
+<p>Вызывается <code>Qmi8658Init(&amp;imu)</code>, который сначала опрашивает адрес и идентификатор чипа, затем записывает и считывает обратно основную конфигурацию:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Регистр</th>
+<th>Записываемое значение</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTRL7, 0x08</td>
+<td>0x00</td>
+<td>Отключает вывод датчика до конфигурации</td>
+</tr>
+<tr>
+<td>CTRL1, 0x02</td>
+<td>0x40</td>
+<td>Включает конфигурацию, необходимую для последовательного обращения по адресам</td>
+</tr>
+<tr>
+<td>CTRL2, 0x03</td>
+<td>0x06</td>
+<td>Полный диапазон акселерометра ±2 g, ODR примерно 117,5 Гц</td>
+</tr>
+<tr>
+<td>CTRL3, 0x04</td>
+<td>0x66</td>
+<td>Полный диапазон гироскопа ±1024 °/s, ODR примерно 117,5 Гц</td>
+</tr>
+<tr>
+<td>CTRL5, 0x06</td>
+<td>0x77</td>
+<td>Переиспользует конфигурацию фильтра низких частот основного проекта, при неудачном считывании возвращается к 0x00</td>
+</tr>
+<tr>
+<td>CTRL7, 0x08</td>
+<td>0x83</td>
+<td>Включает акселерометр, гироскоп и режим синхронизированного считывания</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перед включением также выполняется рукопожатие с отключением тактового сигнала AHB в текущем основном проекте; и рукопожатие, и проверка конфигурации выполняются на этапе запуска. Подробную реализацию см. в <code>bsp_qmi8658.c</code>.</p>
+<h3 id="35">3.5 Считывание данных шести осей и температуры</h3>
+<p><code>Qmi8658Read()</code> сначала читает статус по адресу <code>0x2D</code>, чтобы определить, доступны ли новые данные и зафиксирован ли синхронизированный кадр, затем подряд считывает 14 байт с адреса <code>0x33</code>:</p>
+<pre><code>temperature 2 bytes + accelerometer XYZ 6 bytes + gyroscope XYZ 6 bytes
+</code></pre>
+<p>Каждое значение — знаковое 16-битное целое числа с прямым порядком байтов (little-endian):</p>
+<pre><code>static int16_t le16(const uint8_t *p)
+{
+    return (int16_t)((uint16_t)p[0] | (uint16_t)p[1] &lt;&lt; 8);
+}
+</code></pre>
+<p>Переопределение выполняется с использованием полных диапазонов этого примера:</p>
+<pre><code>accel_g = accel_raw / 16384.0f;
+gyro_dps = gyro_raw / 32.0f;
+temperature_c = temperature_raw / 256.0f;
+</code></pre>
+<p>Например, сырое значение ускорения <code>16384</code> соответствует <code>1 g</code>, а сырое значение гироскопа <code>320</code> — <code>10 °/s</code>. При переводе в единицы, общепринятые в ROS, <code>m/s² = g × 9.80665</code> и</p>
+<pre><code>rad/s = °/s × π / 180 .
+</code></pre>
+<h3 id="36-qmc5883p">3.6 Конфигурация QMC5883P при запуске</h3>
+<p>Магнитометр переиспользует конфигурацию запуска текущего основного проекта. <code>Qmc5883pBeginInit()</code> запускает инициализацию, после чего многократно вызывается <code>Qmc5883pPollInit()</code>, пока не вернётся READY или FAILED. Приложение задаёт ограничение 500 мс на всю последовательность запуска магнитометра, поэтому отсутствие магнитометра не приводит к вечному зависанию в инициализации.</p>
+<pre><code>probe chip ID
+  -&gt; 0x0D write 0x40, wait at least 10 ms
+  -&gt; 0x29 write 0x06, wait at least 10 ms
+  -&gt; CTRL2 (0x0B) write 0x08
+  -&gt; CTRL1 (0x0A) write 0xCB
+  -&gt; read back CTRL2 / CTRL1
+  -&gt; wait at least 20 ms, initialization complete
+</code></pre>
+<p>Текущий полный диапазон составляет ±8 Гаусс, а чувствительность применяется как <code>3750 LSB/Gauss</code>.</p>
+<h3 id="37">3.7 Считывание магнитного поля</h3>
+<p><code>Qmc5883pRead()</code> сначала читает регистр состояния <code>0x09</code>: если новых данных нет, сразу возвращает управление; если данные есть, подряд считывает 6 байт для XYZ с адреса <code>0x01</code>.</p>
+<pre><code>int16_t raw = (int16_t)((uint16_t)bytes[i * 2] |
+                       (uint16_t)bytes[i * 2 + 1] &lt;&lt; 8);
+chip_ut[i] = (float)raw * (100.0f / 3750.0f);
+</code></pre>
+<p>Поскольку <code>1 Gauss = 100 μT</code>, сырое значение <code>3750</code> соответствует <code>100 μT</code>. В выводе примера в последовательный порт для обозначения μT используется ASCII-метка <code>uT</code>; если позже данные используются в сообщении ROS <code>MagneticField</code>, их необходимо дополнительно умножить на <code>1e-6</code>, чтобы перевести в тесла.</p>
+<h2 id="iv">IV. Сборка, загрузка и прошивка</h2>
+<h3 id="41-stm32cubeprogrammer">4.1 Прошивка через STM32CubeProgrammer</h3>
+<ol>
+<li>
+<p>Найдите прошивку «Read_IMU_MAG\Debug\Read_IMU_MAG.hex» в исходном коде примера imu.</p>
+</li>
+<li>
+<p>Удерживайте BOOT0, нажмите RESET один раз, затем отпустите BOOT0 — плата перейдёт в режим последовательной загрузки, как обычно.</p>
+</li>
+<li>
+<p>В STM32CubeProgrammer выберите соответствующий UART и COM-порт и подключитесь к плате управления.</p>
+</li>
+<li>
+<p>Откройте <code>Debug/Read_IMU_MAG.hex</code>, включите проверку после загрузки и запустите загрузку. В HEX-файле уже указан адрес Flash, поэтому добавлять смещение не нужно.</p>
+</li>
+<li>
+<p>Считайте критерием успешной записи показания журнала программы о завершённой загрузке и пройденной проверке. Отпустите BOOT0 и нажмите RESET, чтобы запустить экспериментальную программу.</p>
+</li>
+<li>
+<p>Разъедините соединение загрузки, затем откройте последовательный терминал, задайте 115200 8N1 и наблюдайте текст.</p>
+</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_18229d0bec16aa0d.png" /></p>
+<p>Подробные шаги см. в разделе [1. Control Board Development Environment Setup] → [4. Flashing STM32 Firmware over UART].</p>
+<h2 id="v">V. Результаты эксперимента</h2>
+<p>После запуска оставьте основную плату в покое и нажмите кнопку сброса: светодиод MCU_LED будет переключаться примерно каждые 200 мс, а в последовательном порте сначала отобразится результат инициализации датчиков, затем примерно каждые 200 мс будет выводиться один набор данных.</p>
+<p><img alt="рисунок" src="assets/img_c8680a2896c1ebdf.png" /></p>
+<nav class="pager"><a class="prev" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">← 11.Read IMU data</a> <a class="next" href="../../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data →</a></nav>
+</main>
+</body></html>

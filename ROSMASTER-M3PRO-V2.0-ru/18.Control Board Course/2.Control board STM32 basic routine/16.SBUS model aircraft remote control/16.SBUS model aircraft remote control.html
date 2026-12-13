@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приёмник SBUS радиоуправления моделью — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Приёмник SBUS радиоуправления моделью</h1>
+<ul>
+<li>Приёмник SBUS радиоуправления моделью</li>
+</ul>
+<ol>
+<li>Цель эксперимента</li>
+<li>Подключение оборудования</li>
+<li>Анализ основного кода</li>
+<li>Компиляция, загрузка и прошивка</li>
+<li>Результаты эксперимента</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Используем функцию последовательного порта платы управления STM32, чтобы научиться принимать и разбирать данные SBUS.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, на плате управления STM32 интегрирован интерфейс SBUS, но дополнительно нужно подключить приёмник SBUS. Приёмник SBUS и пульт радиоуправления моделью нужно подготовить самостоятельно.</p>
+<p>Подключите кабель Type-C к компьютеру и к порту USB Connect платы управления STM32.</p>
+<p>Примечание: у интерфейса SBUS есть направление подключения. Подключайте согласно шелкографии на плате: GND — к земле, 5V — к VCC, SBUS — к сигналу.</p>
+<p><img alt="рисунок" src="assets/img_b84d8e274daf145a.png" /></p>
+<p>Схема подключения пульта радиоуправления моделью и приёмника SBUS.</p>
+<p><img alt="рисунок" src="assets/img_11d4970303dd8bfe.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/SBus
+</code></pre>
+<p>Согласно распределению выводов сигнальный вывод SBUS подключён к PA3 (USART2_RX). Чтобы удовлетворить требованиям обмена по SBUS, в аппаратную схему добавлен инвертирующий усилитель. Порт 2 инициализируется со скоростью 100000 бит/с, длиной данных 9 бит, двумя стоповыми битами, чётной проверкой чётности и аппаратным управлением потоком, отключённым (None). Также необходимо включить функцию прерывания на приём данных порта.</p>
+<p><img alt="рисунок" src="assets/img_45902e7684c4d9e7.png" /></p>
+<p><img alt="рисунок" src="assets/img_6e880762b1195eeb.png" /></p>
+<p><img alt="рисунок" src="assets/img_370b740698681f0d.png" /></p>
+<pre><code>void MX_USART2_UART_Init(void)
+{
+  huart2.Instance = USART2;
+  huart2.Init.BaudRate = 100000;
+  huart2.Init.WordLength = UART_WORDLENGTH_9B;
+  huart2.Init.StopBits = UART_STOPBITS_2;
+  huart2.Init.Parity = UART_PARITY_EVEN;
+  huart2.Init.Mode = UART_MODE_TX_RX;
+  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
+  huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+  huart2.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+  huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+  if (HAL_UART_Init(&amp;huart2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_UARTEx_SetTxFifoThreshold(&amp;huart2, UART_TXFIFO_THRESHOLD_1_8) !=
+HAL_OK)
+  {
+    Error_Handler();
+</code></pre>
+<pre><code>  }
+  if (HAL_UARTEx_SetRxFifoThreshold(&amp;huart2, UART_RXFIFO_THRESHOLD_1_8) !=
+HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_UARTEx_DisableFifoMode(&amp;huart2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+}
+</code></pre>
+<p>Включение функции прерывания на приём в порте 2.</p>
+<pre><code>HAL_NVIC_SetPriority(USART2_IRQn, 0, 0);
+HAL_NVIC_EnableIRQ(USART2_IRQn);
+</code></pre>
+<p>Инициализация SBUS и включение прерывания на приём.</p>
+<pre><code>void SBUS_Init(void)
+{
+    printf(&quot;start\n&quot;);
+    HAL_UART_Receive_IT(&amp;huart2, (uint8_t *)&amp;g_rx_temp, 1);
+}
+</code></pre>
+<p>Считывание принятых данных в обработчике прерывания последовательного порта.</p>
+<pre><code>void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart == &amp;huart2)
+    {
+        uint8_t rx_data = g_rx_temp;
+        HAL_UART_Receive_IT(&amp;huart2, (uint8_t *)&amp;g_rx_temp, 1);
+        SBUS_Reveive(rx_data);
+    }
+}
+</code></pre>
+<p>Приём и обработка данных. Если данные соответствуют протоколу приёма SBUS, соответствующие значения извлекаются в sbus_data.</p>
+<pre><code>void SBUS_Reveive(uint8_t rx_data)
+{
+    uint8_t data = rx_data;
+    // If the protocol start flag is met, data is received
+    if (sbus_start == 0 &amp;&amp; data == SBUS_START)
+    {
+        sbus_start = 1;
+        sbus_new_cmd = 0;
+        sbus_buf_index = 0;
+        inBuffer[sbus_buf_index] = data;
+        inBuffer[SBUS_RECV_MAX - 1] = 0xff;
+    }
+    else if (sbus_start)
+    {
+        sbus_buf_index++;
+</code></pre>
+<pre><code>        inBuffer[sbus_buf_index] = data;
+    }
+</code></pre>
+<pre><code>    // Finish receiving a frame of data
+    if (sbus_start &amp; (sbus_buf_index &gt;= (SBUS_RECV_MAX - 1)))
+    {
+        sbus_start = 0;
+        if (inBuffer[SBUS_RECV_MAX - 1] == SBUS_END)
+        {
+            memcpy(sbus_data, inBuffer, SBUS_RECV_MAX);
+            sbus_new_cmd = 1;
+        }
+    }
+}
+</code></pre>
+<p>Разбор данных sbus_data для получения данных шестнадцати каналов.</p>
+<pre><code>static int SBUS_Parse_Data(void)
+{
+    g_sbus_channels[0] = ((sbus_data[1] | sbus_data[2] &lt;&lt; 8) &amp; 0x07FF);
+    g_sbus_channels[1] = ((sbus_data[2] &gt;&gt; 3 | sbus_data[3] &lt;&lt; 5) &amp; 0x07FF);
+    g_sbus_channels[2] = ((sbus_data[3] &gt;&gt; 6 | sbus_data[4] &lt;&lt; 2 | sbus_data[5]
+&lt;&lt; 10) &amp; 0x07FF);
+    g_sbus_channels[3] = ((sbus_data[5] &gt;&gt; 1 | sbus_data[6] &lt;&lt; 7) &amp; 0x07FF);
+    g_sbus_channels[4] = ((sbus_data[6] &gt;&gt; 4 | sbus_data[7] &lt;&lt; 4) &amp; 0x07FF);
+    g_sbus_channels[5] = ((sbus_data[7] &gt;&gt; 7 | sbus_data[8] &lt;&lt; 1 | sbus_data[9]
+&lt;&lt; 9) &amp; 0x07FF);
+    g_sbus_channels[6] = ((sbus_data[9] &gt;&gt; 2 | sbus_data[10] &lt;&lt; 6) &amp; 0x07FF);
+    g_sbus_channels[7] = ((sbus_data[10] &gt;&gt; 5 | sbus_data[11] &lt;&lt; 3) &amp; 0x07FF);
+    #ifdef ALL_CHANNELS
+    g_sbus_channels[8] = ((sbus_data[12] | sbus_data[13] &lt;&lt; 8) &amp; 0x07FF);
+    g_sbus_channels[9] = ((sbus_data[13] &gt;&gt; 3 | sbus_data[14] &lt;&lt; 5) &amp; 0x07FF);
+    g_sbus_channels[10] = ((sbus_data[14] &gt;&gt; 6 | sbus_data[15] &lt;&lt; 2 |
+sbus_data[16] &lt;&lt; 10) &amp; 0x07FF);
+    g_sbus_channels[11] = ((sbus_data[16] &gt;&gt; 1 | sbus_data[17] &lt;&lt; 7) &amp; 0x07FF);
+    g_sbus_channels[12] = ((sbus_data[17] &gt;&gt; 4 | sbus_data[18] &lt;&lt; 4) &amp; 0x07FF);
+    g_sbus_channels[13] = ((sbus_data[18] &gt;&gt; 7 | sbus_data[19] &lt;&lt; 1 |
+sbus_data[20] &lt;&lt; 9) &amp; 0x07FF);
+    g_sbus_channels[14] = ((sbus_data[20] &gt;&gt; 2 | sbus_data[21] &lt;&lt; 6) &amp; 0x07FF);
+    g_sbus_channels[15] = ((sbus_data[21] &gt;&gt; 5 | sbus_data[22] &lt;&lt; 3) &amp; 0x07FF);
+    #endif
+</code></pre>
+<pre><code>    // Security check, check if the connection is lost or the data is wrong
+    // Security detection to check for lost connections or data errors
+    failsafe_status = SBUS_SIGNAL_OK;
+    if (sbus_data[23] &amp; (1 &lt;&lt; 2))
+    {
+        failsafe_status = SBUS_SIGNAL_LOST;
+        printf(&quot;SBUS_SIGNAL_LOST\n&quot;);
+        // lost contact errors Remote control lost contact error
+    }
+    else if (sbus_data[23] &amp; (1 &lt;&lt; 3))
+    {
+        failsafe_status = SBUS_SIGNAL_FAILSAFE;
+        printf(&quot;SBUS_SIGNAL_FAILSAFE\n&quot;);
+        // data loss error data loss error
+    }
+</code></pre>
+<pre><code>    return failsafe_status;
+}
+</code></pre>
+<p>Затем выводятся значения каналов.</p>
+<pre><code>static void print_data(void)
+{
+    static int print_count = 0;
+    print_count++;
+    if (print_count &lt; 10)
+    {
+        return;
+    }
+    print_count = 0;
+    #if SBUS_ALL_CHANNELS
+    printf(&quot;%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d\r\n&quot;,
+            g_sbus_channels[0], g_sbus_channels[1], g_sbus_channels[2],
+            g_sbus_channels[3], g_sbus_channels[4], g_sbus_channels[5],
+            g_sbus_channels[6], g_sbus_channels[7], g_sbus_channels[8],
+            g_sbus_channels[9], g_sbus_channels[10], g_sbus_channels[11],
+            g_sbus_channels[12], g_sbus_channels[13], g_sbus_channels[14],
+            g_sbus_channels[15]);
+    #else
+    printf(&quot;SBus: %d,%d,%d,%d,%d,%d,%d,%d\r\n&quot;,
+            g_sbus_channels[0], g_sbus_channels[1], g_sbus_channels[2],
+            g_sbus_channels[3], g_sbus_channels[4],g_sbus_channels[5],
+            g_sbus_channels[6], g_sbus_channels[7]);
+    #endif
+}
+</code></pre>
+<p>Функция SBUS_Handle вызывается каждые 10 миллисекунд: она проверяет, разобраны ли какие-либо данные, и при наличии выводит их.</p>
+<pre><code>void App_Handle(void)
+{
+    SBUS_Init();
+</code></pre>
+<pre><code>    while (1)
+    {
+        SBUS_Handle();
+        App_Led_Mcu_Handle();
+        HAL_Delay(10);
+    }
+}
+</code></pre>
+<pre><code>void SBUS_Handle(void)
+{
+    if (sbus_new_cmd)
+    {
+        int res = SBUS_Parse_Data();
+        sbus_new_cmd = 0;
+        if (res) return;
+</code></pre>
+<pre><code>        print_data();
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и прошивка</h2>
+<p>Выберите компилируемый проект в интерфейсе управления файлами STM32CUBEIDE и нажмите кнопку компиляции на панели инструментов, чтобы запустить процесс.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, компиляция завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, затем нажмите кнопку RESET для сброса и отпустите BOOT0 — плата перейдёт в режим прошивки через последовательный порт. После этого с помощью инструмента прошивки через последовательный порт запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, прошить плату можно и через STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>Откройте мастер последовательного порта (точные параметры показаны на рисунке ниже) — вы увидите, что он постоянно выводит данные каналов пульта радиоуправления моделью. Если вручную поворачивать стик или нажимать кнопки пульта, данные будут меняться соответственно.</p>
+<p><img alt="рисунок" src="assets/img_2f6067f05a219b8b.png" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">← 15.Driving RGB light strip</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control →</a></nav>
+</main>
+</body></html>

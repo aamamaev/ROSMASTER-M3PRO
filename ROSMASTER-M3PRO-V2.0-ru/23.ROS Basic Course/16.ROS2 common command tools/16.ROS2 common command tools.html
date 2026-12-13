@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>16. Общие командные инструменты ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg active" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>16. Общие командные инструменты ROS2</h1>
+<h2 id="1-ros2-pkg">1. Инструмент управления пакетами ros2 pkg</h2>
+<h2 id="11-ros2-pkg-create">1.1. ros2 pkg create</h2>
+<p>Назначение: создаёт пакет (package). При создании пакета необходимо указать имя пакета, способ сборки, зависимости и т. д.</p>
+<p>Формат:</p>
+<pre><code>ros2 pkg create &lt;package_name&gt; --build-type &lt;build-type&gt; --dependencies
+&lt;dependencies&gt;
+</code></pre>
+<p>В команде ros2:</p>
+<p>pkg: функции, связанные с пакетом; create: создание пакета; package_name: обязательно — имя нового пакета; build-type: обязательно — тип нового пакета: C++ или Python. Для C++ или C используется ament_cmake, для Python — ament_python; dependencies: необязательно — зависимости пакета. В пакетах C++ обязательно должна быть rclcpp, в пакетах Python — rclpy, а также прочие необходимые зависимости.</p>
+<h2 id="12-ros2-pkg-list">1.2. ros2 pkg list</h2>
+<p>Назначение: просмотр списка пакетов в системе. Формат:</p>
+<pre><code>ros2 pkg list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7d0f1e7196ba56f.png" /></p>
+<h2 id="13-ros2-pkg-executables">1.3. ros2 pkg executables</h2>
+<p>Назначение: просмотр всех исполняемых файлов в пакете. Формат:</p>
+<pre><code>ros2 pkg executables pkg_name
+</code></pre>
+<p><img alt="рисунок" src="assets/img_32c8fc81fee34f39.png" /></p>
+<h2 id="2-ros2-run">2. Запуск узла ros2 run</h2>
+<p>Назначение: запуск программы узла (node) в пакете. Формат:</p>
+<pre><code>ros2 run pkg_name node_name
+</code></pre>
+<p>pkg_name: имя пакета. node_name: имя исполняемой программы.</p>
+<p><img alt="рисунок" src="assets/img_01cbdbb357c3d16e.png" /></p>
+<h2 id="3-ros2-node">3. Инструменты, связанные с узлами: ros2 node</h2>
+<h2 id="31-ros2-node-list">3.1. ros2 node list</h2>
+<p>Назначение: вывод списка всех имён узлов в текущем домене. Формат:</p>
+<pre><code>ros2 node list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a05582046326b4f5.png" /></p>
+<h2 id="32-ros2-node-info">3.2. ros2 node info</h2>
+<p>Назначение: просмотр подробной информации об узле, включая подписки, публикуемые сообщения, активные сервисы и action.</p>
+<p>Формат:</p>
+<pre><code>ros2 node info node_name
+</code></pre>
+<p>node_name: имя просматриваемого узла.</p>
+<p><img alt="рисунок" src="assets/img_d22e25d7d220192b.png" /></p>
+<h2 id="4-ros2-topic">4. Инструменты, связанные с топиками: ros2 topic</h2>
+<h2 id="41-ros2-topic-list">4.1. ros2 topic list</h2>
+<p>Назначение: вывод списка всех топиков (topics) в текущем домене. Формат:</p>
+<pre><code>ros2 topic list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_7a83b10c9dd1c9c3.png" /></p>
+<h2 id="42-ros2-topic-info">4.2. ros2 topic info</h2>
+<p>Назначение: вывод типа сообщения топика и числа подписчиков/издателей. Формат:</p>
+<pre><code>ros2 topic info topic_name
+</code></pre>
+<p>topic_name: имя запрашиваемого топика.</p>
+<p><img alt="рисунок" src="assets/img_51784bc5b843965d.png" /></p>
+<h2 id="43-ros2-topic-type">4.3. ros2 topic type</h2>
+<p>Назначение: просмотр типа сообщения топика. Формат:</p>
+<pre><code>ros2 topic type topic_name
+</code></pre>
+<p>topic_name: имя типа запрашиваемого топика.</p>
+<p><img alt="рисунок" src="assets/img_1c76a8f1c32fde0e.png" /></p>
+<h2 id="44-ros2-topic-hz">4.4. ros2 topic hz</h2>
+<p>Назначение: вывод средней частоты публикаций топика.</p>
+<p>Формат:</p>
+<pre><code>ros2 topic hz topic_name
+</code></pre>
+<p>topic_name: имя топика, частоту которого нужно запросить.</p>
+<p><img alt="рисунок" src="assets/img_9b8eed3d43055eb8.png" /></p>
+<h2 id="45-ros2-topic-echo">4.5. ros2 topic echo</h2>
+<p>Назначение: печать сообщений топика в терминале, как это делает подписчик.</p>
+<p>Формат: ros2 topic echo topic_name</p>
+<p>topic_name: имя топика, сообщения которого нужно вывести.</p>
+<p><img alt="рисунок" src="assets/img_23f026ffcc254e32.png" /></p>
+<h2 id="45-ros2-topic-pub">4.5. ros2 topic pub</h2>
+<p>Назначение: публикация сообщения в указанный топик из терминала.</p>
+<p>Формат:</p>
+<pre><code>ros2 topic pub topic_name message_type message_content
+</code></pre>
+<ul>
+<li>topic_name: имя топика, в который нужно опубликовать сообщение.</li>
+<li>message_type: тип данных топика.</li>
+<li>message_content: содержимое сообщения.</li>
+</ul>
+<p>По умолчанию публикация выполняется с частотой 1 Гц. Можно задать следующие параметры:</p>
+<ul>
+<li>Параметр -1 — опубликовать сообщение только один раз: ros2 topic pub -1 topic_name message_type message_content</li>
+<li>Параметр -t count — опубликовать count раз: ros2 topic pub -t count topic_name message_type message_content</li>
+<li>Параметр -r count — публиковать с частотой count Гц: ros2 topic pub -r count topic_name message_type message_content</li>
+</ul>
+<p>Пример:</p>
+<ul>
+<li>Публикация команд скорости через командную строку.</li>
+<li>Обратите внимание: после каждого двоеточия должен стоять пробел, иначе будет показана ошибка формата.</li>
+</ul>
+<pre><code>ros2 topic pub turtle1/cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 0.5, y: 0.0,
+z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.2}}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c042d1799b4bc88e.png" /></p>
+<h2 id="5-ros2-interface">5. Инструменты, связанные с интерфейсами: ros2 interface</h2>
+<h2 id="51-ros2-interface-list">5.1. ros2 interface list</h2>
+<p>Назначение: вывод всех интерфейсов в текущей системе, включая топики, сервисы и action.</p>
+<p>Формат:</p>
+<pre><code>ros2 interface list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_bb005907e369d282.png" /></p>
+<h2 id="52-ros2-interface-show">5.2. ros2 interface show</h2>
+<p>Назначение: вывод подробной информации об указанном интерфейсе. Формат:</p>
+<pre><code>ros2 interface show interface_name
+</code></pre>
+<p>interface_name: имя отображаемого интерфейса</p>
+<p><img alt="рисунок" src="assets/img_3b5a2b86b8a8ab56.png" /></p>
+<h2 id="6-ros2-service">6. Инструменты, связанные с сервисами: ros2 service</h2>
+<h2 id="61-ros2-service-list">6.1. ros2 service list</h2>
+<p>Назначение: вывод всех сервисов в текущем домене. Формат:</p>
+<pre><code>ros2 service list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a794514e7d144a44.png" /></p>
+<h2 id="62-ros2-service-call">6.2. ros2 service call</h2>
+<p>Назначение: вызов указанного сервиса. Формат:</p>
+<pre><code>ros2 service call service_name service_type arguments
+</code></pre>
+<ul>
+<li>service_name: вызываемый сервис</li>
+<li>service_type: тип данных сервиса</li>
+<li>arguments: параметры, необходимые для вызова сервиса</li>
+</ul>
+<p>Например, чтобы вызвать сервис появления черепахи</p>
+<pre><code>ros2 service call /spawn turtlesim/srv/Spawn &quot;{x: 2, y: 2, theta: 0.2, name:
+'turtle10'}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c1576222c17aa58a.png" /></p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">← 15.ROS2 time related API</a> <a class="next" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Взаимодействие OpenClaw через TUI — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><div class="sec">07.OpenClaw Interaction Method</div><a class="pg" href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">Webchat Interaction</a><a class="pg active" href="../../07.OpenClaw Interaction Method/2. OpenClaw Tui Interaction/Tui Interaction.html">Tui Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/3. OpenClaw Voice Dialogue Interaction/Voice Dialogue Interaction.html">Voice Dialogue Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/4. OpenClaw WhatsApp Interaction/WhatsApp Interaction.html">WhatsApp Interaction</a><a class="pg" href="../../07.OpenClaw Interaction Method/Common Errors And Solutions.html">Common Errors And Solutions</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 07.OpenClaw Interaction Method</div>
+<h1>Взаимодействие OpenClaw через TUI</h1>
+<p>Взаимодействие OpenClaw через TUI</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>Обзор курса</li>
+<li>Цели обучения</li>
+<li>
+<ol start="2">
+<li>Открытие диалога в TUI</li>
+</ol>
+</li>
+<li>Область применения</li>
+<li>
+<ol start="3">
+<li>Основные команды чата в терминале TUI</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>Типичные ошибки и их решение</li>
+</ol>
+</li>
+<li>4.1 Недопустимый API</li>
+<li>4.2 Исчерпана квота модели</li>
+<li>4.3 Шлюз не запущен</li>
+<li>4.4 Сбой или зависание сессии</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>OpenClaw TUI (Terminal User Interface) — текстовый интерфейс взаимодействия в терминале. Без графического окружения рабочего стола можно общаться с роботом OpenClaw прямо в командной строке. Взаимодействие через TUI особенно удобно, когда вы подключаетесь к роботу удалённо по SSH и работаете с ним в терминале только текстом.</p>
+<h2 id="_2">Цели обучения</h2>
+<ul>
+<li>Овладеть методом запуска сессии взаимодействия в терминале командой <code>openclaw tui</code>.</li>
+<li>Изучить продвинутое использование запуска TUI с параметрами.</li>
+<li>Знать основные команды чата (слэш-команды) в терминале TUI.</li>
+<li>Уметь диагностировать и устранять типичные ошибки при работе с TUI.</li>
+</ul>
+<h2 id="2-tui">2. Открытие диалога в TUI</h2>
+<h2 id="_3">Область применения</h2>
+<p>Диалог в TUI применяется главным образом в следующих случаях:</p>
+<ul>
+<li>Удалённое подключение по SSH — после удалённого входа на робота можно сразу выполнять текстовое взаимодействие с OpenClaw в терминале.</li>
+<li>Лёгкое взаимодействие — по сравнению с веб-интерфейсом TUI расходует меньше ресурсов и запускается быстрее, поэтому подходит для быстрой отладки и повседневной работы.</li>
+</ul>
+<p>Введите следующую команду прямо в терминале, чтобы открыть интерфейс диалога TUI:</p>
+<pre><code>openclaw tui
+</code></pre>
+<p><img alt="рисунок" src="assets/img_843fecad593feb89.png" /></p>
+<p>[!NOTE]</p>
+<p>С роботом можно общаться, просто вводя текст, как в WebChat. Если идентификатор сессии одинаков, история диалога синхронизируется между WebChat и TUI.</p>
+<h2 id="3-tui">3. Основные команды чата в терминале TUI</h2>
+<p>Команды чата в терминале TUI полностью совпадают со слэш-командами WebChat, и способ использования тот же. Все команды должны начинаться с <code>/</code> и отправляться отдельным сообщением.</p>
+<p><img alt="рисунок" src="assets/img_d957f8366913bc74.png" /></p>
+<h2 id="4">4. Типичные ошибки и их решение</h2>
+<h2 id="41-api">4.1 Недопустимый API</h2>
+<p>Симптом: после отправки сообщения робот сообщает, что API-KEY недопустим и проверка не пройдена, либо возвращается ошибка 401.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Ошибка в конфигурации API-KEY — проверьте, корректен ли параметр API-KEY в <code>openclaw.json</code>, и перезапустите шлюз после повторной настройки.</li>
+<li>Истёкший API-KEY — зайдите на платформу поставщика модели и проверьте, не истёк ли API-KEY; сгенерируйте новый KEY и обновите конфигурацию.</li>
+<li>Ошибка адреса поставщика модели — убедитесь, что API-адрес (base URL) модели, указанный в <code>openclaw models list</code>, заполнен правильно.</li>
+</ul>
+<pre><code># View current model configuration
+openclaw models list
+# View model status
+openclaw models status
+</code></pre>
+<h2 id="42">4.2 Исчерпана квота модели</h2>
+<p>Симптом: после отправки сообщения выводится сообщение о достижении лимита вызовов модели (Rate Limit / Quota Exceeded) либо возвращается код состояния 429.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Квота исчерпана — у поставщиков моделей для бесплатных и пробных аккаунтов действуют дневные или часовые лимиты частоты вызовов и токенов; проверьте состояние квоты аккаунта.</li>
+<li>Расход квоты несколькими сессиями — одновременно открытые несколько сессий с параллельными диалогами ускоряют расход квоты, рекомендуется уменьшить число параллельных сессий.</li>
+<li>Переключение модели — если квота текущей модели ограничена, командой <code>/model</code> можно переключиться на другую настроенную модель и продолжить диалог.</li>
+</ul>
+<h2 id="43">4.3 Шлюз не запущен</h2>
+<p>Симптом: после выполнения <code>openclaw tui</code> выводится сообщение о невозможности подключиться к шлюзу (connection refused) либо состояние подключения долго не меняется.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Шлюз не запущен — сначала запустите службу шлюза:</li>
+</ul>
+<pre><code>openclaw gateway start
+# Or use foreground running mode
+openclaw gateway run
+</code></pre>
+<ul>
+<li>Шлюз остановлен или аварийно завершился — проверьте состояние шлюза и перезапустите его:</li>
+</ul>
+<pre><code>openclaw gateway status
+openclaw gateway restart
+</code></pre>
+<ul>
+<li>Порт занят — порт шлюза по умолчанию занят другой программой; проверьте занятость порта:</li>
+</ul>
+<pre><code># Check if default port 18789 is occupied
+lsof -i :18789
+</code></pre>
+<h2 id="44">4.4 Сбой или зависание сессии</h2>
+<p>Симптом: интерфейс TUI не отвечает, после отправки сообщения долго нет ответа либо интерфейс отображается некорректно.</p>
+<p>Возможные причины и решения:</p>
+<ul>
+<li>Таймаут ответа модели — остановите текущую генерацию ответа командой <code>/stop</code> и отправьте сообщение заново.</li>
+<li>Размер окна терминала — измените размер окна терминала и выполните команду повторно: в слишком маленьких окнах возможно отображение с ошибками.</li>
+<li>Слишком длинный контекст сессии — выполните <code>/compact</code>, чтобы сжать контекст сессии и освободить место под токены.</li>
+<li>Перезапуск TUI — нажмите <code>Ctrl+C</code>, чтобы выйти из TUI, затем снова выполните <code>openclaw tui</code>.</li>
+</ul>
+<nav class="pager"><a class="prev" href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">← Webchat Interaction</a> <a class="next" href="../../07.OpenClaw Interaction Method/3. OpenClaw Voice Dialogue Interaction/Voice Dialogue Interaction.html">Voice Dialogue Interaction →</a></nav>
+</main>
+</body></html>

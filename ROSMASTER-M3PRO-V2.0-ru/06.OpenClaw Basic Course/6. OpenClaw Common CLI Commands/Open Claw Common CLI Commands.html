@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные команды CLI OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg active" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Основные команды CLI OpenClaw</h1>
+<p>Основные команды CLI OpenClaw</p>
+<ol>
+<li>Содержание курса</li>
+</ol>
+<p>Обзор курса</p>
+<ol start="2">
+<li>Начальная настройка</li>
+</ol>
+<p>2.1 configure —— Мастер настройки 2.2 Просмотр версии OpenClaw 2.3 Просмотр справки по всем доступным командам</p>
+<ol start="3">
+<li>
+<p>Управление шлюзом</p>
+</li>
+<li>
+<p>Управление моделями</p>
+</li>
+</ol>
+<p>4.1 Просмотр списка и состояния моделей 4.2 Задание модели по умолчанию</p>
+<ol start="5">
+<li>Управление навыками и плагинами</li>
+</ol>
+<p>5.1 Основные операции с навыками 5.2 Управление плагинами</p>
+<ol start="6">
+<li>Конфигурация, журналы и другие полезные команды</li>
+</ol>
+<p>6.1 Просмотр журналов 6.2 Управление сессиями 6.3 Управление каналами обмена сообщениями</p>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>OpenClaw CLI — это командная утилита управления, предоставляемая системой робота OpenClaw. В этом разделе рассматриваются самые часто используемые команды CLI.</p>
+<h2 id="2">2. Начальная настройка</h2>
+<p><code>openclaw onboard</code> — интерактивная команда начального руководства в OpenClaw; она уже подробно разобрана в главе про настройку API-KEY:</p>
+<p>Настройка API Key и сведений о доступе к моделям<br />
+Задание параметров запуска шлюза<br />
+Выбор навыков для включения</p>
+<pre><code>openclaw onboard
+</code></pre>
+<h2 id="21-configure">2.1 configure —— Мастер настройки</h2>
+<p>Если после начального руководства нужно изменить параметры, используйте команду <code>configure</code>, чтобы снова войти в интерфейс интерактивной настройки:</p>
+<pre><code>openclaw configure
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c9d1abdd2a12077b.png" /></p>
+<h2 id="22-openclaw">2.2 Просмотр версии OpenClaw</h2>
+<pre><code>openclaw --version
+</code></pre>
+<h2 id="23">2.3 Просмотр справки по всем доступным командам</h2>
+<pre><code>openclaw --help
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f045732017cfedf3.png" /></p>
+<h2 id="3">3. Управление шлюзом</h2>
+<p>Шлюз OpenClaw по умолчанию настроен на автоматический запуск при загрузке системы</p>
+<pre><code>openclaw gateway start     # Запуск шлюза
+openclaw gateway stop      # Остановка шлюза
+openclaw gateway restart   # Перезапуск шлюза
+</code></pre>
+<p>Просмотр подробного состояния работы шлюза, включая время работы, число подключений и другие сведения:</p>
+<pre><code>openclaw gateway status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_01cf96adbd8c4ddf.png" /></p>
+<h2 id="4">4. Управление моделями</h2>
+<h2 id="41">4.1 Просмотр списка и состояния моделей</h2>
+<p>Список всех настроенных моделей и их базовых сведений:</p>
+<pre><code>openclaw models list
+</code></pre>
+<p>Состояние всех текущих моделей, включая состояние подключения, задержку, доступность и т. д.:</p>
+<pre><code>openclaw models status
+</code></pre>
+<h2 id="42">4.2 Задание модели по умолчанию</h2>
+<p>Задайте модель, которая будет использоваться по умолчанию и применяться в последующих диалогах:</p>
+<pre><code>openclaw models set gpt-4o
+</code></pre>
+<p>Примечание: имя модели должно точно совпадать с идентификатором в конфигурации. Доступные имена моделей можно посмотреть командой <code>openclaw models list</code>.</p>
+<h2 id="5">5. Управление навыками и плагинами</h2>
+<h2 id="51">5.1 Основные операции с навыками</h2>
+<p>Список всех установленных навыков:</p>
+<pre><code>openclaw skills list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_aa0edd2020e06b71.png" /></p>
+<h2 id="52">5.2 Управление плагинами</h2>
+<p>Список всех установленных плагинов:</p>
+<pre><code>openclaw plugins list
+</code></pre>
+<p>Включение или отключение плагина:</p>
+<pre><code>openclaw plugins enable plugin-id     # Включить плагин
+openclaw plugins disable plugin-id    # Отключить плагин
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a00c580ad2b9faa3.png" /></p>
+<h2 id="6">6. Конфигурация, журналы и другие полезные команды</h2>
+<h2 id="61">6.1 Просмотр журналов</h2>
+<pre><code>openclaw logs --follow
+</code></pre>
+<p>Параметр <code>--follow</code> непрерывно выводит журналы в терминал. Для выхода из режима наблюдения нажмите <code>Ctrl+C</code>.</p>
+<h2 id="62">6.2 Управление сессиями</h2>
+<p>Список всех текущих активных сессий:</p>
+<pre><code>openclaw sessions
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a072773f7ac365f8.png" /></p>
+<h2 id="63">6.3 Управление каналами обмена сообщениями</h2>
+<p>Просмотр всех доступных каналов обмена сообщениями (Feishu, WeChat и т. д.)</p>
+<pre><code>openclaw channels list
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2a0049d8435ee07e.png" /></p>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">← Open Claw System Prompt Words</a> <a class="next" href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">Webchat Interaction →</a></nav>
+</main>
+</body></html>

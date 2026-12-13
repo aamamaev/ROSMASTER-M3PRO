@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.Dual Lidar fusion — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg active" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>2.Dual Lidar fusion</h1>
+<h2 id="_1">Слияние и фильтрация данных двух лидаров</h2>
+<p>В этом продукте используются два лидара: один расположен слева сзади машины, другой — справа спереди. Поскольку алгоритмы построения карты и навигации обычно принимают только данные одного топика (topic) лидара, перед началом построения карты и навигации данные обоих лидаров необходимо объединить и отфильтровать. Слияние данных лидаров можно реализовать с помощью пакета (package) ira_laser_tools.</p>
+<h2 id="1-ira_laser_tools">1. Пакет ira_laser_tools</h2>
+<h3 id="11">1.1. Обзор пакета функций</h3>
+<p>Основные функции пакета ira_laser_tools:</p>
+<ul>
+<li>Laser Scan Merge — объединение данных нескольких лазерных сканеров в одно сканирование.</li>
+<li>Laser Scan Segmentation — разделение одного лазерного сканирования на несколько виртуальных сканирований.</li>
+<li>Angle limit — обрезка углового диапазона данных лазерного сканирования.</li>
+<li>Scan denoising — удаление шумовых точек из данных лазерного сканирования.</li>
+</ul>
+<p>Слияние переднего и заднего лидаров в этом продукте реализуется вызовом интерфейса объединения лазерных сканирований.</p>
+<h3 id="12">1.2. Исходный код функционального пакета</h3>
+<p>Путь к исходному коду файла laserscan_multi_merger.cpp:</p>
+<p>Плата Raspberry Pi 5 — код программы выполняется в запущенном docker; путь внутри docker: /root/M3Pro_ws/src/M3Pro_core/ira_laser_tools/src/laserscan_multi_merger.cpp</p>
+<p>Плата Orin — путь к коду программы: /home/jetson/M3Pro_ws/src/M3Pro_core/ira_laser_tools/src/laserscan_multi_merger.cpp</p>
+<p>Путь к файлу параметров laserscan_merge.yaml:</p>
+<p>Плата Raspberry Pi 5 — код программы выполняется в запущенном docker; путь внутри docker: /root/M3Pro_ws/src/M3Pro_core/ira_laser_tools/config/laserscan_merge.yaml</p>
+<p>Плата Orin — путь к коду программы: /home/jetson/M3Pro_ws/src/M3Pro_core/ira_laser_tools/config/laserscan_merge.yaml</p>
+<p>Содержимое файла laserscan_merge.yaml:</p>
+<pre><code>laserscan_multi_merger :
+  ros__parameters :
+    destination_frame : &quot;base_link&quot;
+    cloud_destination_topic : &quot;/merged_cloud&quot;
+    scan_destination_topic : &quot;/scan_multi&quot;
+    laserscan_topics : &quot;/scan0 /scan1&quot;
+    angle_min : -3.14
+    angle_max : 3.14
+    angle_increment : 0.017453
+    scan_time : 0.0
+    range_min : 0.05
+    range_max : 4.0
+</code></pre>
+<p>Обратите внимание на следующие параметры:</p>
+<ul>
+<li>destination_frame — система координат (frame) после слияния лидаров, здесь base_link;</li>
+<li>cloud_destination_topic — топик объединённых данных облака точек лидара, здесь /merged_cloud;</li>
+<li>scan_destination_topic — топик объединённых данных лидара, здесь /scan_multi;</li>
+<li>laserscan_topics — топики лидаров, которые нужно объединить: /scan0 и /scan1; они соответствуют двум топикам данных переднего и заднего лидаров, которые публикует узел нижнего уровня;</li>
+<li>angle_min и angle_max — минимальный и максимальный углы выходного сканирования, в радианах; здесь значения от -3.14 до 3.14 означают, что угол сканирования составляет 360 градусов;</li>
+<li>angle_increment — приращение угла сканирования на выходе; здесь 0.017453, единица измерения — радиан;</li>
+<li>range_min и range_max — минимальное и максимальное расстояния выходного сканирования, в метрах; здесь от 0.05 метра до 4.0 метров.</li>
+</ul>
+<h3 id="13">1.3 Запуск программы</h3>
+<p>Для этого раздела нужно вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы; ниже в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал и введите команды входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале внутри Docker. Инструкции по входу в контейнер Docker см. в руководстве продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для плат Orin просто откройте терминал и введите команды из этого раздела.</p>
+<p>После успешного подключения машины к агенту введите в терминале следующую команду для запуска:</p>
+<pre><code>ros2 launch ira_laser_tools merge_multi.launch.py
+</code></pre>
+<p>После запуска программы можно посмотреть объединённые данные лидара в rviz. Введите следующую команду для запуска rviz:</p>
+<pre><code>rviz2
+</code></pre>
+<p>Как показано ниже, добавьте отображение топика в rviz и измените frame_id, чтобы посмотреть данные.</p>
+<p><img alt="рисунок" src="assets/img_e58574e967b651ec.png" /></p>
+<p>После добавления белое облако точек — это объединённые данные лидара, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_92233b80d1af3a98.png" /></p>
+<h2 id="2">2. Фильтрация данных лидара</h2>
+<p>После успешного слияния двух лидаров с помощью ira_laser_tools объединённые данные необходимо отфильтровать. Иначе при построении карты и навигации лидар будет сканировать корпус машины и считать его препятствием. Поэтому объединённые данные лидара нужно отфильтровать.</p>
+<h3 id="21">2.1. Исходный код функционального пакета</h3>
+<p>Путь к исходному коду файла laser_filter_processor.cpp:</p>
+<p>Плата Raspberry Pi 5 — код программы выполняется в запущенном docker; путь внутри docker: /root/M3Pro_ws/src/M3Pro_core/yahboom_laser_filter/src/laser_filter_processor.cpp</p>
+<p>Плата Orin — путь к коду программы: /home/jetson/M3Pro_ws/src/M3Pro_core/yahboom_laser_filter/src/laser_filter_processor.cpp</p>
+<p>Исходный код:</p>
+<pre><code>#include &quot;laser_filter_processor.hpp&quot;
+</code></pre>
+<pre><code>LaserFilterProcessor::LaserFilterProcessor ( const  std::string
+ &amp; node_name )
+    : Node ( node_name ) {
+    // Parameter initialization
+    this -&gt; declare_parameter &lt; double &gt; ( &quot;angle_min&quot; , - 180.0
+); // Shield range starting angle (unit: degree)
+    this -&gt; declare_parameter &lt; double &gt; ( &quot;angle_max&quot; , 180.0
+);   // Shield range end angle (unit: degree)
+</code></pre>
+<pre><code>    laser_sub_  =  this -&gt; create_subscription &lt;
+sensor_msgs::msg::LaserScan &gt; (
+        &quot;/scan_multi&quot; , 10 , std::bind ( &amp;
+LaserFilterProcessor::laserCallback , this ,
+std::placeholders::_1 ));
+    laser_pub_  =  this -&gt; create_publisher &lt;
+sensor_msgs::msg::LaserScan &gt; ( &quot;/scan&quot; , 10 );
+</code></pre>
+<pre><code>    // Get parameters
+    this -&gt; get_parameter ( &quot;angle_min&quot; , angle_min_ );
+    this -&gt; get_parameter ( &quot;angle_max&quot; , angle_max_ );
+</code></pre>
+<pre><code>    // Convert angle to radians
+    angle_min_rad_  =  angle_min_  *  M_PI  /  180.0 ;
+    angle_max_rad_  =  angle_max_  *  M_PI  /  180.0 ;
+</code></pre>
+<pre><code>    RCLCPP_INFO ( this -&gt; get_logger (), &quot;LaserFilterProcessor
+initialized. Filtering angles: [%f, %f] degrees&quot; ,
+                angle_min_ , angle_max_ );
+}
+</code></pre>
+<pre><code>void  LaserFilterProcessor::laserCallback ( const
+ sensor_msgs::msg::LaserScan::SharedPtr  msg ) {
+    auto  filtered_scan  =  * msg ; // Create a copy for
+modification
+</code></pre>
+<pre><code>    // Traverse the lidar data
+    for ( size_t  i  =  0 ; i  &lt;  filtered_scan . ranges . size
+(); ++ i ) {
+        // Calculate the current angle
+        double  angle  =  filtered_scan . angle_min  +  i  *
+ filtered_scan . angle_increment ;
+</code></pre>
+<pre><code>        // If the angle is within the shielding range and the
+distance is less than 18cm, set it to invalid data
+        if ( angle  &gt;=  angle_min_rad_  &amp;&amp;  angle  &lt;=
+ angle_max_rad_  &amp;&amp;  filtered_scan . ranges [ i ] &lt;  0.18 ) {
+            filtered_scan . ranges [ i ] =  std::numeric_limits
+&lt; float &gt; :: infinity (); // invalid data
+        }
+    }
+</code></pre>
+<pre><code>    // Publish filtered data
+    laser_pub_ -&gt; publish ( filtered_scan );
+}
+</code></pre>
+<h3 id="22">2.2 Запуск программы</h3>
+<p>Введите в терминале следующую команду, чтобы запустить фильтрацию данных лидара:</p>
+<pre><code>ros2 launch yahboom_laser_filter laser_filter_node.launch.py
+</code></pre>
+<p>После запуска программы можно посмотреть объединённые данные лидара в rviz. Введите следующую команду для запуска rviz:</p>
+<pre><code>rviz2
+</code></pre>
+<p>Как показано ниже, добавьте отображение топика в rviz и измените frame_id, чтобы посмотреть данные.</p>
+<p><img alt="рисунок" src="assets/img_9b9b4f82db4a29e0.png" /></p>
+<p>После добавления белое облако точек — это объединённые данные лидара. По сравнению с scan_multi видно, что точки корпуса машины отфильтрованы, как показано ниже.</p>
+<p>Данные облака точек /scan_multi без фильтрации:</p>
+<p><img alt="рисунок" src="assets/img_2c109f1738c53614.png" /></p>
+<p>Отфильтрованные данные облака точек /scan:</p>
+<p><img alt="рисунок" src="assets/img_4050a86aebbce50d.png" /></p>
+<h3 id="23">2.3 Взаимодействие узлов</h3>
+<p>Введите в терминале следующую команду, чтобы посмотреть взаимодействие узлов (node):</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>После запуска выберите [Node/Topics(all)] в левом верхнем углу, затем нажмите кнопку обновления слева, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_705174981500fda7.png" /></p>
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">← 1.Lidar introduction and use</a> <a class="next" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance →</a></nav>
+</main>
+</body></html>

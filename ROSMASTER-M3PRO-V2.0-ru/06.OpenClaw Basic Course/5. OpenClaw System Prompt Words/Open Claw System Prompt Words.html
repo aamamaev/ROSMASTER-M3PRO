@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Системные промпты OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><div class="sec">06.OpenClaw Basic Course</div><a class="pg" href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">Introduction to Open Claw</a><a class="pg" href="../../06.OpenClaw Basic Course/2. OpenClaw Core Concepts/Open Claw Core Concepts.html">Open Claw Core Concepts</a><a class="pg" href="../../06.OpenClaw Basic Course/3. OpenClaw API-KEY Configuration/Open Claw API-KEY Configuration.html">Open Claw API-KEY Configuration</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/Open Claw Switch Models.html">Open Claw Switch Models</a><a class="pg" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">OpenClaw Switch Models</a><a class="pg active" href="../../06.OpenClaw Basic Course/5. OpenClaw System Prompt Words/Open Claw System Prompt Words.html">Open Claw System Prompt Words</a><a class="pg" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 06.OpenClaw Basic Course</div>
+<h1>Системные промпты OpenClaw</h1>
+<p>Системные промпты OpenClaw</p>
+<ol>
+<li>Содержание курса</li>
+</ol>
+<p>Обзор курса</p>
+<ol start="2">
+<li>
+<p>📂 Переключение рабочего пространства</p>
+</li>
+<li>
+<p>AGENTS.md</p>
+</li>
+<li>
+<p>SOUL.md</p>
+</li>
+<li>
+<p>IDENTITY.md</p>
+</li>
+<li>
+<p>HEARTBEAT.md</p>
+</li>
+<li>
+<p>🛠️ TOOLS.md</p>
+</li>
+<li>
+<p>👤 USER.md</p>
+</li>
+<li>
+<p>🧠 MEMORY.md</p>
+</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>💡 OpenClaw использует инновационную архитектуру «файл — это промпт»: поведение, личность, память, правила использования инструментов и другие характеристики ИИ-агентов полностью определяются и загружаются через несколько файлов Markdown в рабочем пространстве (Workspace).</p>
+<h2 id="2">2. 📂 Переключение рабочего пространства</h2>
+<p>Системные промпты и навыки OpenClaw хранятся в пути рабочего пространства:</p>
+<pre><code>$HOME/.openclaw/workspace
+</code></pre>
+<p>В ROSMASTER-M3Pro заводом предустановлены китайская и английская версии рабочего пространства с одинаковым содержимым на разных языках. Пользователи из разных стран могут переключать язык документов рабочего пространства OpenClaw в соответствии со своими потребностями.</p>
+<p>Китайское рабочее пространство (промпты и навыки на китайском языке)</p>
+<pre><code>cd $HOME/.openclaw
+rsync -av --delete .workspace_zh/ workspace/
+</code></pre>
+<p><img alt="рисунок" src="assets/img_29174f395e68cbe2.png" /></p>
+<p>Английское рабочее пространство (промпты и навыки на английском языке)</p>
+<pre><code>cd $HOME/.openclaw
+rsync -av --delete .workspace_en/ workspace/
+</code></pre>
+<p><img alt="рисунок" src="assets/img_84c66913e6309a98.png" /></p>
+<p>После настройки перезапустите шлюз OpenClaw, чтобы изменения вступили в силу:</p>
+<pre><code>openclaw gateway restart
+</code></pre>
+<p>Предупреждение</p>
+<p>Скрытые папки <code>.workspace_en</code> и <code>.workspace_zh</code> в пути <code>$HOME/.openclaw/workspace</code> содержат китайские и английские шаблонные файлы. Рекомендуется не изменять их.</p>
+<h2 id="3-agentsmd">3. AGENTS.md</h2>
+<p>Описание функции</p>
+<p>AGENTS.md определяет общие правила работы агентов в рабочем пространстве. 📖 Его можно представить как «руководство пользователя» агента: оно говорит агенту, как запускаться, как управлять памятью, что ему можно делать, а что категорически нельзя.</p>
+<p>Структура содержимого</p>
+<p>В AGENTS.md входят следующие основные разделы:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Первый запуск</td>
+<td>Направляет агента на этапы инициализации при первом старте (читает BOOTSTRAP.md)</td>
+</tr>
+<tr>
+<td>Физическое тело</td>
+<td>Описывает физический носитель агента (манипулятор, шасси, камера) и способы управления</td>
+</tr>
+<tr>
+<td>Запуск сессии</td>
+<td>Задаёт порядок запуска и чтения файлов для каждой сессии</td>
+</tr>
+<tr>
+<td>Система памяти</td>
+<td>Определяет иерархическую архитектуру ежедневных записей и долгосрочной памяти</td>
+</tr>
+<tr>
+<td>Красные линии</td>
+<td>Перечисляет абсолютно запрещённые действия (разрушительные команды, изменение кода программ робота)</td>
+</tr>
+<tr>
+<td>Регламенты работы</td>
+<td>Разделяет свободно выполняемые операции и операции, требующие предварительного подтверждения</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Раздел</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Поддержание памяти</td>
+<td>Организация и обновление памяти при «сердцебиениях»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Примечание</p>
+<p>⚠️ Заводской промпт в AGENTS.md запрещает OpenClaw изменять код программ робота</p>
+<h2 id="4-soulmd">4. SOUL.md</h2>
+<p>Описание функции</p>
+<p>SOUL.md — это «душа» и ядро агента 🧠. Он определяет, как агент мыслит и действует при выполнении задач: как управлять телом робота, как искать и использовать навыки, как планировать и выполнять действия, а также в каких ситуациях следует остановиться или отказаться от выполнения. SOUL.md формирует основные модели поведения агента как «оператора робота».</p>
+<p>Принцип работы</p>
+<p>SOUL.md читается агентом при запуске сессии и служит базовым руководством при выполнении задач. Он не задаёт конкретные параметры навыков, а определяет, как агент должен подходить к любой задаче и какой процесс мышления использовать. Например, агент обязан проверять базу навыков перед началом любой задачи и не может действовать только по интуиции или памяти — эта привычка «сначала документация, потом действие» определена в SOUL.md.</p>
+<h2 id="5-identitymd">5. IDENTITY.md</h2>
+<p>Описание функции</p>
+<p>IDENTITY.md определяет самосознание и черты характера ИИ-агента. Он задаёт, кто агент «таков»: имя, характер, языковой стиль и базовую идентичность. Этот файл придаёт агенту устойчивую личность при общении с пользователями.</p>
+<p>Принцип работы</p>
+<p>При каждом запуске сессии агент читает IDENTITY.md и формирует на его основе «самосознание». Эта информация влияет на тон ответов, на то, как агент предлагает помощь по собственной инициативе, и на стиль выстраивания отношений с пользователем. Например, агент с настройкой «дружелюбный и мягкий» будет естественно использовать более доброжелательные формулировки в ответах.</p>
+<h2 id="6-heartbeatmd">6. HEARTBEAT.md</h2>
+<p>Описание функции</p>
+<p>HEARTBEAT.md — файл конфигурации, управляющий механизмом обнаружения «сердцебиения» в OpenClaw ⏰. Механизм «сердцебиения» позволяет агенту периодически «просыпаться» и выполнять фоновую проверку и обслуживание без сессии, запущенной пользователем. Это похоже на автоматические регулярные обходы робота: агент может незаметно выполнять на фоне организацию памяти, проверку состояния и другие работы.</p>
+<p>Принцип работы</p>
+<p>Шлюз OpenClaw периодически проверяет содержимое файла HEARTBEAT.md, чтобы решить, вызывать ли «сердцебиение» агента:</p>
+<p>Файл пуст или содержит только комментарии: вызовы «сердцебиения» пропускаются, агент не будет просыпаться на фоне.</p>
+<p>Примечание</p>
+<p>💤 В заводской конфигурации робота механизм «сердцебиения» по умолчанию отключён.</p>
+<h2 id="7-toolsmd">7. 🛠️ TOOLS.md</h2>
+<p>Описание функции</p>
+<p>TOOLS.md — это локальные заметки агента о работе с инструментами 📝. В системе OpenClaw «навыки» (Skills) описывают общие способы работы инструментов, а TOOLS.md фиксирует собственные, уникальные настройки и персонализацию агента. Проще говоря: навыки — это руководства по эксплуатации (общие), а TOOLS.md — ваши личные заметки (уникальные).</p>
+<p>Принцип работы</p>
+<p>Во время сессии агент читает документацию связанных навыков, чтобы понять общее использование инструментов, а также читает TOOLS.md, чтобы получить настройки, характерные именно для его окружения развёртывания.</p>
+<h2 id="8-usermd">8. 👤 USER.md</h2>
+<p>Описание функции</p>
+<p>USER.md — уникальный файл, с помощью которого агент понимает и запоминает информацию о пользователе. Если IDENTITY.md — это окно, через которое агент узнаёт «кто я», то USER.md — окно, через которое агент узнаёт «с кем я общаюсь». В нём хранятся базовая информация о пользователе, предпочтения, контекст проектов и другие сведения, чтобы агент мог оказывать более персонализированную и внимательную сервис.</p>
+<p>Принцип работы</p>
+<p>При каждом запуске сессии агент читает USER.md в соответствии с порядком, заданным в AGENTS.md. С помощью этого файла агент может:</p>
+<p>Знать, как обращаться к пользователю (имя, форма обращения)</p>
+<p>Понимать часовой пояс пользователя, предпочтения и другой фон<br />
+Помнить, чем пользователь интересуется и над какими проектами работает</p>
+<h2 id="9-memorymd">9. 🧠 MEMORY.md</h2>
+<p>Описание функции</p>
+<p>MEMORY.md — файл долгосрочной памяти ИИ-агента 📚. В системе памяти OpenClaw предусмотрены два уровня хранения:</p>
+<ol>
+<li>
+<p>📓 Ежедневные записи (<code>memory/YYYY-MM-DD.md</code>): сырые события и журналы диалогов, происходящие каждый
+ день, похожие на «дневник» человека</p>
+</li>
+<li>
+<p>🗂️ Долгосрочная память (<code>MEMORY.md</code>): отфильтрованная информация, выделенная из ежедневных записей, похожая на</p>
+</li>
+</ol>
+<p>долгосрочную память человека — содержит важные события, полученный опыт, ключевые решения и выводы</p>
+<p>Принцип работы</p>
+<p>Загрузка и использование MEMORY.md выполняются по следующим правилам:</p>
+<p>Загружается только в основных сессиях: когда пользователь общается с агентом напрямую, агент читает MEMORY.md и извлекает из него долгосрочную память<br />
+Агент поддерживает память самостоятельно: в основных сессиях агент может свободно читать, редактировать и обновлять MEMORY.md</p>
+<p>Примечание</p>
+<p>В реальной работе с пользователем вы можете:</p>
+<p>✏️ Записывать важную информацию самостоятельно: вписывайте в MEMORY.md то, что, по вашему мнению, агенту следует помнить долгосрочно<br />
+👀 Наблюдать за самостоятельным ведением памяти: после некоторой работы агента проверяйте содержимое, которое автоматически накапливается в MEMORY.md<br />
+🔄 Управлять содержимым памяти: регулярно проверяйте и приводите MEMORY.md в порядок, удаляйте устаревшие сведения, чтобы долгосрочная память оставалась отфильтрованной и точной</p>
+<nav class="pager"><a class="prev" href="../../06.OpenClaw Basic Course/4. OpenClaw Switch Models/OpenClaw Switch Models.html">← OpenClaw Switch Models</a> <a class="next" href="../../06.OpenClaw Basic Course/6. OpenClaw Common CLI Commands/Open Claw Common CLI Commands.html">Open Claw Common CLI Commands →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23. Преобразование координат в ROS2 TF2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg active" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>23. Преобразование координат в ROS2 TF2</h1>
+<h1 id="1-tf2">1. Введение в TF2</h1>
+<p>Системы координат — очень знакомое понятие и ключевая основа робототехники. В полной системе робота систем координат много. Как управлять отношениями положения между ними? ROS предоставляет мощный инструмент управления системами координат: TF2.</p>
+<p>Справка по системе TF: tf: The transform library | IEEE Conference Publication | IEEE Xplore</p>
+<h1 id="2">2. Системы координат в робототехнике</h1>
+<p>Системы координат важны и в системах мобильных роботов. Например, центральная точка мобильного робота — базовая система координат (base link), а положение радара называется laser link. По мере движения робота одометрия накапливает его положение. Система координат для этого положения называется odom. Сами данные одометрии подвержены накопленным ошибкам и дрейфу. Система координат для абсолютного положения называется map (карта).</p>
+<p>Отношения между слоями систем координат сложны: одни относительно фиксированы, другие постоянно меняются. Даже на первый взгляд простые системы координат в пространственном контексте становятся сложными, поэтому хорошая система управления системами координат крайне важна.</p>
+<p><img alt="рисунок" src="assets/img_cf3cf48724649457.png" /></p>
+<p>Основы преобразования систем координат разбираются в каждом учебнике по робототехнике. Их можно разложить на две составляющие: перенос и вращение. Эти составляющие описываются матрицей четыре на четыре. При отображении системы координат в пространстве преобразование между ними по сути является математическим описанием векторов.</p>
+<p>В основе функции TF в ROS лежат именно эти математические преобразования. Подробности теории смотрите в учебниках по робототехнике. Мы же расскажем прежде всего о том, как пользоваться системой управления координатами TF.</p>
+<h1 id="3-tf">3. Работа с TF через командную строку</h1>
+<p>Начнём с примера с двумя черепахами и разберём алгоритм следования за роботом на основе систем координат. Для наглядности этот урок лучше выполнять в виртуальной машине.</p>
+<h2 id="31">3.1 Установка необходимых инструментов</h2>
+<p>Для этого примера нужно установить соответствующие функциональные пакеты: пример симулятора черепах с TF и инструмент визуализации дерева TF.</p>
+<pre><code>sudo apt install ros-${ROS_DISTRO}-turtle-tf2-py ros-humble-tf2-tools
+sudo pip3 install transforms3d
+sudo apt install ros-${ROS_DISTRO}-rqt-tf-tree
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a369e4c031d703cb.png" /></p>
+<h2 id="32">3.2 Запуск</h2>
+<p>Затем можно запустить систему с помощью launch-файла. Управляйте одной из черепах — вторая будет следовать автоматически.</p>
+<pre><code>ros2 launch turtle_tf2_py turtle_tf2_demo.launch.py
+ros2 run turtlesim turtle_teleop_key
+</code></pre>
+<p>Когда мы управляем движением одной черепахи, вторая следует за ней.</p>
+<p><img alt="рисунок" src="assets/img_f6780b848bb57337.png" /></p>
+<h2 id="33-tf">3.3 Просмотр дерева TF</h2>
+<pre><code>ros2 run rqt_tf_tree rqt_tf_tree
+</code></pre>
+<p>Дерево преобразований TF можно посмотреть в окне rqt.</p>
+<p><img alt="рисунок" src="assets/img_ce79ed28f82570fe.png" /></p>
+<h2 id="34">3.4 Запрос информации о преобразовании координат</h2>
+<p>Одного просмотра структуры систем координат недостаточно. Если нужно узнать конкретные отношения между двумя системами координат, используйте инструмент tf2_echo:</p>
+<pre><code>ros2 run tf2_ros tf2_echo turtle2 turtle1
+</code></pre>
+<p>После успешного запуска терминал будет многократно выводить значения преобразования систем координат.</p>
+<p><img alt="рисунок" src="assets/img_8eb44bbea289b8bb.png" /></p>
+<h2 id="35">3.5 Визуализация систем координат</h2>
+<p>Запустите rviz2 и добавьте плагин отображения TF.</p>
+<pre><code>rviz2
+</code></pre>
+<p>Задайте в rviz2 систему координат отсчёта «world», добавьте плагин отображения TF, затем задайте движение черепахи. Оси координат в rviz начнут двигаться. Разве это не нагляднее?</p>
+<p><img alt="рисунок" src="assets/img_6774f1195a9f0f0d.png" /></p>
+<h1 id="4">4. Статическое преобразование координат</h1>
+<p>Статическое преобразование координат — это фиксированное относительное положение двух систем координат. Например, положение между радаром и base_link неизменно.</p>
+<p>Пример: для наглядности этот урок лучше выполнять в виртуальной машине</p>
+<h2 id="41-a-b">4.1. Публикация позы из A в B</h2>
+<pre><code>ros2 run tf2_ros static_transform_publisher 0 0 3 0 0 3.14 A B
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a112847343b9e387.png" /></p>
+<h2 id="42-tf">4.2. Отслеживание/получение связей TF</h2>
+<pre><code>ros2 run tf2_ros tf2_echo A B
+</code></pre>
+<h2 id="43-rviz">4.3. Визуализация в RVIZ</h2>
+<p>Запустите rviz2 и добавьте плагин отображения TF.</p>
+<pre><code>rviz2
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fd3f8c7c26d73311.png" /></p>
+<h1 id="5">5. Введение в пример</h1>
+<p>В предыдущем уроке мы разобрали отношения TF в предоставленном системой примере следования за черепахой. В этом уроке мы реализуем эту функциональность сами.</p>
+<p>Содержание урока:</p>
+<ul>
+<li>Реализация примера следования за черепахой программно</li>
+<li>Освоение программной реализации динамического вещателя (broadcaster)</li>
+<li>Освоение программной реализации преобразований координат между отслеживаемыми системами координат</li>
+<li>Освоение использования управления PID для преобразования физических величин (расстояния, угла) в переменные управления скоростью</li>
+</ul>
+<p>Продвинутое содержание:</p>
+<p>понимание возможности системы TF выполнять преобразования систем координат во временном измерении</p>
+<h1 id="6">6. Разбор принципов примера следования за черепахой</h1>
+<p><img alt="рисунок" src="assets/img_6299670b4eff19a9.png" /></p>
+<p>В симуляторе с двумя черепахами можно определить три системы координат. Например, глобальная система координат симулятора называется «world», а системы координат turtle1 и turtle2 расположены в центрах соответствующих черепах. Таким образом, относительное положение turtle1 и системы координат world представляет положение turtle1, и аналогично для turtle2.</p>
+<p>Чтобы черепаха 2 двигалась к черепахе 1, проведём линию между ними и добавим стрелку. Не напоминает ли это вычисления с векторами из школьного курса? Векторы используются для описания преобразований систем координат, поэтому в этом примере следования TF отлично подходит для решения задачи.</p>
+<p>Длина вектора представляет расстояние, а направление — угол. Зная расстояние и угол, можно вычислить скорость, задав произвольное время. Затем мы упаковываем и публикуем топик скорости — и черепаха 2 начинает движение.</p>
+<p>Таким образом, ядро этого примера — вычисления с векторами в системе координат. Поскольку две черепахи постоянно движутся, векторы тоже нужно вычислять с определённой периодичностью. Для этого требуется динамическое вещание и отслеживание в TF.</p>
+<h1 id="7">7. Создание нового пакета</h1>
+<ol>
+<li>Создайте новый пакет в каталоге src рабочей области для хранения наших файлов.</li>
+</ol>
+<pre><code>ros2 pkg create pkg_tf --build-type ament_python --dependencies rclpy --node-
+name turtle_tf_broadcaster
+</code></pre>
+<p>После выполнения команды будут созданы пакет pkg_tf и узел turtle_tf_broadcaster, а соответствующие файлы конфигурации настроены. Добавьте следующий код в файл turtle_tf_broadcaster.py:</p>
+<pre><code>import rclpy                                       # ROS2 Python interface
+library
+from rclpy.node import Node                        # ROS2 node class
+from geometry_msgs.msg import TransformStamped     # Coordinate transformation
+message
+import tf_transformations                          # TF coordinate
+transformation library
+from tf2_ros import TransformBroadcaster           # TF coordinate
+transformation broadcaster
+from turtlesim.msg import Pose                     # TurtleSim turtle position
+message
+</code></pre>
+<pre><code>class TurtleTFBroadcaster(Node):
+</code></pre>
+<pre><code>    def __init__(self, name):
+        super().__init__(name)                                # Initialize the
+ROS2 node parent class
+</code></pre>
+<pre><code>        self.declare_parameter('turtlename', 'turtle')        # Create a
+parameter for the turtle name
+        self.turtlename = self.get_parameter(                 # Externally set
+parameter value takes precedence; otherwise, default value is used.
+            'turtlename').get_parameter_value().string_value
+</code></pre>
+<pre><code>        self.tf_broadcaster = TransformBroadcaster(self)      # Create and
+initialize a TF coordinate transformation broadcast object
+</code></pre>
+<pre><code>        self.subscription = self.create_subscription(         # Create a
+subscriber to subscribe to turtle position messages
+            Pose,
+            f'/{self.turtlename}/pose',                       # Use the turtle
+name obtained from the parameters
+            self.turtle_pose_callback, 1)
+</code></pre>
+<pre><code>    def turtle_pose_callback(self, msg):                              # Create a
+callback function to handle turtle position messages and convert them into
+coordinate transformations
+        transform = TransformStamped()                                # Create a
+coordinate transformation message object
+</code></pre>
+<pre><code>        transform.header.stamp = self.get_clock().now().to_msg()      # Set the
+timestamp of the coordinate transformation message
+        transform.header.frame_id = 'world'                           # Set the
+source coordinate system for the coordinate transformation
+        transform.child_frame_id = self.turtlename                    # Set the
+target coordinate system for the coordinate transformation
+        transform.transform.translation.x = msg.x                     # Set the
+X, Y, and Z translations in the coordinate transformation
+        transform.transform.translation.y = msg.y
+        transform.transform.translation.z = 0.0
+        q = tf_transformations.quaternion_from_euler(0, 0, msg.theta) # Convert
+Euler angles to quaternions (roll, pitch, yaw)
+        transform.transform.rotation.x = q[0]                         # Set the
+X, Y, and Z rotations (quaternions) in the coordinate transformation
+        transform.transform.rotation.y = q[1]
+        transform.transform.rotation.z = q[2]
+        transform.transform.rotation.w = q[3]
+</code></pre>
+<pre><code>        # Send the transformation
+        self.tf_broadcaster.sendTransform(transform)     # Broadcast the
+coordinate transformation. When the turtle's position changes, the coordinate
+transformation information will be updated in time.
+</code></pre>
+<pre><code>def main(args=None):
+    rclpy.init(args=args)                                # Initialize the ROS2
+Python interface
+    node = TurtleTFBroadcaster(&quot;turtle_tf_broadcaster&quot;)  # Create and initialize
+a ROS2 node object
+    rclpy.spin(node)                                     # Loop and wait for
+ROS2 to exit
+    node.destroy_node()                                  # Destroy the node
+object
+    rclpy.shutdown()                                     # Shut down the ROS2
+Python interface
+</code></pre>
+<ol start="2">
+<li>Затем создайте новый файл <code>turtle_following.py</code> в том же каталоге, что и turtle_tf_broadcaster.py, и добавьте следующий код:</li>
+</ol>
+<pre><code>import math
+import rclpy                                              # ROS2 Python
+interface library
+from rclpy.node import Node                               # ROS2 node class
+import tf_transformations                                 # TF coordinate
+transformation library
+from tf2_ros import TransformException                    # TF left-side
+transformation exception class
+from tf2_ros.buffer import Buffer                         # Buffer class for
+storing coordinate transformation information
+from tf2_ros.transform_listener import TransformListener  # Listener class for
+coordinate transformations
+from geometry_msgs.msg import Twist                       # ROS2 velocity
+control message
+from turtlesim.srv import Spawn                           # Turtle spawning
+service interface
+class TurtleFollowing(Node):
+</code></pre>
+<pre><code>    def __init__(self, name):
+        super().__init__(name)                                      # Initialize
+the ROS2 node parent class
+</code></pre>
+<pre><code>        self.declare_parameter('source_frame', 'turtle1')           # Create a
+parameter for the source coordinate frame name
+        self.source_frame = self.get_parameter(                     # Externally
+set parameter values take precedence; otherwise, use the default values.
+            'source_frame').get_parameter_value().string_value
+</code></pre>
+<pre><code>        self.tf_buffer = Buffer()                                   # Create a
+buffer to store coordinate transformation information
+        self.tf_listener = TransformListener(self.tf_buffer, self)  # Create a
+coordinate transformation listener
+</code></pre>
+<pre><code>        self.spawner = self.create_client(Spawn, 'spawn')           # Create a
+client to request turtle spawning
+        self.turtle_spawning_service_ready = False                  # Flag
+indicating whether the turtle spawning service has been requested
+        self.turtle_spawned = False                                 # Flag
+indicating whether the turtle was successfully spawned
+</code></pre>
+<pre><code>        self.publisher = self.create_publisher(Twist, 'turtle2/cmd_vel', 1) #
+Create a velocity topic for following the moving turtle
+</code></pre>
+<pre><code>        self.timer = self.create_timer(1.0, self.on_timer)         # Create a
+fixed-period timer to control the movement of the following turtle
+</code></pre>
+<pre><code>    def on_timer(self):
+        from_frame_rel = self.source_frame                         # Source
+coordinate system
+        to_frame_rel   = 'turtle2'                                 # Target
+coordinate system
+</code></pre>
+<pre><code>        if self.turtle_spawning_service_ready:                     # If the
+turtle spawning service has been requested
+            if self.turtle_spawned:                                # If the
+follower turtle has been spawned
+                try:
+                    now = rclpy.time.Time()                        # Get the
+current time in the ROS system
+                    trans = self.tf_buffer.lookup_transform(       ## Monitor
+the coordinate transformation from the source coordinate system to the target
+coordinate system at the current moment
+                        to_frame_rel,
+                        from_frame_rel,
+                        now)
+                except TransformException as ex:                   # If the
+coordinate transformation acquisition fails, report the exception
+                    self.get_logger().info(
+                        f'Could not transform {to_frame_rel} to
+{from_frame_rel}: {ex}')
+                    return
+</code></pre>
+<pre><code>                msg = Twist()                                      # Create a
+speed control message
+</code></pre>
+<pre><code>                scale_rotation_rate = 1.0                          # Calculate
+angular velocity based on the turtle's angle.
+                msg.angular.z = scale_rotation_rate * math.atan2(
+                    trans.transform.translation.y,
+                    trans.transform.translation.x)
+</code></pre>
+<pre><code>                scale_forward_speed = 0.5                          # Calculate
+linear velocity based on the turtle's distance.
+                msg.linear.x = scale_forward_speed * math.sqrt(
+                    trans.transform.translation.x ** 2 +
+                    trans.transform.translation.y ** 2)
+</code></pre>
+<pre><code>                self.publisher.publish(msg)                        # Publish
+velocity command for the turtle to follow.
+            else:                                                  # If the
+following turtle is not spawned.
+                if self.result.done():                             # Check if
+the turtle is spawned.
+                    self.get_logger().info(
+                        f'Successfully spawned {self.result.result().name}')
+                    self.turtle_spawned = True
+                else:                                              # Still no
+following turtle spawned.
+                    self.get_logger().info('Spawn is not finished')
+        else:                                                      # If no
+turtle spawning service is requested
+            if self.spawner.service_is_ready():                    # If the
+turtle spawning server is ready
+                request = Spawn.Request()                          # Create a
+request data
+                request.name = 'turtle2'                           # Set the
+content of the request data, including turtle name, xy position, and posture
+                request.x = float(4)
+                request.y = float(2)
+                request.theta = float(0)
+</code></pre>
+<pre><code>                self.result = self.spawner.call_async(request)     # Send
+service request
+                self.turtle_spawning_service_ready = True          # Set the
+flag to indicate that the request has been sent
+            else:
+                self.get_logger().info('Service is not ready')     # Turtle
+spawning server is not ready
+</code></pre>
+<pre><code>def main(args=None):
+    rclpy.init(args=args)                       # ROS2 Python interface
+initialization
+    node = TurtleFollowing(&quot;turtle_following&quot;)  # Create and initialize a ROS2
+node object.
+    rclpy.spin(node)                            # Loop and wait for ROS2 to
+exit.
+    node.destroy_node()                         # Destroy the node object
+    rclpy.shutdown()                            # Shut down the ROS2 Python
+interface.
+</code></pre>
+<ol start="3">
+<li>Создайте в пакете pkg_tf новую папку launch, в ней файл <code>turtle_following.launch.py</code> и добавьте следующее содержимое:</li>
+</ol>
+<pre><code>from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+</code></pre>
+<pre><code>def generate_launch_description():
+</code></pre>
+<pre><code>    return LaunchDescription([
+        DeclareLaunchArgument('source_frame', default_value='turtle1',
+description='Target frame name.'),
+        Node(
+            package='turtlesim',
+            executable='turtlesim_node',
+        ),
+        Node(
+            package='pkg_tf',
+            executable='turtle_tf_broadcaster',
+            name='broadcaster1',
+            parameters=[
+                {'turtlename': 'turtle1'}
+            ]
+        ),
+        Node(
+            package='pkg_tf',
+            executable='turtle_tf_broadcaster',
+            name='broadcaster2',
+            parameters=[
+                {'turtlename': 'turtle2'}
+            ]
+        ),
+        Node(
+            package='pkg_tf',
+            executable='turtle_following',
+            name='listener',
+            parameters=[
+                {'source_frame': LaunchConfiguration('source_frame')}
+            ]
+        ),
+    ])
+</code></pre>
+<h1 id="8">8. Редактирование файла конфигурации</h1>
+<h2 id="81-setuppy">8.1. Настройка в setup.py</h2>
+<p>Импорт необходимых библиотек</p>
+<pre><code>import os
+from glob import glob
+</code></pre>
+<p>Добавьте информацию об узле turtle_following и следующую команду, чтобы копировать launch-файл в общедоступный каталог установки (install).</p>
+<pre><code>(os.path.join('share',package_name,'launch'),glob('launch/*')),
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cf055c46360f20a0.png" /></p>
+<h1 id="9">9. Сборка пакета</h1>
+<pre><code>colcon build --packages-select pkg_tf
+</code></pre>
+<p><img alt="рисунок" src="assets/img_845c5b3dddf54412.png" /></p>
+<h1 id="10">10. Запуск программы</h1>
+<p>Обновите переменные окружения терминала, затем выполните</p>
+<pre><code>ros2 launch pkg_tf turtle_following.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e464831702046535.png" /></p>
+<p>Запустите узел клавиатурного управления черепахой и управляйте движением первой черепахи; вторая будет следовать автоматически.</p>
+<pre><code>ros2 run turtlesim turtle_teleop_key
+</code></pre>
+<p><img alt="рисунок" src="assets/img_8b5ae31c64ef1e97.png" /></p>
+<p>В этом терминале нажимайте клавиши вверх, вниз, влево и вправо, чтобы управлять движением одной черепахи. Вторая будет следовать за ней, пока они не совпадут.</p>
+<h1 id="11">11. Продвинутое содержание</h1>
+<p>Понимание возможностей TF выполнять преобразования во времени</p>
+<p>Buffer автоматически кэширует все отношения преобразований TF в системе TF за последние 10 секунд (желаемую длительность кэширования можно задать через конструктор Buffer). Все преобразования в буфере привязаны ко времени и отслеживаются. Даже если две системы координат находятся в разных моментах времени, отношение между ними можно найти. Подробное объяснение этого принципа смотрите в материалах по проектированию системы TF (они лежат в папке этого раздела или по ссылке в начале раздела).</p>
+<p><img alt="рисунок" src="assets/img_f826470d652e5e2a.png" /></p>
+<p>Ниже — дополнение к примеру следования за черепахой. Красная стрелка показывает, что преобразование между двумя системами координат в разные моменты времени можно найти через время.</p>
+<p><img alt="рисунок" src="assets/img_3f48e4c6d4bee065.png" /></p>
+<p>Перевод текста экранного снимка: окно rviz2, диалог Create visualization (создание визуализации); вкладки «By display type» (по типу отображения) и «By topic» (по топику); в списке: octomap_rviz_plugins, rtabmap_rviz_plugins, rviz_common, rviz_default_plugins, внутри него — Axes, Camera, FluidPressure, Grid, GridCells, Illuminance, Image, InteractiveMarkers, LaserScan, Map, Marker (фрагмент выделен красной рамкой); ниже поля Description и Display Name, кнопки Cancel и OK.</p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">← 22.ROS2 Gazebo simulation platform</a> <a class="next" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library →</a></nav>
+</main>
+</body></html>

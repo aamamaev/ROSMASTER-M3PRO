@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Развёртывание локальной базы знаний RAG — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><div class="sec">12.AI Model Development</div><a class="pg" href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">Register a model service account</a><a class="pg" href="../../12.AI Model Development/02. Configuring API-KEY/02. Configuring API-KEY.html">02. Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/02. Configuring API-KEY/02.Configuring API-KEY.html">02.Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/03. Introduction to Dify/3. Introduction to Dify.html">3. Introduction to Dify</a><a class="pg" href="../../12.AI Model Development/04. Basic Dify Features/Basic Dify Features.html">Basic Dify Features</a><a class="pg" href="../../12.AI Model Development/05. AI Large Model Development - chatbot/AI Large Model Development - chatbot.html">AI Large Model Development - chatbot</a><a class="pg active" href="../../12.AI Model Development/06. Deploy the RAG knowledge base/Deploy the RAG knowledge base.html">Deploy the RAG knowledge base</a><a class="pg" href="../../12.AI Model Development/07. RAG knowledge base + chatbot/RAG knowledge base + chatbot.html">RAG knowledge base + chatbot</a><a class="pg" href="../../12.AI Model Development/08. AI agent workflow/AI agent workflow.html">AI agent workflow</a><a class="pg" href="../../12.AI Model Development/09. Custom wake-up response/Custom wake-up response.html">Custom wake-up response</a><a class="pg" href="../../12.AI Model Development/10. Core module testing tools/10. Core module testing tools.html">10. Core module testing tools</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 12.AI Model Development</div>
+<h1>Развёртывание локальной базы знаний RAG</h1>
+<p>Развёртывание локальной базы знаний RAG</p>
+<ol>
+<li>
+<p>Содержание руководства</p>
+</li>
+<li>
+<p>Запуск сервиса Dify</p>
+</li>
+<li>
+<p>Просмотр предустановленной базы знаний</p>
+</li>
+<li>
+<p>Расширение базы знаний RAG</p>
+</li>
+</ol>
+<p>4.1 База знаний в экономичном режиме 4.2 База знаний в режиме высокого качества 4.3 Тестирование поиска (recall)</p>
+<h2 id="1">1. Содержание руководства</h2>
+<p>Освойте процесс и способы локального развёртывания, отладки и тестирования базы знаний RAG. Освойте метод расширения базы знаний RAG с учётом конкретных сценариев ваших задач.</p>
+<p>[TIP]</p>
+<p>База знаний RAG помогает общим большим ИИ-моделям предоставлять справочные знания в отраслевых сферах, не даёт им генерировать галлюцинации и повышает способность модели отвечать с опорой на знания в отраслевых сферах. База знаний RAG помогает роботам быстро расширять обобщённые возможности в различных сценариях задач.</p>
+<h2 id="2-dify">2. Запуск сервиса Dify</h2>
+<p>Подключитесь к компьютеру автомобиля по VNC или SSH и введите в терминале следующую команду:</p>
+<pre><code>bringup_dify
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fcc26070619565d0.png" /></p>
+<p>Проверьте IP-адрес автомобиля (его можно проверить на экране OLED, с помощью <code>ifconfig</code> или прямо в терминале). Введите IP-адрес автомобиля прямо в адресную строку браузера, чтобы открыть страницу управления Dify.</p>
+<p><img alt="рисунок" src="assets/img_18b8c0254e81ce27.png" /></p>
+<h2 id="3">3. Просмотр предустановленной базы знаний</h2>
+<p>Нажмите страницу «Knowledge Base» на главной странице. В Dify предустановлены две базы знаний RAG: содержимое у них одинаковое, а язык — разный.</p>
+<p>[TIP]</p>
+<p>Предустановленная база знаний предоставляет обучающие примеры для некоторых сценариев задач и помогает ИИ-модели быстро освоить соответствующие навыки.</p>
+<p><img alt="рисунок" src="assets/img_2a3e4d502df7d4fe.png" /></p>
+<p>Откройте базу знаний: в ней содержится предустановленный файл Sample training for the decision-making level, включающий: Sample training for the decision-making level — хранит предустановленные справочные примеры, связанные с конкретными сценариями задач.</p>
+<p><img alt="рисунок" src="assets/img_37861ba047f5c891.png" /></p>
+<h2 id="4-rag">4. Расширение базы знаний RAG</h2>
+<p>Чтобы добавить новую базу знаний, нажмите «Create Knowledge».</p>
+<p><img alt="рисунок" src="assets/img_6c93558f5aba2a00.png" /></p>
+<p>В качестве примера рассмотрим импорт локальных данных. Нажмите «Import Existing file» -&gt; Select File -&gt; Next</p>
+<p><img alt="рисунок" src="assets/img_34d4f17a5811cee7.png" /></p>
+<p>Затем вы попадёте на страницу настройки базы знаний. Нажмите блок предпросмотра, чтобы увидеть, как выполняется разбиение файла на фрагменты. Здесь для режима индексации выберите «Economic».</p>
+<p>[!TIP]</p>
+<p>Начинающим для обучения и тестирования рекомендуется использовать экономичный режим. Разница между двумя режимами индексации:</p>
+<p>Экономичный: выполняет поиск содержимого в базе знаний по ключевым словам. Расширенный поиск по схожей семантике он выполнять не может, а способ поиска фрагментов знаний относительно жёсткий. Режим высокого качества: требует модели векторного представления (embedding), что расходует дополнительные токены, и модели rerank, благодаря чему поиск схожих семантических фрагментов становится более точным.</p>
+<p>Режим базы знаний по умолчанию — режим высокого качества.</p>
+<h2 id="41">4.1 База знаний в экономичном режиме</h2>
+<p>Выбрав приведённую ниже конфигурацию, нажмите «Save and Process».</p>
+<p><img alt="рисунок" src="assets/img_effbf30ea6a67158.png" /></p>
+<p>Затем дождитесь завершения векторного представления (embedding) и нажмите переход к документу.</p>
+<p><img alt="рисунок" src="assets/img_ecc344bffc7edf72.png" /></p>
+<p>Когда база знаний работает нормально, в статусе отображается available. Затем нажмите на файл базы знаний.</p>
+<p><img alt="рисунок" src="assets/img_941ac149e1d73c03.png" /></p>
+<p>После этого можно увидеть разбитые на фрагменты материалы базы знаний. Мелкий текст под каждым фрагментом показывает автоматически подобранные ключевые слова для этого фрагмента (доступно только в экономичном режиме).</p>
+<p><img alt="рисунок" src="assets/img_41cb21c9b8aa4bb5.png" /></p>
+<p>Если ключевые слова точно не описывают фрагмент знаний, нажмите «Edit» справа от фрагмента, чтобы отредактировать содержимое или ключевые слова этого фрагмента. На рисунке ниже показаны изменённые ключевые слова — после правки нажмите save.</p>
+<p><img alt="рисунок" src="assets/img_dea069e5a03d5863.png" /></p>
+<h2 id="42">4.2 База знаний в режиме высокого качества</h2>
+<p>Если позже понадобится база знаний высокого качества, обратитесь к этому разделу руководства. Создание базы знаний и импорт файлов выполняются как раньше. Здесь для способа индексации выберите «High-Quality», а способ поиска — любой. В качестве примера возьмём гибридный поиск. Наконец, сохраните и запустите обработку.</p>
+<p><img alt="рисунок" src="assets/img_78bc08ad42257776.png" /></p>
+<h2 id="43-recall">4.3 Тестирование поиска (recall)</h2>
+<p>Тестирование поиска проверяет фактическую эффективность извлечения релевантных фрагментов знаний из базы знаний по введённому запросу и помогает оптимизировать качество ответов ИИ-модели. Откройте базу знаний и нажмите «Retrieval Testing» слева.</p>
+<p><img alt="рисунок" src="assets/img_e5c9e28365204e8a.png" /></p>
+<p>Введите тестовое содержимое в поле исходного текста (имитируя ввод пользователя при реальном использовании) и нажмите «Test». Справа появятся извлечённые абзацы и материалы базы знаний, связанные с введённым содержимым. Здесь тестируется база знаний в экономичном режиме, которая ищет информацию по ключевым словам.</p>
+<p><img alt="рисунок" src="assets/img_3b9ac0ee693982e3.png" /></p>
+<p>Если база знаний работает в режиме высокого качества, у извлечённых фрагментов будет оценка <code>SCORE</code>. Чем выше оценка, тем выше связь фрагмента с введённым содержимым. Базы знаний в режиме высокого качества умеют выполнять ассоциативный поиск по схожей семантике, но и расходуют токены.</p>
+<p><img alt="рисунок" src="assets/img_3fd9ac3266b65f93.png" /></p>
+<nav class="pager"><a class="prev" href="../../12.AI Model Development/05. AI Large Model Development - chatbot/AI Large Model Development - chatbot.html">← AI Large Model Development - chatbot</a> <a class="next" href="../../12.AI Model Development/07. RAG knowledge base + chatbot/RAG knowledge base + chatbot.html">RAG knowledge base + chatbot →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6、Создание среды разработки робота в Docker — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><div class="sec">19.Docker Course</div><a class="pg" href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">1、Docker overview and docker installation</a><a class="pg" href="../../19.Docker Course/2.Common commands for docker image containers/2、Common commands for docker image containers.html">2、Common commands for docker image containers</a><a class="pg" href="../../19.Docker Course/3.Docker images deeply understand and publish images/3、Docker images deeply understand and publish images.html">3、Docker images deeply understand and publish images</a><a class="pg" href="../../19.Docker Course/4.Docker hardware interaction and data processing/4、Docker hardware interaction and data processing.html">4、Docker hardware interaction and data processing</a><a class="pg" href="../../19.Docker Course/5.Enter the bot's docker container/5、Enter the bot's docker container.html">5、Enter the bot&#x27;s docker container</a><a class="pg active" href="../../19.Docker Course/6.Robot development environment construction in Docker/6、Robot development environment construction in Docker.html">6、Robot development environment construction in Docker</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 19.Docker Course</div>
+<h1>6、Создание среды разработки робота в Docker</h1>
+<ol start="6">
+<li>Создание среды разработки робота в Docker</li>
+</ol>
+<p>6.1 Доступ к Docker через Jupyter Lab · 6.2 Доступ к Docker через VS Code</p>
+<p>6.2.1 Настройка удалённого доступа · 6.2.2 Настройка VS Code</p>
+<p>6.2.2.1 Загрузка и установка VS Code · 6.2.2.2 Настройка удалённого входа VS Code по SSH на хост · 6.2.2.3 Вход в контейнер робота · 6.2.2.4 Настройка окружения Docker на удалённом хосте в VS Code · 6.2.2.5 Настройка входа без пароля</p>
+<p>Рекомендуемая конфигурация окружения и программно-аппаратного обеспечения:</p>
+<p>ЭТАЛОННАЯ МОДЕЛЬ: робот ROSMASTER X3. Аппаратная конфигурация робота: контроллер управления серии Arm, лидар Silan A1, глубинная камера AstraPro Plus. Система робота: Ubuntu (версия не требуется) + docker (версия 20.10.21 и выше)</p>
+<p>Виртуальная машина ПК: Ubuntu (20.04) + ROS2 (Foxy)</p>
+<p>Сценарий использования: применение на относительно ровной 2D-поверхности</p>
+<h2 id="61-docker-jupyter-lab">6.1 Доступ к Docker через Jupyter Lab</h2>
+<ol>
+<li>Войдите в контейнер (см. раздел [5. Вход в контейнер Docker робота]) и выполните следующую</li>
+</ol>
+<p>команду:</p>
+<p>Примечание: при использовании Jupyter Lab в контейнере Docker контейнер нужно запускать в режиме хоста: добавьте параметр <code>--net=host</code> при запуске контейнера</p>
+<pre><code>root@ubuntu:/# jupyter lab --allow-root
+[I 2023-04-24 09:27:45.265 ServerApp] Package jupyterlab took 0.0001s to import
+[I 2023-04-24 09:27:45.277 ServerApp] Package jupyter_server_fileid took 0.0096s to
+import
+[I 2023-04-24 09:27:45.297 ServerApp] Package jupyter_server_terminals took 0.0190s
+to import
+[I 2023-04-24 09:27:45.429 ServerApp] Package jupyter_server_ydoc took 0.1301s to
+import
+[I 2023-04-24 09:27:45.431 ServerApp] Package nbclassic took 0.0001s to import
+..................
+</code></pre>
+<ol start="2">
+<li>На другом устройстве откройте в браузере Windows или Ubuntu (устройства должны быть в одной локальной сети; 192.168.2.102 — IP-адрес контейнера Docker)</li>
+</ol>
+<pre><code>http://192.168.2.102:8888/lab
+Enter the password: Yahboom            enter Jupyter Lab
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cbbc40a8b742fb70.png" /></p>
+<p>Следующий каталог — это путь к проекту робота:</p>
+<p><img alt="рисунок" src="assets/img_41e64a2e4e125924.png" /></p>
+<h2 id="62-docker-vs-code">6.2 Доступ к Docker через VS Code</h2>
+<p>Рассмотрим на примере настройку доступа VS Code к контейнеру Docker в Windows; шаги подключения к Docker в Ubuntu в целом те же.</p>
+<h2 id="621">6.2.1 Настройка удалённого доступа</h2>
+<p>См. главу [VI. Операционная система Linux ---- 3. Дистанционное управление]. Убедитесь, что Windows может подключаться к хосту Docker [робот] по telnet:</p>
+<pre><code>Open cmd in windows enter ssh command test: ssh jetson@192.168.2.102 (username and
+ip modified to own)
+</code></pre>
+<pre><code>Or use remote tools: putty, xshell, securecrt, winscp, mobaxterm, finalshell, etc
+</code></pre>
+<h2 id="622-vs-code">6.2.2 Настройка VS Code</h2>
+<h3 id="6221-vs-code">6.2.2.1 Загрузка и установка VS Code</h3>
+<p>Официальный сайт VS Code: https://code.visualstudio.com/ — загрузите и установите версию для Windows.</p>
+<h3 id="6222-vs-code-ssh">6.2.2.2 Настройка удалённого входа VS Code по SSH на хост</h3>
+<ol>
+<li>Откройте VS Code, нажмите на значок со стрелкой в левом нижнем углу, введите в строке поиска</li>
+</ol>
+<p>remote, выберите плагин Remote Development и нажмите Install, чтобы установить плагин</p>
+<p><img alt="рисунок" src="assets/img_da881710eac1b3ad.png" /></p>
+<p>VS Code по умолчанию устанавливается на английском языке; для локализации можно установить китайский плагин:</p>
+<p><img alt="рисунок" src="assets/img_a717c85bcb52ee93.png" /></p>
+<ol start="2">
+<li>Нажмите в VS Code сочетание клавиш [Ctrl + Shift + P], чтобы открыть окно ввода команд, наберите:</li>
+</ol>
+<p>remote, затем войдите на удалённый хост [робот], следуя подсказкам ниже.</p>
+<p><img alt="рисунок" src="assets/img_946aa2a0ebcaf536.png" /></p>
+<p><img alt="рисунок" src="assets/img_d39895e3a83d3801.png" /></p>
+<p><img alt="рисунок" src="assets/img_9188578e00e2a2c3.png" /></p>
+<p><img alt="рисунок" src="assets/img_2257fadfc4f1bc3a.png" /></p>
+<p><img alt="рисунок" src="assets/img_3f79dbe386224d80.png" /></p>
+<p><img alt="рисунок" src="assets/img_d446f2b432097de0.png" /></p>
+<p>Перевод текста со скриншотов (настройка удалённого подключения в VS Code):</p>
+<ol>
+<li>В окне команд введите <code>remote</code> и выберите команду <strong>Remote-SSH: Add New SSH Host...</strong> (в списке также есть <strong>Remote-SSH: Connect to Host...</strong>, «Просмотр: показать диспетчер удалённых ресурсов», <strong>Remote-Tunnels: Get Started with VS Code Tunnels</strong>).</li>
+<li>В поле <strong>Enter SSH Connection Command</strong> введите команду подключения вида <code>ssh jetson@192.168.2.102</code> и нажмите Enter (для отмены — Esc).</li>
+<li>В окне <strong>Select SSH configuration file to update</strong> выберите файл конфигурации, например <code>C:\Users\Admin\.ssh\config</code>.</li>
+<li>Появится уведомление <strong>Host added!</strong> («хост добавлен») — нажмите <strong>Connect</strong> (подключиться).</li>
+<li>В окне <strong>Select the platform of the remote host "192.168.2.102"</strong> выберите платформу удалённого хоста — <strong>Linux</strong>.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_51a8c53284b769e3.png" /></p>
+<p>Если вы видите экран, показанный выше, значит вы успешно вошли на хост.</p>
+<h3 id="6223">6.2.2.3 Вход в контейнер робота</h3>
+<p>Смотрите руководство в разделе [5. Вход в контейнер Docker робота].</p>
+<h3 id="6224-docker-vs-code">6.2.2.4 Настройка окружения Docker на удалённом хосте в VS Code</h3>
+<ol>
+<li>Установите плагин Docker на удалённом хосте [робот].</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_cbd819a84f923e38.png" /></p>
+<ol start="2">
+<li>После установки в левой панели навигации появится значок Docker</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_9e4595a125214a95.png" /></p>
+<ol start="3">
+<li>Нажмите на значок Docker</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_aefe871fe25caf99.png" /></p>
+<ol start="4">
+<li>Нажмите правой кнопкой мыши на запущенный контейнер и выполните операции, показанные ниже:</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_a43e430ff1a6d2c2.png" /></p>
+<p><img alt="рисунок" src="assets/img_f1f3c9d224668669.png" /></p>
+<ol start="5">
+<li>Откроется новое окно; если вы видите следующее, значит выполнен вход в контейнер</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_2b6789d70da58c8d.png" /></p>
+<ol start="6">
+<li>Откройте каталог</li>
+</ol>
+<pre><code>/root/yahboomcar_ros2_ws  # This is the project path for the bot
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fd75e8f36b2b22bb.png" /></p>
+<p><img alt="рисунок" src="assets/img_888dbd9570fcec5e.png" /></p>
+<p>Перевод текста со скриншотов (открытие каталога в VS Code):</p>
+<ul>
+<li>На стартовой странице <strong>Visual Studio Code</strong> в разделе «Запуск» выберите <strong>«Открыть папку...»</strong> (Open Folder), в списке «Недавние» показаны недавно открытые проекты, например <code>/root/yahboomcar_ros2_ws [Container yahboomtechnology/ros-foxy:3....]</code>.</li>
+<li>В диалоговом окне <strong>«Открыть папку»</strong> введите путь <code>/root/</code> и в списке каталогов выберите <code>yahboomcar_ros2_ws</code>, затем нажмите «ОК» (OK).</li>
+</ul>
+<p><img alt="рисунок" src="assets/img_4fb36c241db8ce55.png" /></p>
+<p>Перевод текста со скриншота: в диалоговом окне <strong>«Открыть папку»</strong> указан путь <code>/root/yahboomcar_ros2_ws/</code>, в списке видны каталоги проекта (<code>.git</code>, <code>.vscode</code>, <code>KNN</code>, <code>Pytorch_demo</code>, <code>Rosmaster</code>, <code>software</code>, <code>temp</code>, <code>TensorFlow_demo</code>, <code>yahboomcar_ws</code>) — нажмите кнопку «ОК».</p>
+<p><img alt="рисунок" src="assets/img_caa480a1725b5e36.png" /></p>
+<ol start="7">
+<li>Аналогично можно устанавливать в контейнер и нужные нам плагины — это удобно для разработки</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_3a94c50f45e0a159.png" /></p>
+<p>Помимо ROS, здесь рекомендуется установить следующие плагины:</p>
+<p><img alt="рисунок" src="assets/img_d4a0bec40ab457c7.png" /></p>
+<p>После выполнения описанных выше шагов можно работать с файлами кода в контейнере: разрабатывать и изучать.</p>
+<h3 id="6225">6.2.2.5 Настройка входа без пароля</h3>
+<p>На описанных выше этапах на некоторых шагах приходится вводить пароль хоста. Есть ещё одна оптимизация — настроить вход без пароля.</p>
+<ol>
+<li>Сначала проверьте вход на хост [робот] по SSH из Windows, команда выглядит так:</li>
+</ol>
+<pre><code>ssh jetson@192.168.2.102 (username and IP modified to own)
+</code></pre>
+<p>В этом случае вы увидите, что нужно ввести пароль хоста</p>
+<ol start="2">
+<li>Теперь настроим вход без пароля</li>
+</ol>
+<p>(1) Добавление переменных окружения. Откройте страницу свойств переменных окружения, в разделе пользовательских переменных нажмите «Создать»; переменная — <code>HOME</code>, значение — <code>C:\Users\&lt;name&gt;</code>, где <code>&lt;name&gt;</code> — имя пользователя (имя пользователя своего компьютера можно посмотреть в системе); создаваемая пара ключей по умолчанию сохраняется в этот каталог.</p>
+<p><img alt="рисунок" src="assets/img_a79eabdc9dd6a1c7.png" /></p>
+<p>(2) Создание пары ключей. Откройте командную строку cmd и выполните её в каталоге, где находится программа ssh, либо — после добавления каталога в системную переменную <code>PATH</code> — выполните в любом месте команду <code>ssh-keygen -t rsa</code>, чтобы создать ключ; затем всё время нажимайте Enter: когда увидите сгенерированный отпечаток ключа, значит ключ создан успешно. После этого в каталоге <code>.ssh</code> пользовательского каталога появятся ещё два файла: <code>id_rsa</code> (закрытый ключ) и <code>id_rsa.pub</code> (открытый ключ)</p>
+<p><img alt="рисунок" src="assets/img_a181b973bd986d8a.png" /></p>
+<p>(3) Добавление открытого ключа на хост. Аналогично откройте командную строку cmd и введите:</p>
+<pre><code>ssh username@host &quot;cat &gt;&gt; ~/.ssh/authorized_keys&quot; &lt; C:\Users\&lt;name&gt;\.ssh\id_rsa.pub
+#For example: Modify ssh jetson@192.168.2.102 &quot;cat &gt;&gt; ~/.ssh/authorized_keys&quot; &lt;
+C:\Users\Admin\.ssh\id_rsa.pub
+</code></pre>
+<p>Эта команда сначала выполняет вход на хост, а затем добавляет открытый ключ с локального компьютера (Win) в личный каталог учётной записи хоста — так достигается вход без пароля. Примечание: на этом шаге потребуется пароль учётной записи хоста.</p>
+<p>(4) Проверка. Снова выполните вход на хост [робот] по ssh из Windows, команда следующая:</p>
+<pre><code>ssh jetson@192.168.2.102 (username and IP modified to own)
+</code></pre>
+<p>Теперь вы убедитесь, что пароль больше вводить не нужно.</p>
+<p>Перезапустите VS Code: там, где раньше требовался пароль, вводить его больше не придётся.</p>
+<nav class="pager"><a class="prev" href="../../19.Docker Course/5.Enter the bot's docker container/5、Enter the bot's docker container.html">← 5、Enter the bot&#x27;s docker container</a> <a class="next" href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">1. Introduction to Open Source CV →</a></nav>
+</main>
+</body></html>

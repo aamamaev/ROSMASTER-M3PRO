@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7.YOLOv8 object detection — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg active" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>7.YOLOv8 object detection</h1>
+<h2 id="yolov8">Обнаружение объектов Yolov8</h2>
+<h2 id="1">1. Описание содержания</h2>
+<p>Этот раздел предназначен только для платы Orin и в основном знакомит с фреймворком YOLOv8 и его применением для обнаружения объектов (object detection).</p>
+<h3 id="11-yolov8">1.1 Введение в YOLOv8</h3>
+<p>YOLOv8 — модель обнаружения объектов, представленная компанией Ultralytics в 2023 году. По сравнению с предыдущими версиями (например, YOLOv5) она даёт значительный прирост точности, скорости и удобства использования. Широко применяется в задачах компьютерного зрения: обнаружение объектов, сегментация изображений и оценка позы.</p>
+<p>Возможности YOLOv8:</p>
+<ul>
+<li><strong>Обновление архитектуры</strong>: в качестве базовой backbone-сети используется CSPDarknet53; в сочетании с улучшенной сетью слияния признаков (PAN-FPN) это усиливает извлечение многомасштабных признаков.</li>
+<li><strong>Оптимизация головы детекции</strong>: применён дизайн Anchor-Free — центральная точка, ширина и высота объекта предсказываются напрямую, без ограничений заранее заданного размера опорной рамки, как в традиционных методах на основе якорей. Это упрощает устройство модели и повышает точность обнаружения мелких объектов.</li>
+<li><strong>Улучшение функции потерь</strong>: для классификации используется Varifocal Loss (оптимизирован под дисбаланс классов), а для локализации — сочетание CIoU Loss и <strong>DFL (Distribution Focal Loss)</strong>, что повышает точность предсказания рамки объекта.</li>
+<li><strong>Поддержка многозадачности</strong>: помимо обнаружения объектов поддерживаются инстанс-сегментация (Instance Segmentation — разделение объектов по маскам) и оценка позы (Pose Estimation — обнаружение ключевых точек человека) при единой архитектуре модели.</li>
+<li><strong>Инженерная оптимизация</strong>: компактный Python API и инструменты командной строки, экспорт в форматы ONNX и TensorRT для удобного развёртывания на пограничных устройствах или в облаке.</li>
+</ul>
+<p>Сценарии применения YOLOv8:</p>
+<ul>
+<li>мониторинг в реальном времени (например, обнаружение пеших людей и транспорта);</li>
+<li>беспилотное вождение (распознавание препятствий);</li>
+<li>зрение робота (захват объектов);</li>
+<li>промышленная проверка качества (обнаружение дефектов) и т. д.</li>
+</ul>
+<p>Посетите официальный сайт [Explore Ultralytics YOLOv8 - Ultralytics YOLO Docs], чтобы скачать обученную модель и узнать больше об использовании YOLOv8.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Введите в терминале следующую команду для запуска камеры:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>Затем откройте другой терминал и введите следующую команду для запуска обнаружения объектов в Yolov8:</p>
+<pre><code>ros2 run yahboom_yolov8 yolov8_detect
+</code></pre>
+<p>Затем откройте третий терминал и введите следующую команду для запуска rqt_image_view и просмотра изображения:</p>
+<pre><code>ros2 run rqt_image_view rqt_image_view
+</code></pre>
+<p>В левом верхнем углу выберите топик <code>/detect_image</code> и нажмите кнопку обновления справа, чтобы увидеть изображение с результатами обнаружения, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_002c359befa69cb3.png" /></p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к коду: <code>/home/jetson/yahboomcar_ws/src/yahboom_yolov8/yahboom_yolov8/yolov8_track.py</code></p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import cv2
+import numpy as np
+from collections import OrderedDict, namedtuple
+import time
+import torch
+import sys
+sys.path.append('/home/jetson/yahboomcar_ws/src/yahboom_yolov8/yahboom_yolov8/yolov8')
+from ultralytics.utils.ops import non_max_suppression, scale_boxes
+from ultralytics import YOLO
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+#Created a YOLO model instance
+model = YOLO('/home/jetson/yahboomcar_ws/src/yahboom_yolov8/yahboom_yolov8/yolov8/weights/yolov8n.pt')
+</code></pre>
+<p>Инициализация программы, определение издателей и подписчиков:</p>
+<pre><code>def __init__(self,name):
+    super().__init__(name)
+    self.rgb_bridge = CvBridge()
+    self.msg2img_bridge = CvBridge()
+    self.yolov8_img_pub = self.create_publisher(Image,&quot;detect_image&quot;,1)
+    self.sub_rgb = self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.get_RGBImageCallBack,100)
+</code></pre>
+<p>Функция обратного вызова цветного топика <code>get_RGBImageCallBack</code>:</p>
+<pre><code>def get_RGBImageCallBack(self,rgb_msg):
+    rgb_image = self.msg2img_bridge.imgmsg_to_cv2(rgb_msg, &quot;rgb8&quot;)
+    self.process(rgb_image)
+</code></pre>
+<p>Функция обработки изображения <code>process</code>:</p>
+<pre><code>def process(self,frame):
+    #The loaded YOLOv8 model tracks the target for a single input frame and returns an object containing the tracking results. This object contains not only the conventional detection results (target category, confidence, bounding box coordinates), but also the track_id of each target (a unique identifier used to distinguish different targets).
+    results = model.track(frame, persist=True)
+    #Overlay detection/tracking information (such as bounding boxes, category labels, confidence levels, tracking IDs, etc.) on the original image to generate a new annotated image. results[0] represents the processing result of the first frame.
+    annotated_frame = results[0].plot()
+    ros_image = self.rgb_bridge.cv2_to_imgmsg(annotated_frame, encoding='rgb8')
+    self.yolov8_img_pub.publish(ros_image)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">← 6.Edge detection</a> <a class="next" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking →</a></nav>
+</main>
+</body></html>

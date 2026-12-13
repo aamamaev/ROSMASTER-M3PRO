@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сортировка по ID жеста (Mediapipe) и машинному коду — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Сортировка по ID жеста (Mediapipe) и машинному коду</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция реализует программу захвата изображений камерой с последующим распознаванием жестов (1–4). После анализа жеста манипулятор переходит в позу сортировки. По распознанному жесту робот сортирует деревянные блоки с машинным кодом (machine code) на столе. Если на столе есть блок с машинным кодом, ID которого соответствует жесту, манипулятор опускает захват и устанавливает блок в заданное место. Если блока с соответствующим ID на столе нет, манипулятор качает головой и возвращается в позу распознавания жестов.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для платы Orin просто откройте терминал на материнской плате и введите команды из этого раздела.</p>
+<p>Деревянные блоки, используемые в этом уроке: блоки с машинным кодом 30×30×30 мм.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решение задачи для манипулятора и драйвер камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте ещё один терминал и введите следующую команду, чтобы запустить программу захвата манипулятором:</p>
+<pre><code>ros2 run M3Pro_demo grasp_desktop
+</code></pre>
+<p>После запуска отображается следующее:</p>
+<p><img alt="рисунок" src="assets/img_4bd31620b0c8bd5e.png" /></p>
+<p>Затем в третьем терминале введите следующую команду, чтобы запустить программу сортировки по ID жеста и машинному коду:</p>
+<pre><code>ros2 run M3Pro_demo apriltagID_gesture
+</code></pre>
+<p>После запуска этой команды во втором терминале должна поступить информация топика текущих углов за один кадр, и текущая поза вычислится один раз, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_49bef2e93f485860.png" /></p>
+<p>Если информация о текущих углах не получена и текущая поза не вычислена, поза захвата будет неточной при преобразовании систем координат (coordinate frames). Поэтому закройте программу сортировки по ID жеста и машинному коду нажатием ctrl c и перезапускайте её до тех пор, пока программа захвата манипулятором не получит информацию о текущих углах и не вычислит позу текущего конечного звена.</p>
+<p>Затем в четвёртом терминале введите следующую команду, чтобы запустить программу распознавания жестов Mediapipe:</p>
+<pre><code>ros2 run M3Pro_demo mediapipe_detect
+</code></pre>
+<p>После запуска манипулятор перейдёт в позу распознавания и начнёт распознавать жесты. Распознаются жесты 1–4: жест 1 — вытянут один палец, жест 2 — два, жест 3 — три, жест 4 — четыре. Запомните жест и дождитесь сигнала зуммера: он означает, что распознавание жеста завершено. Манипулятор перейдёт в позу сортировки. Как показано на рисунке ниже, предположим, дан жест 2:</p>
+<p><img alt="рисунок" src="assets/img_cc006b4875fd4296.png" /></p>
+<p>В режиме сортировки программа начнёт распознавать машинный код (30×30×30 мм) на столе, как показано на изображении ниже.</p>
+<p><img alt="рисунок" src="assets/img_f2621fad50a39988.png" /></p>
+<p>После ожидания 8 секунд, если найден машинный код № 2, программа проверит, лежит ли расстояние между блоком с машинным кодом № 2 и тележкой (base_link) в диапазоне [210, 220]. Если да, нижняя клешня сразу захватит блок с машинным кодом № 2 и установит его в заданное положение. Затем манипулятор вернётся в позу сортировки. Если расстояние вне диапазона [210, 220], программа управляет шасси и подстраивает расстояние между ними до величины в диапазоне [210, 220], после чего блок захватывается нижней клешней и устанавливается в заданное положение. Затем манипулятор возвращается в позу сортировки.</p>
+<p>Если машинный код № 2 не найден или машинный код не найден вовсе, зуммер на машине подаёт сигнал, затем манипулятор качает головой и возвращается в позу распознавания жестов.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<h3 id="31-mediapipe_detectpy">3.1. mediapipe_detect.py</h3>
+<p>Путь к программному коду:</p>
+<p>Raspberry Pi 5 — программный код запущен в Docker, путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/mediapipe_detect.py</code>.</p>
+<p>Материнская плата Orin —</p>
+<p>путь к программному коду — <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/mediapipe_detect.py</code>.</p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import cv2
+import os
+import numpy as npX5Plus
+from sensor_msgs.msg import Image
+from cv_bridge import CvBridge
+import cv2 as cv
+from arm_msgs.msg import ArmJoints
+from std_msgs.msg import Bool,Int16,UInt16
+from geometry_msgs.msg import Twist
+import time
+from M3Pro_demo.media_library import *
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+import threading
+</code></pre>
+<p>Программа инициализируется, создаются издатели (publishers) и подписчики (subscribers):</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    #Robotic arm gesture recognition
+    self.init_joints = [90, 150, 12, 20, 90, 0]
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    #Create a gesture recognition object
+    self.hand_detector = HandDetector()
+     #Define the flag for publishing gestures. When the value is
+True, it means that the topic of gesture recognition results can
+be published.
+    self.pub_gesture = True
+    #Record the number of times the gesture recognition has the
+same result. If the number reaches 30, the gesture recognition
+is completed.
+    self.cnt = 0
+    #Record the last gesture recognition result
+    self.last_sum = 0
+    self.pTime = self.cTime = 0
+    #Create a topic for publishers to publish gesture
+recognition results
+    self.pub_GesturetId =
+self.create_publisher(Int16,&quot;GesturetId&quot;,1)
+</code></pre>
+<pre><code>    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    #Create a subscriber to subscribe to the reset gesture
+recognition result topic
+    self.sub_reset_gesture =
+self.create_subscription(Bool,&quot;reset_gesture&quot;,self.get_resetCall
+Back,100)
+    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    #Control the robot arm to move to the recognized gesture
+posture
+    self.pubSix_Arm(self.init_joints)
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub],
+1, 0.5)
+    self.ts.registerCallback(self.callback)
+    time.sleep(2)
+</code></pre>
+<p>Функция обратного вызова (callback) изображения из топика:</p>
+<pre><code>def callback(self,color_msg):
+    #Get color image topic data and use CvBridge to convert
+message data into image data
+    rgb_image = self.rgb_bridge.imgmsg_to_cv2(color_msg, &quot;bgr8&quot;)
+    #Pass the obtained image data into self.process for gesture
+recognition
+    self.process(rgb_image)
+</code></pre>
+<p>Функция process:</p>
+<pre><code>def process(self, frame):
+    #Call the findHands function to detect the palm. The
+function will return the lmList list, which stores the detection
+results.
+    frame, lmList, bbox = self.hand_detector.findHands(frame)
+    #If the detection list is not empty, it means that a palm is
+detected, and self.pub_gesture is True, which means that the
+gesture topic can be published
+    if len(lmList) != 0 and self.pub_gesture == True:
+        #Start the thread and execute the gesture recognition
+program
+        gesture =
+threading.Thread(target=self.Gesture_Detect_threading, args=
+(lmList,bbox))
+        gesture.start()
+        gesture.join()
+    self.cTime = time.time()
+    fps = 1 / (self.cTime - self.pTime)
+</code></pre>
+<pre><code>    self.pTime = self.cTime
+    text = &quot;FPS : &quot; + str(int(fps))
+    cv.putText(frame, text, (20, 30), cv.FONT_HERSHEY_SIMPLEX,
+0.9, (0, 0, 255), 1)
+    #self.media_ros.pub_imgMsg(frame)
+    if cv.waitKey(1) &amp; 0xFF == ord('q'):
+        cv.destroyAllWindows()
+    cv.imshow('frame', frame)
+</code></pre>
+<p>Программа обнаружения жестов Gesture_Detect_threading:</p>
+<pre><code>def Gesture_Detect_threading(self, lmList,bbox):
+    #Call fingersUp function to return the number of fingers
+extended
+    fingers = self.hand_detector.fingersUp(lmList)
+    print(&quot;sum of fingers: &quot;,sum(fingers))
+    print(self.pub_gesture)
+    #If the number of fingers stretched is the same as last
+time, then start counting
+    if sum(fingers) == self.last_sum:
+        print(&quot;---------------------------&quot;)
+        self.cnt = self.cnt + 1
+        print(&quot;cnt: &quot;,self.cnt)
+        #The cumulative count reaches 30, indicating that the
+gesture recognition results of 30 times are the same. The
+gesture recognition program ends, the buzzer sounds once, and
+the gesture recognition result topic is published.
+        if self.cnt==30 and self.pub_gesture == True:
+            self.Beep_Loop()
+            print(&quot;sum of fingers: &quot;,self.last_sum)
+            self.pub_gesture = False
+            sum_gesture = Int16()
+            sum_gesture.data = self.last_sum
+            self.pub_GesturetId.publish(sum_gesture)
+</code></pre>
+<pre><code>    else:
+        self.cnt = 0
+    #Change the gesture result of the last recognition to the
+current number of fingers stretched
+    self.last_sum = sum(fingers)
+</code></pre>
+<h3 id="32-apriltagid_gesturepy">3.2. apriltagID_gesture.py</h3>
+<p>Путь к программному коду:</p>
+<p>Материнская плата Raspberry Pi 5:</p>
+<p>— программный код запущен в Docker, путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltagID_gesture.py</code>.</p>
+<p>Материнская плата Orin — путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltagID_gesture.py</code>.</p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import cv2
+import os
+import numpy as np
+import message_filters
+from M3Pro_demo.vutils import draw_tags
+from dt_apriltags import Detector
+from cv_bridge import CvBridge
+import cv2 as cv
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,CurJoints
+from arm_msgs.msg import ArmJoints
+from arm_msgs.msg import ArmJoint
+from M3Pro_demo.Robot_Move import *
+from M3Pro_demo.compute_joint5 import *
+from std_msgs.msg import Float32,Bool,UInt16,Int16
+import time
+import yaml
+import math
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import Twist
+import transforms3d as tfs
+import tf_transformations as tf
+</code></pre>
+<p>Программа инициализируется, создаются издатели и подписчики:</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name).
+    #Robot arm sorting posture
+    self.init_joints = [90, 120, 0, 0, 90, 90]
+    self.identify_joints = [90, 150, 12, 20, 90, 0]
+    #Define the array to store the end posture of the robotic
+arm
+    self.CurEndPos = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+</code></pre>
+<pre><code>    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    self.pubPos_flag = False
+    self.at_detector = Detector(searchpath=['apriltags'],
+                                families='tag36h11',
+                                nthreads=8,
+                                quad_decimate=2.0,
+                                quad_sigma=0.0,
+                                refine_edges=1,
+                                decode_sharpening=0.25,
+                                debug=0)
+    self.Center_x_list = []
+    self.Center_y_list = []
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.CmdVel_pub = self.create_publisher(Twist,&quot;cmd_vel&quot;,1)
+    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    #Define the publisher of the reset gesture result topic
+    self.pub_reset_gesture =
+self.create_publisher(Bool,&quot;reset_gesture&quot;,1)
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.pub_SingleTargetAngle = self.create_publisher(ArmJoint,
+&quot;arm_joint&quot;, 10)
+    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.TargetJoint5_pub = self.create_publisher(Int16,
+&quot;set_joint5&quot;, 10)
+    self.get_current_end_pos()
+    self.pubCurrentJoints()
+    #Define the subscriber who subscribes to the gesture
+recognition result topic
+    self.sub_GesturetId =
+self.create_subscription(Int16,&quot;GesturetId&quot;,self.get_GesturetIdC
+allBack,1)
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 1, 0.5)
+    #Define the publisher to publish the buzzer control topic
+    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    self.ts.registerCallback(self.callback)
+</code></pre>
+<pre><code>    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    time.sleep(2)
+    self.TargetID = 0
+    self.detect_flag = False
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    self.adjust_dist = True
+    self.linearx_PID = (0.5, 0.0, 0.2)
+    self.linearx_pid = simplePID(self.linearx_PID[0] / 1000.0,
+self.linearx_PID[1] / 1000.0, self.linearx_PID[2] / 1000.0)
+    self.joint5 = Int16()
+    self.count = False
+    self.start_time = 0.0
+    self.index = None
+</code></pre>
+<p>Функция обратного вызова обработки изображения из топика:</p>
+<pre><code>def callback(self,color_msg,depth_msg):
+    rgb_image = self.rgb_bridge.imgmsg_to_cv2(color_msg, &quot;rgb8&quot;)
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_msg,
+&quot;32FC1&quot;)
+    depth_to_color_image =
+cv.applyColorMap(cv.convertScaleAbs(depth_image, alpha=1.0),
+cv.COLORMAP_JET)
+    frame = cv.resize(depth_image, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+    tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+    self.Center_x_list = list(range(len(tags)))
+    self.Center_y_list = list(range(len(tags)))
+    draw_tags(rgb_image, tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+    key = cv2.waitKey(10)
+    if key == 32:
+        self.pubPos_flag = True
+    if self.count==True:
+        if (time.time() - self.start_time)&gt;8:
+            self.pubPos_flag = True
+            self.count = False
+    if len(tags) &gt; 0 :
+        for i in range(len(tags)):
+            center_x, center_y = tags[i].center
+</code></pre>
+<pre><code>            self.Center_x_list[i] = center_x
+            self.Center_y_list[i] = center_y
+            cur_id = tags[i].tag_id
+            cx = center_x
+            cy = center_y
+            cz = depth_image_info[int(cy),int(cx)]/1000
+            print(&quot;cx: &quot;,cx)
+            print(&quot;cy: &quot;,cy)
+            print(&quot;cz: &quot;,cz)
+            pose = self.compute_heigh(cx,cy,cz)
+            dist_detect = math.sqrt(pose[1] ** 2 + pose[0]** 2)
+            dist_detect = dist_detect*1000
+            dist = 'dist: ' + str(dist_detect) + 'mm'
+            cv.putText(rgb_image, dist, (int(cx)+5, int(cy)+15),
+cv.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+            #If the current ID is the target ID, it means the
+target machine code has been found
+            if cur_id == self.TargetID and
+self.pubPos_flag==True:
+                print(&quot;Found the target.&quot;)
+                #Change the value of self.detect_flag to
+indicate that the target ID machine code has been found
+                self.detect_flag = True
+                #Store the array index of tags of the target ID
+machine code
+                self.index = i
+            print(&quot;self.index: &quot;,self.index)
+            #If the target ID machine code is found and chassis
+adjustment is enabled, and the distance between the machine code
+block and the car base_link is outside the range [210, 220]
+            if abs(dist_detect - 215.0)&gt;5 and
+self.adjust_dist==True and self.detect_flag == True and
+self.index!=None:
+                print(&quot;Adjusting&quot;)
+                #Call move_dist to control the chassis movement
+and adjust the distance
+                self.move_dist(dist_detect)
+             #If the target ID machine code is found and the
+distance between the machine code block and the car base_link is
+within the range of [210, 220]
+            elif abs(dist_detect - 215.0)&lt;5 and self.detect_flag
+== True and self.index!=None:
+                self.pubVel(0,0,0)
+                self.adjust_dist = False
+                tag = AprilTagInfo()
+                tag.id = tags[self.index].tag_id
+                #Find the target machine code through the array
+subscript and extract the center coordinates xy
+                tag.x = float(self.Center_x_list[self.index])
+</code></pre>
+<pre><code>                tag.y = float(self.Center_y_list[self.index])
+                tag.z =
+depth_image_info[int(tag.y),int(tag.x)]/1000
+                vx = int(tags[self.index].corners[0][0]) -
+int(tags[self.index].corners[1][0])
+                vy = int(tags[self.index].corners[0][1]) -
+int(tags[self.index].corners[1][1])
+                target_joint5 = compute_joint5(vx,vy)
+                print(&quot;target_joint5: &quot;,target_joint5)
+                self.joint5.data = int(target_joint5)
+                if tag.z!=0 and self.pubPos_flag == True :
+                    #Publish machine code location topic message
+                    self.pos_info_pub.publish(tag)
+                    self.TargetJoint5_pub.publish(self.joint5)
+                    self.pubPos_flag = False
+                    self.index = None
+                else:
+                    print(&quot;Invalid distance.&quot;)
+        #If the machine code location topic is enabled but the
+target ID machine code is not found, the buzzer sounds once and
+the reset gesture topic is published
+        if  self.detect_flag == False and self.TargetID!=0 and
+self.pubPos_flag==True:
+            self.pubPos_flag = False
+            self.Beep_Loop()
+            self.shake()
+            print(&quot;Did not find the target.&quot;)
+            self.TargetID = 0
+            reset = Bool()
+            reset.data = True
+            self.pub_reset_gesture.publish(reset)
+    #If the machine code location topic is enabled but no
+machine code is found, the buzzer sounds and the reset gesture
+topic is published
+    elif self.pubPos_flag==True and len(tags)==0:
+        self.pubVel(0,0,0)
+        self.Beep_Loop()
+        self.shake()
+        reset = Bool()
+        reset.data = True
+        self.pub_reset_gesture.publish(reset)
+        self.pubPos_flag = False
+        print(&quot;Did not find any target.&quot;)
+    rgb_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+    cv2.imshow(&quot;result_image&quot;, rgb_image)
+    cv2.imshow(&quot;depth_image&quot;, depth_to_color_image)
+    key = cv2.waitKey(1)
+</code></pre>
+<!-- страница 13: только изображение -->
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">← 10.KCF tracking and gripping objects</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code →</a></nav>
+</main>
+</body></html>

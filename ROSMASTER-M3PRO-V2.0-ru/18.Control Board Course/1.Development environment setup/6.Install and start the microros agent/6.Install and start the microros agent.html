@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Установка и запуск агента microROS — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg active" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Установка и запуск агента microROS</h1>
+<p>Установка и запуск агента microROS</p>
+<ol>
+<li>Запуск агента microROS в Docker</li>
+</ol>
+<p>Запуск последовательного прокси в Docker
+Неудачный запуск агента</p>
+<ol start="2">
+<li>Запуск агента microROS из исходного кода</li>
+</ol>
+<p>Установка зависимостей tinyxml2
+Установка инструмента python3-rosdep
+Компиляция окружения micro_ros_setup
+Компиляция окружения micro_ros_agent
+Запуск последовательного прокси microROS из исходного кода</p>
+<ol start="3">
+<li>Запуск агента microROS на заводском образе</li>
+</ol>
+<p>Примечание: можно выбрать любой из трёх способов запуска.</p>
+<h2 id="1-microros-docker">1. Запуск агента microROS в Docker</h2>
+<h2 id="docker">Запуск последовательного прокси в Docker</h2>
+<pre><code>docker run -it --rm -v /dev:/dev -v /dev/shm:/dev/shm --privileged --net=host
+microros/micro-ros-agent:humble serial --dev /dev/myserial -b 2000000 -v4
+</code></pre>
+<p>Здесь <code>--dev /dev/myserial</code> — привязываемое устройство последовательного порта, его также можно заменить на <code>/dev/ttyUSB0</code> и т. д.</p>
+<p><code>-b 2000000</code> — скорость передачи данных (baud rate).</p>
+<p>Чтобы выйти из прокси, нажмите Ctrl+C в терминале.</p>
+<p>Не закрывайте терминал напрямую, иначе Docker продолжит работу в фоновом режиме.</p>
+<p>Если MCU несколько раз запускает прокси переподключения, из-за чего ROS2 обнаруживает несколько одинаковых узлов (node), на использование это фактически не влияет. Нажмите Ctrl+C, чтобы завершить прокси, затем перезагрузите MCU, чтобы переподключиться к прокси.</p>
+<h2 id="_1">Неудачный запуск агента</h2>
+<p>Агент microROS можно запустить только в одном терминале. Если в одном терминале агент microROS уже запущен в фоновом режиме, при повторном запуске будет выдана ошибка. Прежде чем запускать агента снова, нажмите Ctrl+C в том терминале, где работает исходный агент, чтобы выйти из него.</p>
+<p>Если при следующем запуске агент не запускается, потому что терминал был закрыт напрямую, перезагрузите виртуальную машину/компьютер либо вручную завершите Docker.</p>
+<p>Как вручную завершить Docker:</p>
+<p>Сначала узнайте номер текущего процесса Docker и завершите текущий процесс Docker-прокси.</p>
+<pre><code>docker ps -a | grep microros/micro-ros-agent
+docker stop xxxxxxxxxx
+</code></pre>
+<h2 id="2-microros">2. Запуск агента microROS из исходного кода</h2>
+<h2 id="tinyxml2">Установка зависимостей tinyxml2</h2>
+<p>Введите следующую команду в терминале, чтобы установить tinyxml2</p>
+<pre><code>cd ~/
+git clone https://github.com/leethomason/tinyxml2.git
+cd tinyxml2
+mkdir build
+cd build
+sudo cmake ..
+sudo make
+sudo make install
+</code></pre>
+<h2 id="python3-rosdep">Установка инструмента python3-rosdep</h2>
+<p>Введите следующую команду в терминале, чтобы установить инструмент rosdep. Если он уже установлен, этот шаг можно пропустить.</p>
+<pre><code>sudo apt install python3-rosdep
+</code></pre>
+<h2 id="micro_ros_setup">Компиляция окружения micro_ros_setup</h2>
+<p>Активируйте переменные окружения ROS2. В качестве примера возьмём версию humble. Если окружение уже активировано, шаг активации можно пропустить.</p>
+<pre><code>source /opt/ros/humble/setup.bash
+</code></pre>
+<p>Создайте и перейдите в рабочую область (workspace) uros_ws в каталоге пользователя</p>
+<pre><code>mkdir ~/uros_ws &amp;&amp; cd ~/uros_ws
+mkdir src
+</code></pre>
+<p>Скачайте файл micro_ros_setup в папку src</p>
+<pre><code>git clone -b $ROS_DISTRO https://github.com/micro-ROS/micro_ros_setup.git
+src/micro_ros_setup
+</code></pre>
+<p>Инициализируйте rosdep</p>
+<pre><code>sudo rosdep init
+</code></pre>
+<p>Если возникла проблема с сетью, добавьте параметр -E</p>
+<pre><code>sudo -E rosdep init
+</code></pre>
+<p><img alt="рисунок" src="assets/img_536ab98dcb1d5dd4.png" /></p>
+<p>Если все перечисленные выше шаги завершились с ошибкой и rosdep по-прежнему не инициализируется, создайте новый файл 20-default.list в каталоге /etc/ros/rosdep/sources.list.d/ и добавьте в него следующее содержимое, затем перейдите к следующему шагу.</p>
+<pre><code># os-specific listings first
+yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/osx-
+homebrew.yaml osx
+</code></pre>
+<pre><code># generic
+yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/base.yaml
+yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/python.yaml
+yaml https://raw.githubusercontent.com/ros/rosdistro/master/rosdep/ruby.yaml
+gbpdistro
+https://raw.githubusercontent.com/ros/rosdistro/master/releases/fuerte.yaml
+fuerte
+</code></pre>
+<pre><code># newer distributions (Groovy, Hydro, ...) must not be listed anymore, they are
+being fetched from the rosdistro index.yaml instead
+</code></pre>
+<p>Обновите rosdep и установите связанные пакеты драйверов</p>
+<pre><code>rosdep update &amp;&amp; rosdep install --from-paths src --ignore-src -y
+</code></pre>
+<p><img alt="рисунок" src="assets/img_b4a45030706a379d.png" /></p>
+<p>Скомпилируйте рабочую область</p>
+<pre><code>colcon build
+</code></pre>
+<p><img alt="рисунок" src="assets/img_aa380c8f5ef7891d.png" /></p>
+<p>Активируйте окружение micro_ros_setup</p>
+<pre><code>source install/local_setup.bash
+</code></pre>
+<h2 id="micro_ros_agent">Компиляция окружения micro_ros_agent</h2>
+<pre><code>ros2 run micro_ros_setup create_agent_ws.sh
+ros2 run micro_ros_setup build_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c90ddf1000211a32.png" /></p>
+<p>При ошибке во время выполнения build_agent.sh повторите компиляцию.</p>
+<h2 id="microros">Запуск последовательного прокси microROS из исходного кода</h2>
+<p>Активируйте окружение агента micro_ros_agent</p>
+<pre><code>source ~/uros_ws/install/local_setup.sh
+</code></pre>
+<p>Введите следующую команду, чтобы запустить последовательный прокси из окружения ROS2</p>
+<pre><code>ros2 run micro_ros_agent micro_ros_agent serial --dev /dev/myserial -b  2000000
+-v4
+</code></pre>
+<p>Здесь <code>--dev /dev/myserial</code> — привязываемое устройство последовательного порта, его также можно заменить на <code>/dev/ttyUSB0</code> и т. д.</p>
+<p><code>-b 2000000</code> — скорость передачи данных (baud rate).</p>
+<p>Чтобы выйти из прокси, нажмите Ctrl+C в терминале.</p>
+<h2 id="3-microros">3. Запуск агента microROS на заводском образе</h2>
+<p>В заводском образе система уже содержит функцию прокси, оформленную в виде скрипта. Достаточно выполнить следующую команду, чтобы включить прокси.</p>
+<pre><code>sh ~/start_agent.sh
+</code></pre>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">← 5.Compile the microros driver library</a> <a class="next" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project →</a></nav>
+</main>
+</body></html>

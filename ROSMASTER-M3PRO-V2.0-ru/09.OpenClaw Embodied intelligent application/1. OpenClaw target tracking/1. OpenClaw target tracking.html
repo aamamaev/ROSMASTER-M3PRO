@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw: отслеживание цели — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>OpenClaw: отслеживание цели</h1>
+<p><strong>OpenClaw: отслеживание цели</strong></p>
+<ol>
+<li>Содержание курса
+   - Обзор курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Пример отслеживания цели</li>
+<li>Разбор исходного кода
+   - 4.1 TargetTrack() — точка входа для запуска и отмены отслеживания
+   - 4.2 _gaze_track_loop() — цикл фонового потока отслеживания
+   - 4.3 _get_bbox() — получение центра ограничивающей рамки цели
+   - 4.4 _gaze_control() — управление взглядом (корректировка одного сочленения)</li>
+<li>Настройка параметров</li>
+<li>Частые проблемы и решения</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Отслеживание цели в OpenClaw — это основная функция визуального сервоприводного управления (visual servo control) робота. С помощью камеры робот в реальном времени отслеживает целевой объект и управляет сочленениями манипулятора, корректируя угол камеры так, чтобы цель оставалась в центре кадра. Функция отслеживания цели опирается на предшествующий вызов GetBbox (детекция цели): он получает начальную ограничивающую рамку ROI, после чего запускается поток отслеживания, непрерывно корректирующий углы сочленений манипулятора. Функция поддерживает как запуск, так и отмену отслеживания. При слишком низкой уверенности (confidence) или потере цели отслеживание автоматически приостанавливается, а при повторном появлении цели — автоматически возобновляется.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>Освоить методы запуска и отмены отслеживания цели с помощью OpenClaw.</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторно запускать его не нужно):</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2dcf594518f97cbb.png" /></p>
+<p>Запустите узлы (node) одометрии, TF, вспомогательного управления манипулятором и камеры:</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP:</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1e90b3f7a9f8026f.png" /></p>
+<p>Если нужен голосовой ответ, запустите openclaw_bridge отдельно; в противном случае этот шаг можно пропустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Пример отслеживания цели</h2>
+<p>Выберите любой способ взаимодействия с OpenClaw. В демонстрации ниже используется WebChat.</p>
+<p><img alt="рисунок" src="assets/img_3e878f1eca4dbd9e.png" /></p>
+<p>По мере перемещения целевого объекта манипулятор корректирует углы своих сочленений, чтобы камера непрерывно следила за объектом.</p>
+<p><img alt="рисунок" src="assets/img_078c2ba77af9cbc7.png" /></p>
+<p>Если оценка уверенности цели становится слишком низкой или цель теряется из поля обзора, манипулятор прекращает движение.</p>
+<p><img alt="рисунок" src="assets/img_aedc5d5ffa034e27.png" /></p>
+<p>Когда цель снова появляется в поле обзора, трекер автоматически начинает её искать; после того как оценка уверенности превысит 0.1, манипулятор возобновляет отслеживание.</p>
+<p><img alt="рисунок" src="assets/img_b05eb771319e1a68.png" /></p>
+<p>Чтобы остановить отслеживание цели, отдайте OpenClaw новую команду.</p>
+<p><img alt="рисунок" src="assets/img_9b2cf987b5ace63f.png" /></p>
+<p>В логах MCP-сервера появляется сообщение о том, что отслеживание цели завершено.</p>
+<p><img alt="рисунок" src="assets/img_f0c9471f1c407f68.png" /></p>
+<p>[!IMPORTANT]</p>
+<p>В модуле [02-OpenClaw Robotic Arm Tracking and Grasping] OpenClaw должен сначала успешно отследить цель, только после этого можно переходить к её захвату.</p>
+<h2 id="4">4. Разбор исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<p>Ниже разобран исходный код основных функций отслеживания цели в классе <code>ActionController</code> — а именно <code>TargetTrack()</code> и вызываемых им вспомогательных функций.</p>
+<h2 id="41-targettrack">4.1 TargetTrack() — точка входа для запуска и отмены отслеживания</h2>
+<pre><code>def TargetTrack(self, x1_or_cmd, y1:int=None, x2:int=None, y2:int=None):
+    # Cancel tracking mode
+    if isinstance(x1_or_cmd, str):
+        if x1_or_cmd != &quot;cancel&quot;:
+            return [False, &quot;Invalid command for TargetTrack. Use 'cancel' to
+stop tracking.&quot;]
+        # Stop gaze thread first
+        if hasattr(self, '_gaze_stop_event'):
+            self._gaze_stop_event.set()
+        if hasattr(self, '_gaze_thread') and self._gaze_thread is not None and
+self._gaze_thread.is_alive():
+            self._gaze_thread.join(timeout=2.0)
+            self._gaze_thread = None
+        # Cancel tracker service
+        if not self.cancel_track_client.wait_for_service(timeout_sec=5.0):
+            return [False, &quot;CancelTrack service not available&quot;]
+        self.cancel_track_client.call(CancelTrack.Request())
+        # Reset arm to initial pose
+        self._reset_joints()
+        self.InitArmPose()
+        return [True, &quot;Tracking cancelled and arm reset&quot;]
+</code></pre>
+<pre><code>    # Start tracking mode
+    x1: int = x1_or_cmd
+    if not self.start_track_client.wait_for_service(timeout_sec=5.0):
+        return [False, &quot;Tracking service not available&quot;]
+    result = self.start_track_client.call(StartTrack.Request(x1=x1, y1=y1,
+x2=x2, y2=y2))
+    if not result.success:
+        return [False, &quot;Tracking failed&quot;]
+    # Start gaze control thread
+    self._gaze_stop_event = threading.Event()
+    self._gaze_thread = threading.Thread(target=self._gaze_track_loop,
+daemon=True)
+    self._gaze_thread.start()
+    return [True, &quot;Tracking started&quot;]
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Отмена отслеживания: если входной параметр — строка <code>"cancel"</code>, выполняются следующие шаги: остановить поток отслеживания взгляда → отменить сервис отслеживания → вернуть манипулятор в исходную позу.</p>
+</li>
+<li>
+<p>Запуск отслеживания: вызывается <code>start_track_client</code> (клиент сервиса ROS2), чтобы запустить сервис отслеживания цели, с координатами ограничивающей рамки ROI цели <code>(x1, y1, x2, y2)</code>.</p>
+</li>
+<li>
+<p>Фоновый поток: запускается отдельный поток <code>_gaze_track_loop</code>, который непрерывно выполняет визуальное сервоприводное управление, не мешая основному потоку обрабатывать другие команды.</p>
+</li>
+<li>
+<p>Проверка параметров: в режиме запуска требуется полный набор координат; если какой-либо координаты не хватает, возвращается ошибка.</p>
+</li>
+</ol>
+<h2 id="42-_gaze_track_loop">4.2 _gaze_track_loop() — цикл фонового потока отслеживания</h2>
+<pre><code>def _gaze_track_loop(self):
+    '''Background thread: continuously call _gaze_control to follow the tracked
+target.'''
+    self._get_joints()
+    while not self._gaze_stop_event.is_set() and rclpy.ok():
+        box = self._get_bbox()
+        if box[2] &lt; 0.08:
+            # confidence too low, wait for next frame
+            time.sleep(0.1)
+            continue
+        error_x = box[0] - 320
+        error_y = box[1] - 240
+        self._gaze_control(error_x, error_y)
+        time.sleep(0.25)
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Инициализация сочленений: вызывается <code>_get_joints()</code>, чтобы получить текущие значения углов сочленений 1, 2 и 4 манипулятора.</p>
+</li>
+<li>
+<p>Условия цикла: в качестве условий завершения используются <code>_gaze_stop_event</code> и <code>rclpy.ok()</code>, чтобы поток можно было безопасно остановить.</p>
+</li>
+<li>
+<p>Фильтрация по уверенности: если оценка уверенности цели (<code>box[2]</code>) ниже 0.08, текущая итерация цикла пропускается до следующего кадра; это соответствует описанному в документации поведению «манипулятор останавливается, когда цель потеряна».</p>
+</li>
+<li>
+<p>Расчёт ошибки: <code>error_x = center_x - 320</code> и <code>error_y = center_y - 240</code> вычисляют отклонение в пикселях относительно центра изображения (320, 240).</p>
+</li>
+<li>
+<p>Управление взглядом: вызывается <code>_gaze_control()</code>, чтобы скорректировать углы сочленений по вычисленным ошибкам и таким образом центрировать цель в кадре.</p>
+</li>
+</ol>
+<h2 id="43-_get_bbox">4.3 _get_bbox() — получение центра ограничивающей рамки цели</h2>
+<pre><code>def _get_bbox(self)-&gt; list:
+    with self._track_lock:
+        center_x=(self.track_box.bbox[0]+self.track_box.bbox[2])/2
+        center_y=(self.track_box.bbox[1]+self.track_box.bbox[3])/2
+        msg_stamp_sec = self.track_box.timestamp.sec +
+self.track_box.timestamp.nanosec * 1e-9
+        now_sec = self.get_clock().now().nanoseconds * 1e-9
+        confidence = self.track_box.confidence if (now_sec - msg_stamp_sec) &lt;
+0.5 else 0.0
+        return [center_x, center_y, confidence]
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Расчёт центра ограничивающей рамки: <code>(bbox[0]+bbox[2])/2</code> вычисляет центр по оси X, а <code>(bbox[1]+bbox[3])/2</code> — по оси Y.</p>
+</li>
+<li>
+<p>Потокобезопасность: доступ к данным <code>track_box</code> защищён мьютексом <code>_track_lock</code>.</p>
+</li>
+<li>
+<p>Актуальность уверенности: если метка времени сообщения отстаёт от текущего системного времени более чем на 0.5 секунды, оценка уверенности принудительно обнуляется, чтобы не использовать устаревшие данные отслеживания.</p>
+</li>
+</ol>
+<h2 id="44-_gaze_control">4.4 _gaze_control() — управление взглядом (корректировка одного сочленения)</h2>
+<pre><code>def _gaze_control(self, error_x, error_y):
+    '''Eye gaze follows the target object'''
+    if self.joint_1 is None or self.joint_2 is None or self.joint_4 is None:
+        return
+</code></pre>
+<pre><code>    if abs(error_x) &gt; self.gaze_threshold:
+        if error_x &gt; self.gaze_threshold:
+            self.joint_1 += self.step
+        elif error_x &lt; -self.gaze_threshold:
+            self.joint_1 -= self.step
+        self.SingleJoint_pub.publish(ArmJoint(id=1, joint=self.joint_1,
+time=100))
+</code></pre>
+<pre><code>    if abs(error_y) &gt; self.gaze_threshold:
+        if error_y &gt; self.gaze_threshold:
+            self.joint_4 -= self.step
+        elif error_y &lt; -self.gaze_threshold:
+</code></pre>
+<pre><code>            self.joint_4 += self.step
+        # Limit joint_4 to prevent damage
+        if self.joint_4 &gt; -5:
+            self.SingleJoint_pub.publish(ArmJoint(id=4, joint=self.joint_4,
+time=100))
+        else:
+            # joint_4 at lower limit, adjust joint_2 to continue gaze control
+            self.joint_2 -= self.step
+            self.SingleJoint_pub.publish(ArmJoint(id=2, joint=self.joint_2,
+time=100))
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Управление по оси X (сочленение 1): когда ошибка превышает <code>gaze_threshold</code>, для корректировки поля зрения камеры слева направо используется сочленение 1 (горизонтальное вращение).</p>
+</li>
+<li>
+<p>Управление по оси Y (сочленение 4): когда ошибка превышает порог, для корректировки поля зрения камеры сверху вниз используется сочленение 4 (тангаж).</p>
+</li>
+<li>
+<p>Защита по пределам сочленений: когда сочленение 4 достигает нижнего предела (<code>&lt; -5°</code>), система автоматически переходит на компенсацию сочленением 2, чтобы не повредить манипулятор.</p>
+</li>
+<li>
+<p>Публикация одной команды на сочленение: команды управления одним сочленением публикуются в топик <code>SingleJoint_pub</code>; каждая команда изменяет сочленение на <code>step</code> градусов.</p>
+</li>
+</ol>
+<h2 id="5">5. Настройка параметров</h2>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Параметры, связанные с функцией отслеживания:</p>
+<pre><code>...
+#gaze control
+gaze_threshold: 55.0           # Error threshold for gaze control (units:
+pixels)
+gaze_step: 2                   # Step size for gaze control (units: joint
+degrees)
+...
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Эффект от увеличения значения</th>
+<th>Эффект от уменьшения значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gaze_threshold</td>
+<td>Допускает большие отклонения; корректировки более мягкие; если отклонение меньше этого значения, корректировка не выполняется.</td>
+<td>Требует более точного совпадения; корректировки выполняются чаще; слишком маленькое значение может вызвать установившиеся колебания манипулятора.</td>
+</tr>
+<tr>
+<td>gaze_step</td>
+<td>Увеличивает величину шага корректировки.</td>
+<td>Делает корректировку более плавной, но повышает риск перерегулирования.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6">6. Частые проблемы и решения</h2>
+<p><strong>Неточная рамка ROI цели при отслеживании.</strong> Проверьте, точна ли рамка ROI, созданная функцией <code>GetBbox</code> при первоначальном выделении целевого объекта. Подробные шаги приведены в руководстве: [03-openclaw Development] → [05-openclaw Multimodal Vision] → [4.4 Получение координат ограничивающей рамки цели]. Проверочное изображение находится по пути:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/verify_image.png
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cd37a6e8352770a0.png" /></p>
+<p>Если рамки визуальной модели заданы неточно, замените визуальную модель в Dify. Войдите в консоль администрирования Dify и обновите визуальную модель, настроенную для «Robot Vision».</p>
+<p><img alt="рисунок" src="assets/img_69c9897ef64c6703.png" /></p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">← Summary of Common Errors and Solutions</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping →</a></nav>
+</main>
+</body></html>

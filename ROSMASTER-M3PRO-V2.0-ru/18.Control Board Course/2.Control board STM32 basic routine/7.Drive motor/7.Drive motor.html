@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление двигателем — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Управление двигателем</h1>
+<p>Управление двигателем</p>
+<ol>
+<li>
+<p>Цель эксперимента</p>
+</li>
+<li>
+<p>Подключение оборудования</p>
+</li>
+<li>
+<p>Разбор основного кода</p>
+</li>
+<li>
+<p>Компиляция, загрузка и запись прошивки</p>
+</li>
+<li>
+<p>Результаты эксперимента</p>
+</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Научиться управлять двигателями с помощью вывода ШИМ (PWM) платы управления STM32.</p>
+<p>Примечание: после загрузки программы двигатель сразу начинает движение, поэтому сначала подвесьте машину или двигатель в воздухе, чтобы машина не разъехалась.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, плата управления STM32 имеет четыре разъёма для управления двигателями со встроенным энкодером (encoder motor). Подключать к ним нужно отдельные двигатели с энкодером; интерфейс поддерживает двигатели 520 с энкодером. Поскольку для энкодера требуются высокое напряжение и большой ток, обязательно подключите батарею для питания.</p>
+<p>Соответствующие названия четырёх разъёмов двигателей: левое переднее колесо -&gt; M1, левое заднее колесо -&gt; M2, правое переднее колесо -&gt; M3, правое заднее колесо -&gt; M4.</p>
+<p><img alt="рисунок" src="assets/img_e6d62e9acb3831d8.png" /></p>
+<p>Рядом с разъёмом двигателя нанесена подробная маркировка проводов. Возьмём в качестве примера двигатель M1: M1+ и M1- — разъёмы управления вращением двигателя, GND и +3.3V — цепи питания энкодера, а H1A и H1B — контакты детектирования импульсов энкодера.</p>
+<p><img alt="рисунок" src="assets/img_f8f4297b7919bf61.png" /></p>
+<p><img alt="рисунок" src="assets/img_f2b97dd7d067df30.png" /></p>
+<p><img alt="рисунок" src="assets/img_1af5ec8b96583061.png" /></p>
+<p><img alt="рисунок" src="assets/img_65c76c8ae790116f.png" /></p>
+<p>Соответствие управляющих GPIO-контактов PWM двигателей показано в таблице ниже:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Сигнал PWM разъёма двигателя</th>
+<th>Номер контакта STM32 GPIO</th>
+<th>Каналы таймера STM32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1+(M1A)</td>
+<td>PE13</td>
+<td>TIM1_CH3</td>
+</tr>
+<tr>
+<td>M1-(M1B)</td>
+<td>PE14</td>
+<td>TIM1_CH4</td>
+</tr>
+<tr>
+<td>M2+(M2A)</td>
+<td>PE9</td>
+<td>TIM1_CH1</td>
+</tr>
+<tr>
+<td>M2-(M2B)</td>
+<td>PE11</td>
+<td>TIM1_CH2</td>
+</tr>
+<tr>
+<td>M3+(M3A)</td>
+<td>PA5</td>
+<td>TIM8_CH1N</td>
+</tr>
+<tr>
+<td>M3-(M3B)</td>
+<td>PB0</td>
+<td>TIM8_CH2N</td>
+</tr>
+<tr>
+<td>M4+(M4A)</td>
+<td>PC8</td>
+<td>TIM8_CH3</td>
+</tr>
+<tr>
+<td>M4-(M4B)</td>
+<td>PC9</td>
+<td>TIM8_CH4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Схема подключения разъёма двигателя:</p>
+<p><img alt="рисунок" src="assets/img_ab70970aa6a5ecb8.png" /></p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/Motor
+</code></pre>
+<p>Сначала инициализируем параметры конфигурации таймера TIM1: коэффициент деления — 4, диапазон счёта — 0~1999. Поскольку частота тактирования таймера TIM1 составляет 240 МГц, частота PWM вычисляется как 240000000/(4+1)/(1999+1)=24 кГц.</p>
+<p><img alt="рисунок" src="assets/img_dee5a3f982270d94.png" /></p>
+<pre><code>void MX_TIM1_Init(void)
+{
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
+</code></pre>
+<pre><code>  /* USER CODE BEGIN TIM1_Init 1 */
+</code></pre>
+<pre><code>  /* USER CODE END TIM1_Init 1 */
+  htim1.Instance = TIM1;
+  htim1.Init.Prescaler = 4;
+  htim1.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim1.Init.Period = 1999;
+  htim1.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim1.Init.RepetitionCounter = 0;
+  htim1.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  if (HAL_TIM_PWM_Init(&amp;htim1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+</code></pre>
+<pre><code>  sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim1, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
+  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim1, &amp;sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim1, &amp;sConfigOC, TIM_CHANNEL_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim1, &amp;sConfigOC, TIM_CHANNEL_3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim1, &amp;sConfigOC, TIM_CHANNEL_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
+  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
+  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
+  sBreakDeadTimeConfig.DeadTime = 0;
+  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
+  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
+  sBreakDeadTimeConfig.BreakFilter = 0;
+  sBreakDeadTimeConfig.Break2State = TIM_BREAK2_DISABLE;
+  sBreakDeadTimeConfig.Break2Polarity = TIM_BREAK2POLARITY_HIGH;
+  sBreakDeadTimeConfig.Break2Filter = 0;
+  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
+  if (HAL_TIMEx_ConfigBreakDeadTime(&amp;htim1, &amp;sBreakDeadTimeConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  HAL_TIM_MspPostInit(&amp;htim1);
+}
+</code></pre>
+<p>Параметры инициализации таймера TIM8 совпадают с параметрами таймера TIM1.</p>
+<p><img alt="рисунок" src="assets/img_87f60d5517237add.png" /></p>
+<pre><code>void MX_TIM8_Init(void)
+{
+  TIM_MasterConfigTypeDef sMasterConfig = {0};
+  TIM_OC_InitTypeDef sConfigOC = {0};
+  TIM_BreakDeadTimeConfigTypeDef sBreakDeadTimeConfig = {0};
+</code></pre>
+<pre><code>  /* USER CODE BEGIN TIM8_Init 1 */
+</code></pre>
+<pre><code>  /* USER CODE END TIM8_Init 1 */
+  htim8.Instance = TIM8;
+  htim8.Init.Prescaler = 4;
+  htim8.Init.CounterMode = TIM_COUNTERMODE_UP;
+  htim8.Init.Period = 1999;
+  htim8.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  htim8.Init.RepetitionCounter = 0;
+  htim8.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_ENABLE;
+  if (HAL_TIM_PWM_Init(&amp;htim8) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
+  sMasterConfig.MasterOutputTrigger2 = TIM_TRGO2_RESET;
+</code></pre>
+<pre><code>  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
+  if (HAL_TIMEx_MasterConfigSynchronization(&amp;htim8, &amp;sMasterConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  sConfigOC.Pulse = 0;
+  sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+  sConfigOC.OCNPolarity = TIM_OCNPOLARITY_HIGH;
+  sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+  sConfigOC.OCIdleState = TIM_OCIDLESTATE_RESET;
+  sConfigOC.OCNIdleState = TIM_OCNIDLESTATE_RESET;
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_2) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  if (HAL_TIM_PWM_ConfigChannel(&amp;htim8, &amp;sConfigOC, TIM_CHANNEL_4) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  sBreakDeadTimeConfig.OffStateRunMode = TIM_OSSR_DISABLE;
+  sBreakDeadTimeConfig.OffStateIDLEMode = TIM_OSSI_DISABLE;
+  sBreakDeadTimeConfig.LockLevel = TIM_LOCKLEVEL_OFF;
+  sBreakDeadTimeConfig.DeadTime = 0;
+  sBreakDeadTimeConfig.BreakState = TIM_BREAK_DISABLE;
+  sBreakDeadTimeConfig.BreakPolarity = TIM_BREAKPOLARITY_HIGH;
+  sBreakDeadTimeConfig.BreakFilter = 0;
+  sBreakDeadTimeConfig.Break2State = TIM_BREAK2_DISABLE;
+  sBreakDeadTimeConfig.Break2Polarity = TIM_BREAK2POLARITY_HIGH;
+  sBreakDeadTimeConfig.Break2Filter = 0;
+  sBreakDeadTimeConfig.AutomaticOutput = TIM_AUTOMATICOUTPUT_DISABLE;
+  if (HAL_TIMEx_ConfigBreakDeadTime(&amp;htim8, &amp;sBreakDeadTimeConfig) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN TIM8_Init 2 */
+</code></pre>
+<pre><code>  /* USER CODE END TIM8_Init 2 */
+  HAL_TIM_MspPostInit(&amp;htim8);
+}
+</code></pre>
+<p>Инициализация двигателей запускает вывод сигнала PWM.</p>
+<pre><code>void Motor_Init(void)
+{
+    HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_1);
+    HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_2);
+    HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_3);
+    HAL_TIM_PWM_Start(&amp;htim1, TIM_CHANNEL_4);
+</code></pre>
+<pre><code>    HAL_TIMEx_PWMN_Start(&amp;htim8, TIM_CHANNEL_1);
+    HAL_TIMEx_PWMN_Start(&amp;htim8, TIM_CHANNEL_2);
+    HAL_TIM_PWM_Start(&amp;htim8, TIM_CHANNEL_3);
+    HAL_TIM_PWM_Start(&amp;htim8, TIM_CHANNEL_4);
+}
+</code></pre>
+<p>Соответствие PWM-каналов двигателей и таймеров задаётся макросами.</p>
+<pre><code>#define PWM_M1_A  TIM1-&gt;CCR3
+#define PWM_M1_B  TIM1-&gt;CCR4
+</code></pre>
+<pre><code>#define PWM_M2_A  TIM1-&gt;CCR1
+#define PWM_M2_B  TIM1-&gt;CCR2
+</code></pre>
+<pre><code>#define PWM_M3_A  TIM8-&gt;CCR1
+#define PWM_M3_B  TIM8-&gt;CCR2
+</code></pre>
+<pre><code>#define PWM_M4_A  TIM8-&gt;CCR3
+#define PWM_M4_B  TIM8-&gt;CCR4
+</code></pre>
+<p>Если стартовое напряжение двигателя слишком низкое, он не начинает вращаться, поэтому добавлена фильтрация мёртвой зоны — управление двигателем становится отзывчивее.</p>
+<pre><code>#define MOTOR_IGNORE_PULSE     (999)
+</code></pre>
+<pre><code>static int16_t Motor_Ignore_Dead_Zone(int16_t pulse)
+{
+    if (pulse &gt; 0) return pulse + MOTOR_IGNORE_PULSE;
+    if (pulse &lt; 0) return pulse - MOTOR_IGNORE_PULSE;
+    return 0;
+}
+</code></pre>
+<p>Значение PWM на входе необходимо ограничивать.</p>
+<pre><code>#define MOTOR_MAX_PULSE     (1999)
+</code></pre>
+<pre><code>static int16_t Motor_Limit_Pulse(int16_t pulse)
+{
+    if (pulse &gt;= MOTOR_MAX_PULSE) return MOTOR_MAX_PULSE;
+    if (pulse &lt;= -MOTOR_MAX_PULSE) return -MOTOR_MAX_PULSE;
+    return pulse;
+}
+</code></pre>
+<p>Задаём скорость двигателя: передаётся ID двигателя для его выбора, speed управляет скоростью, диапазон значений — ±MOTOR_MAX_SPEED.</p>
+<pre><code>#define MOTOR_MAX_SPEED     (1000)
+</code></pre>
+<pre><code>typedef enum {
+    MOTOR_ID_M1 = 0,
+    MOTOR_ID_M2,
+    MOTOR_ID_M3,
+    MOTOR_ID_M4,
+    MOTOR_ID_MAX
+} Motor_ID;
+</code></pre>
+<pre><code>void Motor_Set_Pwm(uint8_t id, int16_t speed)
+{
+    int16_t pulse = Motor_Ignore_Dead_Zone(speed);
+    // Limit input  限制输入
+    pulse = Motor_Limit_Pulse(pulse);
+</code></pre>
+<pre><code>    switch (id)
+    {
+    case MOTOR_ID_M1:
+    {
+        pulse = -pulse;
+        if (pulse &gt;= 0)
+        {
+            PWM_M1_A = pulse;
+            PWM_M1_B = 0;
+        }
+        else
+        {
+            PWM_M1_A = 0;
+            PWM_M1_B = -pulse;
+        }
+        break;
+    }
+    case MOTOR_ID_M2:
+    {
+        pulse = -pulse;
+        if (pulse &gt;= 0)
+        {
+            PWM_M2_A = pulse;
+            PWM_M2_B = 0;
+        }
+        else
+        {
+            PWM_M2_A = 0;
+            PWM_M2_B = -pulse;
+        }
+        break;
+    }
+    case MOTOR_ID_M3:
+    {
+        if (pulse &gt;= 0)
+        {
+            PWM_M3_A = pulse;
+            PWM_M3_B = 0;
+        }
+        else
+        {
+            PWM_M3_A = 0;
+            PWM_M3_B = -pulse;
+        }
+</code></pre>
+<pre><code>        break;
+    }
+    case MOTOR_ID_M4:
+    {
+        if (pulse &gt;= 0)
+        {
+            PWM_M4_A = pulse;
+            PWM_M4_B = 0;
+        }
+        else
+        {
+            PWM_M4_A = 0;
+            PWM_M4_B = -pulse;
+        }
+        break;
+    }
+    case MOTOR_ID_MAX:
+    {
+        if (pulse &gt;= 0)
+        {
+            PWM_M1_A = 0;
+            PWM_M1_B = Motor_ABS(pulse);
+            PWM_M2_A = 0;
+            PWM_M2_B = Motor_ABS(pulse);
+            PWM_M3_A = Motor_ABS(pulse);
+            PWM_M3_B = 0;
+            PWM_M4_A = Motor_ABS(pulse);
+            PWM_M4_B = 0;
+        }
+        else
+        {
+            PWM_M1_A = Motor_ABS(pulse);
+            PWM_M1_B = 0;
+            PWM_M2_A = Motor_ABS(pulse);
+            PWM_M2_B = 0;
+            PWM_M3_A = 0;
+            PWM_M3_B = Motor_ABS(pulse);
+            PWM_M4_A = 0;
+            PWM_M4_B = Motor_ABS(pulse);
+        }
+        break;
+    }
+</code></pre>
+<pre><code>    default:
+        break;
+    }
+}
+</code></pre>
+<p>Функция остановки двигателя: аргумент brake задаёт режим остановки — brake=MOTOR_STOP означает свободную остановку, brake=MOTOR_BRAKE — торможение.</p>
+<pre><code>typedef enum {
+    MOTOR_STOP = 0,
+    MOTOR_BRAKE=1,
+} Motor_Stop_Mode;
+</code></pre>
+<pre><code>void Motor_Stop(uint8_t brake)
+{
+    if (brake != 0) brake = 1;
+    PWM_M1_A = brake * MOTOR_MAX_PULSE;
+    PWM_M1_B = brake * MOTOR_MAX_PULSE;
+    PWM_M2_A = brake * MOTOR_MAX_PULSE;
+    PWM_M2_B = brake * MOTOR_MAX_PULSE;
+    PWM_M3_A = brake * MOTOR_MAX_PULSE;
+    PWM_M3_B = brake * MOTOR_MAX_PULSE;
+    PWM_M4_A = brake * MOTOR_MAX_PULSE;
+    PWM_M4_B = brake * MOTOR_MAX_PULSE;
+}
+</code></pre>
+<p>В функции App_Handle двигатель работает по циклу: вперёд 1 секунду, стоп 1 секунду, назад 1 секунду, стоп 1 секунду.</p>
+<pre><code>void App_Handle(void)
+{
+    Motor_Init();
+    HAL_Delay(1000);
+</code></pre>
+<pre><code>    while (1)
+    {
+        Motor_Set_Pwm(MOTOR_ID_M1, MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M2, MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M3, MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M4, MOTOR_MAX_PULSE/3);
+        HAL_Delay(1000);
+        Motor_Stop(MOTOR_STOP);
+        HAL_Delay(1000);
+</code></pre>
+<pre><code>        Motor_Set_Pwm(MOTOR_ID_M1, -MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M2, -MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M3, -MOTOR_MAX_PULSE/3);
+        Motor_Set_Pwm(MOTOR_ID_M4, -MOTOR_MAX_PULSE/3);
+        HAL_Delay(1000);
+        Motor_Stop(MOTOR_BRAKE);
+        HAL_Delay(1000);
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и запись прошивки</h2>
+<p>В окне работы с файлами STM32CUBEIDE выберите проект для сборки и нажмите кнопку компиляции на панели инструментов, чтобы начать сборку.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, сборка завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, нажмите кнопку RESET для сброса платы, затем отпустите BOOT0 — плата перейдёт в режим загрузки через последовательный порт. После этого с помощью программы для загрузки по последовательному порту запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, можно записать прошивку средствами STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Примечание: поскольку двигатель начинает движение сразу после загрузки программы, сначала подвесьте машину или двигатель в воздухе, чтобы машина не разъехалась.</p>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>Двигатели машины: движение вперёд 1 секунду, остановка 1 секунду, движение назад 1 секунду, остановка 1 секунду.</p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">← 6.Driving PWM Servo</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разметка дорожной сети — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><div class="sec">05.Road network planning and navigation</div><a class="pg" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning</a><a class="pg" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map</a><a class="pg active" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">Road Network Annotation</a><a class="pg" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints</a><a class="pg" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose</a><a class="pg" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 05.Road network planning and navigation</div>
+<h1>Разметка дорожной сети</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Предварительные требования</p>
+</li>
+</ol>
+<p>2.1 Запуск агента
+2.2 Изменение DDS
+2.3 Запуск контейнера дорожной сети</p>
+<ol start="3">
+<li>Разметка дорожной сети</li>
+</ol>
+<p>3.1 Запуск узла разметки дорожной сети
+3.2 Добавление путевых точек
+3.3 Добавление рёбер</p>
+<ol start="4">
+<li>
+<p>Сохранение файла описания дорожной сети</p>
+</li>
+<li>
+<p>Загрузка и изменение описания дорожной сети</p>
+</li>
+</ol>
+<p>5.1 Загрузка файла описания дорожной сети
+5.2 Редактирование дорожной сети</p>
+<h2 id="1">1. Содержание курса</h2>
+<ol>
+<li>Использовать инструмент route_tool для разметки файлов формата <code>.geojson</code>, описывающих дорожную сеть.</li>
+</ol>
+<h2 id="2">2. Предварительные требования</h2>
+<h3 id="21">2.1 Запуск агента</h3>
+<p>Запустите агент microROS и подключитесь к шасси. Если он уже запущен, перезапускать не нужно.</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0337fe7c2711214e.png" /></p>
+<h3 id="22-dds">2.2 Изменение DDS</h3>
+<p>Измените middleware связи ROS DDS так, чтобы использовался cyclonedds. Изменение нужно только при использовании функций дорожной сети.</p>
+<pre><code>roadnet DDS on
+</code></pre>
+<p><img alt="рисунок" src="assets/img_637b7f3c5fc037ca.png" /></p>
+<p>Проверка состояния DDS:</p>
+<pre><code>roadnet DDS status
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ec97303f9e1b3701.png" /></p>
+<p>Обновление переменных окружения</p>
+<p>Плата Orin:</p>
+<pre><code>source ~/.bashrc
+</code></pre>
+<p>Плата Raspberry Pi — перезапуск контейнера:</p>
+<pre><code>shut_m3pro
+bringup_m3pro
+</code></pre>
+<h3 id="23">2.3 Запуск контейнера дорожной сети</h3>
+<pre><code>roadnet start
+</code></pre>
+<p><img alt="рисунок" src="assets/img_7685fb9ef5012db5.png" /></p>
+<h2 id="3">3. Разметка дорожной сети</h2>
+<p>При разметке дорожной сети нужно знать точное положение транспортного средства на карте. Поэтому сначала запустите узел (node) навигации на хост-машине. Положение можно узнать через систему координат (frame) base_footprint — пользователям платы PI5 нужно запускать в контейнере <code>m3pro container</code>:</p>
+<pre><code>ros2 launch M3Pro_navigation toolbox_location_nav.launch.py gui:=False
+</code></pre>
+<p><strong>Примечание.</strong> Описание параметра запуска:</p>
+<p><code>gui</code> — запускать ли rviz. Здесь мы выбираем не запускать; позже он будет запущен внутри docker-контейнера.</p>
+<h3 id="31">3.1 Запуск узла разметки дорожной сети</h3>
+<p>Запустите в терминале контейнера roadnet:</p>
+<pre><code>roadnet bash
+</code></pre>
+<pre><code>ros2 launch road_net_route route_tool.launch.py yaml_filename:=map.yaml
+</code></pre>
+<p><strong>Примечание.</strong> Карта на хост-машине по умолчанию сохраняется в пути <code>~/map</code>, который автоматически монтируется в каталог <code>/root/map</code> внутри контейнера roadnet. Поэтому файлы карты, сохранённые на хост-машине, можно использовать в контейнере roadnet напрямую.</p>
+<p>В rviz отображаются карта и две системы координат (frame). Карта — это система координат карты, а base_footprint — система координат проекции центра шасси транспортного средства на землю. Через base_footprint можно знать точное положение транспортного средства на карте в реальном времени.</p>
+<p><img alt="рисунок" src="assets/img_9d5045483e145e56.png" /></p>
+<h3 id="32">3.2 Добавление путевых точек</h3>
+<p>Нажмите инструмент <code>Publish Point</code> на панели инструментов rviz, чтобы перейти в режим выбора путевых точек.</p>
+<p><img alt="рисунок" src="assets/img_1c55a6a677e7d8ce.png" /></p>
+<p>Затем щёлкните левой кнопкой мыши по синей точке в центре системы координат base_footprint. В поле <code>position</code> на вкладке <code>Route Tool</code> в левом нижнем углу автоматически подставятся координаты текущей точки. Затем нажмите Create, чтобы создать путевую точку.</p>
+<p><img alt="рисунок" src="assets/img_8382853392f373ef.png" /></p>
+<p><img alt="рисунок" src="assets/img_ec9944fab8312648.png" /></p>
+<p>Далее переместите транспортное средство в следующую позицию, в которой нужно разметить путевую точку. В этом примере транспортное средство просто перемещают в следующую позицию для разметки путевой точки.</p>
+<p><strong>Совет.</strong> Транспортное средство можно перемещать с помощью управления с клавиатуры, геймпада, навигации <code>2D Goal Pose</code> в rviz или даже просто вручную — переместив его в следующую позицию для разметки путевой точки. Поскольку есть карта позиций, глобальное положение транспортного средства удаётся быстро и точно определить.</p>
+<p>Как видите, при прямом перемещении транспортного средства глобальная локализация теряется, а контур лазера больше не совпадает с элементами окружения на карте. Здесь можно использовать карту позиций для быстрой релокализации.</p>
+<p><img alt="рисунок" src="assets/img_5a0952e039bf02b0.png" /></p>
+<p>Нажмите инструмент <code>2D Pose Estimate</code> на панели инструментов rviz.</p>
+<p><img alt="рисунок" src="assets/img_2fbd95bc613f49fe.png" /></p>
+<p>Затем укажите примерную позицию рядом с предполагаемым местонахождением транспортного средства.</p>
+<p><img alt="рисунок" src="assets/img_2c476d0909509632.png" /></p>
+<p>После этого точное положение транспортного средства в глобальной карте сразу восстанавливается.</p>
+<p><strong>Совет.</strong> Принцип быстрой релокализации здесь: использование режима чистой локализации (pure localization) slam_toolbox и карты позиций для быстрого сопоставления скана с картой.</p>
+<p><strong>Примечание.</strong> Если в ходе дальнейшей разметки путевых точек вы заметите расхождение контура лазера с элементами окружения на карте (из-за накопленных ошибок одометрии, проскальзывания колёс, ручного перемещения или других причин локальных ошибок позиционирования), этот метод можно использовать, чтобы быстро восстановить точное положение транспортного средства.</p>
+<p><img alt="рисунок" src="assets/img_f8244c1046946cf5.png" /></p>
+<p>Повторяйте описанные шаги, пока не будут размечены все необходимые путевые точки (размечайте путевые точки в соответствии с вашими потребностями).</p>
+<p>После завершения разметки можно сначала отключить отображение TF и LaserScan слева, чтобы осмотреть путевые точки.</p>
+<p><img alt="рисунок" src="assets/img_9831b20f7033764a.png" /></p>
+<h3 id="33">3.3 Добавление рёбер</h3>
+<p>Выберите Edge на вкладке <code>Route Tool</code>.</p>
+<p><img alt="рисунок" src="assets/img_74294b7ccab69da1.png" /></p>
+<p>Укажите начальную путевую точку в поле <code>Start Node ID</code>, конечную — в поле <code>End Node ID</code>, затем нажмите Create, чтобы создать ребро между путевыми точками.</p>
+<p><strong>Важно.</strong> Дорожная сеть — это топологическая структура, состоящая из точек и рёбер. Рёбра имеют направление. Например, созданное здесь ребро 0----&gt;1 является односторонним. Если нужны двусторонние рёбра, необходимо также создать ребро 1----&gt;0.</p>
+<p><img alt="рисунок" src="assets/img_a3e6513c223eca5f.png" /></p>
+<p>Далее создаём ребро 1-0, чтобы путевые точки 0 и 1 могли перемещаться в обоих направлениях.</p>
+<p><img alt="рисунок" src="assets/img_f929ebb7fd50a291.png" /></p>
+<p>Повторяйте описанные шаги, пока не будут созданы все рёбра (создавать односторонние или двусторонние рёбра — зависит от требований конкретного сценария).</p>
+<p><img alt="рисунок" src="assets/img_dd8926b424fccad1.png" /></p>
+<h2 id="4">4. Сохранение файла описания дорожной сети</h2>
+<p>Нажмите save на вкладке <code>Route Tool</code> и выберите путь к файлу во всплывающем окне. Здесь мы выбираем путь <code>/root/map</code>, поскольку он связан с путём <code>~/map</code> на хост-машине. Позже сохранённый файл можно будет сразу просмотреть на хост-машине.</p>
+<p><img alt="рисунок" src="assets/img_c73a0f8154e28f4b.png" /></p>
+<p>Затем введите имя файла в поле File name. Рекомендуется использовать то же имя, что и у растровой карты, чтобы файл было легко опознать. Суффикс файла должен быть <code>.geojson</code>. Наконец, нажмите save, чтобы сохранить файл описания дорожной сети.</p>
+<p><img alt="рисунок" src="assets/img_6e04180ae5cb766c.png" /></p>
+<p>После успешного сохранения в терминале появится подтверждающее сообщение.</p>
+<p><img alt="рисунок" src="assets/img_3cbb678f18210414.png" /></p>
+<p>Далее файл описания дорожной сети <code>map.geojson</code> можно напрямую просмотреть в каталоге <code>~/map</code> на хост-машине. Файл содержит описание информации о путевых точках и рёбрах в формате json.</p>
+<p><img alt="рисунок" src="assets/img_92df873dcc6f715b.png" /></p>
+<h2 id="5">5. Загрузка и изменение описания дорожной сети</h2>
+<h3 id="51">5.1 Загрузка файла описания дорожной сети</h3>
+<p>Если позже нужно изменить существующий файл описания дорожной сети — добавить, удалить или отредактировать точки либо рёбра, — можно загрузить этот файл для редактирования. Запустите в терминале контейнера roadnet:</p>
+<pre><code>ros2 launch road_net_route route_tool.launch.py yaml_filename:=map.yaml
+</code></pre>
+<p>Параметр <code>yaml_filename</code> — это путь к файлу растровой карты дорожной сети, которую нужно разметить.</p>
+<p><img alt="рисунок" src="assets/img_c899969978bce707.png" /></p>
+<p><img alt="рисунок" src="assets/img_bf9db6a6cb44796c.png" /></p>
+<h3 id="52">5.2 Редактирование дорожной сети</h3>
+<p>Если нужно добавить новые путевые точки и рёбра, действия те же, что и в предыдущих шагах. Нажмите <code>Edit</code>, чтобы заново отредактировать информацию о существующих путевых точках или рёбрах.</p>
+<p><img alt="рисунок" src="assets/img_50a57b583bae5f1d.png" /></p>
+<p>Нажмите <code>Remove</code>, чтобы удалить существующие путевые точки или рёбра.</p>
+<p><img alt="рисунок" src="assets/img_116972effb374af5.png" /></p>
+<p>Диалоговое окно <code>Route Tool</code>, вкладка <code>Remove</code> (выделена красной рамкой):</p>
+<ul>
+<li>переключатели <code>Node</code> (выбран) и <code>Edge</code>;</li>
+<li>поле ввода <code>ID:</code>;</li>
+<li>кнопки <code>Delete</code>, <code>Load</code> и <code>Save</code>.</li>
+</ul>
+<nav class="pager"><a class="prev" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">← Build A Pose Map</a> <a class="next" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints →</a></nav>
+</main>
+</body></html>

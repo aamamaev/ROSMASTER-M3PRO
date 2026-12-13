@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление манипулятором пальцем — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><div class="sec">15.Mediapipe Visual Course</div><a class="pg" href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">1.Hand detection</a><a class="pg" href="../../15.Mediapipe Visual Course/2.Posture detection/2.Posture detection.html">2.Posture detection</a><a class="pg" href="../../15.Mediapipe Visual Course/3.Overall detection/3.Overall detection.html">3.Overall detection</a><a class="pg" href="../../15.Mediapipe Visual Course/4.Facial Landmark Detection/4.Facial Landmark Detection.html">4.Facial Landmark Detection</a><a class="pg" href="../../15.Mediapipe Visual Course/5.Face detection/5.Face detection.html">5.Face detection</a><a class="pg" href="../../15.Mediapipe Visual Course/6.Face special effects/6.Face special effects.html">6.Face special effects</a><a class="pg" href="../../15.Mediapipe Visual Course/7.3D object recognition/7.3D object recognition.html">7.3D object recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/8.Brush/8.Brush.html">8.Brush</a><a class="pg" href="../../15.Mediapipe Visual Course/9.Finger control/9.Finger control.html">9.Finger control</a><a class="pg" href="../../15.Mediapipe Visual Course/10.Palm target positioning/10.Palm target positioning.html">10.Palm target positioning</a><a class="pg" href="../../15.Mediapipe Visual Course/11.Fingertip trajectory recognition/11.Fingertip trajectory recognition.html">11.Fingertip trajectory recognition</a><a class="pg" href="../../15.Mediapipe Visual Course/12.Fingertip gesture control robotic arm/12.Fingertip gesture control robotic arm.html">12.Fingertip gesture control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/13.Gesture grabbing and releasing objects/13.Gesture grabbing and releasing objects.html">13.Gesture grabbing and releasing objects</a><a class="pg active" href="../../15.Mediapipe Visual Course/14.Finger control robotic arm/14.Finger control robotic arm.html">14.Finger control robotic arm</a><a class="pg" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">15.Medipipe gesture control robotic arm action group</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 15.Mediapipe Visual Course</div>
+<h1>Управление манипулятором пальцем</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция реализует получение цветных изображений и использование фреймворка mediapipe для обнаружения пальцев: вычисляется угол между большим и указательным пальцами для управления открытием и закрытием захвата манипулятора (сервопривода № 6).</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Просто откройте терминал на материнской плате Orin и введите команды из этого раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала в терминале введите следующую команду, чтобы запустить камеру:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>После успешного запуска камеры откройте ещё один терминал и введите в нём следующую команду, чтобы запустить программу управления захватом с помощью пальца:</p>
+<pre><code>ros2 run yahboomcar_mediapipe 13_FingerCtrl
+</code></pre>
+<p>Программа работает, как показано на рисунке ниже. После обнаружения руки программа вычисляет угол между большим и указательным пальцами. Медленное сведение и разведение двух пальцев вызывает более медленное открытие и закрытие захвата манипулятора. На платах Raspberry Pi 5 производительность несколько ниже из-за возможностей самой платы и того, что программа работает в Docker.</p>
+<p><img alt="рисунок" src="assets/img_3b38e6aaeac665ae.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к программному коду:</p>
+<p>Плата Raspberry Pi 5: программный код находится в запущенном docker. Путь в docker: <code>/root/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/13_FingerCtrl.py</code></p>
+<p>Материнская плата Orin: путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/yahboomcar_mediapipe/yahboomcar_mediapipe/13_FingerCtrl.py</code></p>
+<p>Импорт используемых библиотек:</p>
+<pre><code>import math
+import time
+import cv2 as cv
+import numpy as np
+#Import mediapipe library
+import mediapipe as mp
+import rclpy
+from rclpy.node import Node
+from cv_bridge import CvBridge
+from sensor_msgs.msg import Image
+from arm_msgs.msg import ArmJoints,ArmJoint
+import cv2
+</code></pre>
+<p>Инициализируйте данные и определите издателей (publishers) и подписчиков (subscribers):</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.lmList = []
+    #Use the class in the mediapipe library to define a palm
+object
+    self.mpHand = mp.solutions.hands
+    self.mpDraw = mp.solutions.drawing_utils
+    self.hands = self.mpHand.Hands(
+        static_image_mode=False,
+        max_num_hands=2,
+        min_detection_confidence=0.5,
+        min_tracking_confidence=0.5
+    )
+</code></pre>
+<pre><code>    self.rgb_bridge = CvBridge()
+    #Define the topic publisher that controls the 6 servos and
+publishes the detected posture
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    #Define the topic publisher for controlling a single servo,
+and then control servo No. 6 (gripper) separately
+    self.pub_SingleTargetAngle = self.create_publisher(ArmJoint,
+&quot;arm_joint&quot;, 10)
+    self.init_joints = [90, 150, 10, 20, 90, 180]
+    self.pubSix_Arm(self.init_joints)
+    #Define subscribers for the color image topic
+    self.sub_rgb =
+self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.ge
+t_RGBImageCallBack,100)
+</code></pre>
+<p>Функция обратного вызова цветного изображения:</p>
+<pre><code>def get_RGBImageCallBack(self,msg):
+    #Use CvBridge to convert color image message data into image
+data
+    frame = self.rgb_bridge.imgmsg_to_cv2(msg, &quot;bgr8&quot;)
+    #Put the obtained image into the custom findHands function
+to check the palm
+    img = self.findHands(frame)
+    #Run the custom findPosition function to get the xy
+coordinates of the finger joints
+    lmList =  self.findPosition(frame, draw=False)
+    if len(lmList) != 0:
+        #Calculate the angle between the thumb tip, wrist joint
+and index finger tip
+        angle =  self.calc_angle(4, 0, 8)
+</code></pre>
+<pre><code>        print(&quot;angle: &quot;,angle)
+        #If the clip is less than 2, set the value of angle to
+2, because the maximum value of the servo is 180
+        if angle&lt;2:
+            angle = 2
+        #Calculate the value of servo No. 6
+        grasp = 360/angle
+        #Execute the topic function of publishing a single servo
+angle
+        self.pubSingleArm(6,int(grasp))
+    cv.imshow('dst', frame)
+    action = cv2.waitKey(1)
+</code></pre>
+<p>Функция findPosition получает координаты xy сочленений пальца.</p>
+<pre><code>def findPosition(self, frame, draw=True):
+    #Define a list to store the id of each joint and the xy
+coordinates corresponding to the id
+    self.lmList = []
+    if self.results.multi_hand_landmarks:
+        #Traverse the palm detection results and get the joint
+id and the xy coordinates corresponding to the joint id
+        for id, lm in
+enumerate(self.results.multi_hand_landmarks[0].landmark):
+            # print(id,lm)
+            h, w, c = frame.shape
+            cx, cy = int(lm.x * w), int(lm.y * h)
+            # print(id, lm.x, lm.y, lm.z)
+            self.lmList.append([id, cx, cy])
+    return self.lmLis
+</code></pre>
+<p>Функция calc_angle вычисляет угол, образованный тремя точками:</p>
+<pre><code>def calc_angle(self, pt1, pt2, pt3):
+    #Extract xy coordinates from the list based on the joint id
+    point1 = self.lmList[pt1][1], self.lmList[pt1][2]
+    point2 = self.lmList[pt2][1], self.lmList[pt2][2]
+    point3 = self.lmList[pt3][1], self.lmList[pt3][2]
+    #Calculate the distance between joints
+    a = self.get_dist(point1, point2)
+    b = self.get_dist(point2, point3)
+    c = self.get_dist(point1, point3)
+    try:
+        radian = math.acos((math.pow(a, 2) + math.pow(b, 2) -
+math.pow(c, 2)) / (2 * a * b))
+        angle = radian / math.pi * 180
+    except:
+        angle = 0
+</code></pre>
+<pre><code>    return abs(angle)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../15.Mediapipe Visual Course/13.Gesture grabbing and releasing objects/13.Gesture grabbing and releasing objects.html">← 13.Gesture grabbing and releasing objects</a> <a class="next" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">15.Medipipe gesture control robotic arm action group →</a></nav>
+</main>
+</body></html>

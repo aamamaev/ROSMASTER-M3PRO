@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сводка распространённых ошибок и решений (Summary of Common Errors and Solutions) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../index.html">📜 Оглавление</a><a href="../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg active" href="../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>Сводка распространённых ошибок и решений (Summary of Common Errors and Solutions)</h1>
+<p>Сводка распространённых ошибок и решений</p>
+<ul>
+<li>
+<ol>
+<li>Пакет Multi_Brains_Pre</li>
+</ol>
+</li>
+<li>1.1 Ошибки, связанные с файлом конфигурации<ul>
+<li>Ошибка 1.1.1: Файл конфигурации не найден</li>
+<li>Ошибка 1.1.2: Ошибка разбора YAML</li>
+</ul>
+</li>
+<li>1.2 Ошибки распознавания речи (ASR)<ul>
+<li>Ошибка 1.2.1: Не удалось инициализировать движок ASR</li>
+<li>Ошибка 1.2.2: Распознавание речи не удалось</li>
+<li>Ошибка 1.2.3: Не удалось инициализировать движок VAD</li>
+<li>Ошибка 1.2.4: Не удалось открыть поток аудио</li>
+<li>Ошибка 1.2.5: Речь не обнаружена</li>
+<li>Ошибка 1.2.6: Неподдерживаемый язык</li>
+</ul>
+</li>
+<li>1.3 Ошибки синтеза речи (TTS)<ul>
+<li>Ошибка 1.3.1: Не удалось инициализировать движок TTS</li>
+<li>Ошибка 1.3.2: Синтез речи не удался</li>
+</ul>
+</li>
+<li>1.4 Ошибки последовательной связи модуля голосовой активации<ul>
+<li>Ошибка 1.4.1: Не удалось открыть порт</li>
+<li>Ошибка 1.4.2: Не удалось переподключить порт</li>
+<li>Ошибка 1.4.3: Ошибка отправки данных в порт</li>
+</ul>
+</li>
+<li>1.5 Ошибки связи ROS<ul>
+<li>Ошибка 1.5.1: Action-сервер недоступен</li>
+<li>Ошибка 1.5.2: Цель action отклонена</li>
+</ul>
+</li>
+<li>1.6 Ошибки сервиса большой модели<ul>
+<li>Ошибка 1.6.1: Не удалось подключиться к Dify</li>
+<li>Ошибка 1.6.2: Запрос к модели не удался</li>
+</ul>
+</li>
+<li>1.7 Ошибки управления движением<ul>
+<li>Ошибка 1.7.1: Не удалось получить преобразование TF</li>
+<li>Ошибка 1.7.2: Слишком старая отметка времени TF</li>
+<li>Ошибка 1.7.3: Значения сочленений не инициализированы</li>
+</ul>
+</li>
+<li>1.8 Ошибки воспроизведения звука<ul>
+<li>Ошибка 1.8.1: Не удалось загрузить звук слова активации</li>
+</ul>
+</li>
+<li>
+<ol start="2">
+<li>Модуль Waste_Classify</li>
+</ol>
+</li>
+<li>2.1 Ошибки загрузки модели<ul>
+<li>Ошибка 2.1.1: Файл модели не найден</li>
+<li>Ошибка 2.1.2: Ошибка инициализации модели YOLO</li>
+<li>Ошибка 2.1.3: Не удалось запустить инференс модели</li>
+</ul>
+</li>
+<li>2.2 Ошибки обнаружения на изображении<ul>
+<li>Ошибка 2.2.1: Форма изображения не инициализирована</li>
+<li>Ошибка 2.2.2: Не удалось сохранить изображение</li>
+</ul>
+</li>
+<li>
+<ol start="3">
+<li>Модуль сегментации облака точек Pcl_Seg</li>
+</ol>
+</li>
+<li>3.1 Ошибки обработки изображения глубины<ul>
+<li>Ошибка 3.1.1: Недопустимая область ROI (частая)</li>
+<li>Ошибка 3.1.2: Изображение глубины отсутствует</li>
+<li>Ошибка 3.1.3: Нет допустимых точек глубины в круговой области</li>
+<li>Ошибка 3.1.4: Целевая точка вне границ изображения</li>
+<li>Ошибка 3.1.5: Недопустимое значение радиуса</li>
+</ul>
+</li>
+<li>3.2 Ошибки преобразования TF<ul>
+<li>Ошибка 3.2.1: Преобразование TF недоступно</li>
+<li>Ошибка 3.2.2: Преобразование TF не удалось</li>
+</ul>
+</li>
+<li>
+<p>3.3 Предупреждения обработки облака точек</p>
+<ul>
+<li>Ошибка 3.3.1: Облако точек ROI пусто</li>
+<li>Ошибка 3.3.2: Кластер не найден</li>
+<li>Ошибка 3.3.3: Нет допустимых данных центра</li>
+</ul>
+</li>
+<li>
+<ol start="4">
+<li>Модуль отслеживания целей Super_Tracker</li>
+</ol>
+</li>
+<li>4.1 Ошибки инициализации трекера<ul>
+<li>Ошибка 4.1.1: Не удалось создать трекер</li>
+<li>Ошибка 4.1.2: Конфликт конфигурации окна отображения</li>
+</ul>
+</li>
+<li>4.2 Предупреждения обработки кадров изображения<ul>
+<li>Ошибка 4.2.1: Получен пустой или недопустимый кадр</li>
+</ul>
+</li>
+<li>4.3 Ошибки выбора ROI<ul>
+<li>Ошибка 4.3.1: Невозможно выбрать ROI на пустом кадре</li>
+<li>Ошибка 4.3.2: Выбран недопустимый ROI</li>
+<li>Ошибка 4.3.3: Не удалось задать ROI отслеживания</li>
+<li>Ошибка 4.3.4: Не удалось начать отслеживание</li>
+</ul>
+</li>
+<li>
+<ol start="5">
+<li>Общие рекомендации по устранению неполадок</li>
+</ol>
+</li>
+<li>5.1 Настройка уровня журнала</li>
+<li>5.2 Общие команды диагностики</li>
+</ul>
+<h2 id="1-multi_brains_pre">1. Пакет Multi_Brains_Pre</h2>
+<h2 id="11">1.1 Ошибки, связанные с файлом конфигурации</h2>
+<h3 id="111">Ошибка 1.1.1: Файл конфигурации не найден</h3>
+<p>Журнал ошибки:</p>
+<pre><code>multi_brains_pre_setting.yaml file not found, Please check: Whether the file
+exists;: {config_file}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Путь к файлу конфигурации <code>multi_brains_pre_setting.yaml</code> не существует</li>
+<li>Файл был удалён или перемещён</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Скопируйте <code>multi_brains_pre_setting.yaml</code> из приложенного исходного кода в указанный каталог</li>
+</ol>
+<h3 id="112-yaml">Ошибка 1.1.2: Ошибка разбора YAML</h3>
+<p>Журнал ошибки:</p>
+<pre><code>multi_brains_pre_setting.yaml file YAML parsing failed: {exc}, Please check:
+Whether the file format has been modified
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Ошибка формата файла YAML (неправильные отступы, неэкранированные специальные символы и т. п.)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Исправьте <code>multi_brains_pre_setting.yaml</code>, сверившись с заводским форматом файла из приложенного исходного кода</li>
+</ol>
+<h2 id="12-asr">1.2 Ошибки распознавания речи (ASR)</h2>
+<h3 id="121-asr">Ошибка 1.2.1: Не удалось инициализировать движок ASR</h3>
+<p>Журнал ошибки:</p>
+<pre><code>ASR Engine: {model_name} initialized failed
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Ошибка конфигурации API Key или недопустимое имя модели</li>
+<li>Сетевая проблема (онлайн-распознавание ASR)</li>
+<li>Не удалось расшифровать файл ключа (ASR Xunfei)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, правильно ли настроен <code>ALIYUN_API_KEY</code></li>
+<li>Убедитесь, что используемое имя модели входит в список поддерживаемых: <code>paraformer-realtime-v2/v1</code>, <code>paraformer-realtime-8k-v2/v1</code>, <code>gummy-realtime-v1/gummy-chat-v1</code></li>
+<li>Для ASR Xunfei проверьте путь к файлу ключа и расшифровку</li>
+<li>Проверьте сетевое подключение</li>
+</ol>
+<h3 id="122">Ошибка 1.2.2: Распознавание речи не удалось</h3>
+<p>Журнал ошибки:</p>
+<pre><code>asr recognize failure
+Online ASR recognition failed: {error_message}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>API недействителен</li>
+<li>Онлайн-сервис распознавания речи недоступен</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте стабильность сетевого подключения</li>
+<li>Проверьте, не исчерпан ли квота API</li>
+</ol>
+<h3 id="123-vad">Ошибка 1.2.3: Не удалось инициализировать движок VAD</h3>
+<p>Журнал ошибки:</p>
+<pre><code>VadEngine initialization failed
+VadEngine initialization exception: {exc}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Файл модели VAD не существует</li>
+<li>
+<p>Ошибка конфигурации пути к модели</p>
+</li>
+<li>
+<p>Библиотека <code>voice_toolbox</code> установлена некорректно</p>
+</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, не удалён ли файл модели <code>silero_vad.int8.onnx</code></li>
+<li>Скачайте файл модели VAD из приложенного исходного кода</li>
+</ol>
+<h3 id="124">Ошибка 1.2.4: Не удалось открыть поток аудио</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Audio stream open failed: {exc}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Микрофон не подключён</li>
+<li>Аудиоустройство занято другой программой</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, надёжно ли подключено микрофонное устройство</li>
+<li>Выполните <code>arecord -l</code>, чтобы посмотреть доступные аудиоустройства</li>
+<li>Закройте другие программы, занимающие аудиоустройство</li>
+</ol>
+<h3 id="125">Ошибка 1.2.5: Речь не обнаружена</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>No speech detected, timeout exit.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Слишком низкая громкость микрофона</li>
+<li>Слишком высокий уровень фонового шума</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Увеличьте уровень входной громкости микрофона</li>
+<li>Уменьшите фоновый шум</li>
+<li>Говорите ближе к микрофону</li>
+</ol>
+<h3 id="126">Ошибка 1.2.6: Неподдерживаемый язык</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Unsupported language: {language}, only 'zh' and 'en' are supported
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Настроен неподдерживаемый код языка</li>
+<li>Неверно задан параметр <code>LANGUAGE</code></li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>
+<p>Измените параметр <code>LANGUAGE</code> на <code>'zh'</code> (китайский) или <code>'en'</code> (английский)</p>
+</li>
+<li>
+<p>Проверьте настройку языка в файле конфигурации</p>
+</li>
+</ol>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/multi_brains_pre_setting.yaml
+</code></pre>
+<h2 id="13-tts">1.3 Ошибки синтеза речи (TTS)</h2>
+<h3 id="131-tts">Ошибка 1.3.1: Не удалось инициализировать движок TTS</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to initialize Piper TTS engine: {e}
+Failed to initialize Baidu TTS engine: {e}
+Tongyi TTS_Engine initialized failed
+Baidu TTS_Engine initialized failed
+Xunfei TTS_Engine initialized failed
+Piper TTS_Engine initialized failed
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Отсутствует файл модели TTS</li>
+<li>Ошибка конфигурации API Key</li>
+<li>Ошибка чтения файла конфигурации</li>
+<li>Не удалось расшифровать файл ключа (TTS Xunfei)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Для Piper TTS:
+   - Проверьте наличие файла модели в каталоге <code>~/MODELS/tts/</code>
+   - Убедитесь, что существуют файлы <code>.onnx</code> и <code>.onnx.json</code></li>
+<li>Для онлайн-TTS (Alibaba Cloud / Baidu / Xunfei):
+   - Проверьте, правильно ли настроен соответствующий API Key
+   - Проверьте сетевое подключение</li>
+<li>Проверьте правильность формата файла конфигурации</li>
+</ol>
+<h3 id="132">Ошибка 1.3.2: Синтез речи не удался</h3>
+<p>Журнал ошибки:</p>
+<pre><code>PiperTTS Failed to synthesize text: {e}
+Speech synthesis failed. Check whether the TTS model is available
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Движок TTS не инициализирован должным образом?</li>
+<li>Онлайн-сервис речи недоступен?</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что движок TTS инициализирован должным образом</li>
+<li>Проверьте конкретное сообщение об ошибке для целенаправленных действий</li>
+</ol>
+<h2 id="14">1.4 Ошибки последовательной связи модуля голосовой активации</h2>
+<h3 id="141">Ошибка 1.4.1: Не удалось открыть порт</h3>
+<p>Журнал ошибки:</p>
+<pre><code>[kws_mic] Failed to open serial {port}: {e}
+Cannot open serial port {port}, please check voice wakeup module connection
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Последовательное устройство голосовой активации не существует</li>
+<li>Проблема с аппаратным подключением</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте наличие последовательного устройства: <code>ls -l /dev/mic</code></li>
+<li>Проверьте надёжность аппаратного подключения</li>
+</ol>
+<h3 id="142">Ошибка 1.4.2: Не удалось переподключить порт</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>[kws_mic] Max reconnect attempts ({max_attempts}) reached, giving up
+[kws_mic] Reconnect attempt {attempt} failed: {e}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Аппаратное устройство отключено</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Повторно подключите USB-устройство</li>
+</ol>
+<h3 id="143">Ошибка 1.4.3: Ошибка отправки данных в порт</h3>
+<p>Журнал ошибки:</p>
+<pre><code>send fial: {e}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Последовательное соединение разорвано</li>
+<li>Переполнение буфера</li>
+<li>Устройство голосовой активации не отвечает</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте состояние последовательного соединения</li>
+<li>Перезапустите программу</li>
+<li>Проверьте, работает ли аппаратное устройство</li>
+</ol>
+<h2 id="15-ros">1.5 Ошибки связи ROS</h2>
+<h3 id="151-action-">Ошибка 1.5.1: Action-сервер недоступен</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>play_audio action server not available, skip wakeup voice
+play_audio action server not available, skip error audio
+play_audio action server not available, skip voice
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Узел (node) <code>common_service</code> не запущен</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что узел <code>common_service</code> запущен</li>
+<li>Выполните <code>ros2 action list</code>, чтобы проверить доступные действия (actions)</li>
+</ol>
+<h3 id="152-action">Ошибка 1.5.2: Цель action отклонена</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>play_audio goal rejected
+TTS play goal rejected
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Путь к аудиофайлу не существует</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, существует ли аудиофайл</li>
+<li>Проверьте в журналах конкретную причину отказа</li>
+</ol>
+<h2 id="16">1.6 Ошибки сервиса большой модели</h2>
+<h3 id="161-dify">Ошибка 1.6.1: Не удалось подключиться к Dify</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Dify LLM connection failed, Please check whether DIY dify has been started, API
+and BASE_URL settings
+Error log: {error_message}
+Dify service connection failed: {status_code}
+Dify service connection failed: {str(e)}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Сервис Dify не запущен</li>
+<li>Ошибка конфигурации <code>BASE_URL</code></li>
+<li>Недействительный API Key (самая частая проблема: API приложения Dify не соответствует <code>DIFY_API_KEY</code> в файле конфигурации)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что сервис Dify запущен и работает исправно</li>
+<li>Проверьте конфигурацию <code>DIFY_BASE_URL</code> (например, <code>http://localhost/v1</code>)</li>
+<li>Проверьте правильность <code>DIFY_API_KEY</code></li>
+<li>Проверьте подключение с помощью <code>curl</code>:</li>
+</ol>
+<pre><code>curl -H &quot;Authorization: Bearer {API_KEY}&quot; {BASE_URL}/meta
+</code></pre>
+<h3 id="162">Ошибка 1.6.2: Запрос к модели не удался</h3>
+<p>Журнал ошибки:</p>
+<pre><code>The model request failed. Check whether the dify or AI model is normal.
+Error Log: {error_message}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Ошибка сервиса Dify</li>
+<li>Сервис модели не работает</li>
+<li>У API модели закончилась квота</li>
+<li>Превышено время ожидания (timeout)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте состояние сервиса Dify</li>
+<li>Проверьте журналы сервиса Dify</li>
+<li>Проверьте учётную запись API</li>
+<li>Перезапустите сервис Dify</li>
+</ol>
+<h2 id="17">1.7 Ошибки управления движением</h2>
+<h3 id="171-tf">Ошибка 1.7.1: Не удалось получить преобразование TF</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to get base_link-roi transform after {max_attempts} attempts, check the
+tf_tree is normal ?
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Дерево TF неполное</li>
+<li>Узел <code>pcl_segment</code> не публикует TF</li>
+<li>При отслеживании цели цель потеряна</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Выполните <code>ros2 run tf2_tools view_frames</code>, чтобы проверить дерево TF</li>
+<li>Убедитесь, что узел <code>pcl_segment</code> работает исправно</li>
+<li>Убедитесь, что узел отслеживает цель</li>
+</ol>
+<h3 id="172-tf">Ошибка 1.7.2: Слишком старая отметка времени TF</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>tf too old for base_link-roi: {age:.3f}s ago (attempt {attempt}/{max_attempts})
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Слишком низкая частота публикации TF</li>
+<li>Слишком высокая задержка системы, высокая загрузка CPU</li>
+<li>При отслеживании цели цель потеряна</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Увеличьте частоту публикации TF</li>
+<li>Оптимизируйте производительность системы</li>
+<li>Увеличьте значение параметра <code>tf_tolerance</code></li>
+<li>Отключите ненужные узлы</li>
+</ol>
+<h3 id="173">Ошибка 1.7.3: Значения сочленений не инициализированы</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Joint1、joint_2、joint_4 values not initialized, skipping gaze control.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Не удалось вызвать сервис опроса манипулятора</li>
+<li>Процесс инициализации не завершён</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, работает ли сервис манипулятора</li>
+<li>Проверьте, запущен ли узел <code>arm_util</code></li>
+<li>Проверьте журналы вызовов сервиса</li>
+</ol>
+<h2 id="18">1.8 Ошибки воспроизведения звука</h2>
+<h3 id="181">Ошибка 1.8.1: Не удалось загрузить звук слова активации</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to load the wake-up word audio file :{e}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Каталог с аудиофайлами не существует</li>
+<li>Формат файла не поддерживается</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте каталог <code>system_vioce/zh/wakeup</code> или <code>system_vioce/en/wakeup</code></li>
+<li>Убедитесь, что файл WAV существует и его формат верен</li>
+<li>Проверьте права на чтение файла</li>
+<li>Переустановите пакет <code>multi_brains_pre</code></li>
+</ol>
+<h2 id="2-waste_classify">2. Модуль Waste_Classify</h2>
+<h2 id="21">2.1 Ошибки загрузки модели</h2>
+<h3 id="211">Ошибка 2.1.1: Файл модели не найден</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Model file not found: {model_path}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Ошибка конфигурации пути к модели YOLO</li>
+<li>Файл удалён или перемещён</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте конфигурацию параметра <code>model_path</code></li>
+<li>Убедитесь, что файл модели существует</li>
+<li>Скачайте файл модели YOLO заново из приложенного исходного кода</li>
+</ol>
+<h3 id="212-yolo">Ошибка 2.1.2: Ошибка инициализации модели YOLO</h3>
+<p>Журнал ошибки:</p>
+<pre><code>YOLO Model initialization error :{e}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Среда Python заводской системы повреждена</li>
+<li>Ошибка формата файла модели</li>
+<li>Недостаточно памяти</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, что файл модели имеет допустимый формат ONNX</li>
+<li>Попробуйте использовать режим CPU: задайте параметру <code>device</code> значение <code>"cpu"</code></li>
+<li>Проверьте, достаточно ли системной памяти</li>
+</ol>
+<h3 id="213">Ошибка 2.1.3: Не удалось запустить инференс модели</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Model inference failed to start: {str(e)}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Не удалось создать разделяемую память</li>
+<li>Не удалось запустить многопроцессный режим</li>
+<li>Недостаточно ресурсов</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>
+<p>Проверьте ограничение на разделяемую память: <code>sysctl kernel.shmmax</code></p>
+</li>
+<li>
+<p>Проверьте системные журналы для получения подробной информации об ошибке</p>
+</li>
+</ol>
+<h2 id="22">2.2 Ошибки обнаружения на изображении</h2>
+<h3 id="221">Ошибка 2.2.1: Форма изображения не инициализирована</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Image shape not initialized, please ensure the camera is running and publishing
+images
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Камера не запущена</li>
+<li>Топик (topic) с изображениями не публикуется</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что узел камеры запущен</li>
+<li>Проверьте, есть ли данные в топике <code>/camera/color/image_raw</code>: <code>ros2 topic echo /camera/color/image_raw</code></li>
+<li>Перезапустите launch-файл шасси (carbase)</li>
+</ol>
+<h3 id="222">Ошибка 2.2.2: Не удалось сохранить изображение</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to save image: {e}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Выходной каталог не существует</li>
+<li>Недостаточно места на диске</li>
+<li>Узел камеры не запущен</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте настройку пути к файлу</li>
+</ol>
+<h2 id="3-pcl_seg">3. Модуль сегментации облака точек Pcl_Seg</h2>
+<h2 id="31">3.1 Ошибки обработки изображения глубины</h2>
+<h3 id="311-roi">Ошибка 3.1.1: Недопустимая область ROI (частая)</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Invalid ROI Region: [umin vmin umax vmax]
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Координаты рамки отслеживания выходят за границы изображения</li>
+<li>
+<p>Размеры рамки отслеживания равны нулю или отрицательны</p>
+</li>
+<li>
+<p>В целевой области нет данных глубины</p>
+</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, разумны ли координаты рамки отслеживания</li>
+<li>В rviz проверьте, есть ли у цели данные глубины</li>
+</ol>
+<h3 id="312">Ошибка 3.1.2: Изображение глубины отсутствует</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>No depth image received.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Глубинная камера (depth camera) не запущена</li>
+<li>Не удалось подписаться на топик</li>
+<li>Изображение глубины не публикуется</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что драйвер глубинной камеры запущен</li>
+<li>Проверьте, есть ли данные в топике <code>/camera/depth/image_raw</code></li>
+<li>Проверьте аппаратное подключение камеры</li>
+<li>Перезапустите узел камеры</li>
+</ol>
+<h3 id="313">Ошибка 3.1.3: Нет допустимых точек глубины в круговой области</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>No valid depth points found in the circular region.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Целевая точка слишком далеко или слишком близко, рядом с ней нет данных глубины</li>
+<li>Недопустимое значение глубины (0 или превышение порога)</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Измените угол обзора камеры и положение целевой точки</li>
+<li>Проверьте, работает ли глубинная камера исправно</li>
+<li>В rviz проверьте, есть ли у цели данные глубины</li>
+<li>Уменьшите освещение в помещении</li>
+</ol>
+<h3 id="314">Ошибка 3.1.4: Целевая точка вне границ изображения</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>The target point is outside the image boundary. Image size: {width}x{height},
+Requested: ({x}, {y})
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>
+<p>Запрошенные координаты выходят за пределы изображения</p>
+</li>
+<li>
+<p>Ошибка вычисления координат</p>
+</li>
+<li>Изменение разрешения изображения</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте логику вычисления координат</li>
+<li>Проверьте конфигурацию разрешения изображения</li>
+<li>Добавьте проверку границ</li>
+<li>Используйте допустимые значения координат</li>
+</ol>
+<h3 id="315">Ошибка 3.1.5: Недопустимое значение радиуса</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Invalid radius value.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Значение радиуса отрицательное или равно нулю</li>
+<li>Ошибка передачи параметра</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что значение радиуса положительное</li>
+<li>Проверьте параметры вызова сервиса</li>
+<li>Используйте разумное значение радиуса (рекомендуется 5–50 пикселей)</li>
+</ol>
+<h2 id="32-tf">3.2 Ошибки преобразования TF</h2>
+<h3 id="321-tf">Ошибка 3.2.1: Преобразование TF недоступно</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>TF transform not available between base_link and camera_color_optical_frame.
+</code></pre>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to lookup transform: {ex.what()}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>В дереве TF отсутствует необходимое преобразование (transform)</li>
+<li>Система координат камеры не настроена</li>
+<li>Узел публикации TF не запущен</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Выполните <code>ros2 run tf2_tools view_frames</code>, чтобы проверить дерево TF</li>
+<li>Убедитесь, что драйвер камеры публикует корректный TF</li>
+<li>Проверьте, корректно ли определено преобразование от <code>base_link</code> к камере</li>
+</ol>
+<h3 id="322-tf">Ошибка 3.2.2: Преобразование TF не удалось</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to transform actual_pose: {ex.what()}
+Failed to transform estimate_pose: {ex.what()}
+Failed to transform point: {ex.what()}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Система координат не существует</li>
+<li>Ошибка данных преобразования</li>
+<li>Проблема с отметками времени</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте, правильно ли названа система координат</li>
+<li>Проверьте достоверность данных TF</li>
+<li>Проверьте синхронизацию отметок времени</li>
+<li>Выполните <code>ros2 run tf2_tools echo</code> для просмотра данных TF</li>
+</ol>
+<h2 id="33">3.3 Предупреждения обработки облака точек</h2>
+<h3 id="331-roi">Ошибка 3.3.1: Облако точек ROI пусто</h3>
+<p>Журнал отладки:</p>
+<pre><code>ROI cloud is empty, skipping this depthframe
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>В области ROI нет допустимых значений глубины</li>
+<li>Порог дистанции установлен слишком мал</li>
+<li>Цель вне диапазона дистанций</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Увеличьте параметр <code>distance_threshold</code></li>
+<li>Отрегулируйте размер области ROI</li>
+<li>Убедитесь, что цель находится в допустимом диапазоне дистанций</li>
+<li>Проверьте качество изображения глубины</li>
+</ol>
+<h3 id="332">Ошибка 3.3.2: Кластер не найден</h3>
+<p>Журнал отладки:</p>
+<pre><code>No cluster found
+No suitable cluster found
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Недостаточная плотность облака точек</li>
+<li>Некорректно заданные параметры кластеризации</li>
+<li>Цель слишком мала или слишком далеко</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Уменьшите параметр <code>cluster_min_size</code></li>
+<li>Увеличьте параметр <code>cluster_max_size</code></li>
+<li>Отрегулируйте параметр <code>ClusterTolerance</code></li>
+<li>Убедитесь, что цель достаточно близко и хорошо видна</li>
+</ol>
+<h3 id="333">Ошибка 3.3.3: Нет допустимых данных центра</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>GetBoxCenter: no valid data.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Изображение глубины ещё не обработано</li>
+<li>Кластеризация не удалась</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что изображение глубины обрабатывается</li>
+<li>Проверьте, была ли успешной сегментация облака точек</li>
+</ol>
+<h2 id="4-super_tracker">4. Модуль отслеживания целей Super_Tracker</h2>
+<h2 id="41">4.1 Ошибки инициализации трекера</h2>
+<h3 id="411">Ошибка 4.1.1: Не удалось создать трекер</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to create tracker: {e.what()}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Файл модели не существует</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте путь к файлу модели: <code>$HOME/MODELS/tracker/mixformer_v2_sim.onnx</code></li>
+<li>Отрегулируйте параметр <code>num_threads</code></li>
+</ol>
+<h3 id="412">Ошибка 4.1.2: Конфликт конфигурации окна отображения</h3>
+<p>Журнал ошибки:</p>
+<pre><code>display_windows and display_windows_only_track cannot both be true. Setting both
+to false.
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>
+<p>Оба параметра отображения одновременно заданы в <code>true</code></p>
+</li>
+<li>
+<p>Конфликт логики конфигурации</p>
+</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Включите только один из параметров:
+   - <code>display_windows</code> — всегда показывать окно, поддерживает выбор мышью
+   - <code>display_windows_only_track</code> — показывать окно только во время отслеживания</li>
+<li>Измените файл конфигурации так, чтобы оба параметра не были <code>true</code> одновременно</li>
+</ol>
+<h2 id="42">4.2 Предупреждения обработки кадров изображения</h2>
+<h3 id="421">Ошибка 4.2.1: Получен пустой или недопустимый кадр</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Received empty or invalid frame from camera
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Камера некорректно публикует изображения</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Проверьте состояние работы узла камеры</li>
+<li>Выполните <code>ros2 topic hz /camera/color/image_raw</code>, чтобы проверить частоту публикации</li>
+</ol>
+<h2 id="43-roi">4.3 Ошибки выбора ROI</h2>
+<h3 id="431-roi">Ошибка 4.3.1: Невозможно выбрать ROI на пустом кадре</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Cannot select ROI on empty frame
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Кадр изображения ещё не получен</li>
+<li>Кадр изображения пуст</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Дождитесь нормальной публикации изображений камерой, а затем выбирайте ROI</li>
+<li>Проверьте подключение камеры</li>
+<li>Убедитесь, что в топике изображения есть данные</li>
+</ol>
+<h3 id="432-roi">Ошибка 4.3.2: Выбран недопустимый ROI</h3>
+<p>Журнал предупреждений:</p>
+<pre><code>Invalid ROI selected
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Пользователь отменил выбор ROI</li>
+<li>Ширина или высота выбранного ROI равны нулю или отрицательны</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Выберите допустимую область ROI заново</li>
+<li>Убедитесь, что область ROI имеет достаточный размер (рекомендуется не менее 20×20 пикселей)</li>
+<li>Полностью обведите цель рамкой на изображении</li>
+</ol>
+<h3 id="433-roi">Ошибка 4.3.3: Не удалось задать ROI отслеживания</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Invalid frame when setting track ROI
+Failed to Set Track ROI {e.what()}
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Кадр изображения пуст</li>
+<li>Ошибка инициализации трекера</li>
+<li>Недопустимые координаты ROI</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что передаётся допустимый кадр изображения</li>
+<li>Проверьте, что координаты ROI находятся в пределах изображения</li>
+<li>Проверьте состояние трекера</li>
+<li>Инициализируйте трекер заново</li>
+</ol>
+<h3 id="434">Ошибка 4.3.4: Не удалось начать отслеживание</h3>
+<p>Журнал ошибки:</p>
+<pre><code>Failed to start tracking
+</code></pre>
+<p>Причина:</p>
+<ul>
+<li>Текущий кадр камеры недопустим</li>
+<li>Не удалось задать ROI</li>
+<li>Ошибка трекера</li>
+</ul>
+<p>Решение:</p>
+<ol>
+<li>Убедитесь, что изображение с камеры в порядке</li>
+<li>Проверьте допустимость координат ROI</li>
+<li>Проверьте конкретный журнал ошибок</li>
+</ol>
+<h2 id="5">5. Общие рекомендации по устранению неполадок</h2>
+<h2 id="51">5.1 Настройка уровня журнала</h2>
+<p>Если возникли проблемы, включите режим журналирования debug и отправьте полный вывод ошибок в службу поддержки</p>
+<pre><code>ROS log level: ros2 launch xxxx --ros-args --log-level debug
+</code></pre>
+<h2 id="52">5.2 Общие команды диагностики</h2>
+<pre><code># Check topic list
+ros2 topic list
+</code></pre>
+<pre><code># Check topic data
+ros2 topic echo &lt;topic_name&gt;
+</code></pre>
+<pre><code># Check service list
+ros2 service list
+</code></pre>
+<pre><code># Check Action list
+ros2 action list
+</code></pre>
+<pre><code># Check TF tree
+ros2 run tf2_tools view_frames
+</code></pre>
+<pre><code># Check node status
+ros2 node list
+</code></pre>
+<pre><code># Check logs
+ros2 launch xxxx --ros-args --log-level debug
+</code></pre>
+<nav class="pager"><a class="prev" href="../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">← OpenClaw Visual Distance Measurement</a> <a class="next" href="../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">Map Description And Prop Placement →</a></nav>
+</main>
+</body></html>

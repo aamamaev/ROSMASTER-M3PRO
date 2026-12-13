@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отслеживание объектов с помощью глубокого обучения — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg active" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>Отслеживание объектов с помощью глубокого обучения</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Этот раздел предназначен только для платы Orin и в основном знакомит с оптимизацией фреймворка обнаружения объектов Yolov8 с помощью TensorRT. Пользователь управляет роботом и заставляет его отслеживать цель, выбирая <code>track_id</code>.</p>
+<h3 id="11-tensorrt">1.1 Введение в TensorRT</h3>
+<p>TensorRT — высокопроизводительный SDK (набор средств разработки) для оптимизации инференса (inference) глубокого обучения от NVIDIA. Он предназначен прежде всего для оптимизации обученных моделей глубокого обучения, чтобы повысить эффективность их инференса — скорость и пропускную способность — на GPU NVIDIA. Широко применяется в сценариях инференса в реальном времени в таких областях, как компьютерное зрение и обработка естественного языка: беспилотное вождение, робототехника и анализ видео.</p>
+<p>Ключевые возможности и преимущества:</p>
+<p><strong>Оптимизация модели</strong></p>
+<ul>
+<li><strong>Слияние операторов (Operator Fusion)</strong>: несколько последовательных операций (например, свёртка + функция активации) объединяются в один оптимизированный оператор, что уменьшает вычислительные затраты и обращения к памяти.</li>
+<li><strong>Калибровка точности (Precision Calibration)</strong>: поддерживается преобразование модели из FP32 (числа с плавающей запятой одинарной точности) в FP16 (половинной точности) или INT8 (целые числа) с минимальной потерей точности, что заметно ускоряет вычисления и уменьшает расход памяти.</li>
+<li><strong>Оптимизация между слоями (Inter-Layer Optimization)</strong>: порядок выполнения и методы вычисления слоёв подстраиваются под особенности железа GPU (например, Tensor Cores), чтобы максимально загрузить оборудование.</li>
+</ul>
+<p><strong>Эффективный движок инференса</strong></p>
+<p>Оптимизированные модели преобразуются в специальный для TensorRT движок инференса. Это скомпилированный под конкретное железо GPU бинарный код, который запускается на GPU напрямую и эффективно, без избыточных вычислений и накладных расходов универсальных фреймворков.</p>
+<p><strong>Поддержка множества фреймворков</strong></p>
+<p>Можно импортировать модели, обученные в разных фреймворках глубокого обучения, — PyTorch, TensorFlow и ONNX. (ONNX — распространённый промежуточный формат: большинство фреймворков умеют экспортировать модели в ONNX, а затем импортировать их в TensorRT.)</p>
+<p><strong>Низкая задержка и высокая пропускная способность</strong></p>
+<p>Модели, оптимизированные TensorRT, как правило, работают в несколько раз, а то и в десятки раз быстрее. Они также поддерживают пакетный инференс и параллельную обработку, поэтому идеально подходят для сценариев с высокими требованиями к реальному времени, например для обнаружения объектов в реальном времени при беспилотном вождении.</p>
+<p>В этом уроке преобразование модели YOLOv8 <code>.pt</code> в движок TensorRT значительно ускоряет инференс на плате Orin и обеспечивает требования реального времени.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Введите в терминале следующую команду для запуска камеры и лидара:</p>
+<pre><code>ros2 launch yahboom_yolov8 yolov8_deep_track.launch.py
+</code></pre>
+<p>Откройте другой терминал и введите следующую команду для запуска программы отслеживания:</p>
+<pre><code>ros2 run yahboom_yolov8 yolov8_track
+</code></pre>
+<p>Затем откройте третий терминал и введите следующую команду для запуска rqt_image_view и просмотра изображения:</p>
+<pre><code>ros2 run rqt_image_view rqt_image_view
+</code></pre>
+<p>В левом верхнем углу выберите топик <code>/detect_image</code> и нажмите кнопку обновления справа, чтобы увидеть изображение с результатами обнаружения, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_4b45bee3ff526b56.png" /></p>
+<p>Затем по ID на изображении введите следующую команду, чтобы опубликовать значение в целевой топик <code>/tracker_id</code>. Например, чтобы отслеживать объект с ID 4, введите эту команду и нажмите Enter — сообщение будет опубликовано.</p>
+<pre><code>ros2 topic pub /tracker_id std_msgs/msg/Int16 &quot;data: 4&quot; --once
+</code></pre>
+<p>После публикации отслеживаемый объект будет обведён синей рамкой, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_3753a9bb5796e7e6.png" /></p>
+<p>Затем медленно двигайте объект — робот будет медленно следовать за ним. Программа будет корректировать робота так, чтобы центральная точка отслеживаемого объекта (жёлтый круг) находилась близко к центру экрана. После выполнения отслеживания влево и вправо робот по данным лидара будет поддерживать расстояние 1.2 метра до объекта.</p>
+<h2 id="3">3. Разбор основного кода</h2>
+<p>Импорт необходимых библиотек.</p>
+<pre><code>import cv2
+import numpy as np
+from collections import OrderedDict, namedtuple
+import time
+import torch
+import sys
+sys.path.append('/home/jetson/yahboomcar_ws/src/yahboom_yolov8/yahboom_yolov8/yolov8')
+import tracker_trt
+from ultralytics.utils.ops import non_max_suppression, scale_boxes
+import tensorrt as trt
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from std_msgs.msg import Int16
+from cv_bridge import CvBridge
+from yahboom_yolov8.Robot_Move import *
+from yahboom_yolov8.common import *
+from geometry_msgs.msg import Twist
+from arm_msgs.msg import ArmJoints
+from sensor_msgs.msg import LaserScan
+import math
+import os
+</code></pre>
+<p>Функция предобработки изображения <code>letterbox</code> возвращает обработанное изображение <code>im</code>, коэффициент масштабирования <code>r</code> и отступы <code>(dw, dh)</code> (с их помощью координаты выхода модели переносятся обратно на исходное изображение).</p>
+<pre><code>def letterbox(im, new_shape=(640, 640), color=(114, 114, 114), auto=False, scaleup=True, stride=32):
+    # Resize and pad image while meeting stride-multiple constraints
+    shape = im.shape[:2]  # current shape [height, width]
+    if isinstance(new_shape, int):
+        new_shape = (new_shape, new_shape)
+</code></pre>
+<pre><code>    # Scale ratio (new / old)
+    r = min(new_shape[0] / shape[0], new_shape[1] / shape[1])
+    if not scaleup:  # only scale down, do not scale up (for better val mAP)
+        r = min(r, 1.0)
+</code></pre>
+<pre><code>    # Compute padding
+    new_unpad = int(round(shape[1] * r)), int(round(shape[0] * r))
+    dw, dh = new_shape[1] - new_unpad[0], new_shape[0] - new_unpad[1]  # wh padding
+</code></pre>
+<pre><code>    if auto:  # minimum rectangle
+        dw, dh = np.mod(dw, stride), np.mod(dh, stride)  # wh padding
+</code></pre>
+<pre><code>    dw /= 2  # divide padding into 2 sides
+    dh /= 2
+</code></pre>
+<pre><code>    if shape[::-1] != new_unpad:  # resize
+        im = cv2.resize(im, new_unpad, interpolation=cv2.INTER_LINEAR)
+    top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
+    left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
+    im = cv2.copyMakeBorder(im, top, bottom, left, right, cv2.BORDER_CONSTANT, value=color)  # add border
+    return im, r, (dw, dh)
+</code></pre>
+<p>Функция предобработки изображения <code>preprocess</code> преобразует исходное входное изображение в формат, приемлемый для модели, и возвращает тензор модели <code>img</code>, исходное изображение <code>image</code>, а также отступы <code>dw</code> и <code>dh</code> (<code>dw</code> и <code>dh</code> используются позже, чтобы перенести предсказанную моделью рамку с обработанного изображения обратно на исходное).</p>
+<pre><code>def preprocess(image, imgsz=640):
+    img, ratio, (dw, dh) = letterbox(image, imgsz, stride=32, auto=False)
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    img = img.transpose((2, 0, 1))
+    img = np.ascontiguousarray(img)
+    img = torch.from_numpy(img).to(torch.device('cuda:0')).float()
+    img /= 255.0
+    return img, image, dw, dh
+</code></pre>
+<p>Постобрабатывающая функция <code>post_process</code> в основном обрабатывает результаты обнаружения, выданные моделью (например, перенос координат), и оформляет результаты в удобный для дальнейшего использования вид. Одновременно она готовит данные для отрисовки рамок на исходном изображении и возвращает исходное изображение <code>img</code> и упорядоченный список результатов обнаружения <code>detections</code>.</p>
+<pre><code>def post_process(img, det, frames):
+    &quot;&quot;&quot;
+    Draw bounding boxes on the input image.
+    &quot;&quot;&quot;
+    detections = []
+    if len(det):
+        # Rescale boxes from img_size to im0 size
+        det[:, :4] = scale_boxes(frames.shape[2:], det[:, :4], img.shape).round()
+        for *xyxy, conf, cls in reversed(det):
+            label = f'{names[int(cls)]} {conf:.2f}'
+            cls_id = int(cls)
+            cls1 = names[int(cls)]
+            detections.append((int(xyxy[0]), int(xyxy[1]), int(xyxy[2]), int(xyxy[3]), cls1, conf.item()))
+    return img, detections
+</code></pre>
+<p>Инициализация программы, создание издателей и подписчиков:</p>
+<pre><code>def __init__(self, weight, thres=0.60, size=640, video_path='', batch_size=3) -&gt; None:
+    super().__init__('yolov8_node')  #节点名称
+    self.video_path = video_path
+    self.imgsz = size
+    #Engine file, the file address is /home/jetson/yahboomcar_ws/src/yahboom_yolov8/yahboom_yolov8/yolov8/weights/yolov8s.trt
+    self.weight = weight
+    self.iou_thres = thres
+    self.batch_size = batch_size
+    #Specify the device used for PyTorch calculations as NVIDIA GPU number 0
+    self.device = torch.device('cuda:0')
+    #Initialize the engine
+    self.init_engine()
+    self.frame = None
+    self.rgb_bridge = CvBridge()
+    self.msg2img_bridge = CvBridge()
+    self.TargetAngle_pub = self.create_publisher(ArmJoints, &quot;arm6_joints&quot;, 10)
+    self.yolov8_img_pub = self.create_publisher(Image,&quot;detect_image&quot;,1)
+    self.cmd_pub = self.create_publisher(Twist,&quot;/cmd_vel&quot;,1)
+    self.sub_rgb = self.create_subscription(Image,&quot;/camera/color/image_raw&quot;,self.get_RGBImageCallBack,1)
+    self.sub_laser = self.create_subscription(LaserScan,&quot;/scan&quot;,self.registerScan,1)
+    self.trackered_id = None
+    self.sub_t_id = self.create_subscription(Int16,&quot;/tracker_id&quot;,self.get_IDCallBack,100)
+    self.vel = Twist()
+    self.angular_PID = (0.5, 0.0, 0.3)
+    self.lin_pid = SinglePID(0.5, 0.0, 0.1)
+    self.angular_pid = simplePID(self.angular_PID[0] / 100.0, self.angular_PID[1] / 100.0, self.angular_PID[2] / 100.0)
+    self.found = False
+    self.joy_ctrl = False
+    self.init_joints = [90, 178, 0, 0, 90, 90]
+</code></pre>
+<pre><code>    while not self.TargetAngle_pub.get_subscription_count():
+        self.pubSix_Arm(self.init_joints)
+        time.sleep(0.1)
+    self.pubSix_Arm(self.init_joints)
+    self.img_list = []
+    self.original_frames = []
+    self.LaserAngle = 5
+    self.depth_image_info = []
+    self.depth_bridge = CvBridge()
+    self.rotation_done = False
+    self.ResponseDist = 1.2
+</code></pre>
+<p>Инициализация движка <code>init_engine</code> — метод инициализации движка инференса TensorRT. Его основная задача: загрузить заранее скомпилированный файл движка TensorRT, разобрать информацию о его входах и выходах и выполнить инициализацию окружения инференса, чтобы подготовиться к последующему эффективному инференсу.</p>
+<pre><code>def init_engine(self):
+    # Infer TensorRT Engine
+    self.Binding = namedtuple('Binding', ('name', 'dtype', 'shape', 'data', 'ptr'))
+    self.logger = trt.Logger(trt.Logger.INFO)
+    trt.init_libnvinfer_plugins(self.logger, namespace=&quot;&quot;)
+    with open(self.weight, 'rb') as self.f, trt.Runtime(self.logger) as self.runtime:
+        self.model = self.runtime.deserialize_cuda_engine(self.f.read())
+</code></pre>
+<pre><code>    self.bindings = OrderedDict()
+</code></pre>
+<pre><code>    for index in range(self.model.num_io_tensors):
+        self.name = self.model.get_tensor_name(index)
+</code></pre>
+<pre><code>        self.dtype = trt.nptype(self.model.get_tensor_dtype(self.name))
+        self.shape = tuple(self.model.get_tensor_shape(self.name))
+        self.data = torch.from_numpy(np.empty(self.shape, dtype=np.dtype(self.dtype))).to(self.device)
+        self.bindings[self.name] = self.Binding(self.name, self.dtype, self.shape, self.data,
+                                               int(self.data.data_ptr()))
+    self.context_ = self.model.create_execution_context()
+    # Set the addresses of input and output tensors
+    for name, binding in self.bindings.items():
+        self.context_.set_tensor_address(name, binding.ptr)
+</code></pre>
+<p>Функция обработки изображения <code>process</code>:</p>
+<pre><code>def process(self):
+    #Convert received image topic messages into image data
+    frame = self.msg2img_bridge.imgmsg_to_cv2(self.frame, &quot;rgb8&quot;)
+    # Preprocessing frames
+    frame_tensor, _, dw, dh = preprocess(frame, imgsz=self.imgsz)
+    self.img_list.append(frame_tensor)
+    self.original_frames.append(frame)
+    if len(self.img_list) == self.batch_size:
+        #Concatenate multiple single-frame tensors into a batch tensor
+        frames = torch.stack(self.img_list, 0)
+</code></pre>
+<pre><code>        t1 = time.perf_counter()
+         # Calling the model for batch inference (using the TensorRT engine)
+        outputs = self.predict(frames)
+        t2 = time.perf_counter()
+        infer_time = (t2 - t1) / self.batch_size
+        #Filter duplicate detection boxes by IoU (Intersection over Union) threshold and retain the best result
+        outputs = non_max_suppression(outputs, 0.25, self.iou_thres, classes=None, agnostic=False)
+</code></pre>
+<pre><code>        for i in range(self.batch_size):
+            t3 = time.perf_counter()
+            #Post-processing using raw frames
+            result,det_infos = post_process(self.original_frames[i], outputs[i], frames)
+            # Target tracking: Update the tracker and obtain target information with tracking ID
+            list_bbox = tracker_trt.update(det_infos,frame)
+            # Draw the bounding box
+            for (x1, y1, x2, y2, cls, track_id) in list_bbox:
+                color = [0, 255, 0]
+                #Draw a green box
+                cv2.rectangle(result, (int(x1), int(y1)), (int(x2), int(y2)), color, 2)
+                cv2.putText(result, f'{cls} {track_id}', (int(x1), int(y1) - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+                #If the current detection id value is equal to the tracking id value
+                if  track_id == self.trackered_id:
+                    self.found = True
+                    color = [0, 0, 255]
+                    self.cx = (x1 + x2)/2
+                    self.cy = (y1 + y2)/2
+                    cv2.circle(result, (int(self.cx), int(self.cy)), 5, (255, 255, 0), 2)
+                    #Draw a blue box
+                    cv2.rectangle(result, (int(x1), int(y1)), (int(x2), int(y2)), color, 2)
+                    #Plotting category and tracking ID labels
+                    cv2.putText(result, f'{cls} {track_id}', (int(x1), int(y1) - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2)
+</code></pre>
+<pre><code>            t4 = time.perf_counter()
+            fps = 1 / (infer_time + t4 - t3)
+            cv2.putText(result, f&quot;{fps:.2f} FPS&quot;, (15, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+            ros_image = self.rgb_bridge.cv2_to_imgmsg(result, encoding='rgb8')
+            self.yolov8_img_pub.publish(ros_image)
+        #If the target tracking object is found and the current handle control is not enabled
+        if self.found == True and self.joy_ctrl == False:
+            #If the x coordinate of the tracking target center is not between [315,325]
+            if abs(self.cx - 320 )&gt;5:
+                #Calculating angular velocity
+                angular_z = self.angular_pid.compute(320, self.cx)
+</code></pre>
+<pre><code>                #Determine whether the absolute value of the calculated angular velocity is less than 0.1. If so, the angular velocity is assigned to 0 and self.rotation_done is assigned to True, indicating that the front and rear distances can be adjusted according to the lidar test in the next stage; if not, the angular velocity is taken as the calculated angular velocity.
+                if abs(angular_z) &lt; 0.1:
+                    angular_z = 0.0
+                    self.rotation_done = True
+                    self.vel.angular.z = angular_z
+                    self.cmd_pub.publish(self.vel)
+                else:
+                    self.rotation_done = False
+                    print(&quot;angular_z: &quot;,angular_z)
+                    self.vel.angular.z = angular_z
+                    self.cmd_pub.publish(self.vel)
+            else:
+                self.cmd_pub.publish(Twist())
+        else:
+            self.cmd_pub.publish(Twist())
+        self.img_list = []
+        self.original_frames = []
+        self.found = False
+</code></pre>
+<p>Функция обратного вызова топика лидара <code>registerScan</code>:</p>
+<pre><code>def registerScan(self, scan_data):
+    if not isinstance(scan_data, LaserScan): return
+    ranges = np.array(scan_data.ranges)
+    minDistList = []
+    minDistIDList = []
+    for i in range(len(ranges)):
+        #Radians
+        angle = (scan_data.angle_min + scan_data.angle_increment * i) * RAD2DEG
+        #The radar detection range is self.LaserAngle, which is set to 5 degrees to the left and right of 0 degrees, that is, 10 degrees in front of the radar, and the distance of the current angle is not 0
+        if abs(angle) &lt; self.LaserAngle and ranges[i] !=0.0 :
+            minDistList.append(ranges[i])
+            minDistIDList.append(angle)
+    if len(minDistList) == 0: return
+    #Get the current minimum distance
+    minDist = min(minDistList)
+    minDistID = minDistIDList[minDistList.index(minDist)]
+    #print(&quot;minDistID: &quot;,minDistID)
+    print(&quot;minDist: &quot;,minDist)
+    #Determine whether the left and right rotation tracking is completed.
+    if self.rotation_done == True:
+        #Determine whether the absolute value of the difference between the minimum distance and the set distance 1.2 is less than 0.2. If so, issue a stop command; if not, it means that adjustment is needed
+        if abs(minDist - self.ResponseDist) &lt; 0.2:
+            minDist = self.ResponseDist
+            self.cmd_pub.publish(Twist())
+        else:
+            #print(&quot;Adjust dist.&quot;)
+            if not math.isinf(minDist):
+                #PID calculation of linear speed
+</code></pre>
+<pre><code>                linear_x = -self.lin_pid.pid_compute(self.ResponseDist, minDist)
+                print(&quot;linear_x: &quot;,linear_x)
+                self.vel.linear.x = linear_x
+                self.cmd_pub.publish(self.vel)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">← 7.YOLOv8 object detection</a> <a class="next" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm →</a></nav>
+</main>
+</body></html>

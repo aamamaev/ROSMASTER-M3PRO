@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4、Взаимодействие Docker с оборудованием и обработка данных — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><div class="sec">19.Docker Course</div><a class="pg" href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">1、Docker overview and docker installation</a><a class="pg" href="../../19.Docker Course/2.Common commands for docker image containers/2、Common commands for docker image containers.html">2、Common commands for docker image containers</a><a class="pg" href="../../19.Docker Course/3.Docker images deeply understand and publish images/3、Docker images deeply understand and publish images.html">3、Docker images deeply understand and publish images</a><a class="pg active" href="../../19.Docker Course/4.Docker hardware interaction and data processing/4、Docker hardware interaction and data processing.html">4、Docker hardware interaction and data processing</a><a class="pg" href="../../19.Docker Course/5.Enter the bot's docker container/5、Enter the bot's docker container.html">5、Enter the bot&#x27;s docker container</a><a class="pg" href="../../19.Docker Course/6.Robot development environment construction in Docker/6、Robot development environment construction in Docker.html">6、Robot development environment construction in Docker</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 19.Docker Course</div>
+<h1>4、Взаимодействие Docker с оборудованием и обработка данных</h1>
+<ol start="4">
+<li>Взаимодействие Docker с оборудованием и обработка данных</li>
+</ol>
+<p>4.1 Монтирование оборудования (привязка портов) · 4.2 Вывод GUI в Docker · 4.3 Обмен файлами между контейнером Docker и хостом</p>
+<p>4.3.1 Использование команды cp</p>
+<p>4.3.1.1 Копирование файлов из контейнера на хост · 4.3.1.2 Копирование файлов с хоста в контейнер</p>
+<p>4.3.2 Использование томов данных</p>
+<p>4.3.2.1 Обзор томов данных · 4.3.2.2 Использование тома данных</p>
+<p>Рекомендуемая конфигурация окружения и программно-аппаратного обеспечения:</p>
+<p>ЭТАЛОННАЯ МОДЕЛЬ: робот ROSMASTER X3. Аппаратная конфигурация робота: контроллер управления серии Arm, лидар Silan A1, глубинная камера AstraPro Plus. Система робота: Ubuntu (версия не требуется) + docker (версия 20.10.21 и выше)</p>
+<p>Виртуальная машина ПК: Ubuntu (20.04) + ROS2 (Foxy)</p>
+<p>Сценарий использования: применение на относительно ровной 2D-поверхности</p>
+<h1 id="41">4.1 Монтирование оборудования (привязка портов)</h1>
+<ol>
+<li>Создайте правила udev на хосте (в каталоге <code>/etc/udev/rules.d/</code>), см. раздел [6. Операционная система Linux ---- 6. Привязка</li>
+</ol>
+<p>идентификатора устройства]</p>
+<ol start="2">
+<li>Затем при запуске контейнера смонтируйте устройства, для которых заданы правила, в контейнер Docker</li>
+</ol>
+<p>параметрами вроде <code>--device=/dev/myserial --device=/dev/rplidar</code></p>
+<pre><code>docker run -it --device=/dev/myserial --device=/dev/rplidar ubuntu:latest /bin/bash
+</code></pre>
+<ol start="3">
+<li>Убедитесь, что устройства видны в контейнере Docker</li>
+</ol>
+<pre><code>jetson@ubuntu:~$ docker images
+REPOSITORY                   TAG       IMAGE ID       CREATED             SIZE
+ubuntu                       1.0       78ca7be949b6   About an hour ago   69.2MB
+pengan88/ubuntu              1.0       78ca7be949b6   About an hour ago   69.2MB
+yahboomtechnology/ros-foxy   3.4.0     49581aa78b6b   6 hours ago         24.3GB
+yahboomtechnology/ros-foxy   3.3.9     cefb5ac2ca02   4 days ago          20.5GB
+yahboomtechnology/ros-foxy   3.3.8     49996806c64a   4 days ago          20.5GB
+yahboomtechnology/ros-foxy   3.3.7     8989b8860d17   5 days ago          17.1GB
+yahboomtechnology/ros-foxy   3.3.6     326531363d6e   5 days ago          16.1GB
+</code></pre>
+<pre><code>mysql                        latest    5371f8c3b63e   6 days ago          592MB
+ubuntu                       latest    bab8ce5c00ca   6 weeks ago         69.2MB
+hello-world                  latest    46331d942d63   13 months ago       9.14kB
+jetson@ubuntu:~$ ll /dev | grep ttyUSB*
+lrwxrwxrwx   1 root   root           7 Apr 23 18:07 myserial -&gt; ttyUSB0
+lrwxrwxrwx   1 root   root           7 Apr 23 18:07 rplidar -&gt; ttyUSB1
+crwxrwxrwx   1 root   dialout 188,   0 Apr 23 18:07 ttyUSB0
+crwxrwxrwx   1 root   dialout 188,   1 Apr 23 18:07 ttyUSB1
+jetson@ubuntu:~$ docker run -it   --device=/dev/myserial --device=/dev/rplidar
+ubuntu:latest  /bin/bash
+root@03522257ba30:/# ls /dev   # docker中已经有myserial和rplidar
+console  fd  full  mqueue  myserial  null  ptmx  pts  random  rplidar  shm  stderr
+stdin  stdout  tty  urandom  zero
+</code></pre>
+<h1 id="42-gui-docker">4.2 Вывод GUI в Docker</h1>
+<ol>
+<li>Установите на хосте:</li>
+</ol>
+<pre><code>sudo apt-get install tigervnc-standalone-server tigervnc-viewer
+sudo apt-get install x11-xserver-utils
+</code></pre>
+<ol start="2">
+<li>Выполните на хосте команду: <code>xhost +</code></li>
+</ol>
+<p>После вывода следующего экрана выполните шаг 3:</p>
+<p><img alt="рисунок" src="assets/img_6f0b8591e74d959a.png" /></p>
+<ol start="3">
+<li>Выполните на хосте команду для входа в контейнер:</li>
+</ol>
+<pre><code>docker run -it  # Run docker images interactively
+--env=&quot;DISPLAY&quot;  # Open the display GUI interface
+--env=&quot;QT_X11_NO_MITSHM=1&quot;  # Port 1 of X11 is used for display
+-v /tmp/. X11-unix:/tmp/. The X11-UNIX# map shows the service node directory
+yahboomtechnology/ros-foxy:3.3.9 # The name of the image to start
+/bin/bash # Executes the /bin/bash command inside the container
+</code></pre>
+<ol start="4">
+<li>Проверка</li>
+</ol>
+<pre><code>Execute in container: rviz2
+</code></pre>
+<h1 id="43-docker">4.3 Обмен файлами между контейнером Docker и хостом</h1>
+<h2 id="431-cp">4.3.1 Использование команды cp</h2>
+<h3 id="4311">4.3.1.1 Копирование файлов из контейнера на хост</h3>
+<pre><code># command
+Docker cp container ID: Intra-container path Destination host path
+</code></pre>
+<pre><code># Test
+# Execute inside the container, create a file test
+jetson@ubuntu:~$ docker ps -a
+CONTAINER ID   IMAGE           COMMAND       CREATED       STATUS
+PORTS     NAMES
+c54bf9efae47   ubuntu:latest   &quot;/bin/bash&quot;   2 hours ago   Up 9 minutes
+          funny_hugle
+3b9c01839579   hello-world     &quot;/hello&quot;      3 hours ago   Exited (0) 3 hours ago
+          jovial_brown
+jetson@ubuntu:~$ docker attach c5
+root@c54bf9efae47:/# ls
+bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys
+tmp  usr  var
+root@c54bf9efae47:/# cd
+root@c54bf9efae47:~# ls
+root@c54bf9efae47:~# touch test.txt
+root@c54bf9efae47:~# ls
+test.txt
+root@c54bf9efae47:~# pwd
+/root
+root@c54bf9efae47:/# read escape sequence    #ctrl+P+Q The container does not stop
+exiting
+jetson@ubuntu:~$ docker cp c54bf9efae47:/root/test.txt ~/
+jetson@ubuntu:~$ ls      # The test .txt file has been copied in
+Desktop  Documents  Downloads  fishros  Music  openvino  Pictures  Public
+rootOnNVMe  run_docker.sh  sensors  snap  temp  Templates  test.txt  Videos
+</code></pre>
+<h3 id="4312">4.3.1.2 Копирование файлов с хоста в контейнер</h3>
+<pre><code># command
+docker cp host_file_path docker_id:the path within the docker
+</code></pre>
+<pre><code>#test
+jetson@ubuntu:~$ docker ps -a
+CONTAINER ID   IMAGE           COMMAND       CREATED       STATUS
+PORTS     NAMES
+c54bf9efae47   ubuntu:latest   &quot;/bin/bash&quot;   2 hours ago   Up 5 minutes
+          funny_hugle
+3b9c01839579   hello-world     &quot;/hello&quot;      3 hours ago   Exited (0) 3 hours ago
+          jovial_brown
+jetson@ubuntu:~$ ls
+Desktop  Documents  Downloads  fishros  Music  openvino  Pictures  Public
+rootOnNVMe  run_docker.sh  sensors  snap  temp  Templates  test.txt  Videos
+jetson@ubuntu:~$ touch 11.txt
+</code></pre>
+<pre><code>jetson@ubuntu:~$ ls
+11.txt  Desktop  Documents  Downloads  fishros  Music  openvino  Pictures  Public
+rootOnNVMe  run_docker.sh  sensors  snap  temp  Templates  test.txt  Videos
+jetson@ubuntu:~$ docker cp 11.txt c54bf9efae47:/root/
+jetson@ubuntu:~$ docker attach c5
+root@c54bf9efae47:/# ls
+bin  boot  dev  etc  home  lib  media  mnt  opt  proc  root  run  sbin  srv  sys
+tmp  usr  var
+root@c54bf9efae47:/# cd /root/
+root@c54bf9efae47:~# ls     # 11.txt The file has been copied in
+11.txt  test.txt
+</code></pre>
+<h2 id="432">4.3.2 Использование томов данных</h2>
+<h3 id="4321">4.3.2.1 Обзор томов данных</h3>
+<p>Мы упаковываем приложение и среду выполнения в контейнер, который запускается и работает вместе с контейнером, но наши данные должны сохраняться! Например, вы установили mysql и удалили контейнер — это равно удалению базы данных «в никуда», и так делать нельзя! Поэтому нам нужно, чтобы данные могли общаться между контейнерами: данные, созданные контейнерами Docker, при удалении контейнера исчезнут, если не сгенерировать новый образ через <code>docker commit</code> и не сохранить данные как часть образа. Так тоже не годится!</p>
+<p>Чтобы сохранять данные, можно использовать тома (volumes) в Docker: данные монтируются локально и не теряются при удалении контейнера!</p>
+<p>Особенности:</p>
+<ol>
+<li>
+<p>Томами данных можно обмениваться или переиспользовать данные между контейнерами</p>
+</li>
+<li>
+<p>Изменения в томе вступают в силу непосредственно</p>
+</li>
+<li>
+<p>Изменения в томе данных не включаются в обновление образа</p>
+</li>
+<li>
+<p>Время жизни тома данных продолжается, пока его не используют ни один контейнер</p>
+</li>
+</ol>
+<h3 id="4322">4.3.2.2 Использование тома данных</h3>
+<pre><code># command
+docker run -it -v host absolute path directory: directory inside the container image
+name
+</code></pre>
+<pre><code># Test
+docker run -it -v /home/jetson/temp:/root/temp yahboomtechnology/ros-foxy:3.4.0
+/bin/bash
+</code></pre>
+<pre><code>Каталог /home/jetson/temp на хосте и каталог /root/temp в контейнере
+могут обмениваться данными
+</code></pre>
+<nav class="pager"><a class="prev" href="../../19.Docker Course/3.Docker images deeply understand and publish images/3、Docker images deeply understand and publish images.html">← 3、Docker images deeply understand and publish images</a> <a class="next" href="../../19.Docker Course/5.Enter the bot's docker container/5、Enter the bot's docker container.html">5、Enter the bot&#x27;s docker container →</a></nav>
+</main>
+</body></html>

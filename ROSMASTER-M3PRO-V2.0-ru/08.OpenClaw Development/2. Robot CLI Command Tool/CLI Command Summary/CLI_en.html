@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLI_en — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg active" href="../../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>CLI_en</h1>
+<h2 id="_1">Команды инструментов</h2>
+<h2 id="movewithspeed">MoveWithSpeed</h2>
+<p>Управляет движением всенаправленного шасси робота с помощью команд скорости.</p>
+<pre><code>robot_control call-tool MoveWithSpeed --linear-x &lt;value&gt; --linear-y &lt;value&gt; --angular-z &lt;value&gt; --duration &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--linear-x</code></td>
+<td>number</td>
+<td>нет</td>
+<td>Линейная скорость по оси X</td>
+</tr>
+<tr>
+<td><code>--linear-y</code></td>
+<td>number</td>
+<td>нет</td>
+<td>Линейная скорость по оси Y</td>
+</tr>
+<tr>
+<td><code>--angular-z</code></td>
+<td>number</td>
+<td>нет</td>
+<td>Угловая скорость вокруг оси Z</td>
+</tr>
+<tr>
+<td><code>--duration</code></td>
+<td>number</td>
+<td>нет</td>
+<td>Длительность движения (в секундах)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="move">Move</h2>
+<p>Управляет шасси робота, двигая его на заданное расстояние.</p>
+<pre><code>robot_control call-tool Move --distance &lt;value&gt; --direction &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--distance</code></td>
+<td>number</td>
+<td>да</td>
+<td>Расстояние перемещения (в метрах)</td>
+</tr>
+<tr>
+<td><code>--direction</code></td>
+<td>string</td>
+<td>нет</td>
+<td>Направление движения: 'forward', 'backward', 'left' (боковое), 'right' (боковое)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getcurrentarmjointangles">GetCurrentArmJointAngles</h2>
+<p>Получает текущие углы сочленений манипулятора.</p>
+<pre><code>robot_control call-tool GetCurrentArmJointAngles
+</code></pre>
+<h2 id="getendeffectorpose">GetEndEffectorPose</h2>
+<p>Получает позу (положение и ориентацию) концевого манипулятора (включая захват и камеру).</p>
+<pre><code>robot_control call-tool GetEndEffectorPose
+</code></pre>
+<h2 id="controlsixarmjoint">ControlSixArmJoint</h2>
+<p>Одновременно управляет всеми шестью сочленениями манипулятора; сочленение 6 управляет углом захвата.</p>
+<pre><code>robot_control call-tool ControlSixArmJoint --arm-joint-1 &lt;value&gt; --arm-joint-2 &lt;value&gt; --arm-joint-3 &lt;value&gt; --arm-joint-4 &lt;value&gt; --arm-joint-5 &lt;value&gt; --arm-joint-6 &lt;value&gt; --runtime &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--arm-joint-1</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол сочленения 1</td>
+</tr>
+<tr>
+<td><code>--arm-joint-2</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол сочленения 2</td>
+</tr>
+<tr>
+<td><code>--arm-joint-3</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол сочленения 3</td>
+</tr>
+<tr>
+<td><code>--arm-joint-4</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол сочленения 4</td>
+</tr>
+<tr>
+<td><code>--arm-joint-5</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол сочленения 5</td>
+</tr>
+<tr>
+<td><code>--arm-joint-6</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Угол захвата; диапазон [0, 180], где 180 = полностью открыт, 0 = полностью закрыт.</td>
+</tr>
+<tr>
+<td><code>--runtime</code></td>
+<td>integer</td>
+<td>нет</td>
+<td>Длительность движения (в миллисекундах); меньшее значение — более быстрое движение. По умолчанию: 1500; диапазон: [0, 2000].</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="controlsinglearmjoint">ControlSingleArmJoint</h2>
+<p>Устанавливает одно сочление манипулятора в заданный угол.</p>
+<pre><code>robot_control call-tool ControlSingleArmJoint --arm-joint-id &lt;value&gt; --angle &lt;value&gt; --runtime &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--arm-joint-id</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Идентификатор сочленения (1-6), соответствующий сочленениям манипулятора с 1 по 6; сочленение 6 соответствует захвату.</td>
+</tr>
+<tr>
+<td><code>--angle</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Целевой угол; для сочленения 6 (захват) диапазон [0, 180], где 180 = полностью открыт, 0 = полностью закрыт.</td>
+</tr>
+<tr>
+<td><code>--runtime</code></td>
+<td>integer</td>
+<td>нет</td>
+<td>Длительность движения (миллисекунды); меньшее значение — более быстрое движение. По умолчанию: 1500. Диапазон: [0, 2000].</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="place">Place</h2>
+<p>Устанавливает объект по указанным координатам.</p>
+<pre><code>robot_control call-tool Place --place-x &lt;value&gt; --place-y &lt;value&gt; --place-z &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--place-x</code></td>
+<td>number</td>
+<td>да</td>
+<td>Координата X (метры)</td>
+</tr>
+<tr>
+<td><code>--place-y</code></td>
+<td>number</td>
+<td>да</td>
+<td>Координата Y (метры)</td>
+</tr>
+<tr>
+<td><code>--place-z</code></td>
+<td>number</td>
+<td>да</td>
+<td>Координата Z (метры)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pick">Pick</h2>
+<p>Подхватывает объект.</p>
+<pre><code>robot_control call-tool Pick --x1 &lt;value&gt; --y1 &lt;value&gt; --x2 &lt;value&gt; --y2 &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--x1</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Координата X1 верхнего левого угла целевого объекта</td>
+</tr>
+<tr>
+<td><code>--y1</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Координата Y1 верхнего левого угла целевого объекта</td>
+</tr>
+<tr>
+<td><code>--x2</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Координата X2 нижнего правого угла целевого объекта</td>
+</tr>
+<tr>
+<td><code>--y2</code></td>
+<td>integer</td>
+<td>да</td>
+<td>Координата Y2 нижнего правого угла целевого объекта</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="adjustcameraview">AdjustCameraView</h2>
+<p>Изменяет точку обзора камеры с помощью углов тангажа и рыскания и возвращает скорректированное изображение.</p>
+<pre><code>robot_control call-tool AdjustCameraView --pitch &lt;value&gt; --yaw &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--pitch</code></td>
+<td>integer</td>
+<td>нет</td>
+<td>Регулировка угла тангажа: положительное = вверх, отрицательное = вниз. Рекомендуемый шаг: 5–10 градусов.</td>
+</tr>
+<tr>
+<td><code>--yaw</code></td>
+<td>integer</td>
+<td>нет</td>
+<td>Регулировка угла рыскания: положительное = вправо, отрицательное = влево. Рекомендуемый шаг: 5–10 градусов.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="seewhat">SeeWhat</h2>
+<p>Делает снимок с камеры и возвращает путь к файлу, куда изображение сохранено.</p>
+<pre><code>robot_control call-tool SeeWhat
+</code></pre>
+<h2 id="initarmpose">InitArmPose</h2>
+<p>Возвращает манипулятор в заданное исходное положение.</p>
+<pre><code>robot_control call-tool InitArmPose
+</code></pre>
+<h2 id="getbbox">GetBbox</h2>
+<p>Обнаруживает целевой объект по описанию и возвращает координаты его ограничивающей рамки.</p>
+<pre><code>robot_control call-tool GetBbox --query &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--query</code></td>
+<td>string</td>
+<td>да</td>
+<td>Описание положения и визуальных признаков целевого объекта в текущем поле зрения.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getplacepoint">GetPlacePoint</h2>
+<p>Определяет координаты точки установки и проверяет, находится ли она в достижимой рабочей области манипулятора.</p>
+<pre><code>robot_control call-tool GetPlacePoint --query &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--query</code></td>
+<td>string</td>
+<td>да</td>
+<td>Описание положения и визуальных признаков целевой точки установки.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="adjustchassisfitarmrange">AdjustChassisFitArmRange</h2>
+<p>Быстро подстраивает мобильное шасси так, чтобы целевая точка оказалась в рабочей области манипулятора.</p>
+<pre><code>robot_control call-tool AdjustChassisFitArmRange --x &lt;value&gt; --y &lt;value&gt; --z &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--x</code></td>
+<td>number</td>
+<td>да</td>
+<td>Целевая координата X (м)</td>
+</tr>
+<tr>
+<td><code>--y</code></td>
+<td>number</td>
+<td>да</td>
+<td>Целевая координата Y (м)</td>
+</tr>
+<tr>
+<td><code>--z</code></td>
+<td>number</td>
+<td>да</td>
+<td>Целевая координата Z (м)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="recordmaplocation">RecordMapLocation</h2>
+<p>Сохраняет текущее местоположение в файл карты.</p>
+<pre><code>robot_control call-tool RecordMapLocation --name &lt;value&gt; --symbol &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--name</code></td>
+<td>string</td>
+<td>да</td>
+<td>Название местоположения</td>
+</tr>
+<tr>
+<td><code>--symbol</code></td>
+<td>string</td>
+<td>да</td>
+<td>Идентификатор местоположения</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getmapmapping">GetMapMapping</h2>
+<p>Получает соответствие между названиями всех местоположений и соответствующими им идентификаторами</p>
+<pre><code>robot_control call-tool GetMapMapping
+</code></pre>
+<h2 id="navigation">Navigation</h2>
+<p>Переходит к целевому местоположению по его идентификатору</p>
+<pre><code>robot_control call-tool Navigation --location &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--location</code></td>
+<td>string</td>
+<td>да</td>
+<td>Идентификатор, соответствующий местоположению в файле построения карты</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getwasterecognitionresults">GetWasteRecognitionResults</h2>
+<p>Получает результаты распознавания отходов от модели YOLO</p>
+<pre><code>robot_control call-tool GetWasteRecognitionResults
+</code></pre>
+<h2 id="graspwaste">GraspWaste</h2>
+<p>Захватывает объект-отход</p>
+<pre><code>robot_control call-tool GraspWaste --waste-name &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--waste-name</code></td>
+<td>string</td>
+<td>да</td>
+<td>Название захватываемого объекта-отхода (получается из результатов распознавания отходов)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="placewaste">PlaceWaste</h2>
+<p>Устанавливает объект-отход</p>
+<pre><code>robot_control call-tool PlaceWaste
+</code></pre>
+<h2 id="tts">TTS</h2>
+<p>Голосовое вещание робота (преобразование текста в речь, Text-to-Speech)</p>
+<pre><code>robot_control call-tool TTS --text &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--text</code></td>
+<td>string</td>
+<td>да</td>
+<td>Текст для озвучивания</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rotate">Rotate</h2>
+<p>Поворачивается на месте на заданный угол</p>
+<pre><code>robot_control call-tool Rotate --angle &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--angle</code></td>
+<td>number</td>
+<td>да</td>
+<td>Угол поворота (в градусах); отрицательный = по часовой стрелке/вправо, положительный = против часовой стрелки/влево</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="targettrack">TargetTrack</h2>
+<p>Визуальное отслеживание целевого объекта</p>
+<pre><code>robot_control call-tool TargetTrack --x1-or-cmd &lt;value&gt; --y1 &lt;value&gt; --x2 &lt;value&gt; --y2 &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--x1-or-cmd</code></td>
+<td>string</td>
+<td>да</td>
+<td>Введите строку <code>"cancel"</code>, чтобы остановить отслеживание; введите целое число в качестве координаты x1 ограничивающей рамки отслеживаемой цели (JSON-строка)</td>
+</tr>
+<tr>
+<td><code>--y1</code></td>
+<td>string</td>
+<td>нет</td>
+<td>JSON-строка</td>
+</tr>
+<tr>
+<td><code>--x2</code></td>
+<td>string</td>
+<td>нет</td>
+<td>JSON-строка</td>
+</tr>
+<tr>
+<td><code>--y2</code></td>
+<td>string</td>
+<td>нет</td>
+<td>JSON-строка</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="gettargetdist">GetTargetDist</h2>
+<p>Вычисляет расстояние между целью и шасси робота по описанию объекта.</p>
+<pre><code>robot_control call-tool GetTargetDist --query &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--query</code></td>
+<td>string</td>
+<td>да</td>
+<td>Описание положения и визуальных признаков целевого объекта в текущем поле зрения</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="grasparucotarget">GraspArUcoTarget</h2>
+<p>Захватывает цель AprilTag с указанным ID.</p>
+<pre><code>robot_control call-tool GraspArUcoTarget --target-id &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--target-id</code></td>
+<td>integer</td>
+<td>да</td>
+<td>ID захватываемого AprilTag</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="getapriltagids">GetAprilTagIDs</h2>
+<p>Получает ID AprilTag, находящихся в поле зрения в данный момент.</p>
+<pre><code>robot_control call-tool GetAprilTagIDs
+</code></pre>
+<h2 id="followline">FollowLine</h2>
+<p>Следует по цветной линии на полу.</p>
+<pre><code>robot_control call-tool FollowLine --color &lt;value&gt;
+</code></pre>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Обязательный</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--color</code></td>
+<td>string</td>
+<td>да</td>
+<td>Цвет линии, по которой нужно двигаться; варианты: red, green, blue, yellow</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">Полезные команды</h2>
+<pre><code>robot_control list-tools
+</code></pre>
+<h2 id="_3">Сводная таблица команд</h2>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoveWithSpeed</td>
+<td><code>--linear-x</code>, <code>--linear-y</code>, <code>--angular-z</code>, <code>--duration</code></td>
+<td>Управляет движением всенаправленного шасси робота с помощью команд скорости</td>
+</tr>
+<tr>
+<td>Move</td>
+<td><code>--distance</code>, <code>--direction</code></td>
+<td>Управляет шасси робота, двигая его на заданное расстояние</td>
+</tr>
+<tr>
+<td>GetCurrentArmJointAngles</td>
+<td>нет</td>
+<td>Получает текущие углы всех сочленений манипулятора</td>
+</tr>
+<tr>
+<td>GetEndEffectorPose</td>
+<td>нет</td>
+<td>Получает позу (положение и ориентацию) концевого манипулятора (включая захват и камеру)</td>
+</tr>
+<tr>
+<td>ControlSixArmJoint</td>
+<td><code>--arm-joint-1</code> ~ <code>--arm-joint-6</code>, <code>--runtime</code></td>
+<td>Одновременно управляет шестью сочленениями манипулятора; сочленение 6 управляет углом захвата</td>
+</tr>
+<tr>
+<td>ControlSingleArmJoint</td>
+<td><code>--arm-joint-id</code>, <code>--angle</code>, <code>--runtime</code></td>
+<td>Устанавливает одно сочление манипулятора в заданный угол</td>
+</tr>
+<tr>
+<td>Place</td>
+<td><code>--place-x</code>, <code>--place-y</code>, <code>--place-z</code></td>
+<td>Устанавливает объект в заданной точке координат</td>
+</tr>
+<tr>
+<td>Pick</td>
+<td><code>--x1</code>, <code>--y1</code>, <code>--x2</code>, <code>--y2</code></td>
+<td>Подхватывает объект</td>
+</tr>
+<tr>
+<td>AdjustCameraView</td>
+<td><code>--pitch</code>, <code>--yaw</code></td>
+<td>Изменяет поле зрения камеры с помощью углов тангажа и рыскания</td>
+</tr>
+<tr>
+<td>SeeWhat</td>
+<td>нет</td>
+<td>Делает снимок с камеры и возвращает путь, куда изображение сохранено</td>
+</tr>
+<tr>
+<td>InitArmPose</td>
+<td>нет</td>
+<td>Возвращает манипулятор в заданное исходное положение</td>
+</tr>
+<tr>
+<td>GetBbox</td>
+<td><code>--query</code></td>
+<td>Обнаруживает и возвращает координаты ограничивающей рамки целевого объекта по его описанию</td>
+</tr>
+<tr>
+<td>GetPlacePoint</td>
+<td><code>--query</code></td>
+<td>Определяет координаты точки установки и проверяет, лежат ли они в достижимой рабочей области манипулятора</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AdjustChassisFitArmRange</td>
+<td><code>--x</code>, <code>--y</code>, <code>--z</code></td>
+<td>Быстро подстраивает мобильное шасси так, чтобы целевая точка попала в рабочую область манипулятора</td>
+</tr>
+<tr>
+<td>RecordMapLocation</td>
+<td><code>--name</code>, <code>--symbol</code></td>
+<td>Сохраняет текущее местоположение в файл построения карты</td>
+</tr>
+<tr>
+<td>GetMapMapping</td>
+<td>нет</td>
+<td>Получает соответствие между названиями всех местоположений и соответствующими им идентификаторами</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td><code>--location</code></td>
+<td>Переходит к целевому местоположению по идентификатору целевой точки</td>
+</tr>
+<tr>
+<td>GetWasteRecognitionResults</td>
+<td>нет</td>
+<td>Получает результаты распознавания отходов от модели YOLO</td>
+</tr>
+<tr>
+<td>GraspWaste</td>
+<td><code>--waste-name</code></td>
+<td>Захватывает объект-отход</td>
+</tr>
+<tr>
+<td>PlaceWaste</td>
+<td>нет</td>
+<td>Устанавливает объект-отход</td>
+</tr>
+<tr>
+<td>TTS</td>
+<td><code>--text</code></td>
+<td>Голосовое вещание робота</td>
+</tr>
+<tr>
+<td>Rotate</td>
+<td><code>--angle</code></td>
+<td>Поворачивается на месте на заданный угол</td>
+</tr>
+<tr>
+<td>TargetTrack</td>
+<td><code>--x1-or-cmd</code>, <code>--y1</code>, <code>--x2</code>, <code>--y2</code></td>
+<td>Визуальное отслеживание целевого объекта</td>
+</tr>
+<tr>
+<td>GetTargetDist</td>
+<td><code>--query</code></td>
+<td>Вычисляет расстояние между целевым объектом и шасси робота по описанию объекта</td>
+</tr>
+<tr>
+<td>GraspArUcoTarget</td>
+<td><code>--target-id</code></td>
+<td>Захватывает цель AprilTag с заданным ID</td>
+</tr>
+<tr>
+<td>GetAprilTagIDs</td>
+<td>нет</td>
+<td>Получает ID AprilTag, находящихся в поле зрения в данный момент</td>
+</tr>
+<tr>
+<td>FollowLine</td>
+<td><code>--color</code></td>
+<td>Следует по цветной линии на полу</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">← 2. Robot CLI Command Tool</a> <a class="next" href="../../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool →</a></nav>
+</main>
+</body></html>

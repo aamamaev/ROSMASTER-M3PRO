@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление дисплеем OLED — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Управление дисплеем OLED</h1>
+<ul>
+<li>Управление дисплеем OLED</li>
+</ul>
+<ol>
+<li>Цель эксперимента</li>
+<li>Подключение оборудования</li>
+<li>Анализ основного кода</li>
+<li>Компиляция, загрузка и прошивка</li>
+<li>Результаты эксперимента</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Используем программную реализацию I2C платы управления STM32, чтобы научиться управлять экраном OLED.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, на плате управления STM32 есть интерфейс OLED, но сам дисплей OLED нужно подключать отдельно. Подготовьте дисплей OLED самостоятельно и подключите кабель Type-C между компьютером и интерфейсом USB Connect платы управления STM32.</p>
+<p>Используйте дисплей OLED размером 0,91 дюйма с интерфейсом I2C.</p>
+<p>Оба ряда разъёмов выполняют одну и ту же функцию: выберите любой, совместите его с шелкографией на разъёме и подключите.</p>
+<p><img alt="рисунок" src="assets/img_4dd81d5009598610.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<pre><code>Board_Samples/STM32_Samples/OLED
+</code></pre>
+<p>Согласно распределению выводов вывод SCL экрана OLED подключён к PB10, вывод SDA — к PB11. Поскольку используется программная реализация I2C, оба вывода PB10 и PB11 инициализируются в режиме выхода push-pull с подтягиванием.</p>
+<p><img alt="рисунок" src="assets/img_a9514ebf4bc30b69.png" /></p>
+<p><img alt="рисунок" src="assets/img_58c03643670dfef9.png" /></p>
+<pre><code>#define SCL_Pin GPIO_PIN_10
+#define SCL_GPIO_Port GPIOB
+#define SDA_Pin GPIO_PIN_11
+#define SDA_GPIO_Port GPIOB
+</code></pre>
+<pre><code>#define SDA_IN() {GPIOB-&gt;MODER&amp;=~(3&lt;&lt;(11*2));GPIOB-&gt;MODER|=0&lt;&lt;11*2;}
+#define SDA_OUT() {GPIOB-&gt;MODER&amp;=~(3&lt;&lt;(11*2));GPIOB-&gt;MODER|=1&lt;&lt;11*2;}
+</code></pre>
+<pre><code>#define IIC_SCL(a) HAL_GPIO_WritePin(SCL_GPIO_Port, SCL_Pin, a)
+#define IIC_SDA(a) HAL_GPIO_WritePin(SDA_GPIO_Port, SDA_Pin, a)
+#define READ_SDA HAL_GPIO_ReadPin(SDA_GPIO_Port, SDA_Pin)
+</code></pre>
+<p>Согласно требованиям к обмену с экраном OLED здесь используется программная реализация I2C для его управления. Запись строки данных по I2C.</p>
+<pre><code>uint8_t IIC_Write_Len(uint8_t addr, uint8_t reg, uint8_t len, uint8_t *buf)
+{
+    uint8_t i;
+    IIC_Start();
+    IIC_Send_Byte((addr &lt;&lt; 1) | 0);
+    if (IIC_Wait_Ack())
+    {
+        IIC_Stop();
+        return 1;
+    }
+    IIC_Send_Byte(reg);
+    IIC_Wait_Ack();
+    for (i = 0; i &lt; len; i++)
+    {
+        IIC_Send_Byte(buf[i]);
+        if (IIC_Wait_Ack())
+        {
+            IIC_Stop();
+            return 1;
+        }
+    }
+    IIC_Stop();
+    return 0;
+}
+</code></pre>
+<p>Запись одного байта данных по I2C.</p>
+<pre><code>uint8_t IIC_Write_Byte(uint8_t addr, uint8_t reg, uint8_t data)
+{
+    IIC_Start();
+    IIC_Send_Byte((addr &lt;&lt; 1) | 0);
+    if (IIC_Wait_Ack())
+    {
+        IIC_Stop();
+        return 1;
+    }
+    IIC_Send_Byte(reg);
+    IIC_Wait_Ack();
+    IIC_Send_Byte(data);
+    if (IIC_Wait_Ack())
+</code></pre>
+<pre><code>    {
+        IIC_Stop();
+        return 1;
+    }
+    IIC_Stop();
+    return 0;
+}
+</code></pre>
+<p>Инициализация параметров дисплея OLED.</p>
+<pre><code>uint8_t SSD1306_Init(void)
+{
+    /* A little delay */
+    uint32_t p = 2500;
+    while (p &gt; 0)
+        p--;
+</code></pre>
+<pre><code>    /* Init LCD */
+    SSD1306_WRITECOMMAND(0xae);       // display off
+    SSD1306_WRITECOMMAND(0xa6); // Set Normal Display (default)
+    SSD1306_WRITECOMMAND(0xAE);          // DISPLAYOFF
+    SSD1306_WRITECOMMAND(0xD5);          // SETDISPLAYCLOCKDIV
+    SSD1306_WRITECOMMAND(0x80);          // the suggested ratio 0x80
+    SSD1306_WRITECOMMAND(0xA8);          // SSD1306_SETMULTIPLEX
+    SSD1306_WRITECOMMAND(0x1F);
+    SSD1306_WRITECOMMAND(0xD3);          // SETDISPLAYOFFSET
+    SSD1306_WRITECOMMAND(0x00);              // no offset
+    SSD1306_WRITECOMMAND(0x40 | 0x0);    // SETSTARTLINE
+    SSD1306_WRITECOMMAND(0x8D);          // CHARGEPUMP
+    SSD1306_WRITECOMMAND(0x14); // 0x014 enable, 0x010 disable
+    SSD1306_WRITECOMMAND(0x20); // com pin HW config, sequential com pin config
+(bit 4), disable left/right remap (bit 5),
+    SSD1306_WRITECOMMAND(0x02); // 0x12 //128x32 OLED: 0x002, 128x32 OLED 0x012
+    SSD1306_WRITECOMMAND(0xa1); // segment remap a0/a1
+    SSD1306_WRITECOMMAND(0xc8); // c0: scan dir normal, c8: reverse
+    SSD1306_WRITECOMMAND(0xda);
+    SSD1306_WRITECOMMAND(0x02); // com pin HW config, sequential com pin config
+(bit 4), disable left/right remap (bit 5)
+    SSD1306_WRITECOMMAND(0x81);
+    SSD1306_WRITECOMMAND(0xcf); // [2] set control contrast
+    SSD1306_WRITECOMMAND(0xd9);
+    SSD1306_WRITECOMMAND(0xf1); // [2] pre-charge period 0x022/f1
+    SSD1306_WRITECOMMAND(0xdb);
+    SSD1306_WRITECOMMAND(0x40); // vcomh deselect level
+    SSD1306_WRITECOMMAND(0x2e); // Disable scroll
+    SSD1306_WRITECOMMAND(0xa4); // output ram to display
+    SSD1306_WRITECOMMAND(0xa6); // none inverted normal display mode
+    SSD1306_WRITECOMMAND(0xaf); // display on
+</code></pre>
+<pre><code>    /* Clear screen */
+    SSD1306_Fill(SSD1306_COLOR_BLACK);
+</code></pre>
+<pre><code>    /* Update screen */
+    SSD1306_UpdateScreen();
+</code></pre>
+<pre><code>    /* Set default values */
+    SSD1306.CurrentX = 0;
+</code></pre>
+<pre><code>    SSD1306.CurrentY = 0;
+</code></pre>
+<pre><code>    /* Initialized OK */
+    SSD1306.Initialized = 1;
+</code></pre>
+<pre><code>    /* Return OK */
+    return 1;
+}
+</code></pre>
+<p>Вывод пикселя в кэшированные данные.</p>
+<pre><code>void SSD1306_DrawPixel(uint16_t x, uint16_t y, SSD1306_COLOR_t color)
+{
+    if (x &gt;= SSD1306_WIDTH || y &gt;= SSD1306_HEIGHT)
+    {
+        return; // Error, out of scope
+    }
+</code></pre>
+<pre><code>    /* Check if the pixel is Inverted*/
+    if (SSD1306.Inverted)
+    {
+        color = (SSD1306_COLOR_t)!color;
+    }
+</code></pre>
+<pre><code>    /* set colors */
+    if (color == SSD1306_COLOR_WHITE)
+    {
+        SSD1306_Buffer[x + (y / 8) * SSD1306_WIDTH] |= 1 &lt;&lt; (y % 8);
+    }
+    else
+    {
+        SSD1306_Buffer[x + (y / 8) * SSD1306_WIDTH] &amp;= ~(1 &lt;&lt; (y % 8));
+    }
+}
+</code></pre>
+<p>Заливка всех кэшированных данных в состояние «все выключено» или «все включено».</p>
+<pre><code>void SSD1306_Fill(SSD1306_COLOR_t color)
+{
+    /* Set memory */
+    memset(SSD1306_Buffer, (color == SSD1306_COLOR_BLACK) ? 0x00 : 0xFF,
+sizeof(SSD1306_Buffer));
+}
+</code></pre>
+<p>Запись кэшированных данных на экран OLED.</p>
+<pre><code>void SSD1306_UpdateScreen(void)
+{
+    uint8_t m;
+</code></pre>
+<pre><code>    for (m = 0; m &lt; 8; m++)
+    {
+        SSD1306_WRITECOMMAND(0xB0 + m);
+        SSD1306_WRITECOMMAND(0x00);
+        SSD1306_WRITECOMMAND(0x10);
+</code></pre>
+<pre><code>        /* Write multi data */
+        ssd1306_I2C_WriteMulti(SSD1306_I2C_ADDR, 0x40,
+&amp;SSD1306_Buffer[SSD1306_WIDTH * m], SSD1306_WIDTH);
+    }
+}
+</code></pre>
+<p>При включении устройства на экране отображается «Hello Yahboom», а содержимое обновляется каждую 1 секунду. Счётчик увеличивается на 1 при каждом обновлении.</p>
+<pre><code>void App_Handle(void)
+{
+    int print_count = 0;
+    HAL_Delay(100);
+    char text_1[] = &quot;Hello Yahboom&quot;;
+    SSD1306_Init();
+    OLED_Draw_Line(text_1, 1, 1, 1);
+    printf(&quot;Hello Yahboom\n&quot;);
+</code></pre>
+<pre><code>    while (1)
+    {
+        print_count++;
+        if (print_count % 100 == 0)
+        {
+            char text_2[20] = {0};
+            sprintf(text_2, &quot;count:%d&quot;, print_count/100);
+            OLED_Draw_Line(text_1, 1, 1, 0);
+            OLED_Draw_Line(text_2, 2, 0, 1);
+            printf(text_2);
+            printf(&quot;\n&quot;);
+        }
+        App_Led_Mcu_Handle();
+        HAL_Delay(10);
+    }
+}
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и прошивка</h2>
+<p>Выберите компилируемый проект в интерфейсе управления файлами STM32CUBEIDE и нажмите кнопку компиляции на панели инструментов, чтобы запустить процесс.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, компиляция завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Удерживайте кнопку BOOT0, затем нажмите кнопку RESET для сброса и отпустите BOOT0 — плата перейдёт в режим прошивки через последовательный порт. После этого с помощью инструмента прошивки через последовательный порт запишите прошивку на плату.</p>
+<p>Если у вас есть STlink или JLink, прошить плату можно и через STM32CUBEIDE в один клик — это удобнее и быстрее.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Светодиод MCU_LED мигает с периодом 200 миллисекунд.</p>
+<p>Информация на экране OLED обновляется каждую секунду, а счётчик увеличивается на 1 при каждом обновлении.</p>
+<p><img alt="рисунок" src="assets/img_aedc2e241ab8c4c6.png" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">← 13.Flash access data</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip →</a></nav>
+</main>
+</body></html>

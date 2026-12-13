@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отслеживание и захват машинного кода — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Отслеживание и захват машинного кода</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет программе получать изображения с камеры и распознавать машинный код (machine code) на изображении. Когда блок с машинным кодом движется в руке, манипулятор следует за ним, удерживая центральную точку машинного кода в центре изображения. Когда манипулятор прекращает отслеживание (tracking), программа вычисляет расстояние между машинным кодом и base_link робота. Если расстояние больше 24 см, программа подводит робота вперёд, пока расстояние не станет меньше 24 см. Если расстояние меньше 24 см, манипулятор захватывает блок с машинным кодом и устанавливает его в заданную позицию.</p>
+<p>В этом разделе необходимо вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хосте и введите команду для входа в контейнер Docker. После входа в контейнер Docker вводите команды этого раздела в терминале. О том, как войти в контейнер Docker с хоста, см. в этом руководстве: [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для материнской платы Orin просто откройте терминал на этой плате и введите команды этого раздела.</p>
+<p>Деревянные блоки, используемые в этом уроке: блоки с машинным кодом 40x40x40 мм.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду для запуска решателя задач манипулятора и драйвера камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте другой терминал и введите следующую команду для запуска программы захвата манипулятором:</p>
+<pre><code>ros2 run M3Pro_demo grasp
+</code></pre>
+<p>После запуска будет показано следующее:</p>
+<p><img alt="рисунок" src="assets/img_e2060d50747ba714.png" /></p>
+<p>Наконец, откройте третий терминал и введите следующую команду для запуска программы отслеживания и захвата машинного кода:</p>
+<pre><code>ros2 run M3Pro_demo apriltag_follow_2D
+</code></pre>
+<p>После запуска программы на изображении появляется деревянный блок с машинным кодом 4 см, входящий в комплект к держателю, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_c9ca40f3c6d90fe2.png" /></p>
+<p>Медленно двигайте блок с машинным кодом — манипулятор будет отслеживать его, удерживая центр кода в центре изображения. После остановки отслеживания программа проверит, меньше ли 24 см расстояние между base_link робота и блоком с машинным кодом. Если да — включится зуммер (buzzer), и программа, управляя манипулятором, захватит блок, установит его в заданную позицию и вернётся в исходное положение. Если расстояние больше 24 см, программа управляет шасси и движет его вперёд, пока расстояние не станет меньше 24 см, а затем выполняет операции захвата, установки и возврата.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<p>Плата Raspberry Pi 5: исходный код программы находится в запущенном Docker. Путь в Docker — <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_follow_2D.py</code>. Материнская плата Orin: путь к исходному коду — <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_follow_2D.py</code></p>
+<p>Импорт необходимых файлов библиотек:</p>
+<pre><code>import cv2
+import os
+import numpy as np
+from sensor_msgs.msg import Image
+#Import the function of drawing machine code information
+from M3Pro_demo.vutils import draw_tags
+#Import the library for detecting machine code
+from dt_apriltags import Detector
+from cv_bridge import CvBridge
+import cv2 as cv
+from M3Pro_demo.Robot_Move import *
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,CurJoints
+from arm_msgs.msg import ArmJoints
+from std_msgs.msg import Bool,Int16,UInt16
+import time
+import transforms3d.euler as t3d_euler
+import math
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from geometry_msgs.msg import Twist
+import threading
+#Import the library for servo PID adjustment
+from M3Pro_demo.PID import *
+from M3Pro_demo.compute_joint5 import *
+</code></pre>
+<p>Импортируйте файл с параметрами смещения манипулятора, чтобы скомпенсировать отклонение, вызванное виртуальным положением сервопривода.</p>
+<pre><code>offset_file =
+&quot;/root/yahboomcar_ws/src/arm_kin/param/offset_value.yaml&quot;
+with open(offset_file, 'r') as file:
+    offset_config = yaml.safe_load(file)
+</code></pre>
+<p>Инициализация программы и создание издателей (publisher) и подписчиков (subscriber):</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.init_joints = [90, 150, 12, 20, 90, 0]
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    self.cur_distance = 0.0
+    self.grasp_Dist = 240
+    # Initialize chassis PID adjustment parameters
+    self.linearx_PID = (0.5, 0.0, 0.2)
+    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    self.CurEndPos = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    self.at_detector = Detector(searchpath=['apriltags'],
+                                families='tag36h11',
+                                nthreads=8,
+                                quad_decimate=2.0,
+                                quad_sigma=0.0,
+                                refine_edges=1,
+                                decode_sharpening=0.25,
+                                debug=0)
+</code></pre>
+<pre><code>    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.CmdVel_pub = self.create_publisher(Twist,&quot;cmd_vel&quot;,1)
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+</code></pre>
+<pre><code>    self.TargetJoint5_pub = self.create_publisher(Int16,
+&quot;set_joint5&quot;, 10)
+    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.pubSixArm(self.init_joints)
+    self.cur_joints = self.init_joints
+    self.get_current_end_pos()
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 1, 0.5)
+    self.ts.registerCallback(self.callback)
+    #Define the flag to start the clamping program. When the
+value is True, the machine code location information is
+calculated and the machine code location information topic is
+published.
+    self.start_grasp = False
+    #Define the flag for adjusting the distance. When the value
+is True, the chassis moves to adjust the distance.
+    self.adjust_dist = False
+    #The initial value of the robot arm tracking x direction
+(left and right)
+    self.target_servox=90
+    #The initial value of the robot arm tracking the y direction
+(left and right)
+    self.target_servoy=180
+    # Initialize the robot arm PID adjustment parameters in the
+x direction
+    self.xservo_pid = PositionalPID(0.25, 0.1, 0.05)
+    # Initialize the robot arm PID adjustment parameters in the
+y direction
+    self.yservo_pid = PositionalPID(0.25, 0.1, 0.05)
+    #Define whether the y value threshold is exceeded. When the
+value is True, it means that the y value threshold is exceeded.
+    self.y_out_range = False
+    #Define whether the x-value threshold is exceeded. When the
+value is True, it means that the y-value threshold is exceeded.
+    self.x_out_range = False
+    self.a = 0
+    self.b = 0
+    #Define the flag for publishing machine code information.
+When the value is True, it means publishing, and when it is
+False, it means not publishing
+    self.pubPos_flag = False
+    #Define the flag bit for the robot to track the machine
+code. When the value is True, the robot will track the machine
+code.
+    self.XY_Track_flag = True
+</code></pre>
+<pre><code>    self.joint5 = Int16()
+    #Define the end flag of the tracking and clamping program.
+When the value is True, it means that the next tracking and
+clamping can be performed.
+    self.Done_flag = True
+    # Chassis PID initialization program
+    self.PID_init()
+</code></pre>
+<p>callback — функция обратного вызова (callback) для топика изображений:</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+    #Get color image topic data and use CvBridge to convert
+message data into image data
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    result_image = np.copy(rgb_image)
+    #Get the deep image topic data and use CvBridge to convert
+the message data into image data
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+    frame = cv2.resize(depth_image, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+    #Call the machine code detection program, pass in the color
+image for detection, and return a tags list containing
+information about all the detected machine codes
+    tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+    #Sort the test results according to the machine code id
+    tags = sorted(tags, key=lambda tag: tag.tag_id)
+    #Draw the center and corner points of the machine code on
+the color image
+    draw_tags(result_image, tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+    #Start the thread and execute the function to display the
+image
+    show_frame = threading.Thread(target=self.img_out, args=
+(result_image,))
+    show_frame.start()
+    show_frame.join()
+    #If the length of the test result is not 0, it means that
+the machine code has been detected
+    if len(tags) &gt; 0 :
+        #print(&quot;tag: &quot;,tags)
+        #Get the center point coordinates and corner point
+coordinates of the machine code
+        center_x, center_y = tags[0].center
+        corners = tags[0].corners
+        #print(&quot;corners: &quot;,corners)
+        #Calculate the depth information of the center point
+</code></pre>
+<pre><code>        cur_depth =
+depth_image_info[int(center_y),int(center_x)]
+        #Calculate the pose of the machine code in the world
+coordinate system
+        get_dist =
+self.compute_heigh(center_x,center_y,cur_depth/1000.0)
+        #Calculate the distance between the center of the
+machine code and the base coordinate base_link
+        self.cur_distance = math.sqrt(get_dist[1] ** 2 +
+get_dist[0]** 2)*1000
+        #If the difference between the center coordinates of the
+machine code and the center point (320,240) in the image is
+greater than 10 pixels and the robot tracking machine code flag
+is True, then execute the XY_Track function
+        if (abs(center_x-320) &gt;10 or abs(center_y-240)&gt;10) and
+self.XY_Track_flag==True:
+            self.XY_track(center_x,center_y)
+            print(&quot;Tracking&quot;)
+            print(&quot;-------------------------------------&quot;)
+        #If the difference between the center coordinates of the
+machine code and the center point (320,240) in the figure is
+less than 10 pixels and the tracking and gripping program end
+flag is ended, then change the self.XY_Track_flag flag to False,
+indicating that the robot arm tracking is complete.
+        if abs(center_x-320) &lt;10 and abs(center_y-240)&lt;10 and
+self.Done_flag==True:
+            self.adjust_dist = True
+            #self.pubCurrentJoints()
+            self.XY_Track_flag = False
+            print(&quot;self.cur_distance: &quot;,self.cur_distance)
+            print(&quot;Adjust it.&quot;)
+            print(&quot;-------------------------------------&quot;)
+        #If the chassis adjustment flag is True, it means that
+the chassis can be moved to adjust the distance
+        if self.adjust_dist== True:
+            #If the current distance is greater than 24 cm, then
+execute the move_dist function to control the movement of the
+chassis
+            if self.cur_distance&gt;240:
+                dist_adjust = self.cur_distance
+                self.move_dist(dist_adjust)
+            #If the current distance is less than 24 cm, it
+means it is within the gripping range. Control the chassis to
+adjust the distance, change the value of self.adjust_dist to
+False and the value of self.start_grasp to True, indicating that
+you can start calculating the position information of the
+machine code and publish the position information topic of the
+machine code
+            else:
+</code></pre>
+<pre><code>                self.adjust_dist = False
+                self.start_grasp = True
+                #self.pubVel(0,0,0)
+</code></pre>
+<pre><code>        if self.start_grasp == True:
+            #Get the center point coordinates of the current
+machine code and calculate the depth information of the center
+point coordinates
+            c_x, c_y = tags[0].center
+            depth_dist =
+depth_image_info[int(c_y),int(c_x)]/1000
+            #If the depth value is not 0, it means it is valid,
+then the location message topic of the machine code is assigned
+and published.
+            if depth_dist!=0:
+                print(&quot;depth_dist: &quot;,depth_dist)
+                tag = AprilTagInfo()
+                tag.id = tags[0].tag_id
+                cur_x, cur_y = tags[0].center
+                tag.x = cur_x
+                tag.y = cur_y
+                tag.z =
+depth_image_info[int(tag.y),int(tag.x)]/1000
+                #Publish the topic of the current posture of the
+robotic arm
+                self.pubCurrentJoints()
+                self.Done_flag = False
+                self.start_grasp = False
+                #Execute the Beep_Loop function to let the
+buzzer publish the topic
+                self.Beep_Loop()
+                self.pubVel(0,0,0)
+                #Get the corner coordinates to calculate the
+rotation angle of the machine code at this time
+                vx = int(tags[0].corners[0][0]) -
+int(tags[0].corners[1][0])
+                vy = int(tags[0].corners[0][1]) -
+int(tags[0].corners[1][1])
+                target_joint5 = compute_joint5(vx,vy)
+                print(&quot;target_joint5: &quot;,target_joint5)
+                self.joint5.data = int(target_joint5)
+                #Publish a topic message about controlling Servo
+No. 5
+                self.TargetJoint5_pub.publish(self.joint5)
+                #Publish the machine code location topic message
+                self.pos_info_pub.publish(tag)
+                print(&quot;Publish tag info.&quot;)
+            else:
+                print(&quot;Invalid distance.&quot;)
+</code></pre>
+<pre><code>    else:
+        self.pubVel(0,0,0)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">← 4.Sorting height abnormality machine code</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting →</a></nav>
+</main>
+</body></html>

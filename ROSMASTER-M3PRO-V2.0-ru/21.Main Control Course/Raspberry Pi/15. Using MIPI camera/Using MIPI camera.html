@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Использование камеры MIPI — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><div class="sec">21.Main Control Course</div><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">1.Jetson Orin board introduction</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/2.Restore the factory image system/2.Restore the factory image system.html">2.Restore the factory image system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/3.Backup SSD system/3.Backup SSD system.html">3.Backup SSD system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/4.SSD expansion/4.SSD expansion.html">4.SSD expansion</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/5.Network configuration/5.Network configuration.html">5.Network configuration</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/6.SSH remote login/SSH remote login.html">SSH remote login</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/7.VNC remote control/VNC remote control.html">VNC remote control</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/8.Remote file transfer/Remote file transfer.html">Remote file transfer</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/9.Jtop tool/Jtop tool.html">Jtop tool</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/10.Exchange space expansion/Exchange space expansion.html">Exchange space expansion</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/1. Introduction to Raspberry PI 5/1. Introduction to Raspberry PI 5.html">1. Introduction to Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/2. Raspberry PI system installation and backup/2. Raspberry PI system installation and backup.html">2. Raspberry PI system installation and backup</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/3. Powering the Raspberry PI 5/3. Powering the Raspberry PI 5.html">3. Powering the Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/4. Startup of Raspberry PI 5/4.Startup of Raspberry PI 5.html">4.Startup of Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/5. Update and upgrade operating system/Update and upgrade operating system.html">Update and upgrade operating system</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/6. Introduction to raspi-config tool/Introduction to raspi-config tool.html">Introduction to raspi-config tool</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/7. config.txt file description/config.txt file description.html">config.txt file description</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/8. Network Configuration/Network Configuration.html">Network Configuration</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/9. remote access/remote access.html">remote access</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/10. Transfer files remotely/Transfer files remotely.html">Transfer files remotely</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/11. Set display resolution and rotation/Set display resolution and rotation.html">Set display resolution and rotation</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/12. Set screen to sleep/Set screen to sleep.html">Set screen to sleep</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/13. Play audio and video/Play audio and video.html">Play audio and video</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/14. Using USB camera/Using USB camera.html">Using USB camera</a><a class="pg active" href="../../../21.Main Control Course/Raspberry Pi/15. Using MIPI camera/Using MIPI camera.html">Using MIPI camera</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/16. Get real-time temperature of Raspberry Pi/Get real-time temperature of Raspberry Pi.html">Get real-time temperature of Raspberry Pi</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 21.Main Control Course</div>
+<h1>Использование камеры MIPI</h1>
+<p>Использование камеры MIPI</p>
+<ul>
+<li>Настройка камеры</li>
+<li>Использование камеры</li>
+<li>Предпросмотр камеры</li>
+<li>Фотосъёмка<ul>
+<li>Фотосъёмка rpicam-still</li>
+</ul>
+</li>
+<li>Видео<ul>
+<li>Видео rpicam-vid</li>
+</ul>
+</li>
+<li>Решение проблем</li>
+<li>Просмотр камеры на веб-странице</li>
+<li>Запуск скрипта</li>
+<li>Доступ через браузер</li>
+</ul>
+<p>Raspberry Pi 5 объединил прежние интерфейсы CSI и DSI в два универсальных порта CSI/DSI (MIPI).</p>
+<h2 id="_1">Настройка камеры</h2>
+<p>При использовании камеры Raspberry Pi или сторонней камеры можно изменить конфигурацию камеры в соответствии с таблицей ниже:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Модуль камеры</th>
+<th>Файл: /boot/firmware/config.txt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Камера V1 (OV5647)</td>
+<td>dtoverlay=ov5647</td>
+</tr>
+<tr>
+<td>Камера V2 (IMX219)</td>
+<td>dtoverlay=imx219</td>
+</tr>
+<tr>
+<td>Камера HQ (IMX477)</td>
+<td>dtoverlay=imx477</td>
+</tr>
+<tr>
+<td>Камера GS (IMX296)</td>
+<td>dtoverlay=imx296</td>
+</tr>
+<tr>
+<td>Модуль камеры 3 (IMX708)</td>
+<td>dtoverlay=imx708</td>
+</tr>
+<tr>
+<td>IMX290 и IMX327</td>
+<td>dtoverlay=imx290,clock-frequency=74250000 или dtoverlay=imx290,clock-frequency=37125000 (оба модуля используют общий драйвер ядра IMX290; правильную частоту см. в инструкции производителя модуля)</td>
+</tr>
+<tr>
+<td>Тип IMX378</td>
+<td>dtoverlay=imx378</td>
+</tr>
+<tr>
+<td>Серия OV9281</td>
+<td>dtoverlay=ov9281</td>
+</tr>
+</tbody>
+</table></div>
+<p>Если вы используете не оригинальную камеру Raspberry Pi, измените файл config.txt, как показано в таблице, и добавьте содержимое dtoverlay в файл <code>/boot/firmware/config.txt</code>.</p>
+<pre><code>sudo nano /boot/firmware/config.txt
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0b488653fcd24282.png" /></p>
+<p>Например: Raspberry Pi использует камеру IMX219 — подключите камеру к разъёму J4 на Raspberry Pi, затем измените файл <code>/boot/firmware/config.txt</code>:</p>
+<p><img alt="рисунок" src="assets/img_a594d91348fc3e9a.png" /></p>
+<pre><code>Чтобы использовать камеру IMX219, её необходимо подключить к разъёму J4
+на Raspberry Pi 5, иначе она не будет распознана!
+</code></pre>
+<p>Измените файл конфигурации и перезагрузите систему, чтобы изменения вступили в силу!</p>
+<h2 id="_2">Использование камеры</h2>
+<h2 id="_3">Предпросмотр камеры</h2>
+<pre><code>rpicam-hello
+</code></pre>
+<p>Если ввести эту команду в терминале, окно предпросмотра будет отображаться около 5 секунд.</p>
+<pre><code>rpicam-hello -t 0
+</code></pre>
+<p>При выполнении этой команды в терминале окно предпросмотра будет отображаться постоянно. Выйти можно с помощью кнопки закрытия окна и Ctrl+C!</p>
+<h2 id="_4">Фотосъёмка</h2>
+<pre><code>rpicam-jpeg -o test.jpg
+</code></pre>
+<p>Показать предпросмотр в течение 5 секунд, затем сделать снимок и сохранить его в файл test.jpg</p>
+<pre><code>rpicam-jpeg -o test.jpg -t 2000 --width 640 --height 480
+</code></pre>
+<p>Показать предпросмотр в течение 2 секунд, затем сделать снимок и сохранить его в файл test.jpg; изображение имеет ширину 640 пикселей и высоту 480 пикселей.</p>
+<h3 id="rpicam-still">rpicam-still</h3>
+<p>С помощью этой команды можно сохранять файлы в разных форматах:</p>
+<pre><code>rpicam-still -e png -o test.png
+rpicam-still -e bmp -o test.bmp
+rpicam-still -e rgb -o test.data
+rpicam-still -e yuv420 -o test.data
+</code></pre>
+<p>Съёмка необработанного (raw) изображения</p>
+<pre><code>rpicam-still -r -o test.jpg
+</code></pre>
+<p>Фотосъёмка с интервалом</p>
+<p>Непрерывно делать снимки с интервалом 2 секунды в течение 30 секунд и сохранять каждый снимок в файл с именем вида image0001.jpg:</p>
+<pre><code>rpicam-still -t 30000 --timelapse 2000 -o image%04d.jpg
+</code></pre>
+<h2 id="_5">Видео</h2>
+<h3 id="rpicam-vid">rpicam-vid</h3>
+<p>Команды для видеозаписи с помощью модуля камеры на Raspberry Pi.</p>
+<p>Пример: записать 10 секунд видео и сохранить их в файл test.h264</p>
+<pre><code>rpicam-vid -t 10000 -o test.h264
+</code></pre>
+<p>Воспроизведение видео</p>
+<pre><code>vlc test.h264
+</code></pre>
+<p>Примечание: если файл test.h264 не воспроизводится и возникает ошибка, попробуйте решить проблему следующим способом.</p>
+<p>Решение проблемы: изменить частоту кадров воспроизведения H264 в секунду</p>
+<p><img alt="рисунок" src="assets/img_8ae82175ab183668.png" /></p>
+<p><img alt="рисунок" src="assets/img_cebfe3ebab8bdd01.png" /></p>
+<p>Последовательность на экране: меню приложений → Sound &amp; Video → VLC Media Player; в VLC: меню Tools → Preferences (Ctrl+P).</p>
+<p><img alt="рисунок" src="assets/img_6fb900a5feba5a13.png" /></p>
+<h2 id="-">Просмотр камеры на веб-странице</h2>
+<p>С помощью файлов скриптов на Python можно просматривать изображения камеры на веб-странице.</p>
+<h2 id="_6">Запуск скрипта</h2>
+<p>Путь к коду: /home/pi/Camera_Web_Preview/</p>
+<pre><code>cd /home/pi/Camera_Web_Preview/
+python3 mjpeg_server.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_669be9ce6a8a69b6.png" /></p>
+<h2 id="_7">Доступ через браузер</h2>
+<p>Устройства в той же локальной сети могут ввести в браузере :8000, чтобы увидеть изображение камеры в реальном времени!</p>
+<pre><code>Пример:
+IP-адрес Raspberry Pi: 10.42.0.1
+Доступ через браузер: 10.42.0.1:8000
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0f54622147c27250.png" /></p>
+<pre><code>Если нужно настроить автозапуск при загрузке, найдите информацию в интернете
+и настройте автозапуск файла скрипта при загрузке!
+</code></pre>
+<nav class="pager"><a class="prev" href="../../../21.Main Control Course/Raspberry Pi/14. Using USB camera/Using USB camera.html">← Using USB camera</a> <a class="next" href="../../../21.Main Control Course/Raspberry Pi/16. Get real-time temperature of Raspberry Pi/Get real-time temperature of Raspberry Pi.html">Get real-time temperature of Raspberry Pi →</a></nav>
+</main>
+</body></html>

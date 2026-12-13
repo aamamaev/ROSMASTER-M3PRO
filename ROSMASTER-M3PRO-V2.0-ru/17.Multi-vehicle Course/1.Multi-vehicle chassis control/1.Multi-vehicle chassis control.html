@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.Multi-vehicle chassis control — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><div class="sec">17.Multi-vehicle Course</div><a class="pg active" href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">1.Multi-vehicle chassis control</a><a class="pg" href="../../17.Multi-vehicle Course/2.Multi-vehicle robotic arm control/2.Multi-vehicle robotic arm control.html">2.Multi-vehicle robotic arm control</a><a class="pg" href="../../17.Multi-vehicle Course/3.Multi-vehicle navigation/3.Multi-vehicle navigation.html">3.Multi-vehicle navigation</a><a class="pg" href="../../17.Multi-vehicle Course/4.Multi-vehicle formation/4.Multi-vehicle formation.html">4.Multi-vehicle formation</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 17.Multi-vehicle Course</div>
+<h1>1.Multi-vehicle chassis control</h1>
+<h2 id="_1">Управление шасси нескольких роботов</h2>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет управлять несколькими роботами с помощью клавиатуры одновременно.</p>
+<h3 id="11">1.1 Требования к функции</h3>
+<p>На примере двух роботов: оба должны одновременно удовлетворять трём требованиям.</p>
+<p>Оба робота должны находиться в одной локальной сети и быть подключены к одной Wi-Fi сети — только так это требование выполняется.</p>
+<p>Значение ros_domain_id у обоих роботов должно совпадать. Это можно сделать, изменив значение ROS_DOMAIN_ID в терминале, где запущено окружение ROS. Значение по умолчанию — 30. Здесь мы меняем его в зависимости от материнской платы:</p>
+<p>Роботы на платах Raspberry Pi и Jetson Nano: войдите в Docker, измените значение ROS_DOMAIN_ID в файле <code>/root/.bashrc</code>, сохраните и выйдите, затем введите в терминале команду <code>source ~/.bashrc</code>, чтобы обновить переменные окружения. В терминал будет выведено изменённое [MY_DOMAIN_ID]. Плата Orin: откройте терминал напрямую, затем измените значение ROS_DOMAIN_ID в файле <code>~/.bashrc</code>, сохраните и выйдите, введите в терминале команду <code>source ~/.bashrc</code>, чтобы обновить переменные окружения, — в терминал будет выведено изменённое [MY_DOMAIN_ID].</p>
+<p>Пространства имён (namespace) двух роботов должны быть разными. Здесь мы используем robot1 и robot2 в качестве пространств имён двух роботов. Способ настройки одинаков для всех плат. Он выглядит так:</p>
+<p>Откройте файл Rosmaster_Lib.py в каталоге /home и измените содержимое <code>bot.set_ros_namespace</code>, как показано ниже. Установите пространство имён первого робота равным robot1. Обратите внимание: значение в bot.set_ros_domain_id должно совпадать со значением ROS_DOMAIN_ID, заданным на втором шаге.</p>
+<p><img alt="рисунок" src="assets/img_ab0fa285b8352b9a.png" /></p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Клавиша</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i или I</td>
+<td>движение вперёд</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>назад</td>
+</tr>
+<tr>
+<td>j или J</td>
+<td>поворот налево</td>
+</tr>
+<tr>
+<td>l или L</td>
+<td>поворот направо</td>
+</tr>
+<tr>
+<td>u или U</td>
+<td>движение вперёд и поворот налево</td>
+</tr>
+<tr>
+<td>o или O</td>
+<td>движение вперёд и поворот направо</td>
+</tr>
+<tr>
+<td>m или M</td>
+<td>поворот налево</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>поворот направо</td>
+</tr>
+</tbody>
+</table></div>
+<p>Сохраните файл и выйдите, нажмите ctrl+c, чтобы закрыть агента, затем с помощью отвёртки или зубочистки нажмите кнопку [RESET] на плате управления STM32 и в течение 5 секунд введите в терминале <code>python3 Rosmaster_Lib.py</code>, чтобы запустить программу настройки. После завершения снова нажмите с помощью отвёртки или зубочистки кнопку [RESET] на плате управления STM32 — настройка будет завершена. Наконец, введите в терминале команду <code>sh start_agent.sh</code>, чтобы переподключиться к агенту.</p>
+<p>Повторите те же шаги для второго робота, задав пространство имён robot2.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>После задания пространства имён и успешного переподключения к агенту введите в терминале следующую команду, чтобы убедиться, что пространство имён задано правильно. Виртуальная машина должна находиться в той же локальной сети, что и оба робота, а значение ROS_DOMAIN_ID должно совпадать у обоих роботов. Чтобы изменить его, обратитесь к описанию настройки ros_domain_id для робота выше. Достаточно изменить содержимое ~/.bashrc и после изменения обновить переменные окружения.</p>
+<pre><code>ros2 node list
+</code></pre>
+<p>Как показано ниже, появление /robot1/YB_Node и /robot2/YB_Node означает, что настройка выполнена успешно.</p>
+<p><img alt="рисунок" src="assets/img_01b8cd65d73b989b.png" /></p>
+<p>Введите в терминале виртуальной машины следующую команду, чтобы запустить управление с клавиатуры:</p>
+<pre><code>ros2 run yahboomcar_ctrl yahboom_keyboard
+</code></pre>
+<p>После запуска программы щёлкните по терминалу управления с клавиатуры, чтобы активировать его, и нажимайте соответствующие клавиши в соответствии с таблицей ниже, чтобы управлять движением обоих роботов.</p>
+<h2 id="3-node">3. Связь узлов (node)</h2>
+<p>Введите в терминале виртуальной машины следующую команду, чтобы просмотреть схему связи узлов.</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Как показано ниже, выберите [Nodes/Topics (all)] в левом верхнем углу, затем нажмите кнопку обновления слева</p>
+<p><img alt="рисунок" src="assets/img_5135fb6609e77176.png" /></p>
+<p>Узел управления с клавиатуры /yahboom_keyboard_ctrl публикует (publish) топик (topic) скорости /cmd_vel. Нижнеуровневые узлы /robot1/YB_Node и /robot2/YB_Node двух роботов подписываются на этот топик /cmd_vel. Получив данные сообщения из этого топика, они обрабатывают их и передают плату управления, чтобы управлять движением роботов.</p>
+<nav class="pager"><a class="prev" href="../../16.MoveIt2 Simulation Course/9.Scene design/9.Scene design.html">← 9.Scene design</a> <a class="next" href="../../17.Multi-vehicle Course/2.Multi-vehicle robotic arm control/2.Multi-vehicle robotic arm control.html">2.Multi-vehicle robotic arm control →</a></nav>
+</main>
+</body></html>

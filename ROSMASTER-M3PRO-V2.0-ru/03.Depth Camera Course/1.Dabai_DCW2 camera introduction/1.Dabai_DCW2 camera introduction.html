@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.Dabai_DCW2 camera introduction — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><div class="sec">03.Depth Camera Course</div><a class="pg active" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction</a><a class="pg" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image</a><a class="pg" href="../../03.Depth Camera Course/3.Depth camera distance measurement/3.Depth camera distance measurement.html">3.Depth camera distance measurement</a><a class="pg" href="../../03.Depth Camera Course/4.Wood block volume measurement/4.Wood block volume measurement.html">4.Wood block volume measurement</a><a class="pg" href="../../03.Depth Camera Course/5.Mediapipe gesture recognition/5.Mediapipe gesture recognition.html">5.Mediapipe gesture recognition</a><a class="pg" href="../../03.Depth Camera Course/6.Edge detection/6.Edge detection.html">6.Edge detection</a><a class="pg" href="../../03.Depth Camera Course/7.YOLOv8 object detection/7.YOLOv8 object detection.html">7.YOLOv8 object detection</a><a class="pg" href="../../03.Depth Camera Course/8.Deep learning object tracking/8.Deep learning object tracking.html">8.Deep learning object tracking</a><a class="pg" href="../../03.Depth Camera Course/9. Transformer Model Tracking Algorithm/9. Transformer Model Tracking Algorithm.html">9. Transformer Model Tracking Algorithm</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 03.Depth Camera Course</div>
+<h1>1.Dabai_DCW2 camera introduction</h1>
+<h2 id="dabai_dcw2">Знакомство с камерой Dabai_DCW2</h2>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом руководстве знакомимся с камерой Dabai_DCW2 — глубинной камерой (depth camera) Orbbec, используемой в этом продукте, и разбираем, как узел (node) камеры публикует цветные изображения, глубинные изображения, инфракрасные изображения и облако точек (point cloud).</p>
+<p>Для работы раздела потребуется вводить команды в терминале. Какой терминал открыть, зависит от типа вашей платы; в этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на компьютере хоста и введите команду входа в контейнер Docker. После входа в контейнер вводите команды раздела в терминале. Инструкцию по входу в контейнер Docker с компьютера хоста см. в руководстве этого продукта [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)].</p>
+<p>Если у вас плата Orin — просто откройте терминал на плате и введите команды раздела.</p>
+<h2 id="2">2. Знакомство с камерой</h2>
+<p>Глубинная камера DaBai DCW2/DW2 построена на технологии бинокулярного 3D-изображения со структурированным светом: она получает глубинное изображение объекта, а цветная камера собирает цветные изображения объектов и подходит для интеллектуальных продуктов, выполняющих 3D-сканирование объектов на расстоянии 0,2–5 м.</p>
+<p>Измерение данных глубины объектов.</p>
+<p><img alt="рисунок" src="assets/img_ea8f0fe3fda26a3d.png" /></p>
+<ul>
+<li>IR: инфракрасная камера</li>
+<li>LDP: лазерный проектор точек</li>
+<li>LDM: модуль управления лазером</li>
+<li>RGB: цветная камера</li>
+</ul>
+<p>Возможности DaBai DCW2:</p>
+<ul>
+<li>объекты с низкой отражательной способностью: эффективно распознаёт объекты с отражательной способностью от 5 %</li>
+<li>устойчивость к помехам: комплексно повышает электромагнитную совместимость и стойкость к статическому электричеству</li>
+<li>сбалансированное поле зрения: H-FOV: 91°, V-FOV: 62°</li>
+<li>переключение уровня мощности: два режима уровня мощности на выбор</li>
+<li>глубинное изображение: разрешение до 640*400</li>
+<li>рабочее расстояние: 0.15m-5m</li>
+<li>точность глубины: &lt;1%@1m</li>
+<li>интерфейс: USB2.0 Type C</li>
+</ul>
+<h2 id="3-ros">3. Управление камерой через ROS</h2>
+<p>В этом продукте уже собран ROS SDK для Dabai_DCW2. Чтобы запустить камеру, введите в терминале следующую команду.</p>
+<p>Ввод в терминале:</p>
+<pre><code>ros2 launch orbbec_camera dabai_dcw2.launch.py
+</code></pre>
+<p>Экран успешного запуска камеры выглядит так:</p>
+<p><img alt="рисунок" src="assets/img_50a9f924a4fa4b8f.png" /></p>
+<p>Если камера не запускается, проверьте, не ослаблено ли соединение между камерой и основной платой/расширительной платой Hub.</p>
+<p>С помощью инструмента <code>ros2 node</code> можно посмотреть, какие топики (topic) публикует узел камеры и какие сервисы (service) он предоставляет. Ввод в терминале:</p>
+<pre><code>ros2 node info /camera/camera
+</code></pre>
+<p>Опубликованные топики показаны на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_76dab2cdd913ed2b.png" /></p>
+<p>Предоставляемые сервисы показаны на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_287a392c9d544c3b.png" /></p>
+<h2 id="4">4. Подписка на топик изображений для отображения изображения</h2>
+<h3 id="41">4.1. Подписка на цветные изображения</h3>
+<p>Согласно информации о узле, топики цветных изображений следующие:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Топик</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/camera/color/image_raw</code></td>
+<td>топик цветных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/color/image_raw/compressed</code></td>
+<td>топик сжатых цветных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/color/image_raw/compressedDepth</code></td>
+<td>топик цветных изображений, сжатых по глубине</td>
+</tr>
+<tr>
+<td><code>/camera/color/image_raw/theora</code></td>
+<td>топик цветных изображений, сжатых кодеком theora</td>
+</tr>
+</tbody>
+</table></div>
+<p>После запуска камеры введите в терминале следующую команду, чтобы открыть инструмент <code>rqt_image_view</code> и просматривать изображения выбранного топика. Ввод в терминале:</p>
+<pre><code>ros2 run rqt_image_view rqt_image_view
+</code></pre>
+<p><img alt="рисунок" src="assets/img_b956561337b9dfb5.png" /></p>
+<p>Как показано красной рамкой на рисунке выше, выбран топик цветных изображений <code>/camera/color/image_raw</code>.</p>
+<h3 id="42">4.2. Подписка на глубинные изображения</h3>
+<p>Согласно информации о узле, глубинные топики изображений следующие:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Топик</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/camera/depth/image_raw</code></td>
+<td>топик глубинных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/depth/image_raw/compressed</code></td>
+<td>топик сжатых глубинных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/depth/image_raw/compressedDepth</code></td>
+<td>топик глубинных изображений после сжатия по глубине</td>
+</tr>
+<tr>
+<td><code>/camera/depth/image_raw/theora</code></td>
+<td>топик глубинных изображений, сжатых кодеком theora</td>
+</tr>
+</tbody>
+</table></div>
+<p>Аналогично введите в терминале команду <code>ros2 run rqt_image_view rqt_image_view</code>, чтобы запустить инструмент <code>rqt_image_view</code>, и выберите топик глубинных изображений — на экране отобразится глубинное изображение.</p>
+<p><img alt="рисунок" src="assets/img_9c5f90e2b35f7047.png" /></p>
+<p>На рисунке выше отображено глубинное изображение топика <code>/camera/depth/image_raw</code>.</p>
+<h3 id="43">4.3. Подписка на инфракрасные изображения</h3>
+<p>Согласно информации о узле, инфракрасные топики изображений следующие:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Топик</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/camera/ir/image_raw</code></td>
+<td>топик инфракрасных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/ir/image_raw/compressed</code></td>
+<td>топик сжатых инфракрасных изображений</td>
+</tr>
+<tr>
+<td><code>/camera/ir/image_raw/compressedDepth</code></td>
+<td>топик инфракрасных изображений, сжатых по глубине</td>
+</tr>
+<tr>
+<td><code>/camera/ir/image_raw/theora</code></td>
+<td>топик инфракрасных изображений, сжатых кодеком theora</td>
+</tr>
+</tbody>
+</table></div>
+<p>Инструмент <code>rqt_image_view</code> не умеет отображать инфракрасные изображения, поэтому для их отображения используем rviz. Подключитесь к машине от виртуальной машины по распределённой (сетевой) схеме и запустите rviz на виртуальной машине, чтобы выбрать плагин отображения инфракрасных изображений. Перед этим необходимо настроить распределённую связь между виртуальной машиной и машиной. Подробные шаги настройки см. в разделе [Распределённая связь виртуальной машины с машиной] руководства этого продукта [0. Инструкция и шаги установки]. Откройте терминал на виртуальной машине и введите следующую команду для запуска rviz.</p>
+<pre><code>rviz2
+</code></pre>
+<p><img alt="рисунок" src="assets/img_cb401fa02398abbc.png" /></p>
+<p>Следуйте указаниям стрелок на рисунке выше и нажмите [ОК], чтобы завершить выбор. На рисунке ниже инфракрасные изображения успешно отображаются.</p>
+<p><img alt="рисунок" src="assets/img_93d6b6beb372fedd.png" /></p>
+<h2 id="5">5. Подписка на облако точек изображения</h2>
+<p>Согласно информации о узле, узел камеры публикует облако точек изображения.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Топик</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/camera/depth/points</code></td>
+<td>трёхмерная информация об облаке точек глубины</td>
+</tr>
+<tr>
+<td><code>/camera/depth_registered/points</code></td>
+<td>топик зарегистрированного (выровненного) трёхмерного облака точек: данные глубины (Depth) выровнены с цветным изображением (RGB), поэтому каждая точка глубины соответствует правильному цвету</td>
+</tr>
+</tbody>
+</table></div>
+<p>Для отображения информации об облаке точек используем инструмент rviz. Подключитесь к машине от виртуальной машины по распределённой схеме; в терминале виртуальной машины вводим <code>rviz2</code> для запуска rviz, затем выполняем выбор по следующим шагам:</p>
+<p><img alt="рисунок" src="assets/img_443900ed77813768.png" /></p>
+<p>После выбора необходимо также указать систему координат (frame) <code>camera_link</code>, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_82f45ac1878d77dd.png" /></p>
+<p>На рисунке ниже отображено облако точек топика <code>/camera/depth/points</code>.</p>
+<p><img alt="рисунок" src="assets/img_0e412db8574b83b3.png" /></p>
+<p>Настройки отображения облака точек тоже можно изменять.</p>
+<p><img alt="рисунок" src="assets/img_6e905d11b5401ff1.png" /></p>
+<p>В поле [topic] выберите <code>/camera/depth_registered/points</code>, чтобы отобразить облако точек после выравнивания глубинного и цветного изображений; в поле [Color Transformer] выберите <code>RGB8</code>, чтобы отобразить цветное облако точек RGB, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_039014a24086731c.png" /></p>
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">← Navigation via Pose-Constrained Visual Relocalization</a> <a class="next" href="../../03.Depth Camera Course/2.Depth pseudo-color image/2.Depth pseudo-color image.html">2.Depth pseudo-color image →</a></nav>
+</main>
+</body></html>

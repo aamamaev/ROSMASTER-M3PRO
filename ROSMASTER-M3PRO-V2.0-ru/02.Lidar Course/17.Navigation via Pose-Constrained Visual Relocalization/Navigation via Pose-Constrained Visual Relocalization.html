@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Навигация с визуальной релокализацией, ограниченной по позе — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg active" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Навигация с визуальной релокализацией, ограниченной по позе</h1>
+<p>Навигация с визуальной релокализацией, ограниченной по позе</p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Предварительные требования</li>
+<li>Построение сетчатой карты и карты позиций</li>
+<li>Запись координат карты меток ArUco
+   - 4.1 Подготовка меток ArUco
+   - 4.2 Размещение меток ArUco
+   - 4.3 Запуск узла записи меток</li>
+<li>Запуск режима навигации с визуальной релокализацией
+   - 5.1 Проверка функции релокализации
+   - 5.2 Управление обнаружением меток через сервис</li>
+<li>Разбор исходного кода
+   - 6.1 Launch-файл узла записи меток
+   - 6.2 Launch-файл навигации в режиме релокализации
+   - 6.3 Структура файла aritag_relocation.yaml
+   - 6.4 Принцип работы визуальной релокализации
+   - 6.5 Параметры конфигурации меток
+   - 6.6 Схема взаимодействия узлов</li>
+</ol>
+<h1 id="1">1. Содержание курса</h1>
+<p>Реализация навигации с визуальной релокализацией (visual relocalization) с помощью меток ArUco в сочетании с ограничением по позе.</p>
+<p>Размещая метки ArUco в качестве пространственных якорей, при потере локализации робота или чрезмерно накопившейся ошибке визуальное обнаружение автоматически запускает релокализацию и корректирует глобальную позу робота на карте, повышая устойчивость и надёжность системы навигации.</p>
+<h2 id="_1">Цели обучения</h2>
+<ul>
+<li>Освоить подготовку, развёртывание и способы записи положения меток ArUco</li>
+<li>Понимать принципы работы и области применения визуальной релокализации</li>
+<li>Научиться использовать режим навигации с ограничением по позе в сочетании с визуальной релокализацией</li>
+</ul>
+<h1 id="2">2. Предварительные требования</h1>
+<p>С помощью следующей команды запустите агент microROS и подключитесь к шасси:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_921dc68b96a965ee.png" /></p>
+<h1 id="3">3. Построение сетчатой карты и карты позиций</h1>
+<p>Запустите узел построения карты методом SLAM:</p>
+<pre><code>ros2 launch slam_mapping slam_toolbox.launch.py
+</code></pre>
+<p>Управляйте перемещением робота с помощью клавиатуры или геймпада, чтобы построить карту.</p>
+<p><img alt="рисунок" src="assets/img_64fd067fe0bf2ed1.png" /></p>
+<p>Сохраните сетчатую карту (grid map):</p>
+<pre><code>ros2 launch slam_mapping save_slamtoolbox_map.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_3a8c504458fa0c12.png" /></p>
+<p>Примечание</p>
+<p>Карта будет сохранена в каталог <code>$HOME/map</code>.</p>
+<p>Проверка точек позиции</p>
+<p>Отметьте вариант MarkerArray в панели Display в rviz, чтобы увидеть точки позиции карты позиций (pose map). Убедитесь, что в области карты есть достаточно точек позиции, равномерно распределённых для позиционирования при последующей навигации.</p>
+<p><img alt="рисунок" src="assets/img_8ae414d15cd68bf7.png" /></p>
+<p>Сохраните карту позиций:</p>
+<pre><code>ros2 launch slam_mapping save_slamtoolbox_map.launch.py map_type:=posegraph
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2b32f91c225ccb0f.png" /></p>
+<p>После сохранения сетчатой карты и карты позиций нажмите Ctrl+C в терминале узла построения карты, чтобы остановить построение карты.</p>
+<h1 id="4-aruco">4. Запись координат карты меток ArUco</h1>
+<h2 id="41-aruco">4.1 Подготовка меток ArUco</h2>
+<p>Метки можно получить следующими способами:</p>
+<ul>
+<li>Метки из пакета карты песочницы</li>
+<li>Скачайте и распечатайте метки из приложенных материалов</li>
+</ul>
+<p>Определите размер метки:</p>
+<p>Измерите измерительными инструментами реальную длину стороны метки. Длина стороны меток из пакета карты песочницы составляет 0.048 м.</p>
+<p><img alt="рисунок" src="assets/img_fa8e5314bfbc7e73.png" /></p>
+<p>Измените файл конфигурации обнаружения ArUco:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Задайте размер, равный реальному измерению. Если вы используете метки из пакета карты песочницы, заводское значение по умолчанию — 0.048, и менять его не нужно.</p>
+<pre><code>...
+apriltag:                 # node name
+  ros__parameters:
+    image_transport: raw  # image format: &quot;raw&quot; or &quot;compressed&quot;
+    family: 36h11         # tag family name: 16h5, 25h9, 36h11
+    size: 0.048             # default tag edge size in meter
+...
+</code></pre>
+<h2 id="42-aruco">4.2 Размещение меток ArUco</h2>
+<p>Разместите метки ArUco в нужных местах на карте. Их можно разместить в любой позиции, видимой камерой: на полу, на стене или в любом другом месте.</p>
+<p><strong>Важно</strong></p>
+<p><strong>Советы по размещению:</strong></p>
+<ul>
+<li>Рекомендуется размещать метки вблизи точек начала или конца часто используемых маршрутов навигации, чтобы запускать релокализацию до выезда робота или после прибытия к цели.</li>
+<li>Не рекомендуется размещать их во время движения: когда робот движется, манипулятор может создавать механические вибрации, из-за которых кадры камеры часто трясутся, а расчёт позиции робота становится неточным.</li>
+</ul>
+<p><img alt="рисунок" src="assets/img_b2274061253a52a4.png" /></p>
+<h2 id="43">4.3 Запуск узла записи меток</h2>
+<pre><code>ros2 launch m3pro_bringup record_tag.launch.py
+</code></pre>
+<p>С помощью клавиатуры или геймпада переместите робота к метке, которую нужно записать, так, чтобы метка попала в поле зрения камеры. В поле ArUco ID панели aritag_recorder_panel введите ID метки, которую нужно записать, затем нажмите Save (перед записью убедитесь, что позиционирование робота точное).</p>
+<p><img alt="рисунок" src="assets/img_778103a26470e2e2.png" /></p>
+<p>Перед записью положения метки, если вы видите, что лазерный контур заметно отклоняется от контуров объектов среды, как на рисунке ниже, это означает ошибку позиционирования. В этом случае сначала выполните ручную релокализацию с помощью инструмента 2D Estimate и только затем записывайте положение.</p>
+<p><img alt="рисунок" src="assets/img_7ffd22ef09128078.png" /></p>
+<p>На рисунке ниже показано точное позиционирование: лазерный контур хорошо совпадает с контурами объектов среды.</p>
+<p><img alt="рисунок" src="assets/img_5494dbda16582e41.png" /></p>
+<p>Повторите описанные шаги, чтобы записать положения всех меток. Путь к файлу записи:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/aritag_relocation.yaml
+</code></pre>
+<p><img alt="рисунок" src="assets/img_66d57116ebc196a9.png" /></p>
+<p>После записи положений меток нажмите Ctrl+C, чтобы закрыть узел записи.</p>
+<h1 id="5">5. Запуск режима навигации с визуальной релокализацией</h1>
+<pre><code>ros2 launch M3Pro_navigation toolbox_location_nav.launch.py relocation:=True
+detection_enabled:=True
+</code></pre>
+<p>После запуска интерфейс не отличается от обычной навигации.</p>
+<p><img alt="рисунок" src="assets/img_60ac926637024734.png" /></p>
+<h2 id="51">5.1 Проверка функции релокализации</h2>
+<p>Вы можете вручную переместить робота (имитируя сильную ошибку одометрии или «потерю» позиционирования, как на рисунке выше).</p>
+<p>Когда в поле зрения камеры появится метка из карты, релокализация будет запущена автоматически и скорректирует глобальное позиционирование робота на карте.</p>
+<p><img alt="рисунок" src="assets/img_347be13b30eda558.png" /></p>
+<h2 id="52">5.2 Управление обнаружением меток через сервис</h2>
+<p>Поскольку узел обнаружения меток aritag часто нагружает ЦП, при ненадобности обнаружения его можно отключить. Узел предоставляет сервис control_detection, которым управляется, выполнять ли обнаружение меток.</p>
+<p>Запрос состояния:</p>
+<pre><code>ros2 service call /control_detection apriltag_localization/srv/ControlDetection &quot;{command:
+0}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0c87d627972f0e6e.png" /></p>
+<p>Включить обнаружение:</p>
+<pre><code>ros2 service call /control_detection apriltag_localization/srv/ControlDetection &quot;{command:
+1}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ae7214c070b97246.png" /></p>
+<p>Отключить обнаружение (снизить нагрузку на ЦП):</p>
+<pre><code>ros2 service call /control_detection apriltag_localization/srv/ControlDetection &quot;{command:
+2}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_14496943d3f0056c.png" /></p>
+<h1 id="6">6. Разбор исходного кода</h1>
+<h2 id="61-launch-">6.1 Launch-файл узла записи меток</h2>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/launch/record_tag.launch.py
+</code></pre>
+<pre><code>import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch.actions import DeclareLaunchArgument,IncludeLaunchDescription, TimerAction,
+ExecuteProcess
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+</code></pre>
+<pre><code>def generate_launch_description():
+</code></pre>
+<pre><code>    # Step 1: Declare output file path parameter
+    output_file_path_arg = DeclareLaunchArgument(
+        'output_file_path',
+</code></pre>
+<pre><code> default_value=os.path.join(get_package_share_directory(&quot;m3pro_bringup&quot;),&quot;config&quot;,&quot;aritag_re
+location.yaml&quot;),
+        description='Path to the output YAML file for saving AprilTag poses'
+    )
+</code></pre>
+<pre><code>    # Step 2: Declare target coordinate frame parameter
+    target_frame_arg = DeclareLaunchArgument(
+        'target_frame',
+        default_value='map',
+        description='Target coordinate frame for recording AprilTag poses'
+    )
+</code></pre>
+<pre><code>    # Step 3: Create ArUco recorder node
+    apriltag_recorder_node = Node(
+        package='apriltag_localization',
+        executable='apriltag_recorder',
+        name='apriltag_recorder',
+        output='screen',
+        parameters=[{
+            'output_file_path': LaunchConfiguration('output_file_path'),
+            'target_frame': LaunchConfiguration('target_frame'),
+        }]
+    )
+</code></pre>
+<pre><code>    # Step 4: Start navigation and SLAM toolbox
+    navigation_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource([os.path.join(
+            get_package_share_directory('M3Pro_navigation'),
+            'launch',
+            'toolbox_location_nav.launch.py'
+        )]),
+        launch_arguments={
+            &quot;rviz_config&quot;: os.path.join(
+                get_package_share_directory('m3pro_bringup'),
+                'rviz',
+                'aritag_record.rviz'
+            ),
+            &quot;log_level&quot;: &quot;info&quot;,
+        }.items()
+    )
+</code></pre>
+<pre><code>    # Step 5: Enable ArUco detection service after 8 seconds delay
+    call_detection_service = TimerAction(
+        period=8.0,
+        actions=[
+            ExecuteProcess(
+                cmd=['ros2', 'service', 'call', '/control_detection',
+                     'apriltag_localization/srv/ControlDetection',
+                     '{command: 1}'],
+</code></pre>
+<pre><code>                output='screen'
+            )
+        ]
+    )
+</code></pre>
+<pre><code>    return LaunchDescription([
+        output_file_path_arg,
+        target_frame_arg,
+        apriltag_recorder_node,
+        navigation_launch,
+        call_detection_service
+    ])
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>Объявление параметров:</li>
+</ol>
+<p><code>output_file_path</code>: путь к файлу YAML для сохранения положений меток ArUco, по умолчанию <code>aritag_relocation.yaml</code>.</p>
+<p><code>target_frame</code>: целевая система координат (frame), по умолчанию <code>map</code> (система координат карты).</p>
+<ol start="2">
+<li>Узел apriltag_recorder:</li>
+</ol>
+<ul>
+<li>Назначение: слушает метки ArUco в поле зрения камеры и сохраняет их позы в системе координат карты в файл YAML.</li>
+<li>Вход: топик изображения камеры, преобразование координат tf.</li>
+<li>Выход: файл конфигурации <code>aritag_relocation.yaml</code>.</li>
+</ul>
+<ol start="3">
+<li>Блок navigation_launch:</li>
+</ol>
+<ul>
+<li>Запускает систему навигации SLAM toolbox, обеспечивающую точные позы робота.</li>
+<li>Загружает специальный файл конфигурации RViz <code>aritag_record.rviz</code>, включающий панель aritag_recorder_panel.</li>
+</ul>
+<ol start="4">
+<li>Блок call_detection_service:</li>
+</ol>
+<ul>
+<li>С помощью TimerAction вызывает сервис <code>/control_detection</code> с задержкой 8 секунд.</li>
+<li>Включает обнаружение ArUco (command: 1 — включить).</li>
+</ul>
+<p>Задержка нужна, чтобы дождаться полного запуска системы перед включением обнаружения и избежать конфликта ресурсов.</p>
+<h2 id="62-launch-">6.2 Launch-файл навигации в режиме релокализации</h2>
+<pre><code>$HOME/M3Pro_ws/src/M3Pro_navigation/launch/toolbox_location_nav.launch.py
+</code></pre>
+<p>Этот launch-файл — основная точка входа навигации с визуальной релокализацией: он координирует запуск шасси, локализации, навигации и других модулей. Ниже — подробный разбор:</p>
+<pre><code>def generate_launch_description():
+    #Map folder and file detection
+    map_folder_dir = os.path.join(os.path.expanduser('~'), 'map')
+</code></pre>
+<pre><code>    # Declare arguments
+    declared_arguments = []
+    m3pronav_dir=os.path.join(get_package_share_directory('M3Pro_navigation'))
+</code></pre>
+<pre><code>    #Map file
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;map&quot;,
+            default_value=&quot;map.yaml&quot;,
+            description=&quot;map name&quot;,
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;gui&quot;,
+            default_value='True',
+            description=&quot;if rviz is used, set to True. If False, rviz will not be
+launched.&quot;,
+        )
+    )
+    #slam_toolbox pose map file
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;pose_map&quot;,
+            default_value=&quot;map&quot;,
+            description=&quot;&quot;,
+        )
+    )
+</code></pre>
+<pre><code>    declared_arguments.append(
+        DeclareLaunchArgument(
+            'relocation',
+            default_value='false'
+        )
+    )
+</code></pre>
+<pre><code>    declared_arguments.append(
+        DeclareLaunchArgument(
+            'detection_enabled',
+            default_value='false'
+        )
+    )
+</code></pre>
+<pre><code>    #Navigation parameter file
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;params_file&quot;,
+            default_value= os.path.join(get_package_share_directory(&quot;M3Pro_navigation&quot;),
+&quot;param&quot;, &quot;yahboom_M3Pro.yaml&quot;),
+            description=&quot;Full path to param file to load&quot;,
+        )
+    )
+</code></pre>
+<pre><code>    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;use_sim_time&quot;,
+            default_value=&quot;False&quot;,
+            description=&quot;Use simulation (Gazebo) clock if true&quot;,
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;rviz_config&quot;,
+            default_value=os.path.join(m3pronav_dir,'rviz','nav2.rviz')
+        )
+    )
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            &quot;log_level&quot;,
+            default_value=&quot;info&quot;,
+            description=&quot;log level&quot;
+        )
+    )
+</code></pre>
+<pre><code>    # Initialize Arguments
+    map = LaunchConfiguration(&quot;map&quot;)
+    map_dir=PathJoinSubstitution([map_folder_dir, map])
+    pose_map=PathJoinSubstitution([map_folder_dir, LaunchConfiguration(&quot;pose_map&quot;)])
+</code></pre>
+<pre><code>    params_file=LaunchConfiguration(&quot;params_file&quot;)
+    use_sim_time=LaunchConfiguration(&quot;use_sim_time&quot;,default=&quot;false&quot;)
+    rviz_config=LaunchConfiguration(&quot;rviz_config&quot;)
+    log_level=LaunchConfiguration(&quot;log_level&quot;)
+</code></pre>
+<pre><code>    carbase_launch=IncludeLaunchDescription(
+</code></pre>
+<pre><code> PythonLaunchDescriptionSource(os.path.join(get_package_share_directory('m3pro_bringup'),'la
+unch','car_base.launch.py')),
+                launch_arguments={'log_level': log_level,
+                                  'relocation': LaunchConfiguration('relocation'),
+                                  'detection_enabled':
+LaunchConfiguration('detection_enabled'),
+                                  }.items())
+</code></pre>
+<pre><code>    #navigation2 modified launch file, blocking AMCL positioning function
+    nav2_launch_mod = os.path.join(m3pronav_dir,
+                                    'launch',
+                                    'bringup_mod.launch.py'
+                                    )
+</code></pre>
+<pre><code>    # slamtoolbox positioning algorithm startup file
+</code></pre>
+<pre><code> slamtoolbox_localization_launch_file=os.path.join(get_package_share_directory('slam_mapping
+'),'launch','localization_launch.py')
+</code></pre>
+<pre><code>    #slamtoolbox positioning navigation
+    slamtoolbox_localization_nav = GroupAction(
+        actions=[
+            # Start navigation2 navigation file (no global positioning)
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(nav2_launch_mod),
+                launch_arguments={
+                                &quot;map&quot;: map_dir,
+                                &quot;params_file&quot;: params_file,
+                                &quot;use_sim_time&quot;:use_sim_time,
+                                &quot;log_level&quot;: log_level,
+                                }.items()),
+            #Start slamtoolbox positioning node
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(slamtoolbox_localization_launch_file),
+                launch_arguments={
+                    &quot;pose_map&quot;: pose_map,
+                    &quot;use_sim_time&quot;:use_sim_time,
+                }.items(),
+            ),
+            #Log Printing
+            LogInfo(msg=['====================Robot-M3Pro Navigation Start with SlamToolbox
+localization===================='])
+        ]
+    )
+</code></pre>
+<pre><code>    #rviz node
+    rviz_node = Node(
+        package = 'rviz2',
+        executable = 'rviz2',
+        name='rviz2',
+        arguments=['-d', rviz_config],
+        parameters=[{'use_sim_time': use_sim_time}],
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('gui'))
+    )
+</code></pre>
+<pre><code>    return LaunchDescription(
+        [
+            *declared_arguments,                #Declare arguments
+            rviz_node,                          #rviz node
+            carbase_launch,
+            slamtoolbox_localization_nav       #slamtoolbox positioning navigation
+        ]
+    )
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>Блок carbase_launch:</li>
+</ol>
+<p>Запускает базовые узлы шасси, включая камеру, вспомогательные узлы манипулятора, объединение данных лидара и т. д.</p>
+<p>Передаёт параметры <code>relocation</code> и <code>detection_enabled</code>, которыми управляется, включена ли визуальная релокализация.</p>
+<ol start="2">
+<li>Блок nav2_launch_mod:</li>
+</ol>
+<p>Использует изменённый launch-файл Nav2 (<code>bringup_mod.launch.py</code>).</p>
+<p>В этой версии отключена функция позиционирования AMCL, поскольку для позиционирования система использует SlamToolbox.</p>
+<ol start="3">
+<li>Блок slamtoolbox_localization_nav:</li>
+</ol>
+<p>Это GroupAction, содержащий несколько взаимодействующих компонентов:</p>
+<ul>
+<li>Запускает изменённый стек навигации Nav2 (планирование пути, карты стоимости, контроллер и т. д.).</li>
+<li>Запускает узел позиционирования SlamToolbox и загружает карту позиций для позиционирования с ограничением.</li>
+<li>Печатает информацию в журнал о запуске.</li>
+</ul>
+<ol start="4">
+<li>Блок rviz_node:</li>
+</ol>
+<ul>
+<li>Запускает инструмент визуализации RViz2.</li>
+<li>Использует <code>IfCondition</code>, чтобы запускаться только при <code>gui=True</code>.</li>
+<li>Загружает указанный файл конфигурации RViz с панелями отображения, связанными с навигацией.</li>
+</ul>
+<h2 id="63-aritag_relocationyaml">6.3 Структура файла aritag_relocation.yaml</h2>
+<p>Структура формируемого файла <code>aritag_relocation.yaml</code> после записи выглядит так:</p>
+<pre><code>tags:
+  - id: 0                    # ArUco tag ID
+    position:                # Position coordinates (relative to map coordinate system)
+      x: 1.234               # X coordinate (meters)
+      y: 0.567               # Y coordinate (meters)
+      z: 0.0                 # Z coordinate (meters, usually 0 for floor height)
+    orientation:             # Attitude (quaternion)
+      x: 0.0
+      y: 0.0
+      z: 0.123
+      w: 0.987
+  - id: 1
+    position:
+      x: 2.345
+      y: 1.234
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.456
+      w: 0.890
+</code></pre>
+<p>Описание полей:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>id</td>
+<td>int</td>
+<td>Уникальный идентификатор ID метки ArUco</td>
+</tr>
+<tr>
+<td>position.x</td>
+<td>float</td>
+<td>X-координата метки в системе координат карты (метры)</td>
+</tr>
+<tr>
+<td>position.y</td>
+<td>float</td>
+<td>Y-координата метки в системе координат карты (метры)</td>
+</tr>
+<tr>
+<td>position.z</td>
+<td>float</td>
+<td>Z-координата метки в системе координат карты (метры)</td>
+</tr>
+<tr>
+<td>orientation.x/y/z/w</td>
+<td>float</td>
+<td>Кватернион ориентации метки, задающий её поворот</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="64">6.4 Принцип работы визуальной релокализации</h2>
+<ol>
+<li>
+<p>Обнаружение меток ArUco: камера непрерывно обнаруживает метки ArUco в своём поле зрения.</p>
+</li>
+<li>
+<p>Сопоставление с глобальными координатами: если метка обнаружена, её глобальные координаты считываются из файла</p>
+</li>
+</ol>
+<pre><code>aritag_relocation.yaml
+</code></pre>
+<ol start="3">
+<li>
+<p>Расчёт отклонения: текущая позиция, оцениваемая по одометрии, сравнивается с фактической позицией, которую сообщает ArUco.</p>
+</li>
+<li>
+<p>Коррекция позы: с помощью позиции ArUco корректируется глобальная поза робота.</p>
+</li>
+</ol>
+<p><strong>Преимущества релокализации:</strong></p>
+<ul>
+<li>✅ Устранение накопленной ошибки: одометрия накапливает ошибку со временем, а ArUco даёт абсолютную привязку к позиции.</li>
+<li>✅ Решение вырожденных сценариев: в длинных коридорах или областях со схожими признаками лазерный SLAM может «путать» позиционирование, а ArUco предоставляет надёжные якоря.</li>
+</ul>
+<p><strong>Меры предосторожности:</strong></p>
+<ul>
+<li>⚠️ Перед записью положений меток убедитесь, что лазерное позиционирование точное (лазерный контур совпадает с контурами объектов среды).</li>
+<li>⚠️ Если положения меток изменились, их глобальные координаты нужно записать заново.</li>
+</ul>
+<h2 id="65">6.5 Параметры конфигурации меток</h2>
+<p>Путь к файлу конфигурационных параметров узла меток:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>image_transport</td>
+<td>Формат передачи изображения: raw — несжатое изображение, compressed — сжатое</td>
+<td>raw</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>family</td>
+<td>Тип семейства меток ArUco; разные семейства используют разные способы кодирования</td>
+<td>36h11</td>
+</tr>
+<tr>
+<td>size</td>
+<td>Физическая длина стороны метки (единицы измерения — метры); должна совпадать с реальным размером</td>
+<td>0.048</td>
+</tr>
+<tr>
+<td>profile</td>
+<td>Выводить ли информацию профилирования производительности</td>
+<td>false</td>
+</tr>
+<tr>
+<td>max_hamming</td>
+<td>Максимально допустимое расстояние Хэмминга (биты коррекции ошибок), 0 — без коррекции</td>
+<td>0</td>
+</tr>
+<tr>
+<td>detector.threads</td>
+<td>Количество потоков обнаружения</td>
+<td>1</td>
+</tr>
+<tr>
+<td>detector.decimate</td>
+<td>Коэффициент уменьшения пирамиды: больше значение — быстрее обнаружение, но ниже точность</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>detector.blur</td>
+<td>Значение сигма гауссова размытия для обнаружения четырёхугольников</td>
+<td>0.0</td>
+</tr>
+<tr>
+<td>detector.refine</td>
+<td>Включать ли повышение резкости краёв для точного позиционирования</td>
+<td>true</td>
+</tr>
+<tr>
+<td>detector.sharpening</td>
+<td>Интенсивность повышения резкости декодированного изображения</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>detector.debug</td>
+<td>Выводить ли отладочные изображения в текущий рабочий каталог</td>
+<td>false</td>
+</tr>
+<tr>
+<td>pose_estimation_method</td>
+<td>Метод оценки позы: pnp — использование алгоритма PnP</td>
+<td>pnp</td>
+</tr>
+<tr>
+<td>tag.ids</td>
+<td>Список ID меток для обнаружения; обнаруживаются только метки из списка</td>
+<td>[1-20]</td>
+</tr>
+<tr>
+<td>tag.frames</td>
+<td>Список имён систем координат TF, соответствующих этим ID</td>
+<td>[tag1- tag20]</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Важные рекомендации по настройке параметров:</strong></p>
+<ul>
+<li><code>size</code>: необходимо точно измерить и задать; ошибки вызовут ошибки расчёта позы.</li>
+<li><code>family</code>: должно совпадать с используемым семейством меток, иначе обнаружение не сработает.</li>
+<li><code>tag.ids</code>: указывайте только реально используемые ID меток, чтобы снизить лишнюю публикацию TF.</li>
+</ul>
+<pre><code>...
+apriltag:                 # node name
+  ros__parameters:
+    image_transport: raw  # image format: &quot;raw&quot; or &quot;compressed&quot;
+    family: 36h11         # tag family name: 16h5, 25h9, 36h11
+    size: 0.048             # default tag edge size in meter
+    profile: false        # print profiling information to stdout
+    # tuning of detection (defaults)
+    max_hamming: 0        # maximum allowed hamming distance (corrected bits)
+    detector:
+</code></pre>
+<pre><code>      threads: 1          # number of threads
+      decimate: 2.0       # decimate resolution for quad detection
+      blur: 0.0           # sigma of Gaussian blur for quad detection
+      refine: true        # snap to strong gradients
+      sharpening: 0.25    # sharpening of decoded images
+      debug: false            # write additional debugging images to current working
+directory
+    pose_estimation_method: &quot;pnp&quot; # method for estimating the tag pose
+    tag:
+      ids:    [1, 2, 3, 4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]         # tag IDs for
+which to publish transform
+      frames: [tag1, tag2, tag3, tag4, tag5, tag6, tag7, tag8, tag9, tag10, tag11, tag12,
+tag13, tag14, tag15, tag16, tag17, tag18, tag19, tag20]
+...
+</code></pre>
+<h2 id="66">6.6 Схема взаимодействия узлов</h2>
+<p>Запустите во время работы навигации с релокализацией:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Узел apriltag подписывается на топик камеры, обнаруживает метки и публикует топик <code>/detections</code>. Узел релокализации apriltag_relocation подписывается на <code>/detections</code>. Когда метка обнаружена, он вычисляет позицию base_link робота в системе координат карты по записанным якорным координатам метки на карте и публикует сообщение в <code>/initialpose</code>, запуская функцию позиционирования узла slam_toolbox: он вычисляет точные координаты робота на карте по графу ограничений позы.</p>
+<p><img alt="рисунок" src="assets/img_52ac0dce30452afb.png" /></p>
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">← 16.Color block transport</a> <a class="next" href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">1.Dabai_DCW2 camera introduction →</a></nav>
+</main>
+</body></html>

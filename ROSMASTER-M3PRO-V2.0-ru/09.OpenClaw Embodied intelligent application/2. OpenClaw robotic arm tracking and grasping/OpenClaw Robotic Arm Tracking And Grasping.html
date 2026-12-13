@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw: отслеживание и захват манипулятором — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>OpenClaw: отслеживание и захват манипулятором</h1>
+<p><strong>OpenClaw: отслеживание и захват манипулятором</strong></p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Пример захвата целевого объекта манипулятором</li>
+<li>Разбор исходного кода
+   - ① pick() — захват объекта
+   - ② _get_grasp_point() — получение координат точки захвата (внутренний метод)</li>
+<li>Отладка параметров</li>
+<li>Частые вопросы</li>
+</ol>
+<p>6.1 Как отрегулировать, если позиция захвата неточна и отклоняется от идеальной точки захвата? 6.2 Как отрегулировать grasp_offset 6.3 Как заменить и протестировать визуальную модель, если позиционирование неточное?</p>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Цели обучения</h2>
+<p>Научитесь настраивать ключевые параметры, такие как <code>grasp_offset</code> и <code>place_offset</code>, чтобы повысить точность и стабильность захвата; приобретите навык анализа причин отклонений при захвате, а также диагностики и устранения проблем визуального распознавания и потери данных глубины.</p>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (пропустите, если он уже запущен):</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы одометрии, tf, вспомогательного управления манипулятором, камеры и другие узлы:</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP:</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, дополнительно запустите openclaw_bridge, иначе этот шаг можно пропустить:</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Пример захвата целевого объекта манипулятором</h2>
+<p>[!TIP]</p>
+<p>Команды можно записывать в соответствии с собственными потребностями. Ниже приведён пример: выберите любой способ взаимодействия, здесь используется веб-страница WebChat.</p>
+<p>[!IMPORTANT]</p>
+<p>В демонстрации захватывается деревянный блок размером 4x4x4 см. Отслеживание и захват позволяют поднять любой целевой объект. Поскольку сервопривод не имеет обратной связи по моменту, угол сжатия захвата (gripper) задаётся параметром. Если захват слишком слабый или слишком сильный, его можно подстроить параметрами.</p>
+<p>Возьмите оранжевый блок перед собой</p>
+<p><img alt="рисунок" src="assets/img_bb8127f171670a0c.png" /></p>
+<p>OpenClaw вызывает GetBbox для получения внешней ограничивающей рамки цели. Этот интерфейс автоматически формирует проверочное изображение, по которому можно убедиться, что визуальная модель Dify выбрала правильную область. Путь к изображению:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/verify_image.png
+</code></pre>
+<p>На рисунке ниже показан процесс отслеживания цели для захвата. Сначала шасси робота корректирует своё положение, чтобы цель оказалась в зоне досягаемости манипулятора.</p>
+<p>После корректировки шасси получается точка захвата, как показано ниже. Программа автоматически рисует изображение точки захвата для отладки и проверки её точности. Путь к изображению:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/grasp_point_image.png
+</code></pre>
+<p>Процесс захвата объекта</p>
+<pre><code>                                                        ┌─────────────┐
+                                                        │  Observe    │
+                                                        │ Environment │
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Get Target  │
+                                                        │ Bounding Box│
+</code></pre>
+<pre><code>                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Track Target│
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Adjust      │
+                                                        │ Chassis     │
+                                                        │ Position    │
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Grasp Target│
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Check If    │
+                                                        │ Target      │
+                                                        │ Is Grasped  │
+                                                        └─────────────┘
+</code></pre>
+<p>Навыки захвата цели манипулятором</p>
+<p>OpenClaw управляет роботом, захватывающим целевой объект, следующим образом: сначала читаются навыки захвата манипулятором, затем выполняется рабочий процесс по SOP. Справка по навыку захвата манипулятором: [08-OpenClaw Skills Development]</p>
+<p>[!IMPORTANT]</p>
+<p>В руководстве [03-OpenClaw Development] → [02-OpenClaw Robotic Arm Tracking And Grasping] сначала описано отслеживание цели, и только затем — её захват.</p>
+<h2 id="4">4. Разбор исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<p>Основные функции программы захвата определены в классе <code>ActionController</code>. После регистрации через интерфейс MCP Tool они могут вызываться из OpenClaw. Ниже приведён разбор исходного кода каждой ключевой функции.</p>
+<h3 id="1-pick">① pick() — захват объекта</h3>
+<pre><code>def pick(self, x1:int, y1:int, x2:int, y2:int) -&gt; list[bool, str]:
+    &quot;&quot;&quot;Pick up item&quot;&quot;&quot;
+    # Step 1: Start target tracking
+    result = self.start_track_client.call(
+        StartTrack.Request(x1=x1, y1=y1, x2=x2, y2=y2))
+</code></pre>
+<pre><code>    # Step 2: Adjust grasping pose
+    if not self._adjust_grasp_pose():
+</code></pre>
+<pre><code>        return [False, &quot;Failed to adjust grasp pose&quot;]
+</code></pre>
+<pre><code>    # Step 3: Get grasp point
+    result = self._get_grasp_point()
+</code></pre>
+<pre><code>    # Step 4: Execute grasp
+    self._grasp(grasp_x=result[1], grasp_y=result[2], grasp_z=result[3],
+                grasp_pitch=self.grasp_offset[3])
+</code></pre>
+<pre><code>    # Step 5: Auto backward
+    self.move_by_odom(direction='backward', distance=self.auto_back_dist)
+    return [True, &quot;&quot;]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Запуск отслеживания: по ограничивающей рамке цели <code>(x1, y1, x2, y2)</code>, обнаруженной визуальной моделью, вызывается сервис <code>/start_track</code> для запуска отслеживания цели Smart Tracker.</p>
+</li>
+<li>
+<p><code>_adjust_grasp_pose()</code> — внутренний цикл, выполняющий процесс «выровнять камеру → измерить 3D-позу объекта → переместить шасси», пока цель не окажется в зоне досягаемости захвата.</p>
+</li>
+<li>
+<p><code>_get_grasp_point()</code> — вызывается <code>/get_box_center</code>, чтобы получить координаты точки захвата в пикселях, затем с помощью сервиса 3D-позы они преобразуются в пространственные координаты. Подробный исходный код и пояснения приведены ниже.</p>
+</li>
+<li>
+<p><code>_grasp()</code> (внутренний метод): решает обратной кинематикой (IK) шесть углов сочленений, публикует их в топик <code>arm6_joints</code> для управления манипулятором, а затем закрывает захват.</p>
+</li>
+<li>
+<p>Автоматический откат: после завершения захвата робот отъезжает назад на расстояние <code>auto_back_dist</code>, чтобы избежать столкновений и попадания в зоны препятствий карты стоимости (costmap).</p>
+</li>
+</ol>
+<h3 id="2-_get_grasp_point">② _get_grasp_point() — получение координат точки захвата (внутренний метод)</h3>
+<pre><code>def _get_grasp_point(self) -&gt; list:
+</code></pre>
+<pre><code>`&quot;&quot;&quot;`获取抓取点的`3D`空间坐标`&quot;&quot;&quot;`
+</code></pre>
+<pre><code>    # Step 1: Ensure box_center service is available
+    if not self.box_center_client.wait_for_service(timeout_sec=8.0):
+        return [False, &quot;get grasp point service not available&quot;]
+</code></pre>
+<pre><code>    # Step 2: Capture the current frame, get grasp point detection result
+    self.SeeWhat()
+    response = self.box_center_client.call(GetBoxCenter.Request())
+    if not response.success:
+        return [False, response.message]
+</code></pre>
+<pre><code>    # Step 3: Draw grasp point verification image (for debugging)
+    image = cv2.imread(self.image_path)
+    ax, ay = int(response.actual_center[0]), int(response.actual_center[1])
+    ex, ey = int(response.estimate_center[0]), int(response.estimate_center[1])
+    # Draw red crosshair (actual) and blue diamond (estimate), connect the two
+points
+    cv2.imwrite(self.grasp_point_path, image)
+</code></pre>
+<pre><code>    # Step 4: Prefer estimate_pose, calculate pixel offset compensation to 3D
+coordinates
+    if response.estimate_pose is not None:
+        offset_x = (ax - ex) / 1000  # pixel offset → meters
+</code></pre>
+<pre><code>        offset_y = (ay - ey) / 1000
+        if offset_x &lt; 0.02: offset_x = 0
+        if offset_y &lt; 0.02: offset_y = 0
+        grasp_x = response.actual_pose.position.x + offset_y  # image vertical
+direction
+        grasp_y = response.actual_pose.position.y + offset_x  # image horizontal
+direction
+        grasp_z = response.actual_pose.position.z
+        return [True, grasp_x, grasp_y, grasp_z]
+</code></pre>
+<pre><code>    # Step 5: Fallback to actual_pose
+    return [True, response.actual_pose.x, response.actual_pose.y,
+response.actual_pose.z]
+</code></pre>
+<p>Пояснение к коду:</p>
+<p>На основе инженерного опыта предложен алгоритм оценки центра захвата. Когда большая часть данных о глубине целевого объекта теряется из-за освещения в окружающей среде, алгоритм всё равно может оценить 3D-координаты центра захвата цели. Из-за ограничений по объёму теория не выводится; разбирается только исходный код программы.</p>
+<ol>
+<li>
+<p>Механизм двух центров: в возвращаемом результате есть <code>actual_center</code> (фактический центр обнаружения) и <code>estimate_center</code> (центр, оценённый алгоритмом). Разность их пиксельных координат используется для компенсации ошибки в пространственных 3D-координатах.</p>
+</li>
+<li>
+<p>Проверочное изображение: на <code>grasp_point_image.png</code> автоматически рисуются красный перекресток (фактический) и голубой ромб (оценённый) — для отладки точности точки захвата.</p>
+</li>
+<li>
+<p>Приоритет: <code>estimate_pose</code> имеет приоритет над <code>actual_pose</code>, поскольку сочетает визуальное обнаружение и алгоритм оценки центра захвата, а значит, точность выше.</p>
+</li>
+<li>
+<p>Компенсация смещения: <code>(ax - ex)/1000</code> приближённо переводит разность пиксельных координат в смещение в метрах и компенсирует координаты захвата. Здесь пиксельная единица лишь пропорционально пересчитывается в реальную единицу.</p>
+</li>
+</ol>
+<h2 id="5">5. Отладка параметров</h2>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Ниже приведена таблица соответствия параметров и кода:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Где используется в коде</th>
+<th>Описание функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GraspKeepPose</td>
+<td>_grasp() → self.GraspKeepPose</td>
+<td>Поза (углы сочленений), которую манипулятор удерживает после захвата</td>
+</tr>
+<tr>
+<td>InitArmPose</td>
+<td>InitArmPose() → self.init_arm_pose</td>
+<td>Целевые углы сочленений для возврата манипулятора в исходную позу</td>
+</tr>
+<tr>
+<td>grasp_distance</td>
+<td>_adjust_grasp_pose() → self.grasp_distance[0]</td>
+<td>Желаемое расстояние между шасси и целью при захвате (по оси x); используется для решения, нужно ли перемещать шасси</td>
+</tr>
+<tr>
+<td>grasp_offset</td>
+<td>_grasp() → self.grasp_offset[0]/[1]/[2]/[3]</td>
+<td>Смещение позиции захвата [x, y, z, угол захвата]; используется для тонкой подстройки координат захвата</td>
+</tr>
+<tr>
+<td>auto_back_dist</td>
+<td>pick() , place() → self.auto_back_dist</td>
+<td>Расстояние автоматического отката после захвата/установки, чтобы избежать столкновений и попадания в запретные зоны карты стоимости</td>
+</tr>
+<tr>
+<td>target_circle</td>
+<td>GetPlacePoint() / _get_pick_target_pose() → self.target_circle</td>
+<td>Радиус выборки круглой области (в пикселях), используемой при вычислении 3D-позы для получения координат целевой точки</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>mcp_service:
+  ros__parameters:
+    #action_controller——Arm
+    GraspKeepPose: [90,125,3,0,90,140]         #Robotic arm grasp keep posture,
+140 is gripper opening angle, 0-180, larger value means tighter grip
+    grasp_distance: [0.265, 0.0, 0.0]          # [x, y, yaw]
+    place_distance: [0.39, 0.0,0.45, 0.25]     #Place position and tolerance
+detection
+    grasp_offset: [0.015,0.015,-0.03,2.0]      # Grasp offset x,y,z,grasp angle
+    place_offset: [-0.01,0.00,0.05,1.3]        #Place position offset
+    auto_back_dist: 0.13                       # Auto backward distance, unit:
+meters, automatically moves backward a distance after grasping and placing to
+avoid collisions and entering costmap forbidden zones
+    #odom
+    tf_tolerance : 0.5               # TF transform tolerance, unit: seconds
+    linear_speed_factor: 0.5         # Linear speed factor
+    angular_speed_factor: 0.1        # Angular speed factor
+    odom_linear_speed: 0.08
+    odom_angular_speed: 0.5
+    odom_position_tolerance: 0.005
+    odom_angle_tolerance:  0.05
+    odom_timeout: 30.0
+</code></pre>
+<pre><code>    target_circle : 10                        # Circular area radius when
+obtaining target point coordinates, unit: pixels
+    #auto back
+    enable_auto_back: True          # Whether to enable auto backward function
+</code></pre>
+<p>[!IMPORTANT]</p>
+<p>Функция автоматического отката после захвата (enable_auto_back) создана для того, чтобы при сочетании с навигацией не врезаться в края карты. Если нужно отключить автоматический откат, задайте в файле параметров enable_auto_back: False. Функция автоматического отката в последующих курсах (захват мусора, захват кода, установка) управляется этим же параметром и далее не повторяется.</p>
+<h2 id="6">6. Частые вопросы</h2>
+<h2 id="61">6.1 Как отрегулировать, если позиция захвата неточна и отклоняется от идеальной точки захвата?</h2>
+<p>Проверяйте по порядку:</p>
+<p>Точно ли визуальная модель Dify выбирает ограничивающую рамку целевого объекта?</p>
+<p>Если неточно — замените визуальную модель в Dify.</p>
+<p>Точна ли точка захвата, полученная до захвата?</p>
+<p>Если точка захвата сильно отклоняется от центра объекта, это означает, что глубинная камера сильно зависит от освещения окружающей среды и у целевого объекта вообще нет данных о глубине. Алгоритм оценки центра захвата не может оценить 3D-позицию целевой точки захвата. Измените освещение окружающей среды.</p>
+<p>Если точка захвата точна (например, точка захвата совпадает с центром захватываемого объекта на рисунке ниже), но при захвате наблюдается небольшое смещение, его причиной может быть механическая погрешность манипулятора. Обратитесь к разделу 5.2 «Анализ параметров захвата» и отрегулируйте grasp_offset. Смещение соответствует правой системе координат робота. Увеличьте или уменьшите смещение захвата подходящим образом.</p>
+<p><img alt="рисунок" src="assets/img_272d24f285af876d.png" /></p>
+<h2 id="62-grasp_offset">6.2 Как отрегулировать grasp_offset</h2>
+<p>Описание параметра grasp_offset:</p>
+<p>Формат параметра <code>grasp_offset</code>: <code>[смещение по x, смещение по y, смещение по z, угол захвата]</code>, значение по умолчанию — <code>[0.015, 0.015, -0.03, 2.0]</code>.</p>
+<p>Принципы регулировки:</p>
+<ol>
+<li>Смещение по оси X (назад/вперёд)</li>
+</ol>
+<p>Положительное значение: точка захвата вперёд (от корпуса робота). Отрицательное значение: точка захвата назад (к корпусу робота).</p>
+<ol start="2">
+<li>Смещение по оси Y (влево/вправо)</li>
+</ol>
+<p>Положительное значение: точка захвата влево (влево относительно направления движения робота). Отрицательное значение: точка захвата вправо (вправо относительно направления движения робота).</p>
+<ol start="3">
+<li>Смещение по оси Z (вверх/вниз)</li>
+</ol>
+<p>Положительное значение: точка захвата вверх. Отрицательное значение: точка захвата вниз. Применяется, когда захват слишком высокий или слишком низкий; обычно компенсирует разницу высот между захватом и поверхностью объекта.</p>
+<ol start="4">
+<li>Угол захвата (угол поворота захвата)</li>
+</ol>
+<p>Единица: радиан (rad). Применяется, когда нужно захватить объект под определённым углом; менять не рекомендуется.</p>
+<p>Шаги регулировки:</p>
+<ol>
+<li>
+<p>Выполните операцию захвата и запишите направление отклонения между фактической и идеальной позициями захвата.</p>
+</li>
+<li>
+<p>Определите направление и знак корректировки по принципу правой системы координат.</p>
+</li>
+<li>
+<p>Измените соответствующий параметр смещения в <code>common.yaml</code>. Изменение вступает в силу сразу после сохранения.</p>
+</li>
+<li>
+<p>Перезапустите сервис MCP, чтобы применить параметры:</p>
+</li>
+</ol>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Пример:</p>
+<pre><code>Scenario: When grasping the orange block, the robotic arm always deviates about
+1cm to the right
+Analysis: Deviation to the right in the Y-axis direction, needs compensation in
+the positive direction (left)
+Adjustment: Change the y value of grasp_offset from 0.015 to 0.025
+Verification: Re-test grasping and observe if it improves
+</code></pre>
+<p>Правая система координат</p>
+<p><img alt="рисунок" src="assets/img_4a69979055b075df.png" /></p>
+<p>Направление системы координат шасси</p>
+<p><img alt="рисунок" src="assets/img_8ece36a62d40e6f1.png" /></p>
+<h2 id="63">6.3 Как заменить и протестировать визуальную модель, если позиционирование неточное?</h2>
+<p>Введите в браузере IP-адрес робота, чтобы открыть страницу администрирования Dify.</p>
+<p>Имя пользователя: yahboom@163.com, пароль: yahboom123</p>
+<p>Найдите приложение Robot Vision.</p>
+<p><img alt="рисунок" src="assets/img_c567228eebef5a1c.png" /></p>
+<p>Bounding Box Detection и Placement Positioning — это модели визуального позиционирования: Bounding Box Detection используется для позиционирования по ограничивающей рамке на основе естественноязыкового описания, в задачах визуального захвата и отслеживания он находит начальную ограничивающую рамку цели на изображении.</p>
+<p><img alt="рисунок" src="assets/img_d294c44352e9875c.png" /></p>
+<p>Пример: красный блок на столе</p>
+<p>Ниже зелёным показан результат визуализации координат ограничивающей рамки объекта, заданных визуальной моделью на основе естественноязыкового описания.</p>
+<p><img alt="рисунок" src="assets/img_2dbe8371d88aa5d4.png" /></p>
+<p>Placement Positioning используется для позиционирования целевой точки на основе естественноязыкового описания; он часто применяется в задачах установки объекта манипулятором, чтобы найти позицию, в которую нужно его поставить.</p>
+<p>Пример: между красным и синим блоками</p>
+<p>Ниже зелёным показан результат визуализации целевой точки, заданной визуальной моделью на основе естественноязыкового описания.</p>
+<p><img alt="рисунок" src="assets/img_58e5252b07ae4f93.png" /></p>
+<p>С помощью CLI-инструмента в терминале можно проверить, точно ли текущая модель, выбранная в Dify, выполняет визуальное позиционирование. verify_image — путь к проверочному изображению визуальной модели.</p>
+<p><img alt="рисунок" src="assets/img_a60d75c4450fae23.png" /></p>
+<p>Если визуальное позиционирование используемой модели неточное, можно заменить визуальную модель.</p>
+<p><img alt="рисунок" src="assets/img_6996c37fb2b2c8a3.png" /></p>
+<p>Нажмите на соответствующую карточку — прокрутите вниз и выберите доступную визуальную модель из списка моделей (у визуальных моделей есть метка VISION) — и, наконец, нажмите Publish, чтобы сохранить изменения.</p>
+<p><img alt="рисунок" src="assets/img_68b903b8fe9ed676.png" /></p>
+<p>[!TIP]</p>
+<p>Рекомендуемые визуальные модели: серия QwenVL-Max, серия Kimi-k2.5 и т. д.</p>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">← 1. OpenClaw target tracking</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement →</a></nav>
+</main>
+</body></html>

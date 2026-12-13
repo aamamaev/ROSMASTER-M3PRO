@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw: точная установка объекта манипулятором — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>OpenClaw: точная установка объекта манипулятором</h1>
+<p><strong>OpenClaw: точная установка объекта манипулятором</strong></p>
+<ol>
+<li>Содержание курса
+   - Обзор курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Пример точной установки манипулятором</li>
+<li>Разбор исходного кода
+   - 4.1 GetPlacePoint() — получение координат точки установки
+   - 4.3 _place() — выполнение действия установки (внутренний метод)</li>
+<li>Отладка параметров</li>
+<li>Вопросы и ответы по работе функции</li>
+</ol>
+<p>6.1 Как отрегулировать расстояние между шасси робота и целевой точкой установки? 6.2 Как отрегулировать позицию установки, если она неточная? Контрольный список (по порядку):</p>
+<h1 id="1">1. Содержание курса</h1>
+<h2 id="_1">Обзор курса</h2>
+<p>В этом курсе описан полный технический процесс управления роботом M3Pro с помощью OpenClaw для точной установки объекта манипулятором. Курс охватывает все этапы: от понимания естественного языка и распознавания точек на изображении до преобразования 3D-координат и точной установки манипулятором, включая вызов визуального агента Dify и решение обратной кинематики (IK).</p>
+<h2 id="_2">Цели обучения</h2>
+<p>Освоить технический процесс управления манипулятором с помощью OpenClaw для точной установки объекта по команде на естественном языке.</p>
+<p>Понимать роль визуального агента Dify при определении целевых локаций и уметь его вызывать.</p>
+<p>Научиться использовать инструмент <code>GetPlacePoint</code> для получения 3D-координат целевой точки установки и проверки того, попадает ли она в рабочую зону манипулятора.</p>
+<h1 id="2">2. Подготовка</h1>
+<p>Запустите агент шасси MicroROS (пропустите этот шаг, если он уже работает):</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы одометрии, TF, вспомогательного управления манипулятором, камеры и другие связанные узлы.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1e90b3f7a9f8026f.png" /></p>
+<p>Если нужна голосовая обратная связь, дополнительно запустите <code>openclaw_bridge</code>; иначе этот шаг можно пропустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h1 id="3">3. Пример точной установки манипулятором</h1>
+<p>[!TIP]</p>
+<p>Команды можно формулировать в соответствии с собственными потребностями; ниже приведён лишь пример. Вы можете выбрать любой удобный способ взаимодействия; в этой демонстрации используется интерфейс WebChat.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetPlacePoint</td>
+<td>--query</td>
+<td>Находит координаты целевой точки установки и проверяет, попадает ли она в рабочую зону манипулятора.</td>
+</tr>
+<tr>
+<td>Place</td>
+<td>--place-x , --place- y , --place-z</td>
+<td>Устанавливает объект в указанную координатную позицию.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Инструмент <code>Place</code> позволяет поместить объект в определённое место в поле зрения камеры робота на основе естественноязыкового описания. Например: «Поставьте захваченный оранжевый блок между красным и синим блоками перед собой».</p>
+<p><img alt="рисунок" src="assets/img_4306115ff2f23c10.png" /></p>
+<p>При получении точки установки автоматически формируется проверочное изображение, которое помогает при отладке и позволяет убедиться в точности координат установки. Путь к изображению:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/place_verify_image.png
+</code></pre>
+<p><img alt="рисунок" src="assets/img_498312442518df64.png" /></p>
+<h1 id="4">4. Разбор исходного кода</h1>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h2 id="41-getplacepoint">4.1 GetPlacePoint() — получение координат точки установки</h2>
+<pre><code>def GetPlacePoint(self, query: str) -&gt; list[bool, str]:
+    &quot;&quot;&quot;Retrieve the 3D spatial coordinates of the placement point&quot;&quot;&quot;
+# Step 1: Capture the current scene
+    save_result = self.SeeWhat()
+    if not save_result[0]:
+        return [False, f&quot;SeeWhat error:{save_result[1]}&quot;, &quot;&quot;]
+</code></pre>
+<pre><code>   # Step 2: Apply Grid Overlay and Invoke Dify Vision Agent for Analysis
+    img = draw_grid_overlay(image=cv2.imread(self.image_path), grid_size=20)
+    cv2.imwrite(self.grid_images_path, img)
+    agent_result = self._request_dify_agent(query, self.grid_images_path, TYPE=&quot;POINT&quot;)
+    if not agent_result[0]:
+        return [False, f&quot;Dify Agent error:{agent_result[1]}&quot;, &quot;&quot;]
+</code></pre>
+<pre><code>   # Step 3: Retrieve pixel coordinates and check for the presence of the target.
+    point_data = agent_result[1].get(&quot;point&quot;, {})
+    x, y = point_data.get(&quot;x&quot;), point_data.get(&quot;y&quot;)
+    if x == -1 and y == -1:
+        return [False, &quot;目标点不存在于画面中&quot;, &quot;&quot;]
+</code></pre>
+<pre><code>    # Step 4: Draw point verification image (for debugging purposes)
+    img = cv2.imread(self.image_path)
+    cv2.circle(img, (x, y), self.target_circle, (0, 0, 0), 2)  # Circular Marker
+</code></pre>
+<pre><code>    cv2.circle(img, (x, y), 3, (0, 0, 255), -1)               # Center Red Dot
+    cv2.imwrite(self.place_verify_image_path, img)
+</code></pre>
+<pre><code>    # Step 5: Convert pixel coordinates to spatial coordinates using the 3D Pose Service.
+    request = GetTargetPose.Request(x=float(x), y=float(y), radius=self.target_circle)
+    result = self.get_pose_client.call(request)
+    if not result.success:
+        return [False, str(result.message), &quot;&quot;]
+</code></pre>
+<pre><code>    point = str({&quot;x&quot;: round(result.pose.position.x, 2),
+                 &quot;y&quot;: round(result.pose.position.y, 2),
+                 &quot;z&quot;: round(result.pose.position.z, 2)})
+</code></pre>
+<pre><code>   # Step 6: Check if within the robotic arm's workspace
+    if result.pose.position.x &lt;= self.place_distance[2] and \
+       result.pose.position.y &lt;= self.place_distance[3]:
+        msg = &quot;✅ 目标点在工作范围内&quot;
+    else:
+        msg = &quot;❌ 目标点超出工作范围&quot;
+</code></pre>
+<pre><code>    return [True, msg, point]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Сначала снимается текущая сцена и накладывается сетка с шагом 20 пикселей (чтобы визуальной модели Dify было проще позиционироваться).</p>
+</li>
+<li>
+<p>Вызывается визуальный агент Dify: он разбирает инструкцию на естественном языке и возвращает пиксельные координаты <code>(x, y)</code> места установки.</p>
+</li>
+<li>
+<p>Если возвращается <code>(-1, -1)</code>, объекта в сцене нет; сразу возвращается ошибка.</p>
+</li>
+<li>
+<p>Генерируется проверочное изображение точки <code>place_verify_image.png</code>: чёрным кругом помечается целевая область, красной точкой — её центр; это помогает при отладке.</p>
+</li>
+<li>
+<p>Пиксельные координаты преобразуются в пространственные 3D-координаты с помощью сервиса <code>get_target_pose</code>.</p>
+</li>
+<li>
+<p>С помощью <code>place_distance[2]</code> (верхний предел по оси X) и <code>place_distance[3]</code> (верхний предел по оси Y) определяется, попадает ли целевая точка в рабочую зону манипулятора.</p>
+</li>
+</ol>
+<h2 id="42-place">4.2 place() — установка предметов</h2>
+<pre><code>def place(self, place_x: float, place_y: float, place_z: float) -&gt; list[bool, str]:
+    &quot;&quot;&quot;The robotic arm places the object to the target position.&quot;&quot;&quot;
+    # Step 1: Execute placement action
+    self._place(place_x, place_y, place_z, place_pitch=self.place_offset[3])
+</code></pre>
+<pre><code>    # Step 2: Automatic Backtrack
+    self.move_by_odom(direction='backward', distance=self.auto_back_dist)
+    self.get_logger().info(&quot;Place object complete&quot;)
+    return [True, &quot;&quot;]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Вызов внутреннего метода установки: координаты целевой точки установки (<code>place_x</code>, <code>place_y</code>, <code>place_z</code>) передаются в метод <code>_place()</code> вместе с настроенным углом установки <code>place_offset[3]</code> (угол тангажа).</p>
+</li>
+<li>
+<p>Автоматический откат: после завершения установки робот отъезжает назад на расстояние <code>auto_back_dist</code>, чтобы манипулятор не столкнулся с площадкой установки.</p>
+</li>
+</ol>
+<h2 id="43-_place">4.3 _place() — выполнение действия установки (внутренний метод)</h2>
+<pre><code>def _place(self, place_x, place_y, place_z,
+           place_roll=0.0, place_pitch=0.0, place_yaw=0.0):
+   # Step 1: Construct the inverse kinematics solve request, applying the placement offset.
+    request = ArmKinemarics.Request()
+    request.tar_x = place_x + self.place_offset[0]
+    request.tar_y = -(place_y + self.place_offset[1])  # Invert Y-Axis (Coordinate System
+Transformation)
+    request.tar_z = place_z + self.place_offset[2]
+    request.kin_name = &quot;ik&quot;
+    request.roll = place_roll
+    request.pitch = place_pitch
+    request.yaw = place_yaw
+</code></pre>
+<pre><code>    # Step 2: Call the Inverse Kinematics Solver
+    response: ArmKinemarics.Response = self.arm_kin_client.call(request)
+    self.get_logger().info(f&quot;place IK-pose: {response}&quot;)
+</code></pre>
+<pre><code>    # Step 3: Extract Joint Angles and Control Robot Arm Movement
+    joints = [0, 0, 0, 0, 0, 0]
+    joints[0] = int(response.joint1)
+    joints[1] = int(response.joint2)
+    joints[2] = int(response.joint3)
+    joints[3] = int(response.joint4)
+    joints[4] = int(response.joint5)
+    joints[5] = self.GraspKeepPose[5]  # Joint 6 maintains the gripping posture angle.
+    self._pubSix_Arm(joints)
+    time.sleep(4.0)  # Waiting for the robotic arm to reach the target position
+</code></pre>
+<pre><code>    # Step 4: Release the Gripper Jaws
+    self.SingleJoint_pub.publish(ArmJoint(id=6, joint=0, time=1500))
+    time.sleep(2.0) # Wait for Object Release
+</code></pre>
+<pre><code>    # Step 5: Restore the robotic arm to its initial pose.
+    self._pubSix_Arm(self.init_arm_pose)
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Наложение смещения: <code>place_offset</code> (x/y/z) накладывается на целевые координаты установки, чтобы точно подстроить позицию установки.</p>
+</li>
+<li>
+<p>Решение обратной кинематики: вызывается сервис <code>/get_kinematics</code> (с <code>kin_name="ik"</code>), который вычисляет шесть углов сочленений, необходимых для достижения целевой позы.</p>
+</li>
+<li>
+<p>Управление сочленениями: шесть углов сочленений публикуются в топик <code>arm6_joints</code> через <code>_pubSix_Arm()</code>, и манипулятор перемещается в заданное место установки.</p>
+</li>
+<li>
+<p>Отпускание объекта: сочленение 6 (захват) открывается (<code>joint=0</code>), и удерживаемый объект отпускается.</p>
+</li>
+<li>
+<p>Восстановление позы: после завершения задачи установки вызывается <code>_pubSix_Arm(self.init_arm_pose)</code>, чтобы вернуть манипулятор в исходную позу и не мешать последующим операциям.</p>
+</li>
+</ol>
+<p>Описания ключевых параметров:</p>
+<p><code>place_offset[0]</code> — смещение по оси X; корректирует позицию точки установки вперёд/назад.</p>
+<p><code>place_offset[1]</code> — смещение по оси Y; корректирует позицию точки установки влево/вправо.</p>
+<p><code>place_offset[2]</code> — смещение по оси Z; обычно задаётся положительным значением (например, 0.05 м), чтобы при установке объект отпускался чуть выше целевой поверхности.</p>
+<p><code>place_offset[3]</code> — угол тангажа при установке; задаёт ориентацию захвата во время установки (по умолчанию: 1.3 рад).</p>
+<h1 id="5">5. Отладка параметров</h1>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>В таблице ниже приведено соответствие параметров и кода:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Место в коде</th>
+<th>Описание функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>place_distance</td>
+<td>GetPlacePoint() → self.place_distance[2]/[3]</td>
+<td>Координаты XYZ позиции установки и проверка допуска относительно рабочей зоны манипулятора ([2] — верхний предел по X; [3] — верхний предел по Y).</td>
+</tr>
+<tr>
+<td>place_offset</td>
+<td>_place() → self.place_offset[0]/[1]/[2]/[3]</td>
+<td>Смещение позиции установки; используется для точной подстройки координат установки.</td>
+</tr>
+<tr>
+<td>auto_back_dist</td>
+<td>pick() , place() → self.auto_back_dist</td>
+<td>Расстояние автоматического отката после завершения операции захвата/установки, чтобы избежать столкновений и попадания в запретные зоны карты стоимости (costmap).</td>
+</tr>
+<tr>
+<td>target_circle</td>
+<td>GetPlacePoint() / _get_pick_target_pose() → self.target_circle</td>
+<td>Радиус выборки (в пикселях) круглой области, используемой для вычисления 3D-позы при определении координат целевой точки.</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code>mcp_service:
+  ros__parameters:
+   #action_controller——Arm
+    GraspKeepPose: [90,125,3,0,90,140]         #Robotic Arm: Maintain Grasping Posture. 140
+represents the gripper opening/closing angle (range: 0–180); a higher value indicates a
+tighter grip.
+    grasp_distance: [0.265, 0.0, 0.0]          # [x, y, yaw]
+    place_distance: [0.39, 0.0,0.45, 0.25]     #Placement Position and Tolerance Detection
+    grasp_offset: [0.015,0.015,-0.03,2.0]      # Grasping Offset (x, y, z), Grasping Angle
+    place_offset: [-0.01,0.00,0.05,1.3]        Placement Offset
+    auto_back_dist: 0.13                       # Automatic Retreat Distance (Unit: Meters):
+After a grasping or placing operation is completed, the robot automatically retreats a
+certain distance to avoid collisions and prevent entry into restricted zones within the
+costmap.
+    #odom
+    tf_tolerance : 0.5               # TF Transform Tolerance (Unit: seconds)
+    linear_speed_factor: 0.5        # Linear Velocity Scale Factor
+    angular_speed_factor: 0.1        # Angular Velocity Scale Factor
+    odom_linear_speed: 0.08
+    odom_angular_speed: 0.5
+    odom_position_tolerance: 0.005
+    odom_angle_tolerance:  0.05
+    odom_timeout: 30.0
+    target_circle : 10                        # When obtaining target point coordinates, the
+radius of the circular region (in pixels).
+</code></pre>
+<h1 id="6">6. Вопросы и ответы по работе функции</h1>
+<h2 id="61">6.1 Как отрегулировать расстояние между шасси робота и целевой точкой установки?</h2>
+<p>Для корректировки положения шасси используется <code>AdjustChassisFitArmRange</code>.</p>
+<p>Если целевая точка находится вне рабочей зоны манипулятора, OpenClaw вызывает <code>AdjustChassisFitArmRange</code> и корректирует положение шасси, благодаря чему целевая точка оказывается в зоне досягаемости манипулятора:</p>
+<pre><code># Source Code Location: AdjustChassisFitArmRange()
+def AdjustChassisFitArmRange(self, x: float, y: float, z: float) -&gt; bool:
+delta_x = x - self.place_distance[0]  # Calculate deviation in the x-direction
+delta_y = y - self.place_distance[1]  # Calculate deviation in the y-direction
+self.move_by_odom(distance=abs(delta_x), direction='forward')
+direction = 'left' if delta_y &gt; 0 else 'right'
+self.move_by_odom(distance=abs(delta_y), direction=direction)
+return True
+</code></pre>
+<p>Способ регулировки:</p>
+<ol>
+<li>
+<p>Измените опорные координаты <code>[x_ref, y_ref]</code> в параметре <code>place_distance</code>.</p>
+</li>
+<li>
+<p>Увеличение значений <code>place_distance[2]</code> и <code>place_distance[3]</code> расширяет рабочую зону манипулятора.</p>
+</li>
+</ol>
+<h2 id="62">6.2 Как отрегулировать позицию установки, если она неточная?</h2>
+<h2 id="_3">Контрольный список (по порядку):</h2>
+<ol>
+<li>Точно ли распознаёт модель Dify?</li>
+</ol>
+<p>Осмотрите проверочное изображение <code>place_verify_image.png</code> и убедитесь, что маркеры назначенной точки находятся в ожидаемых местах.</p>
+<p>Если распознавание неточное, уточните описание на естественном языке или выберите другую визуальную модель Dify.</p>
+<ol start="2">
+<li>Подходит ли смещение установки?</li>
+</ol>
+<p>Если назначенная точка точна, но фактическая установка смещена, отрегулируйте параметры <code>place_offset</code>.</p>
+<p>Смещения по осям X/Y соответствуют правой системе координат робота; для оси Z рекомендуется сохранять положительное значение.</p>
+<ol start="3">
+<li>Не мешает ли освещение окружающей среды глубинной камере?</li>
+</ol>
+<p>Пропуски данных о глубине приводят к неточному преобразованию 3D-координат.</p>
+<p>Улучшите освещение окружающей среды или измените положение объекта.</p>
+<p>Пример конфигурации параметров</p>
+<pre><code>mcp_service:
+ros__parameters:
+place_distance: [0.39, 0.0, 0.45, 0.25]   # [x_base, y_base, x_upper_limit, y_upper_limit]
+place_offset: [-0.01, 0.00, 0.05, 1.3]    # [x_offset, y_offset, z_offset,
+placement_pitch_angle]
+</code></pre>
+<p>Важные замечания:</p>
+<p>⚠️ При регулировке смещений придерживайтесь принципа малых шагов и итеративных проверок, избегая больших резких изменений, которые могут привести к столкновениям. ⚠️ За один раз регулируйте параметры только одной оси/направления, чтобы точно оценить влияние каждой корректировки. ⚠️ Записывайте значения параметров и результаты каждой проверки, чтобы вести подробный журнал настройки.</p>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">← OpenClaw Robotic Arm Tracking And Grasping</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting →</a></nav>
+</main>
+</body></html>

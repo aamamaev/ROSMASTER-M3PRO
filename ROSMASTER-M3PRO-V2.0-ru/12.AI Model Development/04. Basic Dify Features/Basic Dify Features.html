@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Основные функции Dify — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><div class="sec">12.AI Model Development</div><a class="pg" href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">Register a model service account</a><a class="pg" href="../../12.AI Model Development/02. Configuring API-KEY/02. Configuring API-KEY.html">02. Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/02. Configuring API-KEY/02.Configuring API-KEY.html">02.Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/03. Introduction to Dify/3. Introduction to Dify.html">3. Introduction to Dify</a><a class="pg active" href="../../12.AI Model Development/04. Basic Dify Features/Basic Dify Features.html">Basic Dify Features</a><a class="pg" href="../../12.AI Model Development/05. AI Large Model Development - chatbot/AI Large Model Development - chatbot.html">AI Large Model Development - chatbot</a><a class="pg" href="../../12.AI Model Development/06. Deploy the RAG knowledge base/Deploy the RAG knowledge base.html">Deploy the RAG knowledge base</a><a class="pg" href="../../12.AI Model Development/07. RAG knowledge base + chatbot/RAG knowledge base + chatbot.html">RAG knowledge base + chatbot</a><a class="pg" href="../../12.AI Model Development/08. AI agent workflow/AI agent workflow.html">AI agent workflow</a><a class="pg" href="../../12.AI Model Development/09. Custom wake-up response/Custom wake-up response.html">Custom wake-up response</a><a class="pg" href="../../12.AI Model Development/10. Core module testing tools/10. Core module testing tools.html">10. Core module testing tools</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 12.AI Model Development</div>
+<h1>Основные функции Dify</h1>
+<p>Основные функции Dify</p>
+<ol>
+<li>
+<p>Содержание руководства</p>
+</li>
+<li>
+<p>Запуск сервиса Dify</p>
+</li>
+<li>
+<p>Основное использование</p>
+</li>
+</ol>
+<p>3.1 Смена языка Dify 3.2 Смена модели доступа ИИ-приложения</p>
+<ol start="4">
+<li>
+<p>Настройки учётной записи</p>
+</li>
+<li>
+<p>Документация для разработчиков</p>
+</li>
+</ol>
+<h2 id="1">1. Содержание руководства</h2>
+<p>Познакомьтесь с основными операциями и функциями Dify и освойте их</p>
+<h2 id="2-dify">2. Запуск сервиса Dify</h2>
+<p>Подключитесь к компьютеру автомобиля по VNC или SSH и введите в терминале следующую команду:</p>
+<pre><code>bringup_dify
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fcc26070619565d0.png" /></p>
+<p>Проверьте IP-адрес автомобиля. Это можно сделать с помощью экрана OLED, команды <code>ifconfig</code> или прямо в терминале.</p>
+<p><img alt="рисунок" src="assets/img_18b8c0254e81ce27.png" /></p>
+<p>Введите IP-адрес автомобиля прямо в адресную строку браузера, чтобы открыть страницу управления Dify. При первом входе потребуются учётная запись и пароль. Язык можно выбрать в левом верхнем углу.</p>
+<p>[!NOTE]</p>
+<pre><code>Account: yahboom@163.com
+</code></pre>
+<p>Пароль: <code>yahboom123</code> Все пароли учётных записей, приложения-агенты ИИ и данные RAG хранятся локально.</p>
+<p>Главный интерфейс Dify показан ниже:</p>
+<p><img alt="рисунок" src="assets/img_c096797806a206f6.png" /></p>
+<h2 id="3">3. Основное использование</h2>
+<p>[!TIP]</p>
+<p>Если вы планируете использовать облачные ИИ-модели от поставщиков моделей, убедитесь, что компьютер автомобиля подключён к Интернету.</p>
+<h2 id="31-dify">3.1 Смена языка Dify</h2>
+<p>Как правило, страница Dify следует языку браузера. Для ручной смены языка выберите его в настройках.</p>
+<p><img alt="рисунок" src="assets/img_cbb38fd97d817e57.png" /></p>
+<p><img alt="рисунок" src="assets/img_016dcab4c85199dc.png" /></p>
+<p>3.1 Доступ к сервисам поставщиков моделей</p>
+<p>В Dify встроены интерфейсные плагины (model interface plugins) для различных поставщиков моделей. Эти плагины поддерживаются и обновляются самими поставщиками моделей. Установите плагин нужного поставщика, чтобы быстро подключить облачные модели разных вендоров. На главной странице нажмите «Plugins» -&gt; «Explore Marketplace» -&gt; «Models» в левом верхнем углу, чтобы открыть страницу интерфейсных плагинов моделей.</p>
+<p><img alt="рисунок" src="assets/img_78fc2449fa9ce43b.png" /></p>
+<p>В этом примере показана установка и настройка плагина Tongyi Qianwen. Для других плагинов способ тот же — достаточно нажать «Install».</p>
+<p><img alt="рисунок" src="assets/img_97e58200799d8368.png" /></p>
+<p>Затем введите полученный с соответствующей платформы API-KEY в разделе <code>Model Provider</code> страницы <code>Settings</code>. Если API-KEY действителен, индикатор <code>APIKEY</code> у соответствующего плагина станет зелёным.</p>
+<p>[!TIP]</p>
+<p>Подробнее о настройке <code>API-KEY</code> и проверке <code>API-KEY</code> см. в разделе «6. Настройка API-KEY» предыдущей главы.</p>
+<p><img alt="рисунок" src="assets/img_34480d1326ade8db.png" /></p>
+<h2 id="32-">3.2 Смена модели доступа ИИ-приложения</h2>
+<p>В уже разработанных ИИ-приложениях-агентах можно быстро переключаться между разными моделями и проверять их работу. В качестве примера возьмём основного ИИ-агента <code>multi_brains</code> робота <code>ROSMASTER-M3 Pro</code>. Нажмите на приложение-агента на главной странице.</p>
+<p><img alt="рисунок" src="assets/img_2397837d832d1654.png" /></p>
+<p>Есть три основных ИИ: маршрутизация задач (Task Routing), ИИ слоя принятия решений (Decision Layer AI) и ИИ слоя исполнения (Execution Layer AI).</p>
+<p><img alt="рисунок" src="assets/img_bcc28345d3123429.png" /></p>
+<p>В качестве примера возьмём смену ИИ слоя принятия решений. Нажмите карточку <code>Decision MAKING AI</code> — в выпадающем меню выбора модели можно переключаться между моделями разных вендоров.</p>
+<p>Примечание: модель qwen-vl-max будет удалена с платформы в июле 2026 года. Вместо неё придётся использовать другую большую визуальную модель.</p>
+<p><img alt="рисунок" src="assets/img_376a5f8f9c107989.png" /></p>
+<p>Параметры также можно тонко настраивать, чтобы менять ответы модели. Подробное назначение каждого параметра отображается при наведении на него мыши. В качестве примера — параметр temperature:</p>
+<pre><code>This parameter is used to control the degree of randomness and diversity. The
+temperature value controls the degree to which the probability distribution of
+each candidate word is smoothed during text generation. A higher temperature
+value reduces the peaks in the probability distribution, allowing more low-
+probability words to be selected, resulting in more diverse generated text; a
+lower temperature value, on the other hand, enhances the peaks in the probability
+distribution, making high-probability words more likely to be selected, resulting
+in more deterministic generated text.
+</code></pre>
+<p>[!TIP]</p>
+<p>Начинающим, как правило, достаточно параметров по умолчанию — настраивать их не обязательно.</p>
+<p><img alt="рисунок" src="assets/img_87f8d49df6f070f7.png" /></p>
+<p>Учтите: после изменения ИИ-приложения нажмите Publish -&gt; Publish Update, чтобы сохранить изменения.</p>
+<p><img alt="рисунок" src="assets/img_13b8e3a57c992f2c.png" /></p>
+<p>[!WARNING]</p>
+<p>Примечание:</p>
+<p>Для модели слоя исполнения, поскольку ей нужно обрабатывать изображения, можно выбрать только мультимодальные модели (визуальные модели помечены специальными символами, как на рисунке ниже). Для слоёв маршрутизации задач и принятия решений ограничений на модели нет. В маршрутизации задач можно выбрать модель с меньшим числом параметров, чтобы ускорить ответ.</p>
+<p><img alt="рисунок" src="assets/img_b11abdf8e93fe4ac.png" /></p>
+<h2 id="4">4. Настройки учётной записи</h2>
+<p>[!NOTE]</p>
+<p>Сведения о учётной записи Dify хранятся локально, рисков для приватности нет. ROSMASTER-M3 Pro поставляется с заранее настроенной учётной записью администратора. Обратитесь к этому разделу руководства только если нужно изменить данные учётной записи.</p>
+<p>Нажмите аватар в правом верхнем углу -&gt; Account</p>
+<p><img alt="рисунок" src="assets/img_4d1539907b7627c1.png" /></p>
+<p>Сведения о учётной записи показаны ниже. При необходимости вы можете их изменить.</p>
+<p><img alt="рисунок" src="assets/img_ed3820b262d0c7be.png" /></p>
+<p>Чтобы выйти из системы, снова нажмите аватар.</p>
+<p><img alt="рисунок" src="assets/img_92bf40788b9eaa6d.png" /></p>
+<h2 id="5">5. Документация для разработчиков</h2>
+<p>Пользователям, которым требуется дальнейшая разработка, доступна более подробная документация. Нажмите аватар в правом верхнем углу -&gt; View Docs</p>
+<p><img alt="рисунок" src="assets/img_8e957e797691a5d1.png" /></p>
+<p>Откроется страница онлайн-документации Dify. Выбирать и просматривать разный документационный материал можно в выпадающем списке слева.</p>
+<p><img alt="рисунок" src="assets/img_17729680e942b3ce.png" /></p>
+<nav class="pager"><a class="prev" href="../../12.AI Model Development/03. Introduction to Dify/3. Introduction to Dify.html">← 3. Introduction to Dify</a> <a class="next" href="../../12.AI Model Development/05. AI Large Model Development - chatbot/AI Large Model Development - chatbot.html">AI Large Model Development - chatbot →</a></nav>
+</main>
+</body></html>

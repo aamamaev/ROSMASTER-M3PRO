@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мультимодальное визуальное понимание + навигация по SLAM — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><div class="sec">13.AI Model - Voice Version</div><a class="pg" href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">1.Semantic understand and command follow</a><a class="pg" href="../../13.AI Model - Voice Version/2.Multimodal visual understand/2.Multimodal visual understand.html">2.Multimodal visual understand</a><a class="pg" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">3. Multimodal Large Model+robotic arm gripping</a><a class="pg active" href="../../13.AI Model - Voice Version/4.Multimodal visual understand+SLAM navigation/4.Multimodal visual understand+SLAM navigation.html">4.Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation.html">5.Robotic arm gripping+Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/6.Intention estimation/6.Intention estimation.html">6.Intention estimation</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 13.AI Model - Voice Version</div>
+<h1>Мультимодальное визуальное понимание + навигация по SLAM</h1>
+<p>Мультимодальное визуальное понимание + навигация по SLAM</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>2.1 Описание содержания</li>
+<li>2.2 Запуск агента</li>
+<li>2.3 Настройка файла отображения карты</li>
+<li>
+<ol start="3">
+<li>Запуск примера</li>
+</ol>
+</li>
+<li>3.1 Запуск программы</li>
+<li>3.2 Тестовые примеры</li>
+<li>
+<ol start="4">
+<li>Разбор исходного кода</li>
+</ol>
+</li>
+</ul>
+<h1 id="1">1. Содержание курса</h1>
+<p>Базовый уровень: запустите примеры программ, сочетая возможности визуального понимания робота и навигацию по SLAM для выполнения комплексных задач.</p>
+<p>Продвинутый уровень: освойте ключевой исходный код, представленный в этом разделе.</p>
+<h1 id="2">2. Подготовка</h1>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом разделе курса в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал на хосте и ввести команду входа в контейнер Docker. После входа в контейнер Docker вводите упомянутые в этом разделе курса команды в терминале. Инструкции по входу в контейнер Docker с хоста приведены в руководстве [0. Инструкция и шаги установки], в разделе [Вход в Docker робота (для пользователей Raspberry Pi 5)]. Для плат Orin и NX просто откройте терминал и вводите упомянутые в этом разделе команды.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: если агент уже запущен, повторно запускать его не нужно.</p>
+<p>Введите следующую команду в терминале робота:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале будет выведена следующая информация, означающая успешное подключение:</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<p>[!NOTE]</p>
+<p>Примечание: для работы этого раздела необходимо хотя бы раз построить сетчатую карту (grid map) в разделе курса про лидар (LiDAR).</p>
+<h2 id="23">2.3 Настройка файла отображения карты</h2>
+<p>Подключитесь к рабочему столу робота по VNC и запустите узел навигации следующими командами:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<pre><code>ros2 launch M3Pro_navigation navigation2.launch.py
+</code></pre>
+<p>Запустите rviz на роботе:</p>
+<pre><code>ros2 launch M3Pro_navigation nav_rviz.launch.py
+</code></pre>
+<p>Либо можно запустить окно отображения на виртуальной машине; нет необходимости открывать окно отображения повторно.</p>
+<pre><code>ros2 launch slam_view nav_rviz.launch.py
+</code></pre>
+<p>После этого откроется интерфейс визуализации rviz2. Нажмите 2D Pose Estimate на панели инструментов сверху, чтобы перейти в режим выбора, и примерно укажите положение и ориентацию робота на карте.</p>
+<p>Модель робота будет отображена на карте, как показано ниже:</p>
+<p><img alt="рисунок" src="assets/img_fa5f278c59bcaed9.png" /></p>
+<p>Любую точную точку на карте можно назвать. Здесь в качестве примера используются «Master Bedroom» и «Kitchen».</p>
+<p><img alt="рисунок" src="assets/img_e39d4e7304855f5f.png" /></p>
+<p>Как показано на следующем рисунке, сначала нажмите инструмент Nav2 Goal, чтобы направить робота к точке, которую нужно отметить.</p>
+<p><img alt="рисунок" src="assets/img_8d2b01494d2887ed.png" /></p>
+<p><img alt="рисунок" src="assets/img_417fe149c5bdf3d9.png" /></p>
+<p>Выполните следующую команду в терминале, чтобы получить текущие координаты робота в системе координат карты:</p>
+<pre><code>ros2 run tf2_ros tf2_echo map base_footprint
+</code></pre>
+<p><img alt="рисунок" src="assets/img_72c10e6a4ac36bf2.png" /></p>
+<p>Откройте файл отображения карты <code>map_mapping.yaml</code> (можно открыть через VNC, VS Code, командную строку или любым другим способом):</p>
+<p>Пример открытия файла через командную строку:</p>
+<pre><code>nano ~/M3Pro_ws/multi_brains_file/map_mapping.yaml
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0a08c594f6650692.png" /></p>
+<p>Измените позу-ориентир в поле <code>common_map_areas</code>. <code>name</code> — название места. Внесите полученную ранее информацию о позе в поля <code>position</code> и <code>orientation</code>.</p>
+<pre><code class="language-yaml"># 根据实际的场景环境，自定义地图中的区域，可以添加任意个区域，注意和大模型的地图映射保持一致即可
+# According to the actual scene environment, customize the areas in the map. You can add any number of areas, just make sure they are consistent with the map mapping of the large model
+# 地图映射 Map mapping
+common_map_areas: #常规导航 common navigation
+  A:
+  name: 'Master Bedroom'
+  position:
+    x: 3.974
+    y: -2.634
+  orientation:
+    x: 0.0
+    y: 0.0
+    z: -0.688
+    w: 0.726
+  B:
+    name: 'xxx'
+    position:
+      x: 1.488
+      y: 0.661
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.725
+      w: 0.688
+</code></pre>
+<p>После внесения изменений достаточно сохранить файл — они вступят в силу сразу.</p>
+<h2 id="24-dify">2.4 Настройка переменных отображения карты в Dify</h2>
+<p>Настроив файл отображения карты, как описано выше, нужно сообщить большой языковой модели AI о соотношении мест и символов на этих картах.</p>
+<p>Запустите сервис Dify (если он уже запущен, повторно запускать не нужно):</p>
+<pre><code>bringup_dify
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fcc26070619565d0.png" /></p>
+<p>Введите IP-адрес робота прямо в адресной строке браузера, чтобы открыть страницу управления Dify, затем выберите соответствующее приложение ИИ.</p>
+<p>[!NOTE]</p>
+<p>Для пользователей из других стран: multi_brains_en</p>
+<p>Нажмите <code>Session Variables</code> в правом верхнем углу, а затем нажмите кнопку редактирования переменной <code>map_mapping</code>.</p>
+<p><img alt="рисунок" src="assets/img_406bae59cea8009f.png" /></p>
+<p>В открывшемся окне <code>Edit Session Variables</code> задайте соотношение соответствия в соответствии с настройками из файла отображения карты, описанными выше, и нажмите Save.</p>
+<p><img alt="рисунок" src="assets/img_0a5757ff3052c12c.png" /></p>
+<p>Наконец не забудьте нажать Publish → Publish Update, чтобы сохранить изменения.</p>
+<p><img alt="рисунок" src="assets/img_c429b3836e09ae9d.png" /></p>
+<h1 id="3">3. Запуск примера</h1>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>В терминале робота введите команду запуска системы интеллектуального агента ИИ:</p>
+<pre><code>ros2 launch multi_brains llm_agent_control.launch.py
+</code></pre>
+<p>Либо можно использовать короткую команду:</p>
+<pre><code>multi_brains
+</code></pre>
+<p>Запустите команду навигации на бортовом компьютере робота:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<pre><code>ros2 launch M3Pro_navigation navigation2.launch.py
+</code></pre>
+<p>Запустите rviz на роботе:</p>
+<pre><code>ros2 launch M3Pro_navigation nav_rviz.launch.py
+</code></pre>
+<p>Затем выполните процедуру запуска функции навигации для инициализации позиционирования. Откроется интерфейс визуализации rviz2. Нажмите 2D Pose Estimate на панели инструментов сверху, чтобы перейти в режим выбора, и укажите примерное положение и ориентацию робота на карте. После инициализации позиционирования подготовка завершена.</p>
+<p><img alt="рисунок" src="assets/img_fa5f278c59bcaed9.png" /></p>
+<h2 id="32">3.2 Тестовые примеры</h2>
+<p>Эти примеры приведены только для справки; формулируйте указания в соответствии со своими задачами.</p>
+<ul>
+<li>«Сначала запомните своё текущее местоположение, затем последовательно перейдите на кухню и в спальню, запоминая предметы, которые вы увидите. Наконец, вернитесь в исходную точку и расскажите, что вы видели в этих двух местах?»</li>
+</ul>
+<p>Разбудите робота и отдайте команды. Большая модель слоя исполнения будет выполнять подзадачи по шагам, запланированным моделью слоя принятия решений: 1. Перейти в «спальню», затем рассмотреть предметы в окружении. Поместите ручку в условной «спальне», а упаковку туалетной бумаги — на условной «кухне»:</p>
+<p><img alt="рисунок" src="assets/img_be7018f3e70ccf9a.png" /></p>
+<p>Робот выполняет шаги в соответствии с процессом вывода слоя принятия решений, как показано ниже:</p>
+<p><img alt="рисунок" src="assets/img_0da1eebb494a94c2.png" /></p>
+<h1 id="4">4. Разбор исходного кода</h1>
+<p>Путь к исходному коду действий робота:</p>
+<pre><code>~/M3Pro_ws/src/multi_brains/multi_brains/action_service.py
+</code></pre>
+<p>Программа action_service.py:</p>
+<p>Пример 1 использует методы <code>seewhat</code>, <code>navigation</code>, <code>load_target_points</code> и <code>get_current_pose</code> класса <code>CustomActionServer</code>. Метод <code>seewhat</code> разбирался в разделе «Мультимодальное визуальное понимание + захват предметов манипулятором». В этом разделе разбираются впервые представленные функции <code>navigation</code>, <code>load_target_points</code> и <code>get_current_pose</code>.</p>
+<p>Функция инициализации <code>init_ros_communication</code>:</p>
+<p>Создаёт клиент навигации nav2 для запроса к action-серверу навигации ros2 с целью последующей отправки запросов на целевые точки навигации; создаёт слушатель TF для отслеживания преобразования координат между map и base_footprint.</p>
+<pre><code class="language-python"># Create a navigation action client to request the navigation action server
+self.navclient = ActionClient(self, NavigateToPose, 'navigate_to_pose')
+# Create a TF listener to listen for coordinate transformations
+self.tf_buffer = Buffer()
+self.tf_listener = TransformListener(self.tf_buffer, self)
+</code></pre>
+<p>Функция load_target_points:</p>
+<p>Эта функция отвечает за загрузку координат целевых точек из файла отображения карты <code>map_mapping.yaml</code> и создание словаря навигации для хранения символов и соответствующих им координат на карте.</p>
+<p>Координаты каждой точки имеют тип PoseStamped.</p>
+<pre><code class="language-python">    def load_target_points(self):
+        &quot;&quot;&quot;
+        加载地图映射文件 /Load map mapping file
+        &quot;&quot;&quot;
+        self.navpose_dict = {}
+        self.road_net_dict = {}
+        with open(self.map_mapping_file, &quot;r&quot;) as file:
+            full_target_points = yaml.safe_load(file)
+            common_target_points = full_target_points.get(&quot;common_map_areas&quot;, {})
+            road_net_target_points = full_target_points.get(&quot;road_net_map_areas&quot;, {})
+</code></pre>
+<pre><code class="language-python">        for name, data in common_target_points.items():#加载常规导航点 / Load common navigation points
+            pose = PoseStamped()
+</code></pre>
+<pre><code class="language-python">            pose.header.frame_id = &quot;map&quot;
+            pose.pose.position.x = data[&quot;position&quot;][&quot;x&quot;]
+            pose.pose.position.y = data[&quot;position&quot;][&quot;y&quot;]
+            pose.pose.position.z = data[&quot;position&quot;][&quot;z&quot;]
+            pose.pose.orientation.x = data[&quot;orientation&quot;][&quot;x&quot;]
+            pose.pose.orientation.y = data[&quot;orientation&quot;][&quot;y&quot;]
+            pose.pose.orientation.z = data[&quot;orientation&quot;][&quot;z&quot;]
+            pose.pose.orientation.w = data[&quot;orientation&quot;][&quot;w&quot;]
+            self.navpose_dict[name] = pose
+</code></pre>
+<p>Функция __normal_navigation:</p>
+<p>Принимает символьный параметр (соответствующий символам в описанном выше отображении карты), разбирает из словаря координаты, соответствующие этому символу, и с помощью объекта-клиента навигации <code>self.navclient</code> обращается к action-серверу навигации ROS2. Когда action-сервер навигации возвращает значение 4, это означает успешную навигацию; другие значения означают неудачу (возможно из-за препятствий, сбоев планирования и т. д.). После завершения навигации функция передаёт обратную связь о результате выполнения действия большой языковой модели.</p>
+<pre><code class="language-python">    def __normal_navigation(self, point_name)-&gt;None:
+        '''常规导航功能 / Normal navigation function '''
+        self.navigation_finish_flag = False
+        self.goal_handle = None
+        self.result = None
+        self.res = None
+        point_name = point_name.strip(&quot;'\&quot;&quot;)
+        if point_name not in self.navpose_dict:
+            self.get_logger().error(f&quot;Target point '{point_name}' does not exist in the navigation dictionary.&quot; )
+            return None
+        if self.first_record:
+            # 出发前记录当前在全局地图中的坐标（只有在每个任务周期的第一次执行时才会记录）/ before starting a new task, record the current pose in the global map
+            transform = self.tf_buffer.lookup_transform(
+                &quot;map&quot;, &quot;base_footprint&quot;, rclpy.time.Time()
+            )
+            pose = PoseStamped()
+            pose.header.frame_id = &quot;map&quot;
+            pose.pose.position.x = transform.transform.translation.x
+            pose.pose.position.y = transform.transform.translation.y
+</code></pre>
+<pre><code class="language-python">            pose.pose.position.z = 0.0
+            pose.pose.orientation = transform.transform.rotation
+            self.navpose_dict[&quot;zero&quot;] = pose
+            self.road_net_dict[&quot;zero&quot;] = pose
+            self.first_record = False
+</code></pre>
+<pre><code class="language-python">        # 获取目标点坐标 /get_target_pose
+        target_pose = self.navpose_dict.get(point_name)
+        goal_msg = NavigateToPose.Goal()
+        goal_msg.pose = target_pose
+        send_goal_future = self.navclient.send_goal_async(goal_msg)
+</code></pre>
+<pre><code class="language-python">        def goal_response_callback(future):
+            self.goal_handle = future.result()
+            if not self.goal_handle or not self.goal_handle.accepted:
+                self.get_logger().error(&quot;Goal was rejected!&quot;)
+                return None
+</code></pre>
+<pre><code class="language-python">            get_result_future = self.goal_handle.get_result_async()
+</code></pre>
+<pre><code class="language-python">            def result_callback(future_result):
+                self.result = future_result.result()
+                self.navigation_finish_flag = True
+                if self.result.status == 4:
+                    self.get_logger().info(&quot;Navigation finished!&quot;)
+                    self.res= True
+                else:
+                    self.get_logger().info(f&quot;Navigation failed with status: {self.result.status}&quot;)
+                    self.res= False
+</code></pre>
+<pre><code class="language-python">            get_result_future.add_done_callback(result_callback)
+</code></pre>
+<pre><code class="language-python">        send_goal_future.add_done_callback(goal_response_callback)
+</code></pre>
+<pre><code class="language-python">        while not self.navigation_finish_flag:
+            if self.interrupt_event.is_set() :
+                self.navclient._cancel_goal(self.goal_handle)
+                return None
+            time.sleep(0.1)
+        self.stop()
+        return self.res
+</code></pre>
+<p>Функция get_current_pose получает текущие координаты робота на карте в глобальной системе координат и сохраняет их в словаре для удобного последующего обращения.</p>
+<pre><code class="language-python">    def get_current_pose(self):
+        &quot;&quot;&quot;
+        获取当前在全局地图坐标系下的位置 /Get the current position in the global map coordinate system
+        &quot;&quot;&quot;
+        transform = self.tf_buffer.lookup_transform(&quot;map&quot;, &quot;base_footprint&quot;, rclpy.time.Time())
+        pose = PoseStamped()
+        pose.header.frame_id = &quot;map&quot;
+        pose.pose.position.x = transform.transform.translation.x
+        pose.pose.position.y = transform.transform.translation.y
+        pose.pose.position.z = 0.0
+        pose.pose.orientation = transform.transform.rotation
+        self.navpose_dict[&quot;zero&quot;] = pose
+        position = pose.pose.position
+        orientation = pose.pose.orientation
+        self.get_logger().info(f&quot;Recorded Pose: Position: x={position.x}, y={position.y},z={position.z},Orientation: x={orientation.x}, y={orientation.y}, z={orientation.z}, w={orientation.w}&quot;)
+        return True
+</code></pre>
+<!-- страница 16: полностью белая страница в оригинале -->
+<nav class="pager"><a class="prev" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">← 3. Multimodal Large Model+robotic arm gripping</a> <a class="next" href="../../13.AI Model - Voice Version/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation.html">5.Robotic arm gripping+Multimodal visual understand+SLAM navigation →</a></nav>
+</main>
+</body></html>

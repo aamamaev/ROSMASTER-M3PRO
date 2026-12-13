@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Типы и принципы работы больших моделей ИИ — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><div class="sec">11.AI Model Basics</div><a class="pg active" href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">1.AI large model types and principles</a><a class="pg" href="../../11.AI Model Basics/2.RAG retrieval enhancement and model training samples/2.RAG retrieval enhancement and model training samples.html">2.RAG retrieval enhancement and model training samples</a><a class="pg" href="../../11.AI Model Basics/3.Embodied intelligent robot system architecture/3.Embodied intelligent robot system architecture.html">3.Embodied intelligent robot system architecture</a><a class="pg" href="../../11.AI Model Basics/3.Embodied intelligent robot system architecture/Embodied intelligent robot system architecture.html">Embodied intelligent robot system architecture</a><a class="pg" href="../../11.AI Model Basics/4.Embodied intelligent functions core source code/Embodied intelligent functions core source code.html">Embodied intelligent functions core source code</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 11.AI Model Basics</div>
+<h1>Типы и принципы работы больших моделей ИИ</h1>
+<h2 id="1">1. Содержание курса</h2>
+<p>В этом курсе рассматриваются основы больших моделей ИИ, а также типы и принципы работы больших моделей, используемых в воплощённом интеллекте (embodied intelligence) ИИ.</p>
+<h2 id="2">2. Знакомство с большими моделями ИИ</h2>
+<p>Большие модели ИИ, они же крупномасштабные предобученные модели, — результат глубокого сочетания больших данных, мощных вычислений и сильных алгоритмов. Проще говоря, это подобные разумные агенты, которых «кормят» огромным объёмом знаний и многократно обучают. Поглощая данные из огромных массивов, такие модели улавливают закономерности и шаблоны, заложенные в данных, и благодаря этому обладают сильной универсальностью и способностью к обобщению. Это позволяет большим моделям ИИ выходить за пределы отдельных задач и, подобно человеку, гибко применять полученные знания для решения сложных задач в самых разных областях. Опираясь на множество источников данных — тексты и изображения из интернета, — они изучают закономерности и обладают сильной способностью к обобщению. С помощью трансферного обучения (transfer learning) или проектирования промптов (prompt engineering) такие модели адаптируются к самым разным задачам и даже способны приобретать способности, которые не закладывались явно при обучении, — например, логический вывод и понимание здравого смысла.</p>
+<h2 id="3">3. Основные категории больших моделей ИИ</h2>
+<h2 id="31">3.1 Большие модели генерации текста</h2>
+<p>На основе архитектуры Transformer такие модели с помощью безусловного или обучающего с учителем обучения на массивах текстовых данных осваивают грамматические, семантические и прагматические правила языка. После этого они способны генерировать естественный и связный текст по входным промптам или контексту. Предварительное обучение (pretraining) без учителя делает их пригодными для таких задач, как генерация текста и диалоговые системы. Превращая все текстовые задачи в единую задачу «текст → текст», они дают более гибкий фреймворк для обработки разнообразных задач, таких как перевод, суммаризация и ответы на вопросы. В создании контента они автоматически генерируют готовые тексты — статьи, новости, обзоры, — повышая производительность авторов и помогая им с подбором идей и оттачиванием формулировок. В области интеллектуального взаимодействия они применяются в интеллектуальных службах поддержки и чат-ботах, формируя естественные и связные ответы и улучшая пользовательский опыт. В персонализированном обучении они могут анализовать вопросы, объяснять тестовые пункты, стратегии решения и результаты, помогая пользователям в изучении языков. В машинном переводе они обеспечивают автоматический перевод; в сочетании со спечеобразными моделями могут выполнять синхронный перевод и генерировать субтитры для повседневных задач.</p>
+<h3 id="311">3.1.1 Обзор принципов</h3>
+<p>На основе архитектуры Transformer (в частности, механизма self-attention) этот подход использует безусловное/частично безусловное обучение на массивах текстовых данных, моделируя вероятностное распределение и семантические связи языка, что обеспечивает понимание и генерацию естественного языка.</p>
+<p><strong>Логика предварительного обучения</strong></p>
+<ul>
+<li><strong>Авторегрессивная модель (AR)</strong>: как в серии GPT, используется причинная языковая модель для предсказания следующего токена (например, «Погода сегодня → Погода сегодня очень солнечная»), изучая контекстные зависимости.</li>
+<li><strong>Автоэнкодер (AE)</strong>: как в BERT, используется модель с маскированием языка для предсказания замаскированных токенов (например, «Сегодня [mask] очень солнечная» → «Погода»), изучая двунаправленный контекстуальный смысл.</li>
+</ul>
+<p><strong>Ключевые технологии</strong></p>
+<ul>
+<li><strong>Механизм внимания (Attention)</strong>: динамически распределяет веса между словами текста, улавливая длинные контекстные связи (например, «Предыдущее событие → влияние последующего события»).</li>
+<li><strong>Настройка промптов (Prompt Tuning)</strong>: с помощью шаблонов (например, «Пожалуйста, кратко изложите следующее: {text}») активируются определённые способности модели, и она адаптируется к нижестоящим задачам.</li>
+</ul>
+<p><strong>Возникающие способности</strong></p>
+<p>По мере роста числа параметров (например, до сотен миллиардов) модели могут приобретать способности, которые явно не закладывались при предварительном обучении, — например, логический вывод, понимание здравого смысла и обучение по нескольким примерам (few-shot learning).</p>
+<h2 id="32">3.2 Большие мультимодальные модели</h2>
+<p>Способны обрабатывать разнотипные входные данные: текст, изображения, звук и видео. Посредством кроссмодального обучения модели понимают связи данных разных модальностей и объединяют мультимодальные данные, чтобы максимально использовать информацию каждой из них и построить единое пространство представлений. Это позволяет понимать и сочетать данные из разных модальностей, а значит, выполнять более сложные и интеллектуальные задачи. Такие модели можно использовать для кроссмодального поиска — поиска данных одной модальности по данным другой; для визуального вопросно-ответного взаимодействия — модели отвечают на текстовые вопросы по содержимому изображения; для генерации подписей к изображениям — естественноязыкового описания содержимого картинки; а также для мультимодальных диалогов, включающих информацию из нескольких модальностей. Перспективы их применения широки в таких сложных областях, как здравоохранение, транспорт и системы видеонаблюдения.</p>
+<h3 id="321">3.2.1 Обзор принципов</h3>
+<p>Благодаря кроссмодальному выравниванию и совместному моделированию изучается единое пространство представлений данных разных модальностей, что обеспечивает семантические связи и совместную обработку между модальностями.</p>
+<ul>
+<li><strong>Контрастное обучение</strong>: например, модель CLIP отображает векторы признаков изображений и текста в одно и то же пространство и обучается на «парах изображение–текст» (например, «фото собаки → текст "собака"»).</li>
+<li><strong>Архитектура кодировщик–декодер</strong>: например, в DALL-E текстовый кодировщик извлекает семантические признаки, а декодер изображения генерирует соответствующее изображение (текст → изображение).</li>
+</ul>
+<p><strong>Способы объединения данных (Fusion Methods)</strong></p>
+<ul>
+<li><strong>Раннее слияние (Early Fusion)</strong>: мультимодальные данные объединяются на входном слое (например, векторное представление текста конкатенируется с признаками пикселей изображения).</li>
+<li><strong>Позднее слияние (Late Fusion)</strong>: каждая модальность обрабатывается отдельно, а результаты объединяются на слое принятия решения (например, сначала отдельно анализируются тональность текста и цвет изображения, а затем выносится совокупное суждение).</li>
+</ul>
+<h2 id="33">3.3 Модель распознавания речи</h2>
+<p>Преобразует входной речевой сигнал в текстовую информацию. Обычно на основе алгоритмов глубокого обучения сначала извлекаются признаки из речевого сигнала, после чего они подаются в нейросеть для обучения и распознавания. Модель обучается на большом объёме речевых данных и учится различать разные речевые образцы и соответствующее им текстовое содержание. Такой подход помогает сотрудникам служб поддержки быстро фиксировать потребности и проблемы клиентов, повышая качество обслуживания и упрощая последующие обращения. Он также применим к голосовому поиску: руки свободны, что удобно для самых разных сценариев поиска — от автомобильной навигации до мобильных телефонов. Кроме того, он может преобразовывать речь на совещаниях в текст, что упрощает оформление и протоколирование их содержания. В человеко-компьютерном взаимодействии голосовые команды позволяют управлять умными устройствами — как аппаратурой (роботами), так и программными приложениями.</p>
+<h3 id="331">3.3.1 Обзор принципов</h3>
+<p>Акустические признаки речевого сигнала преобразуются в текстовые последовательности, а конечная модель строится на основе глубокого обучения.</p>
+<ul>
+<li><strong>Извлечение признаков</strong>: речевая волна предварительно обрабатывается (например, кадрированием и оконированием) для извлечения коэффициентов Мел-частоты (MFCC) или векторов акустических признаков (например, с помощью CNN).</li>
+<li><strong>Моделирование последовательностей</strong>: используются рекуррентная нейросеть (RNN/LSTM) или кодировщик Transformer для улавливания временных зависимостей речевой последовательности (например, «последовательные слоги → слова»).</li>
+<li><strong>Сопоставление декодера</strong>: с помощью классификации связанных времён (CTC) или механизма внимания последовательности признаков сопоставляются с текстовыми последовательностями (например, акустические признаки → «привет»).</li>
+</ul>
+<h2 id="34">3.4 Модель синтеза речи</h2>
+<p>Преобразует входной текст в речевой сигнал. Обычно это достигается обучением модели на установлении связи «текст → речь». Модель генерирует соответствующие речевые признаки на основе входного текста, а затем с помощью технологий синтеза речи превращает эти признаки в слышимую речь. Такие модели широко применяются в голосовых помощниках, аудиокнигах, интеллектуальных службах поддержки и других областях: они предоставляют пользователям голосовое взаимодействие и позволяют устройствам общаться с людьми естественно и связно.</p>
+<h3 id="341">3.4.1 Обзор принципов</h3>
+<p>Семантика текста преобразуется в естественный и связный речевой сигнал с имитацией ритма, интонации и эмоций человеческой речи.</p>
+<p><strong>Синтез на основе глубокого обучения:</strong></p>
+<ul>
+<li><strong>Анализ текста</strong>: с помощью моделей NLP анализируются семантика, часть речи и тональность текста (например, «Сегодня я очень счастлив» → радостная интонация).</li>
+<li><strong>Акустическое моделирование</strong>: генерируется мел-спектрограмма речи с помощью семейства Tacotron (кодировщик–декодер + механизм внимания).</li>
+<li><strong>Кодек (Vocoder)</strong>: мел-спектрограммы преобразуются в сигналы волновой формы, например с помощью WaveNet и HiFi-GAN (повышается естественность речи).</li>
+</ul>
+<h2 id="4">4. Сводное сравнение моделей ИИ</h2>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Тип модели</th>
+<th>Вход</th>
+<th>Выход</th>
+<th>Ключевая технология</th>
+<th>Типовые сценарии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Языковая модель</td>
+<td>Текст</td>
+<td>Текст</td>
+<td>Self-attention в Transformer</td>
+<td>Написание текстов, диалоги, перевод</td>
+</tr>
+<tr>
+<td>Мультимодальная модель</td>
+<td>Текст + изображение/звук</td>
+<td>Мультимодальный контент</td>
+<td>Кроссмодальное выравнивание, совместное кодирование</td>
+<td>Генерация изображений по тексту, визуальный вопросно-ответный диалог</td>
+</tr>
+<tr>
+<td>Модель распознавания речи</td>
+<td>Речевая волна</td>
+<td>Текст</td>
+<td>Извлечение акустических признаков + декодирование последовательностей</td>
+<td>Протоколы совещаний, голосовой поиск</td>
+</tr>
+<tr>
+<td>Модель синтеза речи</td>
+<td>Текст</td>
+<td>Речевой звук</td>
+<td>Анализ текста + акустическое моделирование + кодек</td>
+<td>Голосовой помощник, производство аудиоконтента</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../10.OpenClaw scenario sandbox/5. OpenClaw scenario sandbox comprehensive case/OpenClaw Scenario Sandbox Comprehensive Case.html">← OpenClaw Scenario Sandbox Comprehensive Case</a> <a class="next" href="../../11.AI Model Basics/2.RAG retrieval enhancement and model training samples/2.RAG retrieval enhancement and model training samples.html">2.RAG retrieval enhancement and model training samples →</a></nav>
+</main>
+</body></html>

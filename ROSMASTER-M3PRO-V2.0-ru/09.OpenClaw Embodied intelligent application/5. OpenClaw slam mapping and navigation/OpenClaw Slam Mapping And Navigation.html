@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw: построение карты SLAM и навигация — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>OpenClaw: построение карты SLAM и навигация</h1>
+<p><strong>OpenClaw: построение карты SLAM и навигация</strong></p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Запись файла построения карты</li>
+<li>Умная навигация OpenClaw</li>
+<li>Разбор исходного кода
+   - 5.1 Navigation — функция навигации
+   - 5.2 PreciseAdjustPosition — точная корректировка позиции</li>
+<li>Настройка параметров
+   - 6.1 Параметры переключения режимов навигации
+   - 6.2 Параметры PID точной корректировки</li>
+</ol>
+<h1 id="1">1. Содержание курса</h1>
+<h2 id="_1">Цели обучения</h2>
+<p>Научиться использовать инструмент RecordMapLocation для записи файла построения карты и установления соответствия между названиями мест и координатами; понять логику переключения между навигацией по дорожной сети и обычной навигацией (Nav2); освоить принцип управления PID и метод настройки параметров PreciseAdjustPosition; понять, как визуальная релокализация (ArUco-маркер) повышает точность навигации.</p>
+<h1 id="2">2. Подготовка</h1>
+<p>[!IMPORTANT]</p>
+<p>Для навигации под управлением OpenClaw сначала нужно построить сетчатую карту, карту поз и размеченный файл дорожной сети. Подробности приведены в руководстве [Road Network Planning Navigation - Building Pose Maps and Road Network Annotation]. Если нужна функция визуальной релокализации, на карте также следует разметить глобальные позиции маркеров ArUco. Подробные действия описаны в руководстве [Lidar - Pose Constraint Combined with Visual Relocalization Navigation] или [OpenClaw Open Transfer Sandbox Map - Visual Relocalization Markers].</p>
+<p>Запустите контейнер дорожной сети:</p>
+<pre><code>roadnet start
+</code></pre>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторно запускать не нужно):</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы одометрии, tf, вспомогательного управления манипулятором, камеры и т. д. Если нужно включить визуальную релокализацию, добавьте параметр запуска relocation:=True.</p>
+<p>Запуск с релокализацией (запуск с хоста):</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py relocation:=True
+</code></pre>
+<p>Запуск навигации по дорожной сети (запуск внутри контейнера roadnet):</p>
+<pre><code>roadnet bash #enter roadnet container terminal
+</code></pre>
+<pre><code>ros2 launch road_net_route roadnet_nav2.launch.py
+rviz_config_file:=/root/volumes/code_ws/src/road_net_route/rviz/nav2_relocaton.r
+viz
+</code></pre>
+<p>Запустите сервис MCP:</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, дополнительно запустите openclaw_bridge, иначе этот шаг можно пропустить:</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h1 id="3">3. Запись файла построения карты</h1>
+<p>[!TIP]</p>
+<p>Записывать позиции и символы можно с помощью CLI-инструмента robot_control или просто попросив об этом OpenClaw во время взаимодействия. В демонстрации ниже в качестве примера используется CLI-инструмент для записи</p>
+<p>файла построения карты.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RecordMapLocation</td>
+<td>--name , --symbol</td>
+<td>Сохранить текущую позицию в файл построения карты</td>
+</tr>
+</tbody>
+</table></div>
+<p>С помощью CLI-инструмента robot_control можно записать позицию base_link машины в системе координат карты (map frame):</p>
+<pre><code>robot_control call-tool RecordMapLocation --name &quot;Shipping Area&quot; --symbol B
+</code></pre>
+<p><code>--name</code> задаёт имя записываемой точки, <code>--symbol</code> — символ записываемой точки, чтобы OpenClaw было проще её опознавать и различать.</p>
+<p><img alt="рисунок" src="assets/img_aa4c30e1b8bd3c36.png" /></p>
+<p>Если запись прошла успешно, отображается содержимое, показанное выше. Если в файле построения карты уже есть символ с тем же именем, прежнее содержимое символа автоматически перезаписывается.</p>
+<p><img alt="рисунок" src="assets/img_39df4419517e9820.png" /></p>
+<p>Посмотрите файл построения карты map_mapping.yaml, путь к файлу:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/map_mapping.yaml
+</code></pre>
+<p>Откройте map_mapping.yaml — там будет только что записанная локация.</p>
+<p><img alt="рисунок" src="assets/img_1604f7f8e7383ea1.png" /></p>
+<h1 id="4-openclaw">4. Умная навигация OpenClaw</h1>
+<p>[!TIP]</p>
+<p>Команды можно записывать в соответствии с собственными потребностями. Ниже приведён пример: выберите любой способ взаимодействия, здесь используется веб-страница WebChat.</p>
+<p>Инструменты функции навигации</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetMapMapping</td>
+<td>нет</td>
+<td>Получить соответствие всех названий мест и соответствующих им идентификаторов</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>--location</td>
+<td>Перейти к целевой локации по идентификатору целевой точки</td>
+</tr>
+</tbody>
+</table></div>
+<p>Перейдите в Shipping Area.</p>
+<p><img alt="рисунок" src="assets/img_7fb71a8d3c9ba7bf.png" /></p>
+<h1 id="5">5. Разбор исходного кода</h1>
+<p>Путь к исходному коду</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h2 id="51-navigation">5.1 Navigation — функция навигации</h2>
+<p>Описание функции: по названию целевой локации ищет соответствующие координаты в файле построения карты, затем выбирает подходящий режим навигации (обычная навигация или навигация по дорожной сети), выполняет задачу навигации и после прибытия производит точную корректировку позиции.</p>
+<pre><code>def Navigation(self, location: str) -&gt; list[bool,str]:
+    '''Use road network navigation'''
+    location = location.strip(&quot;'\&quot;&quot;)
+    try:
+        with open(self.map_mapping_file, 'r', encoding='utf-8') as file:
+            map_data = yaml.safe_load(file) or {}
+</code></pre>
+<pre><code>        target_data = None
+        for symbol, data in map_data.items():
+            if symbol == location or (isinstance(data, dict) and
+data.get('name') == location):
+                target_data = data
+                break
+        if target_data is None:
+            error_info = f&quot;The map mapping file has no coordinate record for
+'{location}'.&quot;
+            self.get_logger().error(error_info)
+            return [False,error_info]
+    except Exception as e:
+        self.get_logger().error(str(e))
+        return [False,str(e)]
+</code></pre>
+<pre><code>    goal_msg = PoseStamped()
+    goal_msg.header.frame_id = &quot;map&quot;
+    goal_msg.header.stamp = self.get_clock().now().to_msg()
+</code></pre>
+<pre><code>    position = target_data.get('position', {})
+    goal_msg.pose.position.x = float(position.get('x', 0.0))
+    goal_msg.pose.position.y = float(position.get('y', 0.0))
+    goal_msg.pose.position.z = float(position.get('z', 0.0))
+</code></pre>
+<pre><code>    orientation = target_data.get('orientation', {})
+    goal_msg.pose.orientation.x = float(orientation.get('x', 0.0))
+    goal_msg.pose.orientation.y = float(orientation.get('y', 0.0))
+    goal_msg.pose.orientation.z = float(orientation.get('z', 0.0))
+    goal_msg.pose.orientation.w = float(orientation.get('w', 1.0))
+</code></pre>
+<pre><code>    #calculate distance to target
+    current_pose = self._get_current_map_pose()
+    if current_pose is None:
+        self.get_logger().error(Fore.RED + &quot;Failed to get current pose&quot; +
+Fore.RESET)
+        return [False, &quot;Failed to get current pose&quot;]
+    distance=math.sqrt((current_pose.transform.translation.x -
+goal_msg.pose.position.x) ** 2 +
+                        (current_pose.transform.translation.y -
+goal_msg.pose.position.y) ** 2)
+</code></pre>
+<pre><code>    if distance &lt; self.nav_mode_threshold:
+        #use common navigation
+</code></pre>
+<pre><code>        if not self.nav_to_pose_client.wait_for_server(timeout_sec=10.0):
+            return [False, &quot;Nav2 action server not available&quot;]
+        goal = NavigateToPose.Goal()
+        goal.pose.header.frame_id = &quot;map&quot;
+        goal.pose.header.stamp = self.get_clock().now().to_msg()
+        goal.pose.pose.position.x = float(position.get('x', 0.0))
+        goal.pose.pose.position.y = float(position.get('y', 0.0))
+        goal.pose.pose.position.z = float(position.get('z', 0.0))
+        goal.pose.pose.orientation.x = float(orientation.get('x', 0.0))
+        goal.pose.pose.orientation.y = float(orientation.get('y', 0.0))
+        goal.pose.pose.orientation.z = float(orientation.get('z', 0.0))
+        goal.pose.pose.orientation.w = float(orientation.get('w', 1.0))
+</code></pre>
+<pre><code>        send_goal_future = self.nav_to_pose_client.send_goal_async(goal)
+        while rclpy.ok() and not send_goal_future.done():
+            time.sleep(0.1)
+</code></pre>
+<pre><code>        if not send_goal_future.done():
+            return [False, &quot;Failed to send navigation goal&quot;]
+</code></pre>
+<pre><code>        goal_handle = send_goal_future.result()
+        if not goal_handle.accepted:
+            return [False, &quot;Navigation goal rejected&quot;]
+</code></pre>
+<pre><code>        result_future = goal_handle.get_result_async()
+</code></pre>
+<pre><code>        while rclpy.ok() and not result_future.done():
+            time.sleep(0.1)
+</code></pre>
+<pre><code>        if result_future.done():
+            result = result_future.result().result
+            time.sleep(3.0)#TODO: why do this? wait for camera to stabilize
+after navigation
+            self._control_aritag_detect(sign='enable')
+            time.sleep(3.0)
+            self.PreciseAdjustPosition(goal_msg)
+            self._control_aritag_detect(sign='disable')# disable aritag
+detection,decrease CPU usage
+            return [True, &quot;Navigation succeeded&quot;]
+        else:
+            self._control_aritag_detect(sign='disable')# disable aritag
+detection
+            return [False, &quot;Navigation failed&quot;]
+</code></pre>
+<pre><code>    else:
+        #use road network navigation
+        self.road_net_nav_future = Future()
+        self.road_net_nav_pub.publish(goal_msg)
+        while not self.road_net_nav_future.done() and rclpy.ok():
+            time.sleep(0.1)
+        result= self.road_net_nav_future.result()
+        if result.data == &quot;road_net_nav_succeeded&quot;:
+            time.sleep(3.0)#TODO: why do this? wait for camera to stabilize
+after navigation
+</code></pre>
+<pre><code>            self._control_aritag_detect(sign='enable')#TODO: why do this?
+aritag detection causes high CPU usage; enable detection only during
+PreciseAdjustPosition
+            time.sleep(5.0)
+            self.PreciseAdjustPosition(goal_msg)
+            self._control_aritag_detect(sign='disable')# disable aritag
+detection,decrease CPU usage
+            return [True, result.data]
+        else:
+            self.get_logger().warn(Fore.YELLOW+f&quot;Navigation to '{location}'
+failed &quot;+Fore.RESET)
+            self._control_aritag_detect(sign='disable')# disable aritag
+detection
+            return [False, result.data]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Разбор целевой локации: строка локации очищается, кавычки удаляются.</p>
+</li>
+<li>
+<p>Чтение файла построения карты: из <code>map_mapping.yaml</code> ищутся координатные данные целевой локации; поддерживается поиск по символу или по имени.</p>
+</li>
+<li>
+<p>Построение целевой позы: найденные координатные данные преобразуются в формат сообщения <code>PoseStamped</code>.</p>
+</li>
+<li>
+<p>Расчёт расстояния: получается текущая поза и вычисляется евклидово расстояние до целевой точки.</p>
+</li>
+<li>
+<p>Переключение режима навигации:</p>
+</li>
+</ol>
+<p>Если расстояние &lt; <code>nav_mode_threshold</code> (по умолчанию 0.8 м) — обычная навигация (Nav2); если расстояние &gt;= <code>nav_mode_threshold</code> — навигация по дорожной сети.</p>
+<ol start="6">
+<li>Выполнение навигации:</li>
+</ol>
+<p>Обычная навигация: вызывается action Nav2 <code>NavigateToPose</code> и ожидается завершение навигации. Навигация по дорожной сети: целевая поза публикуется в топик навигации по дорожной сети и ожидается результат.</p>
+<ol start="7">
+<li>
+<p>Точная корректировка позиции: после завершения навигации включается обнаружение ArUco и вызывается <code>PreciseAdjustPosition()</code> для точной подстройки с точностью до сантиметров.</p>
+</li>
+<li>
+<p>Отключение обнаружения: после точной корректировки обнаружение ArUco отключается, чтобы снизить нагрузку на процессор.</p>
+</li>
+</ol>
+<p>Ключевые технические моменты:</p>
+<p>Двухрежимная навигация: на короткие расстояния используется обычная навигация Nav2, на длинные — навигация по дорожной сети; это повышает эффективность и надёжность. Визуальная релокализация: после прибытия к цели выполняется глобальная релокализация по визуальному распознаванию кодов ArUco, чтобы откалибровать ошибки одометрии и т. п. Оптимизация процессора: обнаружение ArUco включается только на этапе точной корректировки, чтобы не расходовать ресурсы процессора постоянно.</p>
+<h2 id="52-preciseadjustposition">5.2 PreciseAdjustPosition — точная корректировка позиции</h2>
+<p>Описание функции: использует регулятор PID для точной корректировки позиции с точностью до сантиметров, обеспечивая точное достижение роботом целевых позиции и угла.</p>
+<pre><code>def PreciseAdjustPosition(self,precise_pose:PoseStamped):
+    '''Precise position adjustment'''
+    target_x = precise_pose.pose.position.x
+</code></pre>
+<pre><code>    target_y = precise_pose.pose.position.y
+    target_yaw = get_yaw_from_quaternion(precise_pose.pose.orientation)
+</code></pre>
+<pre><code>    # init PID controller
+    xy_kp, xy_ki, xy_kd = self.precise_adjust_xy_pid
+    theta_kp, theta_ki, theta_kd = self.precise_adjust_theta_pid
+    xy_integral = 0.0
+    theta_integral = 0.0
+    xy_prev_error = 0.0
+    theta_prev_error = 0.0
+</code></pre>
+<pre><code>    start_time = time.time()
+    last_time = start_time
+</code></pre>
+<pre><code>    consecutive_success = 0
+    required_success = 5
+</code></pre>
+<pre><code>    for attempt in range(self.precise_adjust_max_iteration):
+        current_time = time.time()
+        dt = current_time - last_time
+        last_time = current_time
+</code></pre>
+<pre><code>        transform=self._get_current_map_pose()
+        if transform is None:
+            self.get_logger().error(self.log.get_text(&quot;no_tf&quot;))
+            return False
+</code></pre>
+<pre><code>        current_x = transform.transform.translation.x
+        current_y = transform.transform.translation.y
+        current_yaw = get_yaw_from_quaternion(transform.transform.rotation)
+</code></pre>
+<pre><code>        dx = target_x - current_x
+        dy = target_y - current_y
+        error_x = dx * math.cos(current_yaw) + dy * math.sin(current_yaw)
+        error_y = -dx * math.sin(current_yaw) + dy * math.cos(current_yaw)
+        error_theta = normalize_angle(target_yaw - current_yaw)
+        pos_error = math.sqrt(dx * dx + dy * dy)
+</code></pre>
+<pre><code>        # Check whether the target has been reached
+        pos_reached = pos_error &lt; self.precise_adjust_pos_tolerance
+        angle_reached = abs(error_theta) &lt; self.precise_adjust_angle_tolerance
+</code></pre>
+<pre><code>        if pos_reached and angle_reached:
+            consecutive_success += 1
+            if consecutive_success &gt;= required_success:
+                self.cmd_pub.publish(Twist())
+                msg_info=self.log.get_text(&quot;sys_log_2&quot;,
+pos_error=round(pos_error, 3), error_theta=round(math.degrees(error_theta)))
+                self.get_logger().info(Fore.GREEN + msg_info + Fore.RESET)
+                return
+        else:
+            consecutive_success = 0
+</code></pre>
+<pre><code>        # PID Calculation - X Direction
+        if dt &gt; 0:
+            xy_integral += error_x * dt
+            xy_integral = max(-1.0, min(1.0, xy_integral))
+</code></pre>
+<pre><code>            xy_derivative = (error_x - xy_prev_error) / dt
+        else:
+            xy_derivative = 0.0
+</code></pre>
+<pre><code>        vx = xy_kp * error_x + xy_ki * xy_integral + xy_kd * xy_derivative
+        vx = max(-self.precise_adjust_max_linear_vel,
+min(self.precise_adjust_max_linear_vel, vx))
+</code></pre>
+<pre><code>        # PID Calculation - Y Direction
+        # Separate integral term is used for Y direction
+        if dt &gt; 0:
+            vy_integral = error_y * dt
+            vy_integral = max(-1.0, min(1.0, vy_integral))
+            vy_derivative = (error_y - (xy_prev_error if abs(error_x) &gt;
+abs(error_y) else 0)) / dt
+        else:
+            vy_derivative = 0.0
+        vy = xy_kp * error_y + xy_ki * vy_integral + xy_kd * vy_derivative
+        vy = max(-self.precise_adjust_max_linear_vel,
+min(self.precise_adjust_max_linear_vel, vy))
+</code></pre>
+<pre><code>        # PID Calculation - Angular Direction
+        if dt &gt; 0:
+            theta_integral += error_theta * dt
+            theta_integral = max(-1.0, min(1.0, theta_integral))
+            theta_derivative = (error_theta - theta_prev_error) / dt
+        else:
+            theta_derivative = 0.0
+</code></pre>
+<pre><code>        omega = theta_kp * error_theta + theta_ki * theta_integral + theta_kd *
+theta_derivative
+        omega = max(-self.precise_adjust_max_angular_vel,
+min(self.precise_adjust_max_angular_vel, omega))
+</code></pre>
+<pre><code>        # When the position error is small, reduce the rotation speed to improve
+stability
+        if pos_error &lt; self.precise_adjust_pos_tolerance * 2:
+            omega *= 0.5
+</code></pre>
+<pre><code>        #----------------publish twist----------
+        twist = Twist()
+        twist.linear.x = vx
+        twist.linear.y = vy
+        twist.angular.z = omega
+        self.cmd_pub.publish(twist)
+</code></pre>
+<pre><code>        # ----------update PID error-------------
+        xy_prev_error = error_x
+        theta_prev_error = error_theta
+        time.sleep(0.1)  # 10Hz
+</code></pre>
+<pre><code>    self.cmd_pub.publish(Twist())
+    self.get_logger().warn(Fore.YELLOW +
+self.log.get_text(&quot;sys_log_3&quot;)+Fore.RESET)
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>Инициализация регулятора PID:</li>
+</ol>
+<p>Из конфигурации считываются параметры Kp, Ki, Kd для PID по позиции X/Y и PID по углу; интегральная и производная составляющие инициализируются нулями.</p>
+<ol start="2">
+<li>Цикл корректировки (до <code>precise_adjust_max_iteration</code> итераций):</li>
+</ol>
+<p>Получается текущая поза (через преобразование TF); вычисляются позиционная ошибка (dx, dy) и угловая ошибка (error_theta); ошибка в глобальной системе координат преобразуется в систему координат тела робота (error_x, error_y).</p>
+<ol start="3">
+<li>Проверка прибытия:</li>
+</ol>
+<p>Если позиционная ошибка меньше <code>precise_adjust_pos_tolerance</code> и угловая ошибка меньше <code>precise_adjust_angle_tolerance</code>, причём это выполнено 5 раз подряд, считается, что цель достигнута, и корректировка останавливается.</p>
+<ol start="4">
+<li>Расчёт PID:</li>
+</ol>
+<p>Направление X: вычисляются пропорциональная, интегральная и производная составляющие, на выходе — линейная скорость vx. Направление Y: отдельная интегральная составляющая, на выходе — боковая скорость vy (для меканум-шасси). Направление угла: вычисляется угловая скорость omega. Все выходы ограничены диапазоном максимальных скоростей.</p>
+<p>Преобразование системы координат:</p>
+<pre><code># Global coordinate system error converted to robot body coordinate system
+error_x = dx * cos(current_yaw) + dy * sin(current_yaw)  # forward/backward
+error_y = -dx * sin(current_yaw) + dy * cos(current_yaw) # left/right
+</code></pre>
+<h1 id="6">6. Настройка параметров</h1>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<h2 id="61">6.1 Параметры переключения режимов навигации</h2>
+<pre><code>mcp_service:
+  ros__parameters:
+    # Navigation
+    nav_mode_threshold: 0.8  # Navigation mode switching threshold, unit: meters
+</code></pre>
+<p>Описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+<th>Рекомендация по настройке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nav_mode_threshold</td>
+<td>float</td>
+<td>Порог расстояния переключения режима навигации (в метрах)</td>
+<td>0.8</td>
+<td>Расстояния ниже порога — обычная навигация, выше — навигация по дорожной сети</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="62-pid">6.2 Параметры PID точной корректировки</h2>
+<pre><code>mcp_service:
+  ros__parameters:
+    # precise_adjust
+    precise_adjust_xy_pid: [0.5, 0.0, 0.1]        # X/Y position PID parameters
+[Kp, Ki, Kd]
+    precise_adjust_theta_pid: [1.0, 0.0, 0.2]     # Angle PID parameters [Kp,
+Ki, Kd]
+    precise_adjust_max_linear_vel: 0.1            # Precision adjustment maximum
+linear velocity, unit: m/s
+    precise_adjust_max_angular_vel: 0.5           # Precision adjustment maximum
+angular velocity, unit: rad/s
+    precise_adjust_pos_tolerance: 0.01            # Precision adjustment
+position tolerance, unit: meters
+    precise_adjust_angle_tolerance: 0.05          # Precision adjustment angle
+tolerance, unit: radians
+    precise_adjust_max_iteration: 500             # Precision adjustment maximum
+iterations
+</code></pre>
+<p>Подробное описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+<th>Рекомендация по настройке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>precise_adjust_xy_pid[0] (Kp)</td>
+<td>float</td>
+<td>Пропорциональный коэффициент позиции</td>
+<td>0.5</td>
+<td>Увеличивайте для более быстрой реакции, но может появиться колебательное перерегулирование</td>
+</tr>
+<tr>
+<td>precise_adjust_xy_pid[1] (Ki)</td>
+<td>float</td>
+<td>Интегральный коэффициент позиции</td>
+<td>0.0</td>
+<td>Служит для устранения установившейся ошибки; обычно оставляйте 0</td>
+</tr>
+<tr>
+<td>precise_adjust_xy_pid[2] (Kd)</td>
+<td>float</td>
+<td>Дифференциальный коэффициент позиции</td>
+<td>0.1</td>
+<td>Увеличивайте, чтобы подавить перерегулирование и повысить устойчивость</td>
+</tr>
+<tr>
+<td>precise_adjust_theta_pid[0] (Kp)</td>
+<td>float</td>
+<td>Пропорциональный коэффициент угла</td>
+<td>1.0</td>
+<td>Управлению углом нужна более быстрая реакция, обычно Kp больше, чем для позиции</td>
+</tr>
+<tr>
+<td>precise_adjust_theta_pid[1] (Ki)</td>
+<td>float</td>
+<td>Интегральный коэффициент угла</td>
+<td>0.0</td>
+<td>Обычно оставляйте 0</td>
+</tr>
+<tr>
+<td>precise_adjust_theta_pid[2] (Kd)</td>
+<td>float</td>
+<td>Дифференциальный коэффициент угла</td>
+<td>0.2</td>
+<td>Подавляет угловые колебания</td>
+</tr>
+<tr>
+<td>precise_adjust_max_linear_vel</td>
+<td>float</td>
+<td>Максимальная линейная скорость (м/с)</td>
+<td>0.1</td>
+<td>При точной корректировке скорость должна быть небольшой, чтобы обеспечить точность</td>
+</tr>
+<tr>
+<td>precise_adjust_max_angular_vel</td>
+<td>float</td>
+<td>Максимальная угловая скорость (рад/с)</td>
+<td>0.5</td>
+<td>Управляет скоростью поворота</td>
+</tr>
+<tr>
+<td>precise_adjust_pos_tolerance</td>
+<td>float</td>
+<td>Допуск позиции (в метрах)</td>
+<td>0.01</td>
+<td>При этой точности (1 см) позиция считается достигнутой</td>
+</tr>
+<tr>
+<td>precise_adjust_angle_tolerance</td>
+<td>float</td>
+<td>Допуск угла (в радианах)</td>
+<td>0.05</td>
+<td>При этой точности (около 2.86°) угол считается достигнутым</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+<th>Рекомендация по настройке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>precise_adjust_max_iteration</td>
+<td>int</td>
+<td>Максимальное число итераций</td>
+<td>500</td>
+<td>Не даёт зациклиться; 500 итераций — примерно 50 секунд</td>
+</tr>
+</tbody>
+</table></div>
+<p>Шаги настройки параметров PID:</p>
+<ol>
+<li>
+<p>Начальная установка: используйте параметры по умолчанию, задайте Ki = 0.</p>
+</li>
+<li>
+<p>Настройка Kp:</p>
+</li>
+</ol>
+<p>Постепенно увеличивайте Kp, пока система не начнёт быстро реагировать с небольшим перерегулированием. Если появятся колебания — уменьшите Kp.</p>
+<ol start="3">
+<li>Настройка Kd:</li>
+</ol>
+<p>Постепенно увеличивайте Kd, чтобы подавить перерегулирование и колебания. Если реакция станет медленной — уменьшите Kd.</p>
+<ol start="4">
+<li>Настройка Ki (необязательно):</li>
+</ol>
+<p>Если есть установившаяся ошибка (постоянное отклонение в несколько миллиметров),умеренно увеличьте Ki.</p>
+<p>Частые проблемы и решения:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Проблема</th>
+<th>Возможная причина</th>
+<th>Решение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Непрерывные колебания после достижения цели</td>
+<td>Kp слишком велик или Kd слишком мал</td>
+<td>Уменьшите Kp или увеличьте Kd</td>
+</tr>
+<tr>
+<td>Слишком медленная корректировка</td>
+<td>Kp слишком мал</td>
+<td>Увеличьте Kp</td>
+</tr>
+<tr>
+<td>Постоянное фиксированное смещение</td>
+<td>Ki=0 или слишком мал</td>
+<td>Увеличьте Ki (например, 0.01~0.05)</td>
+</tr>
+<tr>
+<td>Нестабильная корректировка угла</td>
+<td>Неразумные параметры theta_pid</td>
+<td>Увеличьте theta_kp или theta_kd</td>
+</tr>
+<tr>
+<td>Таймаут точной корректировки</td>
+<td>Слишком маленький допуск или мало итераций</td>
+<td>Увеличьте допуск или max_iteration</td>
+</tr>
+</tbody>
+</table></div>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">← OpenClaw Garbage Sorting</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer →</a></nav>
+</main>
+</body></html>

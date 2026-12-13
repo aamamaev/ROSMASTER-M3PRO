@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenClaw: сортировка мусора — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>OpenClaw: сортировка мусора</h1>
+<p><strong>OpenClaw: сортировка мусора</strong></p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Пример сортировки мусора манипулятором</li>
+<li>Узел распознавания мусора yolov26-OBB</li>
+<li>Разбор исходного кода
+   - 5.1 GetWasteRecognitionResults — получение результатов распознавания мусора
+   - 5.2 GraspWaste — захват целевого объекта отходов
+   - 5.3 PlaceWaste — установка отходов
+   - 5.6 Узел обнаружения waste_classify — поток инференса YOLO</li>
+<li>Настройка параметров
+   - 6.1 Параметры захвата при сортировке мусора
+   - 6.2 Параметры обнаружения модели YOLO</li>
+</ol>
+<h1 id="1">1. Содержание курса</h1>
+<h2 id="_1">Цели обучения</h2>
+<p>Понимать применение и настройку модели yolov26-OBB в обнаружении мусора; научиться использовать инструменты GetWasteRecognitionResults, GraspWaste, PlaceWaste для выполнения задач сортировки мусора; освоить настройку ключевых параметров waste_grasp_offset и waste_grasp_distance для повышения точности захвата.</p>
+<h1 id="2">2. Подготовка</h1>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторно запускать не нужно):</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы одометрии, tf, вспомогательного управления манипулятором, камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP:</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, дополнительно запустите openclaw_bridge, иначе этот шаг можно пропустить:</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h1 id="3">3. Пример сортировки мусора манипулятором</h1>
+<p>[!TIP]</p>
+<p>Команды можно записывать в соответствии с собственными потребностями. Ниже приведён пример: выберите любой способ взаимодействия, здесь используется веб-страница WebChat.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Инструмент</th>
+<th>Параметры</th>
+<th>Функция</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetWasteRecognitionResults</td>
+<td>нет</td>
+<td>Получение результатов распознавания мусора моделью YOLO</td>
+</tr>
+<tr>
+<td>GraspWaste</td>
+<td>--waste- name</td>
+<td>Захват объекта отходов</td>
+</tr>
+<tr>
+<td>PlaceWaste</td>
+<td>нет</td>
+<td>Установка объекта отходов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Возьмите перед собой перерабатываемый мусор (можно также сразу указать конкретный отход).</p>
+<p><img alt="рисунок" src="assets/img_d7f06ed128a71fbd.png" /></p>
+<p>Распознавание мусора здесь выполняется моделью yolov26-OBB. При первом запуске есть задержка «холодного старта»: сначала нужно загрузить модель yolo.</p>
+<p>После загрузки модель автоматически выгружается через 240 секунд, чтобы сэкономить ресурсы памяти и процессора (длительность настраивается).</p>
+<p><img alt="рисунок" src="assets/img_9387f4bfe43f46e4.png" /></p>
+<p>После загрузки модели автоматически открывается окно обнаружения мусора, в котором отображаются результаты распознавания.</p>
+<p><img alt="рисунок" src="assets/img_956c537007c8b33e.png" /></p>
+<p>Сначала OpenClaw получает результаты распознавания мусора моделью yolo с помощью GetWasteRecognitionResults. При получении результатов изображение с рамками обнаружения автоматически сохраняется по пути:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/yolo_detect.png
+</code></pre>
+<p>Результаты обнаружения мусора можно также посмотреть напрямую через CLI управления роботом (удобно для отладки):</p>
+<pre><code>robot_control call-tool GetWasteRecognitionResults
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e82c1aaa2124b31d.png" /></p>
+<p>Затем OpenClaw вызывает инструмент GraspWaste, чтобы захватить целевой объект отходов.</p>
+<pre><code>                                                        ┌─────────────┐
+                                                        │ Get Waste   │
+                                                        │ Recognition │
+                                                        │ Results     │
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Get Target  │
+                                                        │ Coordinates │
+                                                        └──────┬──────┘
+                                                               │
+                                                               ▼
+                                                        ┌─────────────┐
+                                                        │ Grasp Target│
+                                                        │ Waste       │
+                                                        └──────-──────┘
+</code></pre>
+<p>Навыки захвата цели</p>
+<p>OpenClaw управляет роботом, захватывающим целевой объект, следующим образом: сначала читаются навыки захвата манипулятором и сортировки мусора, затем выполняется рабочий процесс по SOP. Справка по навыкам: [08-openclaw skills development]</p>
+<p>Установка отходов: чтобы работать с разными мусорными вёдрами, инструмент установки выполняет действие установки с помощью групп действий (можно настроить параметрами конфигурации).</p>
+<p><img alt="рисунок" src="assets/img_e4a63fdc3d0f2869.png" /></p>
+<h1 id="4-yolov26-obb">4. Узел распознавания мусора yolov26-OBB</h1>
+<p>Обнаружение мусора — отдельный программный узел (node). При запуске сервиса MCP узел обнаружения мусора запускается автоматически. Чтобы снизить нагрузку на процессор и память, обнаружение по умолчанию при запуске отключено.</p>
+<pre><code>    waste_classify=Node(
+        package=&quot;waste_classify&quot;,
+        executable=&quot;waste_detect&quot;,
+        name=&quot;waste_detect&quot;,
+        parameters=[commom_param_file,
+                    {'image_save_path':
+os.path.join(os.path.expanduser('~'),'M3Pro_ws','multi_brains_file','yolo_detect
+.png')},
+                    {'model_path': yolov26_model_path},
+                    {'show_image': True},
+                    {'detect_enable': False},
+                    {'device': device}
+                    ],
+        emulate_tty=True,
+        additional_env={'PYTHONPATH': venv_pythonpath + os.pathsep +
+original_pythonpath
+        },
+        output='screen')
+</code></pre>
+<p>После запуска узла сервиса MCP включать и выключать функцию обнаружения можно вручную через сервисы ROS (удобно для отладки). Узел waste_classify предоставляет следующие три сервиса. Запрос текущего состояния (operation=0):</p>
+<pre><code>ros2 service call /waste_enable_srv waste_classify_msg/srv/WasteEnable &quot;
+{operation: 0}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c65a065d471455f0.png" /></p>
+<p>Включение обнаружения мусора (operation=1):</p>
+<pre><code>ros2 service call /waste_enable_srv waste_classify_msg/srv/WasteEnable &quot;
+{operation: 1}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_5bac8d0c50ac8601.png" /></p>
+<p>Во время обнаружения узел waste_classify публикует результаты в топик /waste_detecttions. Посмотреть данные топика можно следующей командой:</p>
+<pre><code>ros2 topic echo /waste_detecttions --once
+</code></pre>
+<p>Пример данных топика:</p>
+<pre><code>header:
+  stamp:
+    sec: 1778052123
+    nanosec: 473421724
+  frame_id: ''
+waste_detections:
+- class_name: peach-pit
+  classification: OtherWaste
+  confidence: 0.8850700259208679
+  center_x: 390.0876770019531
+  center_y: 314.08135986328125
+  width: 32.05992126464844
+  height: 25.9763240814209
+  angle: -0.02274312824010849
+  points:
+  - x: 406.40887451171875
+    y: 326.7016296386719
+  - x: 405.818115234375
+    y: 300.7320251464844
+  - x: 373.7664794921875
+    y: 301.4610900878906
+  - x: 374.35723876953125
+    y: 327.4306945800781
+</code></pre>
+<p>Описание полей данных топика:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Тип</th>
+<th>Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>header.stamp</td>
+<td>time</td>
+<td>Метка времени результата обнаружения (sec: секунды, nanosec: наносекунды)</td>
+</tr>
+<tr>
+<td>waste_detections</td>
+<td>WasteItem[]</td>
+<td>Список обнаруженных объектов отходов (может содержать несколько целей)</td>
+</tr>
+<tr>
+<td>class_name</td>
+<td>string</td>
+<td>Конкретное название категории отходов (например, peach-pit, banana-peel и т. д.)</td>
+</tr>
+<tr>
+<td>classification</td>
+<td>string</td>
+<td>Тип классификации отходов (Recyclable, KitchenWaste, OtherWaste, HazardousWaste)</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td>float</td>
+<td>Уверенность обнаружения (0.0~1.0); чем выше значение, тем увереннее модель</td>
+</tr>
+<tr>
+<td>center_x</td>
+<td>float</td>
+<td>Координата X центра рамки обнаружения (в пикселях, отсчёт от левого верхнего угла изображения)</td>
+</tr>
+<tr>
+<td>center_y</td>
+<td>float</td>
+<td>Координата Y центра рамки обнаружения (в пикселях, отсчёт от левого верхнего угла изображения)</td>
+</tr>
+<tr>
+<td>width</td>
+<td>float</td>
+<td>Ширина рамки обнаружения (в пикселях)</td>
+</tr>
+<tr>
+<td>height</td>
+<td>float</td>
+<td>Высота рамки обнаружения (в пикселях)</td>
+</tr>
+<tr>
+<td>angle</td>
+<td>float</td>
+<td>Угол поворота рамки обнаружения (в радианах), специфический параметр модели OBB, указывающий ориентацию объекта</td>
+</tr>
+<tr>
+<td>points</td>
+<td>Point2D[]</td>
+<td>Координаты 4 вершин повёрнутой рамки (по или против часовой стрелки); используются для точного описания границ объекта</td>
+</tr>
+</tbody>
+</table></div>
+<p>Пояснения ключевых понятий:</p>
+<ol>
+<li>
+<p>OBB (Oriented Bounding Box, ориентированная ограничивающая рамка): в отличие от обычных прямоугольных рамок OBB может поворачиваться и лучше повторяет реальную форму объекта, особенно хорошо подходит для нерегулярных объектов.</p>
+</li>
+<li>
+<p>Angle (угол): указывает угол поворота объекта относительно горизонтали. При захвате манипулятор корректирует направление захвата по этому углу, чтобы удержать объект оптимально.</p>
+</li>
+<li>
+<p>Points (координаты вершин): 4 вершины точно описывают границы повёрнутой рамки; по ним можно вычислить реальный размер и положение объекта.</p>
+</li>
+</ol>
+<p>Отключение обнаружения (operation=2):</p>
+<pre><code>ros2 service call /waste_enable_srv waste_classify_msg/srv/WasteEnable &quot;
+{operation: 2}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_0adac1a592758675.png" /></p>
+<h1 id="5">5. Разбор исходного кода</h1>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h2 id="51-getwasterecognitionresults">5.1 GetWasteRecognitionResults — получение результатов распознавания мусора</h2>
+<p>Описание функции: вызывает модель YOLO для обнаружения мусора и получает результаты распознавания всех отходов в текущем поле зрения, включая категорию, уверенность, положение и другую информацию.</p>
+<pre><code>def GetWasteRecognitionResults(self) -&gt; list:
+    '''Get YOLO waste recognition results'''
+    from multi_brains_pre.message.mcp_message import waste_recognition_result
+    if not self.waste_enable_client.wait_for_service(timeout_sec=8.0) or not
+self.get_waste_client.wait_for_service(timeout_sec=8.0):
+        msg = &quot;GetWaste service not available&quot;
+        self.get_logger().error(Fore.YELLOW + msg + Fore.RESET)
+        return [False, msg]
+</code></pre>
+<pre><code>    self._pubSix_Arm([90,90,50,-30,90,0])
+    time.sleep(3.0)
+</code></pre>
+<pre><code>    #TODO: waste detection causes high CPU usage; enable detection only when
+needed, and disable after getting results
+    response:WasteEnable.Response =
+self.waste_enable_client.call(WasteEnable.Request(operation=0))
+    if not response.detect_enable:
+        response:WasteEnable.Response =
+self.waste_enable_client.call(WasteEnable.Request(operation=1)) #enable waste
+detection
+        if not response.success:
+            msg = &quot;Failed to enable waste detection&quot;
+            self.get_logger().error(Fore.RED + msg + Fore.RESET)
+            return [False, msg]
+        time.sleep(10.0)#wait for first waste detect
+</code></pre>
+<pre><code>    response:GetWaste.Response=self.get_waste_client.call(GetWaste.Request())
+    if not response.success:
+        msg = response.message
+        self.get_logger().error(Fore.RED + msg + Fore.RESET)
+        return [False, msg]
+</code></pre>
+<pre><code>    if len(response.waste_detections) == 0:
+        msg = &quot;No waste detected&quot;
+        self.get_logger().warn(Fore.YELLOW + msg + Fore.RESET)
+        return [False, msg]
+</code></pre>
+<pre><code>    result_lines = []
+    for i, item in enumerate(response.waste_detections, 1):
+        result_lines.append(
+            f&quot;{i}. {item.class_name} ({item.classification}), &quot;
+            f&quot;confidence: {item.confidence:.2f}&quot;)
+</code></pre>
+<pre><code>    result = waste_recognition_result(
+        detections=result_lines,
+        total_count=len(response.waste_detections),
+        yolo_detect_image=response.image_path)
+    return [True, result]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Проверка сервисов: ожидание доступности сервисов <code>waste_enable_srv</code> и <code>get_waste_srv</code> (таймаут 8 секунд).</p>
+</li>
+<li>
+<p>Корректировка позы обнаружения: вызывается <code>_pubSix_Arm([90,90,50,-30,90,0])</code>, манипулятор переходит в заранее заданную позу обнаружения и ждёт 3 секунды для стабилизации.</p>
+</li>
+<li>
+<p>Включение/выключение обнаружения: запрашивается текущее состояние обнаружения (operation=0); если оно не включено, обнаружение включается (operation=1) и выполняется ожидание 10 секунд до завершения первого обнаружения.</p>
+</li>
+<li>
+<p>Получение результатов: вызывается сервис <code>get_waste_srv</code> для получения результатов обнаружения.</p>
+</li>
+<li>
+<p>Обработка результатов: перебираются все обнаруженные отходы и форматируется вывод (категория, классификация, уверенность).</p>
+</li>
+<li>
+<p>Возврат результатов: возвращается структурированный результат, содержащий список обнаружений, общее количество и путь к изображению распознавания.</p>
+</li>
+</ol>
+<p>Примечания:</p>
+<p>⚠ Обнаружение мусора сильно нагружает процессор, поэтому применена стратегия «включать по мере необходимости». После включения YOLO-обнаружение автоматически отключается через некоторое время. ⚠ После включения обнаружения дайте достаточно времени (10 секунд), чтобы модель завершила первый инференс. ⚠ Манипулятор сначала должен перейти в позу обнаружения, иначе результаты распознавания будут неточными.</p>
+<h2 id="52-graspwaste">5.2 GraspWaste — захват целевого объекта отходов</h2>
+<pre><code>def GraspWaste(self, waste_name: str) -&gt; list[bool, str]:
+    '''Grasp waste object by name'''
+    self._pubSix_Arm(self.waste_detect_pose)
+    time.sleep(3.0)
+    result = self._get_target_pose(waste_name, max_attempts=5)
+    if not result[0]:
+        return [False, result[1]]
+</code></pre>
+<pre><code>    target_pose: Pose = result[1]
+    target_item: WasteItem = result[2]
+</code></pre>
+<pre><code>    # Adjust robot position if needed
+    adjusted_flag = False
+    if target_pose.position.x &gt; self.waste_grasp_distance[0]:
+        adjusted_flag = True
+        delta_x = target_pose.position.x - self.waste_grasp_distance[0]
+        self.move_by_odom(distance=abs(delta_x), direction='forward')
+        self.get_logger().info(&quot;adjust x position finish&quot;)
+        time.sleep(4.0) #wait for camera to stabilize after movement
+</code></pre>
+<pre><code>    if abs(target_pose.position.y) &gt; self.waste_grasp_distance[1]:
+        adjusted_flag = True
+        delta_y = target_pose.position.y
+        direction = 'left' if delta_y &gt; 0 else 'right'
+        self.move_by_odom(distance=abs(delta_y), direction=direction)
+        self.get_logger().info(&quot;adjust y position finish&quot;)
+        time.sleep(4.0) #wait for camera to stabilize after movement
+</code></pre>
+<pre><code>    #  Re-acquire target pose after adjustment
+    if adjusted_flag:
+        result = self._get_target_pose(waste_name, max_attempts=5)
+        if not result[0]:
+            return [False, result[1]]
+</code></pre>
+<pre><code>        target_pose = result[1]
+        target_item: WasteItem = result[2]
+</code></pre>
+<pre><code>    item_rotation_angle=math.degrees(target_item.angle)
+    self.get_logger().debug(f&quot;target_item_angle: {item_rotation_angle}&quot;)
+    if abs(item_rotation_angle) &gt; 5:
+        #TODO: 90 degrees is the neutral position of the end effector.
+        arm_joint5_angle = 90+math.degrees(target_item.angle)
+    else:
+        arm_joint5_angle=90
+</code></pre>
+<pre><code>    self._waste_grasp(grasp_x=target_pose.position.x,
+                      grasp_y=target_pose.position.y,
+                      grasp_z=target_pose.position.z,
+                      joint_5_angle=arm_joint5_angle,
+                      grasp_pitch=self.waste_grasp_offset[3])
+</code></pre>
+<pre><code>    self.move_by_odom(direction='backward', distance=self.auto_back_dist)
+    return [True, &quot;Grasp waste successfully&quot;]
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Переход в позу обнаружения: вызывается <code>_pubSix_Arm(self.waste_detect_pose)</code>, манипулятор переходит в заранее заданную позу обнаружения и ждёт 3 секунды.</p>
+</li>
+<li>
+<p>Получение 3D-позы цели: вызывается <code>_get_target_pose()</code> для получения 3D-координат целевого отхода, до 5 повторных попыток.</p>
+</li>
+<li>
+<p>Корректировка положения шасси:</p>
+</li>
+</ol>
+<p>Если координата X цели превышает <code>waste_grasp_distance[0]</code>, шасси перемещается вперёд/назад. Если координата Y цели превышает <code>waste_grasp_distance[1]</code>, шасси перемещается влево/вправо. После каждого перемещения ждите 4 секунды, чтобы камера стабилизировалась.</p>
+<ol start="4">
+<li>
+<p>Повторное получение позы: если шасси перемещалось, повторно вызывается <code>_get_target_pose()</code> для получения обновлённых 3D-координат.</p>
+</li>
+<li>
+<p>Расчёт угла поворота захвата: по углу <code>angle</code> рамки обнаружения вычисляется угол корректировки сочленения 5 (рыскание запястья). Если абсолютный угол больше 5°, то <code>arm_joint5_angle = 90 + angle</code> (90° — нейтральное положение); иначе нейтральное положение сохраняется (90°).</p>
+</li>
+<li>
+<p>Выполнение захвата: вызывается <code>_waste_grasp()</code> для выполнения непосредственно действия захвата; передаются 3D-координаты и углы сочленений.</p>
+</li>
+<li>
+<p>Автоматический откат: после захвата робот отъезжает назад на расстояние <code>auto_back_dist</code>.</p>
+</li>
+</ol>
+<p>Ключевые технические моменты:</p>
+<p>Компенсация угла: направление захвата корректируется по углу поворота рамки обнаружения OBB, чтобы оптимально удерживать нерегулярные объекты. Координация с шасси: когда цель выходит за рабочую зону, положение шасси корректируется автоматически, чтобы манипулятор мог до неё дотянуться. Многократные повторы: при получении позы выполняется до 5 повторных попыток для повышения вероятности успеха.</p>
+<h2 id="53-placewaste">5.3 PlaceWaste — установка отходов</h2>
+<pre><code>def PlaceWaste(self):
+    '''Place the grasped waste into the bin'''
+    self.SingleJoint_pub.publish(ArmJoint(id=2, joint=135 , time=1200))
+    self.SingleJoint_pub.publish(ArmJoint(id=4, joint=50 , time=1200))
+    time.sleep(2.0)
+    self._pubSix_Arm(self.waste_place_pose)
+    time.sleep(3.0)
+    self.SingleJoint_pub.publish(ArmJoint(id=6, joint=0 , time=1500))
+    time.sleep(2.0)
+    self._pubSix_Arm(self.init_arm_pose)
+</code></pre>
+<pre><code>    self.move_by_odom(direction='backward', distance=self.auto_back_dist)
+    return True
+</code></pre>
+<p>Описание хода выполнения:</p>
+<ol>
+<li>
+<p>Корректировка плечевого сочленения: joint2 переходит в 135°, манипулятор поднимается, ожидание 1.2 секунды.</p>
+</li>
+<li>
+<p>Корректировка локтевого сочленения: joint4 переходит в 50°, подготовка позы установки, ожидание 1.2 секунды.</p>
+</li>
+<li>
+<p>Переход в позу установки: вызывается <code>_pubSix_Arm(self.waste_place_pose)</code> — переход в полную позу установки, ожидание 3 секунд.</p>
+</li>
+<li>
+<p>Отпускание объекта: сочленение 6 (захват) открывается до 0°, отходы отпускаются, ожидание 1.5 секунды.</p>
+</li>
+<li>
+<p>Возврат в исходную позу: вызывается <code>_pubSix_Arm(self.init_arm_pose)</code> — возврат манипулятора в безопасное положение.</p>
+</li>
+<li>
+<p>Автоматический откат: после установки робот отъезжает назад на расстояние <code>auto_back_dist</code>.</p>
+</li>
+</ol>
+<p>Конструкция групп действий:</p>
+<p>Процесс установки выполняется пошаговыми группами действий, чтобы объект не упал и не произошло столкновения из-за резкого движения манипулятора. После каждого перемещения сочленения задаётся время ожидания, чтобы действие завершалось плавно.</p>
+<h2 id="56-waste_classify-yolo">5.6 Узел обнаружения waste_classify — поток инференса YOLO</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/waste_classify/waste_classify/waste_classify.py
+</code></pre>
+<p>Поток распознавания и обнаружения отходов inference_worker</p>
+<pre><code>def inference_worker(model_config:Model_Configure,
+                     frame_shm_name,
+                     control_queue,
+                     result_queue,
+                     frame_shape,
+                     ready_event,
+                     show_image=False):
+    &quot;&quot;&quot;Inference subprocess&quot;&quot;&quot;
+    from ultralytics import YOLO
+    from ultralytics.engine.results import Results
+    try:
+        yolo_model = YOLO(model_config.model_path,task=&quot;obb&quot;)
+    except Exception as e:
+        print(Fore.RED+f&quot;YOLO Model initialization error :{e} &quot;+Fore.RESET)
+        return False
+</code></pre>
+<pre><code>    frame_shm = shared_memory.SharedMemory(name=frame_shm_name)
+    frame_array = np.ndarray(frame_shape, dtype=np.uint8, buffer=frame_shm.buf)
+    print(Fore.GREEN+'Subprocess: model loaded, waiting for inference
+commands...'+Fore.RESET)
+    ready_event.set()
+</code></pre>
+<pre><code>    while True:
+        try:
+            cmd = control_queue.get(timeout=0.1)
+            if cmd == 'exit':
+                print(Fore.YELLOW+'Subprocess: exit command
+received'+Fore.RESET)
+                break
+            elif cmd == 'infer':
+                frame = frame_array.copy()
+                results:list[Results] = yolo_model(frame,
+                                     conf=model_config.conf,
+                                     rect=model_config.rect,
+                                     vid_stride=model_config.vid_stride,
+                                     max_det=model_config.max_det,
+                                     half=model_config.half,
+                                     augment=model_config.augment,
+                                     verbose=model_config.verbose,
+                                     classes=model_config.classes,
+                                     device=model_config.device
+                                     )
+                waste_items = []
+                annotated_frame = frame
+                for result in results:
+                    if result.obb is None or len(result.obb) == 0:
+                        continue
+                    annotated_frame = result.plot()
+</code></pre>
+<pre><code>                    xywhr = result.obb.xywhr
+                    xyxyxyxy = result.obb.xyxyxyxy
+                    names = [result.names[cls.item()] for cls in
+result.obb.cls.int()]
+                    confs = result.obb.conf
+</code></pre>
+<pre><code>                    for i in range(len(names)):
+                        item = {
+                            'class_name': names[i],
+</code></pre>
+<pre><code>                            'confidence': float(confs[i]),
+                            'center_x': float(xywhr[i][0]),
+                            'center_y': float(xywhr[i][1]),
+                            'width': float(xywhr[i][2]),
+                            'height': float(xywhr[i][3]),
+                            'angle': float(xywhr[i][4]),
+                            'points': xyxyxyxy[i].tolist()
+                        }
+                        waste_items.append(item)
+</code></pre>
+<pre><code>                if show_image:
+                    cv2.imshow('Inference Result', annotated_frame)
+                    cv2.waitKey(1)
+</code></pre>
+<pre><code>                # Always put result to queue, even if empty
+                result_queue.put((waste_items, annotated_frame))
+        except:
+            pass
+    cv2.destroyAllWindows()
+    frame_shm.close()
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Загрузка модели: модель YOLO OBB загружается с помощью библиотеки ultralytics (<code>task="obb"</code>).</p>
+</li>
+<li>
+<p>Разделяемая память: изображения с камеры передаются основному процессу через <code>shared_memory</code>, что избавляет от копирования данных.</p>
+</li>
+<li>
+<p>Цикл инференса: из <code>control_queue</code> принимаются команды управления (<code>'exit'</code> — выход, <code>'infer'</code> — инференс); по команде <code>'infer'</code> выполняется инференс текущего кадра.</p>
+</li>
+<li>
+<p>Разбор результатов: извлекается рамка обнаружения OBB <code>xywhr</code> (центр, ширина, высота, угол), координаты 4 вершин <code>xyxyxyxy</code>, а также названия категорий и уверенность.</p>
+</li>
+<li>
+<p>Возврат результатов: результаты обнаружения и кадр с разметкой помещаются в <code>result_queue</code>.</p>
+</li>
+</ol>
+<p>Параметры инференса YOLO:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>conf</td>
+<td>Порог уверенности; результаты ниже него отфильтровываются</td>
+<td>0.1</td>
+</tr>
+<tr>
+<td>rect</td>
+<td>Использовать ли прямоугольный вход (повышает скорость)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>vid_stride</td>
+<td>Шаг пропуска кадров видео (1 — обнаружение каждого кадра)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>max_det</td>
+<td>Максимальное число обнаруживаемых целей</td>
+<td>20</td>
+</tr>
+<tr>
+<td>half</td>
+<td>Использовать ли полуточный инференс FP16 (повышает скорость)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>augment</td>
+<td>Использовать ли аугментацию при тестировании (повышает точность)</td>
+<td>True</td>
+</tr>
+<tr>
+<td>classes</td>
+<td>Список категорий обнаружения (0-15 соответствуют 16 типам мусора)</td>
+<td>[0,1,2,...,15]</td>
+</tr>
+<tr>
+<td>device</td>
+<td>Устройство инференса (cuda:0 — ГП)</td>
+<td>"cuda:0"</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="6">6. Настройка параметров</h1>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<h2 id="61">6.1 Параметры захвата при сортировке мусора</h2>
+<pre><code>mcp_service:
+  ros__parameters:
+    waste_grasp_offset: [0.0, 0.015, -0.02, 1.57]  # Garbage sorting grasp
+offset
+    waste_grasp_distance: [0.24, 0.09]              # Garbage sorting grasp
+distance threshold
+    waste_place_pose: [90, 50, 90, 50, 90, 140]    # Garbage sorting placing
+pose
+    waste_detect_pose: [90, 90, 50, -30, 90, 0]    # Garbage sorting detection
+pose
+</code></pre>
+<p>Подробное описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+<th>Рекомендация по настройке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>waste_grasp_offset</td>
+<td>[x, y, z, angle]</td>
+<td>Смещение позиции захвата; используется для точной подстройки координат захвата и угла захвата</td>
+<td>[0.0, 0.015, -0.02, 1.57]</td>
+<td>Корректируйте по фактическому отклонению захвата, за раз ±0.005 м</td>
+</tr>
+<tr>
+<td>waste_grasp_distance[0]</td>
+<td>float</td>
+<td>Порог расстояния захвата по направлению X (в метрах); запускает корректировку шасси вперёд/назад</td>
+<td>0.24</td>
+<td>Увеличивайте, чтобы сократить частоту перемещений шасси</td>
+</tr>
+<tr>
+<td>waste_grasp_distance[1]</td>
+<td>float</td>
+<td>Порог расстояния захвата по направлению Y (в метрах); запускает корректировку шасси влево/вправо</td>
+<td>0.09</td>
+<td>Увеличивайте, чтобы сократить частоту перемещений шасси</td>
+</tr>
+<tr>
+<td>waste_place_pose</td>
+<td>[j1, j2, j3, j4, j5, j6]</td>
+<td>Целевые углы 6 сочленений для установки отходов (в градусах)</td>
+<td>[90, 50, 90, 50, 90, 140]</td>
+<td>Настройте с учётом высоты и положения мусорного ведра</td>
+</tr>
+<tr>
+<td>waste_detect_pose</td>
+<td>[j1, j2, j3, j4, j5, j6]</td>
+<td>Целевые углы 6 сочленений для обнаружения отходов (в градусах)</td>
+<td>[90, 90, 50, -30, 90, 0]</td>
+<td>Обеспечьте, чтобы камера полностью захватывала столешницу</td>
+</tr>
+</tbody>
+</table></div>
+<p>Принципы настройки waste_grasp_offset:</p>
+<p>В отличие от обычной логики захвата при сортировке мусора нужно учитывать угол поворота объекта:</p>
+<ol>
+<li>
+<p>Смещение по оси X (вперёд/назад): обычно 0.0, расстояние обеспечивается корректировкой шасси.</p>
+</li>
+<li>
+<p>Смещение по оси Y (влево/вправо): по умолчанию 0.015 м, компенсирует боковое смещение между камерой и захватом.</p>
+</li>
+<li>
+<p>Смещение по оси Z (вверх/вниз): по умолчанию -0.02 м, немного опускает высоту захвата, чтобы надёжно удержать объект.</p>
+</li>
+<li>
+<p>Угол захвата (4-й параметр): по умолчанию 1.57 радиана (90°) — захват перпендикулярен столешнице.</p>
+</li>
+</ol>
+<h2 id="62-yolo">6.2 Параметры обнаружения модели YOLO</h2>
+<pre><code>waste_detect:
+  ros__parameters:
+    detect_enable: False              # Detection disabled by default at startup
+    model_path: ''                    # YOLO model path
+    conf: 0.1                         # Confidence threshold
+    vid_stride: 1                     # Frame skip stride
+</code></pre>
+<pre><code>    max_det: 20                       # Maximum detection count
+    rect: True                        # Rectangular input
+    half: True                        # Half-precision inference
+    augment: True                     # Test-time augmentation
+    verbose: False                    # Detailed logging
+    classes: [0,1,2,...,15]          # Detection categories (16 garbage types)
+    device: &quot;cuda:0&quot;                  # Inference device
+    show_image: True                  # Show detection window
+    image_save_path: ''               # Recognition image save path
+    auto_shutdown_time: 240.0         # Auto shutdown time (seconds)
+    always_on: False                  # Whether to keep always on
+</code></pre>
+<p>Подробное описание параметров:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Тип</th>
+<th>Описание</th>
+<th>Значение по умолчанию</th>
+<th>Рекомендация по настройке</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>detect_enable</td>
+<td>bool</td>
+<td>Включать ли обнаружение при запуске</td>
+<td>False</td>
+<td>Рекомендуется False: включайте по мере необходимости, чтобы экономить ресурсы</td>
+</tr>
+<tr>
+<td>conf</td>
+<td>float</td>
+<td>Порог уверенности (0.0~1.0)</td>
+<td>0.1</td>
+<td>Увеличивайте, чтобы сократить ложные срабатывания, но можно что-то пропустить</td>
+</tr>
+<tr>
+<td>max_det</td>
+<td>int</td>
+<td>Максимум целей за одно обнаружение</td>
+<td>20</td>
+<td>Настройте с учётом реального сценария</td>
+</tr>
+<tr>
+<td>half</td>
+<td>bool</td>
+<td>Использовать полуточность FP16</td>
+<td>True</td>
+<td>Рекомендуется для инференса на ГП, повышает скорость</td>
+</tr>
+<tr>
+<td>augment</td>
+<td>bool</td>
+<td>Аугментация данных при тестировании</td>
+<td>True</td>
+<td>Повышает точность, но снижает скорость; для ускорения можно отключить</td>
+</tr>
+<tr>
+<td>classes</td>
+<td>list</td>
+<td>Список ID категорий обнаружения</td>
+<td>[0-15]</td>
+<td>Можно сузить диапазон, чтобы повысить скорость</td>
+</tr>
+<tr>
+<td>device</td>
+<td>string</td>
+<td>Устройство инференса</td>
+<td>"cuda:0"</td>
+<td>Замените на "cpu", если ГП недоступен</td>
+</tr>
+<tr>
+<td>auto_shutdown_time</td>
+<td>float</td>
+<td>Время автоотключения после отсутствия действий (в секундах)</td>
+<td>240.0</td>
+<td>Настройте с учётом частоты использования</td>
+</tr>
+<tr>
+<td>show_image</td>
+<td>bool</td>
+<td>Показывать ли окно обнаружения</td>
+<td>True</td>
+<td>Можно отключить при удалённой отладке</td>
+</tr>
+</tbody>
+</table></div>
+<p>Рекомендации по оптимизации производительности:</p>
+<p>Если обнаружение работает медленно, попробуйте: отключить <code>augment</code>, уменьшить <code>max_det</code>, использовать <code>half=True</code>. Если ложных срабатываний слишком много, увеличьте <code>conf</code> до 0.2~0.3.</p>
+<p>Если пропусков обнаружения слишком много, уменьшите <code>conf</code> до 0.05~0.08 или включите <code>augment</code>.</p>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">← 3. OpenClaw robotic arm fixed-point placement</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation →</a></nav>
+</main>
+</body></html>

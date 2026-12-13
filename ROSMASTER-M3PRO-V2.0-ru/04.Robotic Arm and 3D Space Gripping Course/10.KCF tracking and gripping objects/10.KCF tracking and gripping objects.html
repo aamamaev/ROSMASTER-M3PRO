@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отслеживание и хват объектов с помощью KCF — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Отслеживание и хват объектов с помощью KCF</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет программе получать изображение с камеры, а затем с помощью мыши выбирать объект, который нужно отслеживать и брать. После нажатия пробела медленно перемещайте отслеживаемый объект. Манипулятор будет отслеживать (tracking) объект, удерживая его центр в центре изображения. Когда манипулятор прекращает отслеживание, программа подгоняет расстояние между объектом и base_link робота, а затем управляет манипулятором, чтобы взять объект.</p>
+<p>Примечание:</p>
+<p>Выбранный объект должен быть как можно большим. Если объект слишком мал, данные глубины не удастся получить точно, и программа не сможет управлять манипулятором и шасси. Рекомендуется, чтобы сечение объекта было не более 7 см.</p>
+<p>Угол захвата захвата (gripper) манипулятора нужно подбирать под выбранный объект. Иначе объект не удастся надёжно зажать или же зажим будет слишком сильным, из-за чего может сгореть сервопривод (servo) № 6. При первом хвате можно не давать захвату схватывать объект. Затем измените угол сервопривода № 6 в программе и повторите хват. Чем меньше значение, тем шире открывается захват. Минимум — 0 градусов, при большем значении открытие захвата меньше.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа вашей материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хосте и введите команду входа в контейнер Docker. После входа в контейнер Docker вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хоста приведены в руководстве этого продукта: [Руководство по настройке и эксплуатации] → [Вход в Docker (для владельцев Raspberry Pi 5 — см. здесь)].</p>
+<p>Для материнской платы Orin просто откройте терминал и введите команды из этого раздела.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решатель манипулятора и драйвер камеры,</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте другой терминал и введите следующую команду, чтобы запустить программу хвата манипулятора:</p>
+<pre><code>ros2 run M3Pro_demo grasp
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a71304197e8e5e39.png" /></p>
+<p>Затем откройте третий терминал и введите следующую команду, чтобы запустить программу отслеживания KCF:</p>
+<pre><code>ros2 run M3Pro_demo KCF_follow
+</code></pre>
+<p>Затем откройте четвёртый терминал и введите следующую команду, чтобы запустить программу KCF,</p>
+<pre><code>ros2 run M3Pro_KCF KCF_Tracker_Node
+</code></pre>
+<p>После запуска с помощью мыши обведите объект, который нужно отслеживать, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_1f5ce9730dc8c3ed.png" /></p>
+<p>Затем нажмите пробел, чтобы начать отслеживание. Медленно перемещайте выбранный объект — манипулятор будет следовать за ним, удерживая центр выбранного объекта в середине изображения. После остановки отслеживания программа проверяет, находится ли расстояние между base_link робота и объектом в диапазоне [240, 260]. Если да, звучит зуммер (buzzer), и программа управляет манипулятором, чтобы взять выбранный объект, поместить его в заданное место и в итоге вернуться в исходную позу; если расстояние между base_link робота и выбранным объектом выходит за пределы диапазона [240, 260], программа управляет шасси и едет вперёд, пока оба значения не окажутся в диапазоне [240, 260], а затем выполняет операции взятия, установки и возврата в исходное положение.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<h3 id="31-kcf_tracker_node">3.1 KCF_Tracker_Node</h3>
+<p>Путь к исходному коду программы:</p>
+<p><strong>Плата Raspberry Pi 5.</strong> Код программы находится в запущенном Docker; пути в Docker: <code>/root/yahboomcar_ws/src/M3Pro_KCF/src/KCF_Tracker.cpp</code> и <code>/root/yahboomcar_ws/src/M3Pro_KCF/include/M3Pro_KCF/KCF_Tracker.h</code>.</p>
+<p><strong>Материнская плата Orin.</strong></p>
+<p>Путь к коду программы: <code>/home/jetson/yahboomcar_ws/src/M3Pro_KCF/src/KCF_Tracker.cpp</code>, <code>/home/jetson/yahboomcar_ws/src/M3Pro_KCF/include/M3Pro_KCF/KCF_Tracker.h</code></p>
+<p>Сначала посмотрим, какие издатели (publisher) и подписчики (subscriber) определены в KCF_Tracker.h.</p>
+<pre><code>//Color image topic subscriber
+image_sub_=this-&gt;create_subscription&lt;sensor_msgs::msg::Image&gt;
+(&quot;/camera/color/image_raw&quot;,1,std::bind(&amp;ImageConverter::imageCb,
+this,_1));
+//Dark image topic subscribers
+depth_sub_=this-&gt;create_subscription&lt;sensor_msgs::msg::Image&gt;
+(&quot;/camera/depth/image_raw&quot;,1,std::bind(&amp;ImageConverter::depthCb,
+this,_1));
+//Controller buttons control topic subscribers
+Joy_sub_=this-&gt;create_subscription&lt;std_msgs::msg::Bool&gt;
+(&quot;JoyState&quot;,1,std::bind(&amp;ImageConverter::JoyCb,this,_1));
+//Reset the topic subscribers of the pickup box
+Reset_sub_=this-&gt;create_subscription&lt;std_msgs::msg::Bool&gt;
+(&quot;reset_flag&quot;,1,std::bind(&amp;ImageConverter::ResetStatusCb,this,_1
+));
+</code></pre>
+<pre><code>//Publisher of the topic of publishing speed control
+vel_pub_ =this-&gt;create_publisher&lt;geometry_msgs::msg::Twist&gt;
+(&quot;/cmd_vel&quot;,1);
+//Publisher of the topic of object location information
+pos_pub_ =this-&gt;create_publisher&lt;arm_interface::msg::Position&gt;
+(&quot;/pos_xyz&quot;,1);
+</code></pre>
+<p>В KCF_Tracker.cpp основные функции: подписка на цветное изображение и обведение объекта мышью, подписка на глубинное изображение для расчёта данных глубины отслеживаемого объекта и публикации информации о его положении, подписка на топик сброса рамки объекта и публикация команды остановки и т. д. Теперь посмотрим содержимое исходного кода KCF_Tracker.cpp.</p>
+<p>Подключите необходимые заголовочные файлы,</p>
+<pre><code>#include &lt;iostream&gt;
+#include &quot;KCF_Tracker.h&quot;
+#include &lt;rclcpp/rclcpp.hpp&gt;
+#include &lt;cv_bridge/cv_bridge.h&gt;
+#include &quot;kcftracker.h&quot;
+#include &lt;opencv2/core/core.hpp&gt;
+#include &lt;opencv2/highgui/highgui.hpp&gt;
+</code></pre>
+<p>Функция обратного вызова (callback) для топика цветного изображения ImageConverter::imageCb:</p>
+<pre><code>void ImageConverter::imageCb(const
+std::shared_ptr&lt;sensor_msgs::msg::Image&gt; msg) {
+    cv_bridge::CvImagePtr cv_ptr;
+    try {
+        //Used to convert ROS image message (sensor_msgs::Image)
+to OpenCV image format (cv::Mat) and ensure that the data is an
+independent copy
+        cv_ptr = cv_bridge::toCvCopy(msg,
+sensor_msgs::image_encodings::BGR8);
+    }
+    catch (cv_bridge::Exception &amp;e) {
+        std::cout&lt;&lt;&quot;cv_bridge exception&quot;&lt;&lt;std::endl;
+        return;
+    }
+    //Copy the image and store it as rgbimage
+    cv_ptr-&gt;image.copyTo(rgbimage);
+    //Set the mouse event callback function for the RGB_WINDOW
+window
+    setMouseCallback(RGB_WINDOW, onMouse, 0);
+    //If ROSI exists, that is, the object frame is drawn
+    if (bRenewROI) {
+         //The size of the judgment box must be greater than 0
+         if (selectRect.width &lt;= 0 || selectRect.height &lt;= 0)
+         {
+             bRenewROI = false;
+             return;
+         }
+        // Initialize the tracker and specify the initial target
+location, providing the first frame image (Mat format) and the
+target's bounding box (Rect format). The algorithm will extract
+features of the region (such as HOG, color information, etc.) as
+a basis for tracking.
+        tracker.init(selectRect, rgbimage);
+        bBeginKCF = true;
+        bRenewROI = false;
+        enable_get_depth = false;
+    }
+    if (bBeginKCF) {
+        // Track target
+        result = tracker.update(rgbimage);
+        //Frame the tracked object with a yellow frame
+        rectangle(rgbimage, result, Scalar(0, 255, 255), 1, 8);
+        //On the color image, mark the center point of the
+tracked object in red
+        circle(rgbimage, Point(result.x + result.width / 2,
+result.y + result.height / 2), 3, Scalar(0, 0, 255),-1);
+</code></pre>
+<pre><code>    } else rectangle(rgbimage, selectRect, Scalar(255, 0, 0), 2,
+8, 0);
+    std::string text = std::to_string(get_depth);
+    std::string units= &quot;m&quot;;
+    text  = text + units;
+    cv::Point org(30, 30);
+    int fontFace = cv::FONT_HERSHEY_SIMPLEX;
+    double fontScale = 1.0;
+    int thickness = 2;
+    cv::Scalar color(0, 0, 255);
+    //Display depth distance information on the color image
+    putText(rgbimage, text, org, fontFace, fontScale, color,
+thickness);
+    imshow(RGB_WINDOW, rgbimage);
+    int action = waitKey(1) &amp; 0xFF;
+    //If the q key is pressed, cancel tracking
+    if (action == 'q' || action == ACTION_ESC) this-&gt;Cancel();
+    //If you press the r key, reset the object frame
+    else if (action == 'r')  this-&gt;Reset();
+    //If you press the space bar, start getting the depth
+information of the center point of the tracked object
+    else if (action == ACTION_SPACE) enable_get_depth = true;
+}
+</code></pre>
+<p>Функция обратного вызова (callback) для топика глубинного изображения ImageConverter::depthCb:</p>
+<pre><code>void ImageConverter::depthCb(const
+std::shared_ptr&lt;sensor_msgs::msg::Image&gt; msg) {
+    cv_bridge::CvImagePtr cv_ptr;
+    try {
+        cv_ptr = cv_bridge::toCvCopy(msg,
+sensor_msgs::image_encodings::TYPE_32FC1);
+        cv_ptr-&gt;image.copyTo(depthimage);
+    }
+    catch (cv_bridge::Exception &amp;e) {
+        std::cout&lt;&lt;&quot;Could not convert from  to 'TYPE_32FC1'.&quot;
+&lt;&lt;std::endl;
+    }
+    //If you enable obtaining the depth information of the
+center point of the tracking object
+    if (enable_get_depth) {
+        //Calculate the xy coordinates of the center point by
+taking the object frame
+        int center_x = (int)(result.x + result.width / 2);
+        std::cout&lt;&lt;&quot;center_x: &quot;&lt;&lt;center_x&lt;&lt;std::endl;
+        int center_y = (int)(result.y + result.height / 2);
+        std::cout&lt;&lt;&quot;center_y: &quot;&lt;&lt;center_y&lt;&lt;std::endl;
+        //Get the depth information of the 5 points around the
+center point
+</code></pre>
+<pre><code>        dist_val[0] = depthimage.at&lt;float&gt;(center_y - 5,
+center_x - 5)/1000.0;
+        dist_val[1] = depthimage.at&lt;float&gt;(center_y - 5,
+center_x + 5)/1000.0;
+        dist_val[2] = depthimage.at&lt;float&gt;(center_y + 5,
+center_x + 5)/1000.0;
+        dist_val[3] = depthimage.at&lt;float&gt;(center_y + 5,
+center_x - 5)/1000.0;
+        dist_val[4] = depthimage.at&lt;float&gt;(center_y,
+center_x)/1000.0;
+        std::cout&lt;&lt;&quot;dist_val[0]: &quot;&lt;&lt;dist_val[0]&lt;&lt;std::endl;
+        std::cout&lt;&lt;&quot;dist_val[1]: &quot;&lt;&lt;dist_val[1]&lt;&lt;std::endl;
+        std::cout&lt;&lt;&quot;dist_val[2]: &quot;&lt;&lt;dist_val[2]&lt;&lt;std::endl;
+        std::cout&lt;&lt;&quot;dist_val[3]: &quot;&lt;&lt;dist_val[3]&lt;&lt;std::endl;
+        std::cout&lt;&lt;&quot;dist_val[4]: &quot;&lt;&lt;dist_val[4]&lt;&lt;std::endl;
+        float distance = 0;
+        int num_depth_points = 5;
+        //Traverse 5 depth information points
+        for (int i = 0; i &lt; 5; i++) {
+            //If the depth information point is not 0, then
+accumulate the depth information value
+            if (dist_val[i] !=0 ) distance += dist_val[i];
+            else num_depth_points--;
+        }
+        //Get the average value of the depth information of the
+valid points
+        distance /= num_depth_points;
+        //Define a data to store the position information of the
+tracking object
+        arm_interface::msg::Position pos;
+        pos.x = center_x;
+        pos.y = center_y;
+        if (std::isnan(distance))
+        {
+            //ROS_INFO(&quot;distance error!&quot;);
+            distance = 999;
+        }
+        pos.z = distance;
+        get_depth = distance;
+        //Publish topic message of object location information
+        pos_pub_-&gt;publish(pos);
+    }
+    else{
+        //If the depth information of the center point of the
+tracked object is not enabled, then the parking information is
+released
+        geometry_msgs::msg::Twist twist;
+        vel_pub_-&gt;publish(twist);
+    }
+</code></pre>
+<pre><code>    waitKey(1);
+}
+</code></pre>
+<h3 id="32-kcf_followpy">3.2 KCF_follow.py</h3>
+<p>Путь к исходному коду программы:</p>
+<p><strong>Плата Raspberry Pi 5.</strong></p>
+<p>Код программы находится в запущенном Docker; путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/KCF_follow.py</code></p>
+<p><strong>Материнская плата Orin.</strong> Путь к коду программы: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/KCF_follow.py</code></p>
+<p>Импортируйте необходимые библиотеки,</p>
+<pre><code>import cv2
+import os
+import numpy as np
+from cv_bridge import CvBridge
+import cv2 as cv
+from M3Pro_demo.Robot_Move import *
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,Position,CurJoints
+from arm_msgs.msg import ArmJoints
+from std_msgs.msg import Float32,Bool,UInt16
+import time
+from rclpy.node import Node
+import rclpy
+import transforms3d as tfs
+import tf_transformations as tf
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import Twist
+from M3Pro_demo.PID import *
+</code></pre>
+<p>Инициализация программы, создание издателей (publisher) и подписчиков (subscriber):</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.init_joints = [90, 150, 12, 20, 90, 0]
+    self.cur_distance = 0.0
+    self.track_flag = True
+    self.grasp_Dist = 240
+    # Initialize chassis PID adjustment parameters
+</code></pre>
+<pre><code>    self.linearx_PID = (0.5, 0.0, 0.2)
+    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    self.CurEndPos = [0.15326204031848129,
+0.00021945213146852945, 0.3441362743447702, 6.061238269342215e-
+05, -0.03490672896787105, -2.909509128997985e-05]
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.pubSixArm(self.init_joints)
+    #Subscribe to the topic of object location information
+    self.pos_sub = Subscriber(self, Position, '/pos_xyz')
+    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    self.pub_CurJoints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.reset_pub = self.create_publisher(Bool,&quot;reset_flag&quot;,1)
+    self.CmdVel_pub = self.create_publisher(Twist,&quot;cmd_vel&quot;,1)
+    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    self.cur_joints = self.init_joints
+    self.pubSixArm(self.init_joints)
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.get_current_end_pos()
+    self.ts = ApproximateTimeSynchronizer([self.pos_sub], 1,
+0.5,allow_headerless=True)
+    self.ts.registerCallback(self.callback)
+    self.adjust_dist = False
+    self.start_grasp = False
+    self.px = 0.0
+    self.py = 0.0
+    self.target_servox=90
+    self.target_servoy=180
+    self.xservo_pid = PositionalPID(0.25, 0.1, 0.05)
+    self.yservo_pid = PositionalPID(0.25, 0.1, 0.05)
+    self.y_out_range = False
+    self.x_out_range = False
+</code></pre>
+<pre><code>    self.a = 0
+    self.b = 0
+    self.XY_Track_flag = True
+    self.Done_flag = True
+    self.PID_init()
+</code></pre>
+<p>Функция обратного вызова (callback) для топика с информацией о положении объекта:</p>
+<pre><code>def callback(self,msg):
+    center_x, center_y = msg.x,msg.y
+    cur_depth = msg.z
+    print(&quot;cur_depth: &quot;,cur_depth)
+    #If the center point of the object is not in the middle of
+the image and the robot tracking is enabled, call self.XY_track
+to control the robot to track
+    if (abs(center_x-320) &gt;10 or abs(center_y-240)&gt;10) and
+self.XY_Track_flag==True:
+        self.XY_track(center_x,center_y)
+        print(&quot;Tracking&quot;)
+        print(&quot;-------------------------------------&quot;)
+    #If the center point of the object is in the middle of the
+image and the last tracking and gripping is completed, then
+enable chassis control and disable robot tracking
+    if abs(center_x-320) &lt;10 and abs(center_y-240)&lt;10 and
+self.Done_flag==True:
+        self.adjust_dist = True
+        self.XY_Track_flag = False
+        print(&quot;Adjust it.&quot;)
+        print(&quot;-------------------------------------&quot;)
+    #If the current distance is not equal to 999, it means the
+distance is valid and chassis control is enabled, then calculate
+the distance between the object and the car base_link
+    if cur_depth!=999.0 and self.adjust_dist == True:
+        get_dist =
+self.compute_heigh(center_x,center_y,cur_depth)
+</code></pre>
+<pre><code>        self.cur_distance = math.sqrt(get_dist[1] ** 2 +
+get_dist[0]** 2)*1000
+        print(&quot;cur_distance: &quot;,self.cur_distance)
+        #If the calculated distance is not in the range
+[240,260], call self.move_dist to control the chassis to adjust
+the distance
+        if abs(self.cur_distance - 250.0)&gt;10:
+            dist_adjust = self.cur_distance
+            self.move_dist(dist_adjust)
+        #If the calculated distance is in the interval
+[240,260], then enable the grip flag and disable chassis control
+        else:
+            self.start_grasp = True
+</code></pre>
+<pre><code>            self.adjust_dist = False
+    #If the gripping flag is enabled, it means that the object's
+location information topic can be published
+    if self.start_grasp == True:
+        self.pubCurrentJoints()
+        self.start_grasp = False
+        self.Done_flag = False
+        self.pubVel(0,0,0)
+        pos = AprilTagInfo()
+        pos.x = center_x
+        pos.y = center_y
+        pos.z = cur_depth
+        #Buzzer sounds once
+        self.Beep_Loop()
+        reset = Bool()
+        reset.data  = True
+        #Publish a topic about resetting the object picking
+frame, and place it in the process of picking to identify other
+objects
+        self.reset_pub.publish(reset)
+        self.pos_info_pub.publish(pos)
+    # If the distance is invalid, then issue a stop command
+</code></pre>
+<pre><code>    if cur_depth==999.0:
+        print(&quot;Invalid depth.&quot;)
+        self.pubVel(0,0,0)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">← 9.Wood block shape sorting</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code →</a></nav>
+</main>
+</body></html>

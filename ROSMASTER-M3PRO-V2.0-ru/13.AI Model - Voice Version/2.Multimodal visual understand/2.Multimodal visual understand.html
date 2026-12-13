@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мультимодальное визуальное понимание — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><div class="sec">13.AI Model - Voice Version</div><a class="pg" href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">1.Semantic understand and command follow</a><a class="pg active" href="../../13.AI Model - Voice Version/2.Multimodal visual understand/2.Multimodal visual understand.html">2.Multimodal visual understand</a><a class="pg" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">3. Multimodal Large Model+robotic arm gripping</a><a class="pg" href="../../13.AI Model - Voice Version/4.Multimodal visual understand+SLAM navigation/4.Multimodal visual understand+SLAM navigation.html">4.Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation.html">5.Robotic arm gripping+Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/6.Intention estimation/6.Intention estimation.html">6.Intention estimation</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 13.AI Model - Voice Version</div>
+<h1>Мультимодальное визуальное понимание</h1>
+<p>Мультимодальное визуальное понимание</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>2.1 Описание содержания</li>
+<li>2.2 Запуск агента</li>
+<li>
+<ol start="3">
+<li>Запуск примеров</li>
+</ol>
+</li>
+<li>3.1 Запуск программы</li>
+<li>3.2 Тестовые примеры<ul>
+<li>3.2.1 Пример 1</li>
+<li>3.2.2 Пример 2</li>
+</ul>
+</li>
+<li>
+<ol start="4">
+<li>Разбор исходного кода</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<p>Базовый уровень: запустите пример программы, чтобы робот наблюдал за окружением и выполнял задачи по указаниям.</p>
+<p>Продвинутый уровень: разберите ключевой исходный код, представленный в этом разделе.</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом курсе в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал на хосте, а затем ввести команду входа в контейнер Docker. После входа в контейнер Docker вводите упомянутые в этом разделе команды в терминале. С инструкциями по входу в контейнер Docker с хоста ознакомьтесь в разделе «Вход в Docker робота (для пользователей Raspberry Pi 5)» руководства [0. Инструкция и шаги установки]. Для плат Orin и NX просто откройте терминал и вводите упомянутые в этом разделе команды.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: если агент уже запущен, повторно запускать его не нужно.</p>
+<p>Введите следующую команду в терминале робота:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале будет выведена следующая информация, означающая успешное подключение:</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примеров</h2>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>Откройте терминал на роботе и введите следующую команду:</p>
+<pre><code>ros2 launch multi_brains llm_agent_control.launch.py
+</code></pre>
+<p>Либо можно использовать короткую команду:</p>
+<pre><code>multi_brains
+</code></pre>
+<p>Дождитесь завершения программы инициализации, как показано на рисунке ниже:</p>
+<p><img alt="рисунок" src="assets/img_077429c3a6ac199d.png" /></p>
+<h2 id="32">3.2 Тестовые примеры</h2>
+<p>Эти тестовые примеры приведены только для демонстрации; пользователи могут создавать собственные диалоговые команды.</p>
+<p>«Скажите, какие объекты находятся перед вами и для чего они нужны. Проверьте, есть ли перед вами синий кубик и упаковка салфеток. Если есть — кивните головой, если нет — покачайте головой».</p>
+<h3 id="321-1">3.2.1 Пример 1</h3>
+<p>Сначала разбудите робота командой «Hello yahboom». Робот ответит. После звукового сигнала о начале записи пользователь может говорить. Робот выполняет динамическое обнаружение звука: если есть звуковая активность, он выводит «1-1-1-1»; если активности нет — «---------». После окончания речи выполняется обнаружение конца записи: если тишина длится более 1,5 секунды, запись останавливается. Робот сначала отвечает пользователю, затем выполняет действия по указаниям и одновременно печатает в терминале следующую информацию:</p>
+<p><img alt="рисунок" src="assets/img_b530b2901817e49e.png" /></p>
+<p>Вид с камеры робота:</p>
+<p><img alt="рисунок" src="assets/img_aceea5bc926727be.png" /></p>
+<p>[!IMPORTANT]</p>
+<p>Обратите внимание:</p>
+<p>У робота есть краткосрочная память. После активации все взаимодействия сохраняются в контекстной памяти истории большой языковой модели AI. Робот очищает накопленную память только тогда, когда пользователь явно просит завершить текущую задачу или даёт похожую команду, например просит робота остановиться или отдохнуть.</p>
+<h3 id="322-2">3.2.2 Пример 2</h3>
+<p>Разбудите робота и произнесите тестовую команду. В терминале печатается следующая информация:</p>
+<p><img alt="рисунок" src="assets/img_4a47c7e00c48f628.png" /></p>
+<p>Вид с камеры робота:</p>
+<p><img alt="рисунок" src="assets/img_fc10716accbfebda.png" /></p>
+<h2 id="4">4. Разбор исходного кода</h2>
+<p>Путь к исходному коду действий робота:</p>
+<pre><code>~/M3Pro_ws/src/multi_brains/multi_brains/action_service.py
+</code></pre>
+<p>Исходный код сервиса модели:</p>
+<pre><code>~/M3Pro_ws/src/multi_brains/multi_brains/model_service.py
+</code></pre>
+<p>Основная программа, реализующая функцию визуального наблюдения робота, — метод <code>seewhat</code> в программе <code>action_service.py</code>:</p>
+<p>Функция сохраняет и отображает изображение с последнего ракурса, а затем отправляет запрос узлу (node) <code>model_service</code> с просьбой передать это изображение агенту (agent) multi_brains в Dify.</p>
+<pre><code class="language-python">    def seewhat(self):
+        &quot;&quot;&quot;
+      Save the current view image and send it as feedback to the
+Dify agent.
+        &quot;&quot;&quot;
+        self.save_single_image()
+        msg=LlmRequest()
+        msg.llm_request=self.actionlog.get_text(&quot;image_feedback&quot;)
+</code></pre>
+<pre><code class="language-python">        msg.robot_feedback=True
+        self.llm_request_pub.publish(msg)
+        return None
+</code></pre>
+<pre><code class="language-python">    def save_single_image(self):
+        &quot;&quot;&quot;保存一张图片 / Save a single image&quot;&quot;&quot;
+        cv_image = self.bridge.imgmsg_to_cv2(self.image_msg, &quot;bgr8&quot;)
+        cv2.imwrite(self.image_cache_path, cv_image)
+        time.sleep(0.05)
+        display_thread = threading.Thread(target=self.__display_saved_image)
+        display_thread.start()
+</code></pre>
+<pre><code class="language-python">    def __display_saved_image(self):
+        &quot;&quot;&quot;
+        显示已保存的图片4秒后关闭窗口 / Display the saved image for 4 seconds before closing the window
+        &quot;&quot;&quot;
+        try:
+            img = cv2.imread(self.image_cache_path)
+            if img is not None:
+                cv2.imshow(&quot;Saved Image&quot;, img)
+                cv2.waitKey(4000)  # 等待4秒 / Wait for 4 seconds
+                cv2.destroyAllWindows()
+            else:
+                self.get_logger().error(
+                    &quot;Failed to load saved image for display.&quot;
+                )  # Failed to load the saved image for display...
+        except Exception as e:
+            self.get_logger().error(f&quot;Error displaying image: {e}&quot;)  # An error occurred while displaying the image...
+</code></pre>
+<p>Кроме того, функция <code>llm_request_callback</code> в <code>model_service.py</code> используется для приёма запросов на обращение к агенту <code>multi_brains</code>.</p>
+<p>Если поле <code>llm_request</code> в сообщении-запросе указывает на запрос с изображением, формируется список <code>[msg.llm_request, 'image_request', True]</code> и добавляется в очередь обработки запросов к модели.</p>
+<pre><code class="language-python">    def llm_request_callback(self, msg:LlmRequest):
+        '''
+        话题回调函数,接收调用模型请求并放入队列中 / Topic callback function, receive model request and put into queue
+        '''
+</code></pre>
+<pre><code class="language-python">        if self.debug_mode:
+            self.get_logger().info(f&quot;robot_feedback: {msg.robot_feedback},llm_request:{msg.llm_request}&quot;)
+        if msg.robot_feedback:
+            # Robot Feedback Request
+            if msg.llm_request==self.syslog.get_text(&quot;image_feedback&quot;):
+                self.llm_handler_queue.put([msg.llm_request,'image_request',True])
+            elif msg.llm_request ==&quot;finish&quot;:
+                # Upon receiving the finish command from dify-agent, the current task cycle ends. This clears the historical context and starts a new task cycle.
+                self.clear_request_queue() # Clear the request queue
+                self.dify_llmclient.reset_conversation()  # Reset session
+            else:
+                #Regular robot feedback results
+                if self.debug_mode:
+                    self.get_logger().info(self.syslog.get_text(&quot;system_log_4&quot;))
+                self.llm_handler_queue.put([msg.llm_request,'text_request',True])
+        else:
+            # Model requests from other sources
+            self.llm_handler_queue.put([msg.llm_request,'text_request',None])
+</code></pre>
+<nav class="pager"><a class="prev" href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">← 1.Semantic understand and command follow</a> <a class="next" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">3. Multimodal Large Model+robotic arm gripping →</a></nav>
+</main>
+</body></html>

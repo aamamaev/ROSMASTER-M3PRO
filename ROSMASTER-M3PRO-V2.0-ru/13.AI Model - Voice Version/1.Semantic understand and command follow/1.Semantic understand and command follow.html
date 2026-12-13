@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Семантическое понимание и выполнение инструкций — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><div class="sec">13.AI Model - Voice Version</div><a class="pg active" href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">1.Semantic understand and command follow</a><a class="pg" href="../../13.AI Model - Voice Version/2.Multimodal visual understand/2.Multimodal visual understand.html">2.Multimodal visual understand</a><a class="pg" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">3. Multimodal Large Model+robotic arm gripping</a><a class="pg" href="../../13.AI Model - Voice Version/4.Multimodal visual understand+SLAM navigation/4.Multimodal visual understand+SLAM navigation.html">4.Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation.html">5.Robotic arm gripping+Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/6.Intention estimation/6.Intention estimation.html">6.Intention estimation</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 13.AI Model - Voice Version</div>
+<h1>Семантическое понимание и выполнение инструкций</h1>
+<p>Семантическое понимание и выполнение инструкций</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>2.1 Описание содержания</li>
+<li>2.2 Запуск агента</li>
+<li>
+<ol start="3">
+<li>Запуск примеров</li>
+</ol>
+</li>
+<li>3.1 Запуск программы</li>
+<li>3.2 Тестовые примеры<ul>
+<li>3.2.1 Пример 1</li>
+<li>3.2.2 Пример 2</li>
+</ul>
+</li>
+<li>
+<ol start="4">
+<li>Разбор кода</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>Решение типичных проблем</li>
+</ol>
+</li>
+<li>5.1 Излишняя чувствительность записи с микрофона</li>
+<li>5.2 Недостаточная чувствительность записи с микрофона</li>
+<li>5.3 Программная настройка чувствительности распознавания речи</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<ol>
+<li>После запуска программы большой языковой модели пользователи могут общаться с роботом с помощью голосового диалога. Голосовая команда пользователя сначала преобразуется в текст большой языковой моделью распознавания речи, затем текстогенерирующая большая языковая модель и визуальная мультимодальная модель точно понимают указания и речь пользователя. Наконец, робот выполняет заданные действия в соответствии с указаниями пользователя и отвечает ему.</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом разделе курса в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал на хосте и ввести команду входа в контейнер Docker. После входа в контейнер Docker вводите упомянутые в этом разделе курса команды в терминале. С инструкциями по входу в контейнер Docker с хоста ознакомьтесь в разделе «Вход в Docker робота (для пользователей Raspberry Pi 5)» руководства [0. Инструкция и шаги установки]. Для плат Orin и NX просто откройте терминал и вводите упомянутые в этом разделе курса команды.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: перед тестированием всех примеров необходимо запустить агент в Docker. Если он уже запущен, повторно запускать его не нужно.</p>
+<p>Введите следующую команду в терминале робота:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале будет выведена следующая информация, означающая успешное подключение:</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примеров</h2>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>Откройте терминал на роботе и введите следующую команду для запуска программы:</p>
+<pre><code>ros2 launch multi_brains llm_agent_control.launch.py
+</code></pre>
+<p>Либо можно использовать короткую команду:</p>
+<pre><code>multi_brains
+</code></pre>
+<p>После инициализации будет показано следующее:</p>
+<p><img alt="рисунок" src="assets/img_ef2437485f8c2e08.png" /></p>
+<h2 id="32">3.2 Тестовые примеры</h2>
+<p>Ниже приведены два примера тестовых команд; пользователи могут создавать собственные команды тестирования.</p>
+<p>«Пожалуйста, быстро проедьте вперёд на 1 метр, затем медленно отъедьте назад на 0,5 метра, как черепаха, потом поверните налево на 30 градусов, направо на 90 градусов, затем сместитесь влево на 0,5 метра, а после — вправо на 10 сантиметров. Выполните танец, а затем расскажите мне шутку о кошках и собаках».</p>
+<h3 id="321-1">3.2.1 Пример 1</h3>
+<p>Сначала разбудите робота командой «Hello yahboom». Робот ответит. После звукового сигнала о начале записи пользователь может говорить. Робот выполняет динамическое обнаружение звука: если есть звуковая активность, он выводит «1-1-1-1»; если активности нет — «---------». После окончания речи выполняется обнаружение конца записи: если тишина длится более 1,5 секунды, запись останавливается. Робот сначала отвечает пользователю, затем выполняет действия по указаниям, а в терминале печатается следующая информация:</p>
+<p>Интерпретация ответа большой языковой модели:</p>
+<p>Вывод большой языковой модели слоя принятия решений: 1. Быстро вперёд на 1 метр, медленно назад на 0,5 метра, повернуть налево на 30 градусов, направо на 90 градусов, сместиться влево на 0,5 метра, сместиться вправо на 0,1 метра.</p>
+<p>Вывод большой языковой модели слоя принятия решений: "action": ['set_cmdvel(0.5, 0, 0, 2)', 'set_cmdvel(-0.1, 0, 0, 5)', 'move_left(30, 1.5)', 'move_right(90, 1.5)', 'set_cmdvel(0, 0.5, 0, 1)', 'set_cmdvel(0, -0.1, 0, 1)'], "response": Хорошо, сейчас начну выполнять ваши указания: сначала быстро вперёд, затем медленно назад, а потом кружиться туда-сюда, словно сложный танец!</p>
+<p>"action": ['finishtask()'], "response": Я выполнил все действия — кажется, я завершил прекрасное танцевальное выступление! Если вам понадобится помощь с другими задачами, просто скажите!</p>
+<p>Список действий включает finish()</p>
+<p><img alt="рисунок" src="assets/img_bbfb97bc35a34eb8.png" /></p>
+<h3 id="322-2">3.2.2 Пример 2</h3>
+<p>Аналогично примеру 1: после пробуждения и произнесения речи робот отвечает пользователю и по указаниям выполняет танец.</p>
+<p><img alt="рисунок" src="assets/img_4839c3f97d9ffe2a.png" /></p>
+<h2 id="4">4. Разбор кода</h2>
+<p>В этом разделе курса используется базовый программный каркас физического (телесного) интеллекта AI. С разбором кода ознакомьтесь в главе [1. Основы больших языковых моделей AI — 4. Разбор основного исходного кода].</p>
+<h2 id="5">5. Решение типичных проблем</h2>
+<h2 id="51">5.1 Излишняя чувствительность записи с микрофона</h2>
+<p>Если после того, как вы закончили говорить, VAD (Voice Activity Detection — обнаружение активности речи) постоянно выводит «1-1-1-1», значит, обнаружение VAD слишком чувствительное. В первую очередь отрегулируйте чувствительность микрофона; настройка чувствительности на уровне программного обеспечения, как правило, почти не требуется.</p>
+<p>Сначала подключитесь по VNC к экрану компьютера робота, нажмите на панель вариантов в правом верхнем углу и найдите пункт Settings.</p>
+<p>[!NOTE]</p>
+<p>Способ аналогичен для моделей Raspberry Pi 5: в обоих случаях чувствительность микрофона настраивается в настройках в правом верхнем углу, отличается только стиль интерфейса.</p>
+<p><img alt="рисунок" src="assets/img_79434fd41a89064c.png" /></p>
+<p>Прокрутите список настроек слева вниз, найдите раздел Sound, а на странице Sound — поле Input (Input Device). Перетащите расположенный под ним ползунок Volume, чтобы отрегулировать чувствительность. Подбирайте подходящее значение во время записи.</p>
+<p><img alt="рисунок" src="assets/img_783aa4cd947d1aad.png" /></p>
+<h2 id="52">5.2 Недостаточная чувствительность записи с микрофона</h2>
+<p>Если говорящий находится далеко от робота, VAD (Voice Activity Detection) может не обнаружить активность речи, и запись прекратится раньше, чем говорящий закончит фразу. В этом случае выполните шаги из раздела 5.1 «Излишняя чувствительность записи с микрофона» и соответствующим образом увеличьте чувствительность микрофона.</p>
+<p>Примечание:</p>
+<p>Если чувствительность микрофона увеличена слишком сильно, это может приводить к ложному распознаванию окружающего шума: шум будет приниматься за активность речи.</p>
+<h2 id="53">5.3 Программная настройка чувствительности распознавания речи</h2>
+<p>Путь к файлу конфигурации пакета <code>multi_brains</code>:</p>
+<pre><code>~/M3Pro_ws/multi_brains_file/multi_brains_setting.yaml
+</code></pre>
+<p>Найдите параметр <code>VAD_MODE</code>. Диапазон параметра — 1–3; чем больше число, тем выше чувствительность обнаружения активности речи VAD.</p>
+<pre><code class="language-text">####################
+#ASR function setting
+#语音识别功能设置
+####################
+USE_OLINE_ASR : True                                  # Whether to use online ASR
+ASR_SUPPLIER  : 'aliyun'                              # ASR Supplier (only effective when using online ASR): Chinese mainland: aliyun, International: xunfei
+OLINE_ASR_MODEL : 'paraformer-realtime-v2'
+ASR_THREASHOLD : 3                                    # ASR识别结果阈值,单位：字符 / ASR recognition result threshold. Unit: characters
+WAKEUP_THREASHOLD : 5.0                               # 唤醒时间阈值，防止WAKEUP_THREASHOLD时间内被多次唤醒，单位：秒 / Wake-up time threshold, preventing multiple awakenments within the WAKEUP_THREASHOLD time, unit: seconds
+VAD_MODE: 1                                           # vad灵敏度 / VAD sensitivity
+MAX_SILENCE_FRAMES: 90                                # 尾音时长检测，单位：帧数 / Tail sound duration detection, unit: frames
+</code></pre>
+<nav class="pager"><a class="prev" href="../../12.AI Model Development/10. Core module testing tools/10. Core module testing tools.html">← 10. Core module testing tools</a> <a class="next" href="../../13.AI Model - Voice Version/2.Multimodal visual understand/2.Multimodal visual understand.html">2.Multimodal visual understand →</a></nav>
+</main>
+</body></html>

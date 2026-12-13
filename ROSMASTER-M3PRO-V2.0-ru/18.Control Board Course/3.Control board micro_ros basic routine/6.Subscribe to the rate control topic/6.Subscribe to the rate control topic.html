@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6.Subscribe to the rate control topic — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg active" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>6.Subscribe to the rate control topic</h1>
+<h2 id="_1">Подписка на топик управления скоростью</h2>
+<p>Подписка на топик управления скоростью</p>
+<ol>
+<li>
+<p>Цель эксперимента</p>
+</li>
+<li>
+<p>Подключение оборудования</p>
+</li>
+<li>
+<p>Анализ основного кода</p>
+</li>
+<li>
+<p>Компиляция, загрузка и прошивка</p>
+</li>
+<li>
+<p>Результаты эксперимента</p>
+</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Изучите компонент STM32-microROS, подключение к среде ROS2 и подписку на топики (topic), управляющие скоростью автомобиля.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, плата управления STM32 имеет четыре драйвера двигателей с энкодером (encoder) и четыре интерфейса; подключите четыре двигателя к этим интерфейсам. Соответствие имён четырёх интерфейсов двигателей: левое переднее колесо → M1, левое заднее колесо → M2, правое переднее колесо → M3, правое заднее колесо → M4.</p>
+<p>Поскольку двигателям с энкодером требуются высокое напряжение и большой ток, их необходимо питать от батареи.</p>
+<p>С помощью кабеля Type-C соедините порт USB основной платы и порту USB Connect платы управления STM32.</p>
+<p><img alt="рисунок" src="assets/img_89d51b17a995b7c0.png" /></p>
+<p>Примечание: плат управления существует много типов. Здесь в качестве примера взята основная плата серии Jetson Orin с прошитой по умолчанию заводской прошивкой.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы в виртуальной машине:</p>
+<pre><code>Board_Samples/Microros_Samples/Subscriber_twist
+</code></pre>
+<p>Создайте подписчика (subscriber) с именем "cmd_vel" и укажите тип ROS-топика geometry_msgs/msg/Twist.</p>
+<pre><code>RCCHECK(rclc_subscription_init_default(
+        &amp;twist_subscriber,
+        &amp;node,
+        ROSIDL_GET_MSG_TYPE_SUPPORT(geometry_msgs, msg, Twist),
+        &quot;cmd_vel&quot;));
+</code></pre>
+<p>Добавьте подписчика на топик cmd_vel в исполнитель (executor).</p>
+<pre><code>RCCHECK(rclc_executor_add_subscription(
+        &amp;executor,
+        &amp;twist_subscriber,
+        &amp;twist_msg,
+        &amp;twist_Callback,
+        ON_NEW_DATA));
+</code></pre>
+<p>Когда подписчик microROS получает данные топика cmd_vel, срабатывает функция обратного вызова twist_Callback и управляет движением робота в соответствии с принятыми значениями.</p>
+<pre><code>void twist_Callback(const void *msgin)
+{
+    const geometry_msgs__msg__Twist* msg = (const geometry_msgs__msg__Twist
+ *)msgin;
+    printf(&quot;cmd_vel:%.2f, %.2f, %.2f\n&quot;, msg-&gt;linear.x, msg-&gt;linear.y, msg-
+&gt;angular.z);
+    Motion_Ctrl_Car(msg-&gt;linear.x, msg-&gt;linear.y, msg-&gt;angular.z);
+}
+</code></pre>
+<p>Вызывайте rclc_executor_spin_some в цикле, чтобы microROS работал нормально.</p>
+<pre><code>while (ros_error &lt; 3)
+    {
+        rclc_executor_spin_some(&amp;executor, RCL_MS_TO_NS(ROS2_SPIN_TIMEOUT_MS));
+        if (ping_microros_agent() != RMW_RET_OK) break;
+        vTaskDelayUntil(&amp;lastWakeTime, 10);
+        // vTaskDelay(pdMS_TO_TICKS(100));
+    }
+</code></pre>
+<h2 id="4">4. Компиляция, загрузка и прошивка</h2>
+<p>Выберите проект для компиляции в интерфейсе управления файлами STM32CUBEIDE и нажмите кнопку компиляции на панели инструментов, чтобы запустить компиляцию.</p>
+<p><img alt="рисунок" src="assets/img_628d8e76e8884579.png" /></p>
+<p>Если ошибок и предупреждений нет, компиляция завершена.</p>
+<p><img alt="рисунок" src="assets/img_4a2df2edfc8534a5.png" /></p>
+<p>Поскольку порт связи агента microROS используется совместно с портом прошивки, рекомендуется использовать инструмент STlink для загрузки прошивки.</p>
+<p>Если вы прошиваете через последовательный порт, сначала подключите кабель Type-C к порту USB компьютера, войдите в режим загрузки через последовательный порт, прошейте прошивку, а затем подключите кабель обратно к порту USB основной платы.</p>
+<h2 id="5">5. Результаты эксперимента</h2>
+<p>Примечание: при управлении двигателями автомобиля через ROS2 они будут вращаться. Сначала поднимите автомобиль в воздух, чтобы он не разъезжался по столу.</p>
+<p>Индикатор MCU_LED мигает каждые 200 миллисекунд.</p>
+<p>Если агент не запущен в терминале основной платы, введите следующую команду для его запуска. Если агент уже запущен, сначала остановите его, а затем запустите снова.</p>
+<pre><code>sh ~/start_agent.sh
+</code></pre>
+<p>После успешного подключения создаются узел (node) и подписчик.</p>
+<p><img alt="рисунок" src="assets/img_32bd53c1976e4581.png" /></p>
+<p>Откройте другой терминал и просмотрите узел /YB_Example_Node.</p>
+<pre><code>ros2 node list
+ros2 node info /YB_Example_Node
+</code></pre>
+<p>Опубликуйте данные в топик /cmd_vel, чтобы заставить роботизированный автомобиль двигаться вперёд со скоростью 0.5 м/с.</p>
+<pre><code>ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 0.5, y: 0.0,
+z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}&quot;
+</code></pre>
+<p>Опубликуйте данные в топик /cmd_vel, чтобы заставить роботизированный автомобиль вращаться со скоростью 1.5 рад/с.</p>
+<pre><code>ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 0.0, y: 0.0,
+z: 0.0}, angular: {x: 0.0, y: 0.0, z: 1.5}}&quot;
+</code></pre>
+<p>Опубликуйте данные в топик /cmd_vel, чтобы остановить роботизированный автомобиль.</p>
+<pre><code>ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist &quot;{linear: {x: 0.0, y: 0.0,
+z: 0.0}, angular: {x: 0.0, y: 0.0, z: 0.0}}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_b99f5254fac2aaaa.png" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">← 5.Subscribe to the bus servo topic</a> <a class="next" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic →</a></nav>
+</main>
+</body></html>

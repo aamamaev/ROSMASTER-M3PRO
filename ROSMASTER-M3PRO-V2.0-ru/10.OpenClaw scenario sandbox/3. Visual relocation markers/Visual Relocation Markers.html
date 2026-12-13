@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визуальные маркеры релокализации — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><div class="sec">10.OpenClaw scenario sandbox</div><a class="pg" href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">Map Description And Prop Placement</a><a class="pg" href="../../10.OpenClaw scenario sandbox/2. Build sand table map/Build Sand Table Map.html">Build Sand Table Map</a><a class="pg active" href="../../10.OpenClaw scenario sandbox/3. Visual relocation markers/Visual Relocation Markers.html">Visual Relocation Markers</a><a class="pg" href="../../10.OpenClaw scenario sandbox/4. Map mapping markers/Map Mapping Markers.html">Map Mapping Markers</a><a class="pg" href="../../10.OpenClaw scenario sandbox/5. OpenClaw scenario sandbox comprehensive case/OpenClaw Scenario Sandbox Comprehensive Case.html">OpenClaw Scenario Sandbox Comprehensive Case</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 10.OpenClaw scenario sandbox</div>
+<h1>Визуальные маркеры релокализации</h1>
+<p><strong>Визуальные маркеры релокализации</strong></p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка
+   - 2.1 Подготовка карты
+   - 2.2 Запуск агента шасси MicroROS
+   - 2.3 Код метки ArUco</li>
+<li>Размещение кодов меток ArUco на карте</li>
+<li>Запись глобальных координат ArUco на карте</li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Цели обучения</h2>
+<p>После прохождения курса вы сможете:</p>
+<ul>
+<li>понимать принцип работы кодов меток ArUco при визуальной релокализации робота;</li>
+<li>освоить процесс записи глобальных координат меток с помощью инструмента apriltag_recorder_panel;</li>
+<li>понимать структуру данных и применение файла конфигурации apriltag_relocation.yaml.</li>
+</ul>
+<p>[!IMPORTANT]</p>
+<p>Это комплексный курс по карте песочницы, в котором описан полный процесс построения карты песочницы. Подробные принципы, отладка параметров и шаги работы приведены в главе [Навигация с комбинированием ограничений поз и визуальной релокализации]. Визуальная релокализация здесь является избыточным механизмом и не является обязательной, однако она обеспечивает более устойчивое позиционирование в различных средах и решает такие проблемы, как ошибки одометрии (odometry), деградация и путаница в похожих сценах.</p>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Подготовка карты</h2>
+<p>Сначала выполните построение сетчатой карты песочницы, карты поз и файла дорожной сети согласно предыдущему курсу.</p>
+<h2 id="22-microros">2.2 Запуск агента шасси MicroROS</h2>
+<p>Пропустите, если он уже запущен:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<h2 id="23-aruco">2.3 Код метки ArUco</h2>
+<p>Подготовьте коды меток ArUco. Их можно получить следующими способами:</p>
+<ul>
+<li>коды меток из пакета карты песочницы;</li>
+<li>скачать и распечатать коды меток из приложенных материалов.</li>
+</ul>
+<p>Определите размер кода метки</p>
+<p>С помощью измерительного инструмента измерьте фактическую длину стороны кода метки. Длина стороны кода метки, входящего в пакет карты песочницы, составляет 0.048 м.</p>
+<p><img alt="рисунок" src="assets/img_fa8e5314bfbc7e73.png" /></p>
+<p>Измените файл конфигурации обнаружения aritag:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Задайте размер равным фактическому. Если вы используете коды меток, идущие в комплекте с картой песочницы, размер по умолчанию — 0.048, менять ничего не нужно.</p>
+<pre><code>...
+apriltag:                 # node name
+  ros__parameters:
+    image_transport: raw  # image format: &quot;raw&quot; or &quot;compressed&quot;
+    family: 36h11         # tag family name: 16h5, 25h9, 36h11
+    size: 0.048             # default tag edge size in meter
+...
+</code></pre>
+<h2 id="3-aruco">3. Размещение кодов меток ArUco на карте</h2>
+<p>Место размещения зависит от ваших реальных потребностей. Метки можно размещать везде, где их видит камера, — на полу, стенах или в любом другом месте. Ниже приведён пример размещения меток.</p>
+<p>[!IMPORTANT]</p>
+<p>Функция релокализации срабатывает после перехода к целевому расположению. Если код метки попадает в поле зрения, выполняется глобальная релокализация для калибровки глобальной позиции робота; в противном случае выполняется сразу точная подстройка позиции.</p>
+<p><img alt="рисунок" src="assets/img_0e8b331c123d8205.png" /></p>
+<h2 id="4-aruco">4. Запись глобальных координат ArUco на карте</h2>
+<p>Запустите функцию записи положений кодов меток ArUco на карте:</p>
+<pre><code>ros2 launch m3pro_bringup record_tag.launch.py
+</code></pre>
+<p>После запуска интерфейс выглядит следующим образом. Слева появится панель aritag_recorder_panel.</p>
+<p>Когда код метки попадает в поле зрения камеры, на карте появляются tf-координаты и ID кода метки.</p>
+<p><img alt="рисунок" src="assets/img_3a96d2351899aa55.png" /></p>
+<p>В панели aritag_recorder_panel введите в поле ArUco ID идентификатор записываемой метки и нажмите Save (перед записью проверьте, точно ли позиционируется робот).</p>
+<p><img alt="рисунок" src="assets/img_7887a6f31e85a7cb.png" /></p>
+<p>Примечание:</p>
+<p>Перед записью положения метки, если вы обнаружите, что лазерный контур заметно отходит от контуров объектов окружения, как показано на рисунке ниже, это означает ошибку позиционирования. В этом случае перед записью положения выполните ручную релокализацию с помощью инструмента 2D Estimate.</p>
+<p><img alt="рисунок" src="assets/img_c0a6bba36d9d2ff0.png" /></p>
+<p>На рисунке ниже показано точное позиционирование: лазерный контур хорошо совпадает с контурами объектов окружения.</p>
+<p>Повторяйте описанные шаги, пока не будут записаны положения всех меток. Путь к файлу записи:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/aritag_relocation.yaml
+</code></pre>
+<p><img alt="рисунок" src="assets/img_66d57116ebc196a9.png" /></p>
+<p>Пример содержимого файла <code>aritag_relocation.yaml</code> в терминале: записаны позиция (position), ориентация (orientation) и <code>frame_id: map</code> для меток с ID 1 и 2.</p>
+<nav class="pager"><a class="prev" href="../../10.OpenClaw scenario sandbox/2. Build sand table map/Build Sand Table Map.html">← Build Sand Table Map</a> <a class="next" href="../../10.OpenClaw scenario sandbox/4. Map mapping markers/Map Mapping Markers.html">Map Mapping Markers →</a></nav>
+</main>
+</body></html>

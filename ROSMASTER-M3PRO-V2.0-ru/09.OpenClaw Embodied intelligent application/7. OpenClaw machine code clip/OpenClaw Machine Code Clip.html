@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Захват по машинному коду OpenClaw (OpenClaw Machine Code Clip) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>Захват по машинному коду OpenClaw (OpenClaw Machine Code Clip)</h1>
+<p>Захват по машинному коду OpenClaw</p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Демонстрационный пример</li>
+<li>Анализ исходного кода
+   - Функция <code>GetAprilTagIDs</code>
+   - Функция <code>GraspArUcoTarget</code></li>
+<li>Настройка параметров
+   - 5.1 Регулировка размера кода Aritag
+   - 5.2 Регулировка позы обнаружения и смещения захвата</li>
+</ol>
+<h1 id="1">1. Содержание курса</h1>
+<h2 id="_1">Цели обучения</h2>
+<p>В этой главе вы освоите следующие навыки:</p>
+<ul>
+<li>Освоите вызов инструментов OpenClaw MCP: научитесь использовать два ключевых инструмента MCP — <code>GetAprilTagIDs</code> и <code>GraspArUcoTarget</code> — для обнаружения и захвата по машинному коду.</li>
+<li>Приобретёте навык настройки параметров: сможете подбирать параметры обнаружения под реальные размеры используемых маркеров, улучшая результаты распознавания.</li>
+<li>Освоите задачи автономного захвата: сможете самостоятельно настроить и развернуть систему OpenClaw для автоматического распознавания и захвата указанных блоков с машинным кодом.</li>
+</ul>
+<h1 id="2">2. Подготовка</h1>
+<p>Запустите агент шасси MicroROS (если он уже запущен, перезапускать не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии (odometry), tf, вспомогательный узел манипулятора, камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, дополнительно запустите <code>openclaw_bridge</code>, иначе этот шаг можно опустить</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h1 id="3">3. Демонстрационный пример</h1>
+<p><strong>Совет:</strong></p>
+<p>Команды можно составлять в соответствии с собственными потребностями. Ниже приведён пример. Способ взаимодействия выберите любой; в качестве примера используется веб-чат WebChat.</p>
+<p>OpenClaw с помощью <code>GetAprilTagIDs</code> получает все идентификаторы машинных кодов в кадре, а через <code>GraspArUcoTarget</code> захватывает блок с соответствующим ID (в демонстрации используются входящие в комплект блоки 3x3x6 см; на практике можно захватывать блоки любого размера — угол и высоту схватывания захвата (gripper) можно настраивать параметрами).</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GraspArUcoTarget</code></td>
+<td><code>--target-id</code></td>
+<td>Захватить цель AprilTag с указанным ID</td>
+</tr>
+<tr>
+<td><code>GetAprilTagIDs</code></td>
+<td>нет</td>
+<td>Получить ID маркеров AprilTag в поле зрения</td>
+</tr>
+</tbody>
+</table></div>
+<p>Посмотрите, какие машинные коды находятся перед вами</p>
+<p><img alt="рисунок" src="assets/img_c32ca0c7d47b4b27.png" /></p>
+<p>Когда OpenClaw вызывает инструмент <code>GraspArUcoTarget</code>, автоматически создаётся изображение-проверка; путь к изображению:</p>
+<pre><code>$HOME/jetson/M3Pro_ws/multi_brains_file/atitag_detect.png
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f182556a928a817a.png" /></p>
+<p>Захват машинного кода с указанным ID</p>
+<p><img alt="рисунок" src="assets/img_5f26985599e369e8.png" /></p>
+<p>Аналогично, когда нужно вручную отладить и протестировать инструменты MCP, их можно вызывать через CLI в терминале (terminal)</p>
+<pre><code>robot_control call-tool GetAprilTagIDs
+</code></pre>
+<p><img alt="рисунок" src="assets/img_efebc0ffbf146fe5.png" /></p>
+<pre><code>robot_control call-tool GraspArUcoTarget --target-id 1
+</code></pre>
+<p><img alt="рисунок" src="assets/img_d1da6c8e262d3666.png" /></p>
+<h1 id="4">4. Анализ исходного кода</h1>
+<p>Путь к исходному коду</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h2 id="getapriltagids">GetAprilTagIDs</h2>
+<p>Эта функция получает информацию об идентификаторах, позе и угле всех машинных кодов AprilTag в текущем поле зрения.</p>
+<pre><code>    def GetAprilTagIDs(self)-&gt;list[bool, str | list[AritagDetectionResult]]:
+        '''Get the detections of ArUco tags in the current scene'''
+        # 1. Adjust the robotic arm to the detection pose, ensuring the camera
+can clearly capture the target in front
+        self._pubSix_Arm(self.waste_detect_pose)
+        time.sleep(2.0)
+</code></pre>
+<pre><code>        # 2. Call the underlying vision service to get detection results
+        if not self.get_aritag_client.wait_for_service(timeout_sec=8.0):
+            msg = &quot;GetArUcoTagPose service not available&quot;
+            self.get_logger().error(Fore.YELLOW + msg + Fore.RESET)
+            return [False, msg, []]
+</code></pre>
+<pre><code>        aritags:GetAprilTag.Response =
+self.get_aritag_client.call(GetAprilTag.Request())
+        if not aritags.success:
+            error_msg=aritags.message
+            self.get_logger().error(error_msg)
+            return [False, error_msg, []]
+</code></pre>
+<pre><code>        # 3. Save the current image for subsequent visual annotation
+        save_result=self.SeeWhat()
+        if  not save_result[0]:
+            return [False, f&quot;SeeWhat error:{save_result[1]}&quot;, []]
+</code></pre>
+<pre><code>        detect_result:list[AritagDetectionResult] = []
+        img=cv2.imread(self.image_path)
+</code></pre>
+<pre><code>        # 4. Iterate through each detected tag, calculate its spatial pose and
+rotation angle
+        for tag in aritags.detections:
+            # Reverse calculate the 3D pose in the real-world coordinate system
+from pixel coordinates (x, y)
+            tagpose:GetTargetPose.Response
+=self.get_pose_client.call(GetTargetPose.Request(x=tag.centre.x, y=tag.centre.y,
+radius=self.target_circle))
+            if not tagpose.success:
+                self.get_logger().warn(f&quot;Failed to get pose for tag ID:
+{tag.id}, GetArUcoTagPose error: {tagpose.message}&quot;)
+                continue
+</code></pre>
+<pre><code>            cx, cy = int(tag.centre.x), int(tag.centre.y)
+            cv2.circle(img, (cx, cy), 3, (0, 0, 255), -1)
+</code></pre>
+<pre><code>            cv2.putText(img, f&quot;{tag.id}&quot;, (cx + 10, cy -
+10),cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 255), 2)
+</code></pre>
+<pre><code>            for j in range(4):
+                px, py = int(tag.corners[j].x), int(tag.corners[j].y)
+                cv2.circle(img, (px, py), 4, (0, 255, 0), -1)
+</code></pre>
+<pre><code>            # Calculate the rotation angle of the tag relative to the bottom
+edge of the image (used for pose alignment during robotic arm grasping)
+            dx = tag.corners[1].x - tag.corners[0].x
+            dy = tag.corners[1].y - tag.corners[0].y
+            angle_deg = math.degrees(math.atan2(dy, dx))
+</code></pre>
+<pre><code>            # Package detection result: contains ID, 3D coordinates [x, y, z],
+and rotation angle
+            detect_result.append(AritagDetectionResult(tag.id,
+[tagpose.pose.position.x, tagpose.pose.position.y, tagpose.pose.position.z],
+angle_deg))
+            self.get_logger().info(f&quot;Tag ID: {tag.id}, Tag Pose: x=
+{tagpose.pose.position.x:.4f}, y={tagpose.pose.position.y:.4f}, z=
+{tagpose.pose.position.z:.4f}&quot;)
+</code></pre>
+<pre><code>        # 5. Save the image with annotation information for user to review
+recognition results
+        cv2.imwrite(self.atitag_detect_path, img)
+        return [True, &quot;&quot;, detect_result]
+</code></pre>
+<p>Описание основной логики:</p>
+<ol>
+<li>Регулировка позы обнаружения: сначала манипулятор перемещается в заранее заданную позицию обнаружения <code>waste_detect_pose</code>, обеспечивая оптимальный угол наблюдения камерой.</li>
+<li>Вычисление позы: с помощью сервиса <code>GetTargetPose</code> по пиксельной центральной точке маркера на изображению и данным калибровки камеры (внутренней и внешней) вычисляются реальное расстояние и высота маркера в системе координат робота.</li>
+<li>Вычисление угла: по пиксельным координатам четырёх углов маркера вычисляется угол рыскания (yaw). Это необходимо, чтобы манипулятор точно захватил блок.</li>
+</ol>
+<h2 id="grasparucotarget">GraspArUcoTarget</h2>
+<p>Эта функция реализует полный контур регулирования от распознавания до захвата.</p>
+<pre><code>    def GraspArUcoTarget(self, target_id:int):
+        '''Grasp the ArUco tag with the specified ID'''
+        # 1. Perform a global scan to get all currently visible machine code
+information
+        aritags_result=self.GetAprilTagIDs()
+        if not aritags_result[0]:
+            return [False, f&quot;Failed to get ArUco tag detections:
+{aritags_result[1]}&quot;]
+        aritags:list[AritagDetectionResult] = aritags_result[2]
+        if len(aritags) == 0:
+            return [False, &quot;No ArUco tags detected in the scene&quot;]
+</code></pre>
+<pre><code>        # 2. Find the specified target ID in the detection results
+        for tag in aritags:
+            if tag.id == target_id:
+                break
+        else:
+            return [False, f&quot;ArUco tag with ID {target_id} not found in current
+detections,available tags: {[tag.id for tag in aritags]}&quot;]
+</code></pre>
+<pre><code>        # 3. Coarse adjustment: adjust chassis position based on visual feedback
+to bring the target into the optimal grasping range of the robotic arm
+        adjusted_flag = False
+        # Check if X-axis distance (forward/backward) is too far
+        if tag.pose[0] &gt; self.waste_grasp_distance[0]:
+            adjusted_flag = True
+            delta_x = tag.pose[0] - self.waste_grasp_distance[0]
+            self.move_by_odom(distance=abs(delta_x), direction='forward')
+            self.get_logger().info(&quot;adjust x position finish&quot;)
+            time.sleep(3.0) #wait for camera to stabilize after movement
+</code></pre>
+<pre><code>        # Check if Y-axis offset (left/right deviation) is too large
+        if abs(tag.pose[1]) &gt; self.waste_grasp_distance[1]:
+            adjusted_flag = True
+            delta_y = tag.pose[1]
+            direction = 'left' if delta_y &gt; 0 else 'right'
+            self.move_by_odom(distance=abs(delta_y), direction=direction)
+            self.get_logger().info(&quot;adjust y position finish&quot;)
+            time.sleep(3.0) #wait for camera to stabilize after movement
+</code></pre>
+<pre><code>        # 4. Fine adjustment: after moving the chassis, re-call visual detection
+to get more accurate target pose
+        if adjusted_flag:
+            aritags_result=self.GetAprilTagIDs()
+            if not aritags_result[0]:
+                return [False, f&quot;Failed to get ArUco tag detections after
+adjustment: {aritags_result[1]}&quot;]
+            aritags:list[AritagDetectionResult] = aritags_result[2]
+            for tag in aritags:
+                if tag.id == target_id:
+                    break
+            else:
+</code></pre>
+<pre><code>                return [False, f&quot;ArUco tag with ID {target_id} not found after
+adjustment, available tags: {[tag.id for tag in aritags]}&quot;]
+</code></pre>
+<pre><code>        # 5. Angle normalization to ensure the robotic arm approaches the target
+at the correct angle
+        angle_normalized = self._normalize_angle_to_0_45(tag.angle_deg)
+        self.get_logger().info(f&quot;Tag ID: {tag.id}, Tag Angle:
+{tag.angle_deg:.2f} -&gt; Normalized Angle: {angle_normalized:.2f}&quot;)
+</code></pre>
+<pre><code>        # 6. Execute grasping action
+        self._grasp(tag.pose[0],
+                    tag.pose[1],
+                    tag.pose[2],
+                    grasp_pitch=self.grasp_offset[3],
+                    joint5_angle=int(angle_normalized))
+</code></pre>
+<pre><code>        # 7. Optional: automatically back up a distance after grasping
+        if self.enable_auto_back:
+            self.move_by_odom(direction='backward',
+distance=self.auto_back_dist)
+</code></pre>
+<pre><code>        return [True, f&quot;Grasped ArUco tag with ID {target_id} successfully&quot;]
+</code></pre>
+<p>Описание основной логики:</p>
+<ol>
+<li>Контур регулирования: применяется стратегия «наблюдение — перемещение — повторное наблюдение». Сначала визуально определяется, находится ли цель в диапазоне захвата; если она вне диапазона, шасси перемещается, затем снимок делается заново для уточнения позы — так устраняются накопленные ошибки.</li>
+<li>Выравнивание по координатам: <code>waste_grasp_distance</code> задаёт относительный диапазон координат, в котором манипулятору удобно выполнять захват. Программа автоматически вычисляет разницу и управляет шасси для компенсации.</li>
+<li>Подбор позы: угол поворота маркера обрабатывается функцией <code>_normalize_angle_to_0_45</code>, чтобы манипулятор при захвате был параллелен ребру блока — это повышает вероятность успеха.</li>
+</ol>
+<p>Сервис обнаружения кода Aritag</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/common_service.py
+</code></pre>
+<pre><code>from dt_apriltags import Detector
+self.aritag_detector = Detector(searchpath=['apriltags'],
+                    families='tag36h11',
+                    nthreads=2,
+                    quad_decimate=2.0,
+                    quad_sigma=0.0,
+                    refine_edges=1,
+                    decode_sharpening=self.apriltag_size,
+                    debug=0)
+        # AprilTag detection service
+        self.apriltag_service =
+self.create_service(GetAprilTag,'/get_apriltag_detections',self.detect_apriltags
+_callback)
+    def detect_apriltags_callback(self, request:GetAprilTag.Request,
+response:GetAprilTag.Response):
+</code></pre>
+<pre><code>        from apriltag_localization.msg import AprilTagDetection
+        if self.latest_image is None:
+            error_msg = 'No images are currently available. Please check if your
+camera is working properly.'
+            response.success = False
+            response.message = error_msg
+            self.get_logger().warn(error_msg)
+            return response
+        try:
+            gray_image = cv2.cvtColor(self.latest_image, cv2.COLOR_BGR2GRAY)
+            tags: list = self.aritag_detector.detect(gray_image,
+estimate_tag_pose=False, camera_params=None, tag_size=self.apriltag_size)
+            response.success = True
+            response.message = f'Detected {len(tags)} tags'
+            for tag in tags:
+                tag_info = AprilTagDetection()
+                tag_info.id = tag.tag_id
+                tag_info.centre.x = float(tag.center[0])
+                tag_info.centre.y = float(tag.center[1])
+                for j in range(4):
+                    tag_info.corners[j].x = float(tag.corners[j][0])
+                    tag_info.corners[j].y = float(tag.corners[j][1])
+                response.detections.append(tag_info)
+</code></pre>
+<pre><code>        except Exception as e:
+            response.success = False
+            response.message = f'AprilTag detection failed: {str(e)}'
+            self.get_logger().error(f'AprilTag detection failed: {str(e)}')
+</code></pre>
+<pre><code>        return response
+</code></pre>
+<h1 id="5">5. Настройка параметров</h1>
+<h2 id="51-aritag">5.1 Регулировка размера кода Aritag</h2>
+<p>Путь к файлу параметров:</p>
+<pre><code>$HOME/M3Pro_ws/src/m3pro_bringup/config/common.yaml
+</code></pre>
+<p>Сервис обнаружения кода Aritag по умолчанию ищет маркеры со стороной 0,02 метра. Если вы используете маркер другого размера, измените параметр в файле конфигурации.</p>
+<pre><code>...
+common_service:
+  ros__parameters:
+    apriltag_size: 0.02  #Modify to actual tag code size
+...
+</code></pre>
+<h2 id="52">5.2 Регулировка позы обнаружения и смещения захвата</h2>
+<p>При обнаружении маркеров манипулятор переводится в «позу обнаружения» и разделяет параметры <code>waste_detect_pose</code> и <code>waste_grasp_distance</code> с примером сортировки мусора. Как отрегулировать позу обнаружения и дистанцию захвата, рассказывается в руководстве [OpenClaw: сортировка мусора].</p>
+<p>Регулировка смещения захвата</p>
+<p>Расчёт точки захвата для блока с машинным кодом выполняется по центральной точке плоскости кода; смещения (offset) разделяются с примером [OpenClaw: отслеживание и захват манипулятором].</p>
+<p><img alt="рисунок" src="assets/img_30313bb3467e7f87.png" /></p>
+<pre><code>mcp_service:
+  ros__parameters:
+    #action_controller——Arm
+    GraspKeepPose: [90,125,3,0,90,140]         #Robotic arm grasp keep pose, 140
+is gripper open/close angle, 0-180, larger value means tighter grip
+    grasp_offset: [0.015,0.015,-0.03,2.0]      # Grasp offset x,y,z, grasp angle
+    auto_back_dist: 0.13                       # Auto back distance, unit:
+meters, auto back after grasp/place to avoid collision and entering costmap禁区
+</code></pre>
+<pre><code>    #auto back
+    enable_auto_back: True          # Whether to enable auto backward function
+</code></pre>
+<p><strong>Важно:</strong></p>
+<p>Функция автоназада <code>enable_auto_back</code> после захвата предусмотрена для того, чтобы при совместной работе с навигацией избежать столкновений с краями карты. Если нужно отключить автоназад, задайте в файле параметров <code>enable_auto_back</code> значение <code>False</code>.</p>
+<p>Описание параметра grasp_offset:</p>
+<p>Формат параметра <code>grasp_offset</code>: <code>[смещение x, смещение y, смещение z, угол захвата]</code>; значение по умолчанию — <code>[0.015, 0.015, -0.03, 2.0]</code>.</p>
+<p>Принципы регулировки:</p>
+<ol>
+<li>Смещение по оси X (вперёд/назад): положительное значение — точка захвата вперёд (от тела робота); отрицательное — точка захвата назад (к телу робота).</li>
+<li>Смещение по оси Y (влево/вправо): положительное значение — точка захвата влево (в левую сторону от направления движения робота вперёд); отрицательное — точка захвата вправо (в правую сторону).</li>
+<li>Смещение по оси Z (вверх/вниз): положительное значение — точка захвата вверх; отрицательное — вниз. Применяется, когда захват получается слишком высоким или низким; обычно компенсирует разницу высот между захватом и поверхностью объекта.</li>
+<li>Угол захвата (угол поворота захвата): единица измерения — радианы (rad). Применяется, когда нужно захватить объект под определённым углом; менять не рекомендуется.</li>
+</ol>
+<p>Шаги регулировки:</p>
+<ol>
+<li>Выполните операцию захвата и запишите направление отклонения между фактическим и идеальным положением захвата.</li>
+<li>Определите направление и знак корректировки по принципу правой системы координат.</li>
+<li>Измените соответствующий параметр смещения в <code>common.yaml</code> — изменения вступают в силу сразу после сохранения.</li>
+<li>Перезапустите сервис MCP, чтобы применить параметры:</li>
+</ol>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Пример:</p>
+<ul>
+<li>Ситуация: при захвате оранжевого блока манипулятор всегда оказывается примерно на 1 см правее.</li>
+<li>Анализ: направление по оси Y — вправо, нужна компенсация в положительном направлении (влево).</li>
+<li>Регулировка: измените значение <code>y</code> в <code>grasp_offset</code> с 0.015 на 0.025.</li>
+<li>Проверка: повторите захват и наблюдайте, улучшился ли результат.</li>
+</ul>
+<p>Правая система координат</p>
+<p><img alt="рисунок" src="assets/img_4a69979055b075df.png" /></p>
+<p>Ориентация системы координат транспортного средства</p>
+<p><img alt="рисунок" src="assets/img_8ece36a62d40e6f1.png" /></p>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">← OpenClaw Navigation Transfer</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol →</a></nav>
+</main>
+</body></html>

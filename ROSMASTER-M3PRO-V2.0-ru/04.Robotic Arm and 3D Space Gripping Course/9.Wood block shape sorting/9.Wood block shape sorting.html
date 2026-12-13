@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сортировка деревянных блоков по форме — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Сортировка деревянных блоков по форме</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет программе получать изображения с камеры, распознавать по введённым параметрам целевой формы форму деревянного блока на изображении, брать деревянный блок целевой формы и помещать его в заданное место.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа вашей материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хосте и введите команду входа в контейнер Docker. После входа в контейнер Docker вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хоста приведены в руководстве этого продукта: [Руководство по настройке и эксплуатации] → [Вход в Docker (для владельцев Raspberry Pi 5 — см. здесь)].</p>
+<p>Для материнской платы Orin просто откройте терминал и введите команды из этого раздела.</p>
+<p>Деревянные блоки, используемые в этом уроке: 30x30x30 мм, 30x30x60 мм и блоки 30x30 мм</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решатель манипулятора и драйвер камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте другой терминал и введите следующую команду, чтобы запустить программу хвата манипулятора:</p>
+<pre><code>ros2 run M3Pro_demo grasp_desktop
+</code></pre>
+<p><img alt="рисунок" src="assets/img_34e31540e9af488c.png" /></p>
+<p>Наконец, откройте третий терминал и введите следующую команду, чтобы запустить программу сортировки деревянных блоков по форме:</p>
+<pre><code>ros2 run M3Pro_demo shape_recognize
+</code></pre>
+<p>После запуска этой команды на втором терминале должна поступить информация из топика (topic) текущих углов, отправленная одним кадром, и один раз должна рассчитаться текущая поза, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_49bef2e93f485860.png" /></p>
+<p>Если информация о текущих углах не поступает и текущая поза не рассчитывается, то при преобразовании системы координат хват будет неточным. Поэтому закрывайте программу сортировки деревянных блоков по форме нажатием ctrl+c и перезапускайте её, пока программа хвата манипулятора не получит информацию о текущих углах и не рассчитает текущее положение концевого зажима.</p>
+<p>После запуска программы в терминал нужно ввести форму деревянного блока, который требуется отсортировать. Доступны три формы: прямоугольный параллелепипед 30x30x60 мм (Rectangle), куб 30x30x30 мм (Square) и цилиндр 30x30 мм (Cylinder). Допустим, мы хотим отсортировать прямоугольные параллелепипеды; в этом случае нужно ввести: Rectangle, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_9c5897d996da30ea.png" /></p>
+<p>После нажатия Enter появится цветной экран. Затем нажмите пробел, чтобы начать хват блока. Форма распознанного блока также появится на экране. Рассчитайте расстояние между распознанным блоком и base_link робота. Если расстояние находится в диапазоне [190, 210], просто опустите захват (gripper), возьмите блок и поместите его в заданное место. Если расстояние выходит за пределы [190, 210], управляйте шасси, чтобы переместить блок в диапазон [190, 210], затем опустите захват, возьмите блок и поместите его в заданное место.</p>
+<p><img alt="рисунок" src="assets/img_40e2fb9a2dcf2861.png" /></p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к исходному коду программы:</p>
+<p><strong>Плата Raspberry Pi 5.</strong></p>
+<p>Код программы находится в запущенном Docker; путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/shape_recognize.py</code>.</p>
+<p><strong>Материнская плата Orin.</strong> Путь к коду программы: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/shape_recognize.py</code></p>
+<p>Импортируйте необходимые библиотеки,</p>
+<pre><code>import cv2
+import os
+import numpy as np
+from cv_bridge import CvBridge
+import cv2 as cv
+from M3Pro_demo.Robot_Move import *
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,CurJoints
+from arm_msgs.msg import ArmJoints
+from std_msgs.msg import Float32,Bool,Int16
+import time
+import transforms3d as tfs
+import tf_transformations as tf
+import yaml
+import math
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import Twist
+from M3Pro_demo.compute_joint5 import *
+</code></pre>
+<p>Инициализация программы, создание издателей (publisher) и подписчиков (subscriber):</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.init_joints = [90, 100, 0, 0, 90, 0]
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    self.pub_pos_flag = False
+    #Define the array that stores the current end pose
+coordinates
+    self.CurEndPos = [0.1279009179959246,
+0.00023254956548456117, 0.1484898062979958,
+0.00036263794618046863, 1.3962632350758744,
+0.0003332603981328959]
+</code></pre>
+<pre><code>    #Dabai_DCW2 camera internal parameters
+    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    #Rotation matrix from the end to the camera
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.CmdVel_pub = self.create_publisher(Twist,&quot;cmd_vel&quot;,1)
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.TargetJoint5_pub = self.create_publisher(Int16,
+&quot;set_joint5&quot;, 10)
+    self.pubSixArm(self.init_joints)
+    #Get the current robot arm end pose coordinates
+    self.get_current_end_pos()
+    self.pubCurrentJoints()
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 1, 0.5)
+    self.ts.registerCallback(self.callback)
+    #Define the target wood block shape
+    self.Target_Shape = &quot;Cylinder&quot; #Rectangle  Square  Cylinder
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    self.adjust_dist = True
+    self.linearx_PID = (0.5, 0.0, 0.2)
+    self.linearx_pid = simplePID(self.linearx_PID[0] / 1000.0,
+self.linearx_PID[1] / 1000.0, self.linearx_PID[2] / 1000.0)
+    self.done_flag = True
+    self.joint5 = Int16()
+    self.corners = np.empty((4, 2), dtype=np.int32)
+    self.valid_dist = True
+    print(&quot;Init done.&quot;)
+</code></pre>
+<p>Функция обратного вызова (callback) для топика изображения:</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+    #Get color image topic data and use CvBridge to convert
+message data into image data
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    rgb_image = cv2.cvtColor(rgb_image, cv2.COLOR_RGB2BGR)
+    result_image = np.copy(rgb_image)
+    #Get color image topic data and use CvBridge to convert
+message data into image data
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+    frame = cv.resize(depth_image, (640, 480))
+    depth_to_color_image =
+cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0),
+cv2.COLORMAP_JET)
+    depth_image_info = frame.astype(np.float32)
+    #cv2.cvtColor converts the image from BGR to grayscale for
+subsequent image processing
+    gray_image = cv2.cvtColor(depth_to_color_image,
+cv2.COLOR_BGR2GRAY)
+    #Create an all-zero array with exactly the same shape and
+data type as gray_image
+    black_image = np.zeros_like(gray_image)
+    #Assign values to the array and copy the pixel values of the
+first 420 rows × the first 640 columns of the grayscale image to
+the same position in black_image
+    black_image[0:400, 0:640] = gray_image[0:400, 0:640]
+    #Threshold black_image and set all pixels with values &lt; 90
+to 0 (pure black)
+    black_image[black_image &lt; 90] = 0
+    cv2.circle(black_image, (320,240), 1, (255,255,255), 1)
+</code></pre>
+<pre><code>    gauss_image = cv2.GaussianBlur(black_image, (3, 3), 1)
+    #Convert the grayscale image to a binary image (black and
+white image)
+    _,threshold_img = cv2.threshold(gauss_image, 0, 255,
+cv2.THRESH_BINARY)
+    #Perform corrosion operation on the image to remove noise
+    erode_img = cv2.erode(threshold_img, np.ones((5, 5),
+np.uint8))
+    #Dilution operation on the image to connect the broken edges
+    dilate_img = cv2.dilate(erode_img, np.ones((5, 5),
+np.uint8))
+    #Find the contour according to the image and perform shape
+analysis. The returned contours are a list of contour points.
+</code></pre>
+<pre><code>    contours, hierarchy = cv2.findContours(dilate_img,
+cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    #Traverse each contour point list
+    for obj in contours:
+        area = cv2.contourArea(obj)
+        if area &lt; 2000 :
+            continue
+        #Draw the contour function to visualize the detected
+object contours
+        cv2.drawContours(depth_to_color_image, obj, -1, (255,
+255, 0), 4)
+        #Calculate the perimeter of the object
+        perimeter = cv2.arcLength(obj, True)
+        #Approximate the contour into a simpler polygon
+        approx = cv2.approxPolyDP(obj, 0.035 * perimeter, True)
+        self.corners = approx
+        cv2.drawContours(depth_to_color_image, approx, -1, (255,
+0, 0), 4)
+       # Calculate the number of edges
+        CornerNum = len(approx)
+        #print(CornerNum)
+        x, y, w, h = cv2.boundingRect(approx)
+        if CornerNum == 3: objType = &quot;triangle&quot;
+        elif CornerNum == 4:
+            side_lengths = []
+            for i in range(4):
+                p1 = approx[i]
+                p2 = approx[(i + 1) % 4]
+                side_lengths.append(np.linalg.norm(p1 - p2))  #
+Calculate the distance between two points
+            #Calculate the length of adjacent edges
+            side_lengths = np.array(side_lengths)
+            #Judge the error of two adjacent sides. If the error
+is within the range, the adjacent sides are considered equal,
+which is a square, otherwise it is a rectangle
+            if np.allclose(side_lengths[1], side_lengths[0],
+atol=50):  # Allow some small errors
+                objType = &quot;Square&quot;
+            else:
+                objType = &quot;Rectangle&quot;
+            #According to actual needs, if the number of sides
+is greater than 5, it is considered a circle, that is, the top
+of the cylinder
+        elif CornerNum &gt; 5:
+            objType = &quot;Cylinder&quot;
+        else:
+            objType = &quot;None&quot;
+        rect = cv2.minAreaRect(obj)
+        center = rect[0]
+</code></pre>
+<pre><code>        key = cv2.waitKey(1)
+        if key == 32:
+            self.pub_pos_flag = True
+            self.adjust_dist = True
+        if self.pub_pos_flag == True:
+            #If the shape of the currently detected wood block
+is the target shape wood block and the last clamping and
+placement process is completed
+            if objType == self.Target_Shape and self.done_flag
+== True:
+                #Extract the center coordinates of the target
+shape
+                cx = int(center[0])
+                cy = int(center[1])
+                #Calculate the depth information of the center
+point
+                dist = depth_image_info[int(cy),int(cx)]/1000
+                #Calculate the pose of the target shape block in
+the world coordinate system
+                pose = self.compute_heigh(cx,cy,dist)
+                #Calculate the distance between the target shape
+block and the car base_link
+                dist_detect = math.sqrt(pose[1] ** 2 + pose[0]**
+2)
+                dist_detect = dist_detect*1000
+                #If the distance is less than 13, modify the
+value of self.valid_dist to False, indicating an invalid
+distance
+                if dist_detect&lt;130:
+                    self.valid_dist = False
+                    print(&quot;Invalid dist.Plese restart the
+program.&quot;)
+                dist = 'dist: ' + str(dist_detect) + 'mm'
+                cv.putText(rgb_image, dist, (int(cx)+5,
+int(cy)+15), cv.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+                #If the distance is outside the range [190,
+210], and chassis adjustment is enabled and the distance is a
+valid distance, then call the self.move_dist function to control
+the chassis adjustment distance
+                if abs(dist_detect - 200.0)&gt;10 and
+self.adjust_dist==True and self.valid_dist == True:
+                    self.move_dist(dist_detect)
+                #If the distance is within the interval [190,
+210] and the distance is valid, then sort out the location
+information of the target shape and then publish the message
+                elif abs(dist_detect - 200.0)&lt;10 and
+self.valid_dist == True:
+                    self.pubVel(0,0,0)
+                    self.adjust_dist = False
+</code></pre>
+<pre><code>                    cx = int(center[0])
+                    cy = int(center[1])
+                    dist =
+depth_image_info[int(cy),int(cx)]/1000
+                    print(&quot;dist: &quot;,dist)
+                    if dist!=0:
+                        vx = self.corners[0][0][0] -
+self.corners[1][0][0]
+                        vy = self.corners[0][0][1] -
+self.corners[1][0][1]
+                        target_joint5 = compute_joint5(vx,vy)
+                        self.joint5.data = int(target_joint5)
+                        pos = AprilTagInfo()
+                        pos.x = float(cx)
+                        pos.y = float(cy)
+                        pos.z = float(dist)
+                        if self.pub_pos_flag == True:
+                            self.pub_pos_flag = False
+                            self.done_flag = False
+                            self.pos_info_pub.publish(pos)
+</code></pre>
+<pre><code>self.TargetJoint5_pub.publish(self.joint5)
+            cv2.circle(rgb_image,
+(int(center[0]),int(center[1])), 5, (0,255,255), 5)
+        cv2.putText(rgb_image, objType, (x + w // 2, y + (h
+//2)), cv2.FONT_HERSHEY_COMPLEX, 0.6, (0, 0, 0), 1)
+</code></pre>
+<pre><code>    cv2.imshow(&quot;depth_to_color_image&quot;, depth_to_color_image)
+    cv2.imshow(&quot;rgb_image&quot;, rgb_image)
+    key = cv2.waitKey(10)
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">← 8.Tracking and gripping color block</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects →</a></nav>
+</main>
+</body></html>

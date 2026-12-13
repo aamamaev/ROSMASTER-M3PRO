@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3. Robotic Arm Calibration — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><div class="sec">00.Configuration and Operation Guide</div><a class="pg" href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">1. Quick start handle to control the car</a><a class="pg" href="../../00.Configuration and Operation Guide/2. Log in to the car and view the code/2. Log in to the car and view the code.html">2. Log in to the car and view the code</a><a class="pg active" href="../../00.Configuration and Operation Guide/3. Robotic Arm Calibration/3. Robotic Arm Calibration.html">3. Robotic Arm Calibration</a><a class="pg" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">4. Enter the Docker (Raspberry Pi 5 users, see here)</a><a class="pg" href="../../00.Configuration and Operation Guide/6. Modify the firmware parameters of the car control board/6. Modify the firmware parameters of the car control board.html">6. Modify the firmware parameters of the car control board</a><a class="pg" href="../../00.Configuration and Operation Guide/7. Frequently Asked Questions and Precautions/7. Frequently Asked Questions and Precautions.html">7. Frequently Asked Questions and Precautions</a><a class="pg" href="../../00.Configuration and Operation Guide/9. instruction manual/9.instruction manual.html">9.instruction manual</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 00.Configuration and Operation Guide</div>
+<h1>3. Robotic Arm Calibration</h1>
+<h2 id="_1">Калибровка манипулятора</h2>
+<p>Механическая калибровка выполняется в два шага: калибровка среднего положения и калибровка смещения.</p>
+<h2 id="1-jetson-orin-nanonx-raspberry-pi-5">1. Версия Jetson Orin Nano/NX (для версий Raspberry Pi 5 этот раздел пропустите)</h2>
+<h2 id="1">1. Калибровка среднего значения</h2>
+<p>Если вы используете заводскую прошивку Yahboom, агент (agent) связи запустится автоматически при включении робота.</p>
+<p>На этом этапе введите команду, чтобы рука робота встала вертикально вверх — это упростит калибровку:</p>
+<pre><code>ros2 topic pub /arm6_joints arm_msgs/msg/ArmJoints {&quot;joint1: 90,
+joint2: 90, joint3: 90, joint4: 90, joint5: 90, joint6: 180,
+time: 1500&quot;} --once
+</code></pre>
+<p>Затем нажмите ctrl+c в терминале прокси, чтобы закрыть программу прокси, и снова выполните следующую команду, чтобы отпустить сервоприводы:</p>
+<pre><code>python3 ~/calibrate_arm.py
+</code></pre>
+<p>После запуска будет напечатана версия базовой платы управления V1.X. Если она не напечатана, нужно повторно запустить эту программу (либо прокси не закрыл коммуникационный последовательный порт). После запуска шесть сервоприводов можно свободно двигать — затем наблюдайте, какой сервопривод манипулятора не выпрямлен. Постарайтесь, чтобы манипулятор образовал прямую линию, а захват был полностью закрыт, приняв форму буквы «L», как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_aabce81c3abe4bfc.png" /></p>
+<p>Затем в терминале, где запущен <code>calibrate.py</code>, введите <code>y</code>, дождитесь завершения центровки и нажмите Enter, чтобы завершить калибровку. В процессе калибровки будут выведены значения состояния всех шести сервоприводов. Калибровка считается успешной только при state = 1.</p>
+<p>Выполните следующую команду в терминале, чтобы переподключить прокси:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_322c28368ecd08c5.png" /></p>
+<h2 id="2">2. Калибровка смещения</h2>
+<p>Просто откройте терминал на плате Orin и введите команды, упомянутые в этом разделе (в качестве примера ниже используется плата Raspberry Pi 5).</p>
+<p>Откройте терминал и введите следующую команду, чтобы запустить камеру и решатель кинематики манипулятора:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Откройте второй терминал и введите следующую команду, чтобы запустить программу калибровки смещения:</p>
+<pre><code>ros2 run M3Pro_demo arm_offset
+</code></pre>
+<p>После запуска программы манипулятор примет позу калибровки, а затем программа отобразит экран. Поместите деревянный кубик 4x4x4 (самый большой из приложенных) в синюю рамку на экране программы, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_1ea0cbe3005acf3a.png" /></p>
+<p>Наконец, нажмите пробел, чтобы завершить калибровку смещения. Откалиброванные данные смещения сохраняются в файле <code>yahboomcar_ws/src/arm_kin/param/offset_value.yaml</code>.</p>
+<p>Запустите программу сборки пакета функций arm_kin, чтобы обновлённый файл калибровки вступил в силу.</p>
+<pre><code>cd ~/yahboomcar_ws
+</code></pre>
+<pre><code>colcon build --packages-select arm_kin
+</code></pre>
+<h2 id="2-raspberry-pi-orin">2. Версия Raspberry Pi (для материнской платы Orin этот раздел пропустите)</h2>
+<p>Пользователям материнской платы Raspberry Pi 5 нужно войти в образ Docker, чтобы выполнять операции: откройте терминал на хост-машине и введите команду входа в контейнер Docker. После входа в контейнер Docker введите команды, упомянутые в этом курсе, в терминале. О том, как войти в образ Docker, см. раздел [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)] в руководстве [0. Инструкция и шаги установки].</p>
+<h2 id="1_1">1. Калибровка среднего значения</h2>
+<p>Если вы используете заводскую прошивку Yahboom, агент связи запустится автоматически при включении робота.</p>
+<p>На этом этапе введите команду в docker, чтобы рука робота встала вертикально вверх — это упростит калибровку:</p>
+<pre><code>ros2 topic pub /arm6_joints arm_msgs/msg/ArmJoints {&quot;joint1: 90,
+joint2: 90, joint3: 90, joint4: 90, joint5: 90, joint6: 180,
+time: 1500&quot;} --once
+</code></pre>
+<p>Затем нажмите ctrl+c, чтобы закрыть программу прокси, и снова выполните следующую команду в docker, чтобы отпустить сервоприводы:</p>
+<pre><code>python3 calibrate.py
+</code></pre>
+<p>После запуска будет напечатана версия базовой платы управления V1.X. Если она не напечатана, нужно повторно запустить эту программу. После запуска шесть сервоприводов можно свободно двигать — затем наблюдайте, какой сервопривод манипулятора не стоит на одной прямой. Постарайтесь, чтобы манипулятор образовал прямую линию, а захват был полностью закрыт, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_aabce81c3abe4bfc.png" /></p>
+<p>Затем в терминале, где запущен <code>calibrate.py</code>, введите <code>y</code>, дождитесь завершения центровки и нажмите Enter, чтобы завершить калибровку. В процессе калибровки будут выведены значения состояния всех шести сервоприводов. Калибровка считается успешной только при state = 1.</p>
+<p>Затем запустите агент связи на хост-машине:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_322c28368ecd08c5.png" /></p>
+<h2 id="2_1">2. Калибровка смещения</h2>
+<p>Откройте терминал Docker и введите следующую команду, чтобы запустить камеру и решатель кинематики манипулятора:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Откройте второй терминал и введите следующую команду, чтобы запустить программу калибровки смещения:</p>
+<pre><code>ros2 run M3Pro_demo arm_offset
+</code></pre>
+<p>После запуска программы манипулятор примет позу калибровки, а затем программа отобразит экран. Поместите деревянный кубик 4x4x4 (самый большой из приложенных) в синюю рамку на экране программы, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_1ea0cbe3005acf3a.png" /></p>
+<p>Наконец, нажмите пробел, чтобы завершить калибровку смещения. Откалиброванные данные смещения сохраняются в файле <code>yahboomcar_ws/src/arm_kin/param/offset_value.yaml</code>.</p>
+<p>Запустите программу сборки пакета функций arm_kin, чтобы обновлённый файл калибровки вступил в силу.</p>
+<pre><code>cd ~/yahboomcar_ws
+</code></pre>
+<pre><code>colcon build --packages-select arm_kin
+</code></pre>
+<nav class="pager"><a class="prev" href="../../00.Configuration and Operation Guide/2. Log in to the car and view the code/2. Log in to the car and view the code.html">← 2. Log in to the car and view the code</a> <a class="next" href="../../00.Configuration and Operation Guide/4. Enter the Docker (Raspberry Pi 5 users, see here)/4. Enter the Docker (Raspberry Pi 5 users, see here).html">4. Enter the Docker (Raspberry Pi 5 users, see here) →</a></nav>
+</main>
+</body></html>

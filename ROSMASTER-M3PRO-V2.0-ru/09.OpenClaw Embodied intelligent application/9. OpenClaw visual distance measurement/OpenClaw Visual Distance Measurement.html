@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Визуальное измерение расстояния OpenClaw (OpenClaw Visual Distance Measurement) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><div class="sec">09.OpenClaw Embodied intelligent application</div><a class="pg" href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">1. OpenClaw target tracking</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/2. OpenClaw robotic arm tracking and grasping/OpenClaw Robotic Arm Tracking And Grasping.html">OpenClaw Robotic Arm Tracking And Grasping</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/3. OpenClaw robotic arm fixed-point placement/3. OpenClaw robotic arm fixed-point placement.html">3. OpenClaw robotic arm fixed-point placement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/4. OpenClaw garbage sorting/OpenClaw Garbage Sorting.html">OpenClaw Garbage Sorting</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/5. OpenClaw slam mapping and navigation/OpenClaw Slam Mapping And Navigation.html">OpenClaw Slam Mapping And Navigation</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/6. OpenClaw navigation transfer/OpenClaw Navigation Transfer.html">OpenClaw Navigation Transfer</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/7. OpenClaw machine code clip/OpenClaw Machine Code Clip.html">OpenClaw Machine Code Clip</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">OpenClaw Color Line Patrol</a><a class="pg active" href="../../09.OpenClaw Embodied intelligent application/9. OpenClaw visual distance measurement/OpenClaw Visual Distance Measurement.html">OpenClaw Visual Distance Measurement</a><a class="pg" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 09.OpenClaw Embodied intelligent application</div>
+<h1>Визуальное измерение расстояния OpenClaw (OpenClaw Visual Distance Measurement)</h1>
+<p>Визуальное измерение расстояния OpenClaw</p>
+<ol>
+<li>Содержание курса
+   - Цели обучения</li>
+<li>Подготовка</li>
+<li>Демонстрационный пример</li>
+<li>Анализ исходного кода
+   - Инструмент <code>GetTargetDist</code></li>
+</ol>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Цели обучения</h2>
+<ul>
+<li>Освоите вызов инструмента GetTargetDist: научитесь описывать целевой объект естественным языком и получать его относительное расстояние до робота с помощью инструмента MCP.</li>
+<li>Разберётесь в процессе вычисления позы (pose): поймёте полную логику — от извлечения центральной точки ограничивающей рамки (bounding box) через вызов сервиса <code>GetTargetPose</code> до итогового вычисления евклидова расстояния.</li>
+<li>Приобретёте навык отладки и проверки: сможете подтверждать точность обнаруженной цели по сгенерированному изображению-подтверждению (<code>verify_image.png</code>) и уточнять текст запроса с учётом реального окружения.</li>
+</ul>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже запущен, перезапускать не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f7bbd68f5b5b9eb1.png" /></p>
+<p>Запустите узлы (nodes) одометрии (odometry), tf, вспомогательный узел манипулятора, камеры и т. д.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите сервис MCP</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если нужен голосовой ответ, дополнительно запустите <code>openclaw_bridge</code>, иначе этот шаг можно опустить</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Демонстрационный пример</h2>
+<p><strong>Совет:</strong></p>
+<p>Команды можно свободно составлять в зависимости от собственных потребностей. Ниже приведён пример. Способ взаимодействия выберите любой; в качестве примера используется веб-чат WebChat.</p>
+<p>OpenClaw может с помощью инструмента <code>GetTargetDist</code> автоматически определить объект в кадре по естественноязыковому описанию пользователя (например, «красная кружка впереди») и вычислить его расстояние до робота.</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Параметры</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GetTargetDist</code></td>
+<td><code>--query</code></td>
+<td>Вычислить расстояние между целью и телом робота по описанию объекта</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="рисунок" src="assets/img_be3b5cf716f5c28f.png" /></p>
+<p>При вызове инструмента <code>GetTargetDist</code> система автоматически создаёт изображение-подтверждение и помечает на нём объект, для которого измеряется расстояние. Путь сохранения изображения:</p>
+<pre><code>$HOME/M3Pro_ws/multi_brains_file/verify_image.png
+</code></pre>
+<p>Так же, когда необходимо отладить и протестировать инструмент MCP, его можно вызвать через CLI:</p>
+<pre><code>robot_control call-tool GetTargetDist --query &quot;the red block on the desktop&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fea00c50ad266c11.png" /></p>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<h2 id="gettargetdist">GetTargetDist</h2>
+<p>Эта функция реализует функцию визуального измерения расстояния по естественноязыковому описанию.</p>
+<pre><code>    def GetTargetDist(self, query:str):
+        '''Get the distance to the target object'''
+        # 1. Call the target detection service to get the bounding box of the
+specified object
+        res=self.GetBbox(query)
+        if not res[0]:
+            return [False, res[1]]
+</code></pre>
+<pre><code>        # 2. Parse the bounding box string and calculate the center pixel
+coordinates of the target in the image
+        import ast
+        bounding_box = ast.literal_eval(res[1])
+        target_center_x = (bounding_box['x2'] + bounding_box['x1']) / 2
+        target_center_y = (bounding_box['y2'] + bounding_box['y1']) / 2
+</code></pre>
+<pre><code>        # 3. Check if the pose calculation service is available
+        if not self.get_pose_client.wait_for_service(timeout_sec=8.0) :
+            msg = &quot;GetTargetPose service not available&quot;
+            self.get_logger().error(Fore.YELLOW + msg + Fore.RESET)
+            return [False, msg]
+</code></pre>
+<pre><code>        # 4. Call the GetTargetPose service to convert pixel coordinates to 3D
+pose in the robot coordinate system
+        request = GetTargetPose.Request(x=float(target_center_x),
+y=float(target_center_y), radius=self.target_circle)
+        result:GetTargetPose.Response = self.get_pose_client.call(request)
+        if not result.success:
+            error_msg=result.message
+            self.get_logger().error(error_msg)
+            return [False, error_msg]
+</code></pre>
+<pre><code>        # 5. Calculate the horizontal Euclidean distance from the target point
+to the robot origin
+        import math
+</code></pre>
+<pre><code>        distance = round(math.sqrt((result.pose.position.x ** 2) +
+(result.pose.position.y ** 2)), 2)
+        return [True, distance]
+</code></pre>
+<p>Описание основной логики:</p>
+<ol>
+<li>Семантическая локализация: сначала с помощью интерфейса <code>GetBbox</code> цель находится на изображении по текстовому описанию <code>query</code>.</li>
+<li>Преобразование координат: из ограничивающей рамки (Bounding Box) извлекается центральная точка <code>(center_x, center_y)</code>, которая служит опорной точкой для визуального измерения расстояния.</li>
+<li>Пространственный расчёт: через сервис <code>GetTargetPose</code> с учётом данных калибровки камеры (внутренней и внешней) двумерная точка пикселя проецируется в трёхмерное пространство, получается перемещение относительно камеры.</li>
+<li>Расчёт расстояния: наконец, с помощью теоремы Пифагора вычисляется прямое расстояние до цели на горизонтальной плоскости — это даёт данные для задач навигации или сближения с объектом.</li>
+</ol>
+<nav class="pager"><a class="prev" href="../../09.OpenClaw Embodied intelligent application/8. OpenClaw color line patrol/OpenClaw Color Line Patrol.html">← OpenClaw Color Line Patrol</a> <a class="next" href="../../09.OpenClaw Embodied intelligent application/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions →</a></nav>
+</main>
+</body></html>

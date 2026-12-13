@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Обработка машиночитаемого кода — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg active" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Обработка машиночитаемого кода</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе рассказывается, как сочетать навигацию nav2, распознавание машиночитаемого кода и трёхмерный захват с помощью манипулятора, чтобы реализовать сложные возможности транспортировки.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом разделе в качестве примера используется Raspberry Pi 5. Для материнских плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер Docker вводите команды этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера приведены в данном руководстве: [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Просто откройте терминал на материнской плате Orin и введите команды, указанные в этом разделе.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Виртуальная машина должна находиться в той же локальной сети, что и робот, а значение ROS_DOMAIN_ID должно совпадать у обоих. Измените значение ROS_DOMAIN_ID в файле ~/.bashrc и после изменения обновите переменные окружения.</p>
+<p>Введите следующую команду в терминале 1 робота, чтобы запустить программу расчёта кинематики камеры и манипулятора:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Введите следующую команду в терминале 2 робота, чтобы запустить программу объединения данных шасси и фильтрации данных лидара:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<p>Введите следующую команду в терминале 3 робота, чтобы запустить программу захвата:</p>
+<pre><code>ros2 run M3Pro_demo grasp_transport
+</code></pre>
+<p>Введите следующую команду в терминале 4 робота, чтобы запустить программу распознавания машиночитаемого кода:</p>
+<pre><code>ros2 run M3Pro_demo apriltag_transport_V2
+</code></pre>
+<p>Введите следующую команду в терминале 1 виртуальной машины, чтобы запустить отображение навигации в rviz.</p>
+<pre><code>ros2 launch slam_view slam_view.launch.py
+</code></pre>
+<p>Введите следующую команду в терминале 5 робота, чтобы запустить navigation2:</p>
+<pre><code>ros2 launch M3Pro_navigation navigation2.launch.py map_dir: =
+/root/M3Pro_ws/src/yahboom_mapping/maps/yahboom_map.yaml
+</code></pre>
+<p>Среди параметров замените <code>/root/M3Pro_ws/src/yahboom_mapping/maps/yahboom_map.yaml</code> на адрес файла вашей собственной карты в формате yaml.</p>
+<p>Введите следующую команду в терминале 2 виртуальной машины, чтобы запустить программу обнаружения вращения:</p>
+<pre><code>ros2 run yahboom_nav2_bringup rotation_detect_V2
+</code></pre>
+<p>Введите следующую команду в терминале 3 виртуальной машины, чтобы запустить программу проверки состояния навигации:</p>
+<pre><code>ros2 run yahboom_nav2_bringup get_nav2_status_V2
+</code></pre>
+<p>После запуска в rviz на виртуальной машине с помощью инструмента [2D Pose Estimate] задайте роботу начальную позу, исходя из его реального положения в среде и на карте. Проверьте, совпадают ли препятствия, сканируемые лидаром робота, с чёрной частью на карте, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_690feb7e09e36f85.png" /></p>
+<p>Затем нажмите [Waypoint/Nav Through Poses Mode] в плагине навигации [Navigation2 navigation plug-in], как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_8c6d6a6cf05cff58.png" /></p>
+<p>Затем с помощью инструмента [Nav2 Goal] задайте целевую точку. Робот выполнит навигацию к этой целевой точке. По прибытии в пункт назначения зуммер робота подаст сигнал.</p>
+<p><img alt="рисунок" src="assets/img_3772ba61984d8a93.png" /></p>
+<p>Нажмите клавишу n, r или b, чтобы выбрать один из следующих режимов:</p>
+<p>Нажатие клавиши n: выбор режима навигации, затем с помощью инструмента [Nav2 Goal] задайте целевую точку. Робот выполнит навигацию к этой целевой точке и подаст сигнал зуммера по прибытии в пункт назначения.</p>
+<p>Нажатие клавиши r: выбор режима вращения — робот совершит круговое вращение, как показано на рисунке ниже. Во время вращения,</p>
+<p><img alt="рисунок" src="assets/img_9d456a94a30fd8e3.png" /></p>
+<p>если робот увидит деревянный блок с машиночитаемым кодом, он остановит вращение, затем начнёт двигаться влево и вправо, подстраивая горизонтальное расстояние до машиночитаемого кода. После подстройки робот будет двигаться вперёд и назад, подстраивая вертикальное расстояние до машиночитаемого кода. После подстройки нижний захват схватит машиночитаемый код. После захвата зуммер подаст сигнал, а манипулятор перейдёт в транспортную позу. Наконец, по подсказке в терминале: нажмите клавишу b, чтобы выполнить навигацию обратно в точку отправления (начальное положение), после чего нижний захват отпустит деревянный блок с машиночитаемым кодом. Либо можно сразу использовать инструмент [Nav2 Goal] и задать целевую точку: когда робот выполнит навигацию к этой целевой точке, нижний захват отпустит деревянный блок с машиночитаемым кодом.</p>
+<p>Если машиночитаемый код не обнаружен, в терминале робота появится подсказка нажать клавишу n и с помощью инструмента [Nav2 Goal] задать целевую точку. Робот отправится к следующей целевой точке; либо нажмите клавишу b, чтобы вернуться в точку отправления (начальное положение).</p>
+<p>Нажатие клавиши b: выбор режима возврата — робот выполнит навигацию обратно в точку отправления (начальное положение).</p>
+<p><img alt="рисунок" src="assets/img_374e28e598eec0eb.png" /></p>
+<h2 id="3">3. Разбор основного кода</h2>
+<h3 id="31-get_nav2_status_v2">3.1 get_nav2_status_V2</h3>
+<p>Путь к исходному коду программы на виртуальной машине:</p>
+<pre><code>/home/yahboom/yahboomcar_ws/src/yahboom_nav2_bringup/get_nav2_status_V2.py
+</code></pre>
+<p>Назначение этой программы — получать состояние навигации, а также публиковать и подписываться на некоторые топики (topics).</p>
+<p>Импортируйте необходимые библиотеки:</p>
+<pre><code>import rclpy
+from rclpy.action import ActionClient
+from geometry_msgs.msg import
+PoseStamped,Twist,PoseWithCovarianceStamped
+from nav2_msgs.action import NavigateThroughPoses
+from rclpy.node import Node
+from std_msgs.msg import UInt16,Bool,Int16
+import time
+from visualization_msgs.msg import MarkerArray
+</code></pre>
+<p>Программа инициализирует и создаёт клиенты, издателей (publishers) и подписчиков (subscribers) для действий (actions).</p>
+<pre><code>def __init__(self):
+    super().__init__('navigation_client')
+    #Create an action client, the action service called is
+/navigate_through_poses
+    self._client = ActionClient(self, NavigateThroughPoses,
+'/navigate_through_poses')
+    #Create a subscriber, subscribe to the topic /back_orin, the
+callback function of this topic is to publish the target
+location back to the origin
+    self.sub_back_orin =
+self.create_subscription(Bool,&quot;/back_orin&quot;,self.send_back_orinCa
+llBack,1)
+    #Create a subscriber, subscribe to the topic /waypoints, the
+callback function of this topic is to publish the target
+position selected by the mouse
+    self.get_waypoints =
+self.create_subscription(MarkerArray,&quot;/waypoints&quot;,self.get_waypo
+intsPoseCallBack,1)
+    #Create a subscriber, subscribe to the topic /No_found, the
+callback function of this topic is to change the state of some
+variables when the machine code is not found after a rotation
+    self.sub_no_found =
+self.create_subscription(Bool,&quot;/No_found&quot;,self.get_FoundFlagCall
+Back,1)
+</code></pre>
+<pre><code>    #Create a subscriber, subscribe to the topic /grasp_done,
+the callback function of this topic is to change the status of
+some variables after the claw has completed grabbing the machine
+code
+    self.sub_grasp_done =
+self.create_subscription(Bool,&quot;/grasp_done&quot;,self.get_GraspStatuC
+allBack,1)
+    #Create a subscriber, subscribe to the topic /cmd_vel_nav,
+the callback function of this topic is to change the value of
+the self.move_flag variable if the navigation speed is 0
+    self.sub_cmd_vel =
+self.create_subscription(Twist,&quot;/cmd_vel_nav&quot;,self.get_CurVelCal
+lBack,1)
+    #Create a subscriber, subscribe to the topic /next_status,
+the callback function of this topic is to change the current
+status according to the topic message
+    self.sub_next_status =
+self.create_subscription(Int16,&quot;/next_status&quot;,self.get_NextStatu
+sCallBack,1)
+    #Create a publisher, the published topic is /beep, the
+underlying control node subscribes to this topic to control the
+buzzer
+    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    #Create a publisher and publish the topic /start_detect to
+enable the machine code detection program
+    self.pub_Detect = self.create_publisher(Bool,
+&quot;/start_detect&quot;, 10)
+    #Create a publisher, the topic of which is /start_transport,
+which enables machine code transport and program placement
+    self.pub_Transport = self.create_publisher(Bool,
+&quot;/start_transport&quot;, 10)
+     #Create a publisher, publish the topic /back_to_orin,
+publish the topic back to the origin
+    self.pub_BackToOrin = self.create_publisher(Bool,
+&quot;/back_to_orin&quot;, 10)
+    #Create a publisher, publish the topic /transport_done,
+publish the topic of transport completion
+    self.pub_done = self.create_publisher(Bool,
+&quot;/transport_done&quot;, 10)
+    #Create a subscriber, subscribe to the topic of initial pose
+(origin pose)
+    self.sub_init_pose =
+self.create_subscription(PoseWithCovarianceStamped,&quot;/initialpose
+&quot;,self.get_InitPoseCallBack,1)
+    #Create target point coordinate object
+    self.goal_pose = PoseStamped()
+    #Create origin pose coordinate object
+    self.orinal_pose = PoseStamped()
+    self.goal_pose.header.frame_id = &quot;map&quot;
+</code></pre>
+<pre><code>    self.orinal_pose.header.frame_id = &quot;map&quot;
+    self.move_flag = False
+    self.pub_rotate = True
+    #The flag of completing the clamping, True means the
+clamping is completed
+    self.grasp_done = False
+    #Define the current state, there are three values: &quot;Detect&quot;,
+&quot;BackToOrint&quot; and &quot;Transbot&quot;
+    self.cur_status = &quot;Detect&quot;
+</code></pre>
+<p>Функция get_waypointsPoseCallBack:</p>
+<pre><code>def get_waypointsPoseCallBack(self,msg):
+    print(&quot;get the pose: &quot;)
+    #Get the coordinate value according to the array subscript
+and assign the data in the target point coordinate object
+    self.goal_pose.pose.position.x =
+msg.markers[len(msg.markers)-2].pose.position.x
+    self.goal_pose.pose.position.y =
+msg.markers[len(msg.markers)-2].pose.position.y
+    self.goal_pose.pose.orientation.x =
+msg.markers[len(msg.markers)-2].pose.orientation.x
+    self.goal_pose.pose.orientation.y =
+msg.markers[len(msg.markers)-2].pose.orientation.y
+    self.goal_pose.pose.orientation.z =
+msg.markers[len(msg.markers)-2].pose.orientation.z
+    self.goal_pose.pose.orientation.w =
+msg.markers[len(msg.markers)-2].pose.orientation.w
+    #Call send_goal to publish the target point coordinates
+    self.send_goal()
+</code></pre>
+<p>Функция send_goal:</p>
+<pre><code>def send_goal(self):
+    #Create a NavigateThroughPoses Action target (Goal) message
+object, used to send a navigation request to the
+NavigateThroughPoses action server (Action Server) of
+Navigation2.
+    goal_msg = NavigateThroughPoses.Goal()
+    #Add self.goal_pose to the list of goal_msg.poses, then
+issue a navigation request through send_goal_async, set the
+feedback callback (feedback_callback) and the target response
+callback (goal_response_callback) to handle status updates and
+results during navigation.
+    goal_msg.poses.append(self.goal_pose)
+    self._client.wait_for_server()
+</code></pre>
+<pre><code>self._client.send_goal_async(goal_msg,feedback_callback=self.fee
+dback_callback).add_done_callback(self.goal_response_callback)
+</code></pre>
+<p>Функция goal_response_callback:</p>
+<pre><code>def goal_response_callback(self, future):
+    result = future.result()
+    if not result.accepted:
+        self.get_logger().error('Goal was rejected!')
+        return
+    self.get_logger().info('Goal accepted, waiting for
+result...')
+    result_msg = result
+    #print(result_msg)
+</code></pre>
+<pre><code> result.get_result_async().add_done_callback(self.result_callbac
+k)
+</code></pre>
+<p>Функция feedback_callback:</p>
+<pre><code>def feedback_callback(self,feedback_msg):
+    #If the remaining distance of the navigation point is less
+than 0.1m and the value of self.move_flag is false (navigation
+speed is 0), then change the value of self.move_flag to
+facilitate the next navigation
+    if feedback_msg.feedback.distance_remaining&lt;0.10 and
+self.move_flag == False:
+        self.move_flag = True
+</code></pre>
+<p>Функция result_callback:</p>
+<pre><code>def result_callback(self, future):
+    result_msg = future.result()
+</code></pre>
+<pre><code>    print(&quot;the result_status is &quot;,result_msg.status)
+    #If the navigation status is 4, it means that the target
+point has been reached, then a topic is published to control the
+car's buzzer to sound once, and finally the corresponding
+message is published according to the current status
+    if result_msg.status==4:
+        self.Beep_Loop()
+        self.move_flag = True
+        self.pub_rotate = False
+        print(&quot;Goal reached.&quot;)
+        if self.cur_status == &quot;Detect&quot;:
+            detect = Bool()
+            detect.data = True
+            self.pub_Detect.publish(detect)
+        elif self.cur_status == &quot;Transbot&quot;:
+            transport = Bool()
+            transport.data = True
+            self.pub_Transport.publish(transport)
+            print(&quot;Arrival the target position,unload.&quot;)
+        elif self.cur_status == &quot;BackToOrin&quot;:
+            print(&quot;Arrival the orin pose.&quot;)
+            done = Bool()
+            done.data = True
+            self.pub_done.publish(done)
+            self.cur_status = &quot;Detect&quot;
+</code></pre>
+<p>Функция get_InitPoseCallBack:</p>
+<pre><code>def get_InitPoseCallBack(self,msg):
+    #Assign values to the data in the origin coordinate object
+    self.orinal_pose.pose.position.x = msg.pose.pose.position.x
+    self.orinal_pose.pose.position.y = msg.pose.pose.position.y
+    self.orinal_pose.pose.orientation.x =
+msg.pose.pose.orientation.x
+    self.orinal_pose.pose.orientation.y =
+msg.pose.pose.orientation.y
+    self.orinal_pose.pose.orientation.z =
+msg.pose.pose.orientation.z
+    self.orinal_pose.pose.orientation.w =
+msg.pose.pose.orientation.w
+</code></pre>
+<h3 id="32-rotation_detect_v2">3.2 rotation_detect_V2</h3>
+<p>Путь к исходному коду программы на виртуальной машине:</p>
+<pre><code>/home/yahboom/yahboomcar_ws/src/yahboom_nav2_bringup/rotation_detect_V2.py
+</code></pre>
+<p>Назначение этой программы — управлять вращением робота на 360°, а также публиковать и подписываться на некоторые топики.</p>
+<p>Импортируйте необходимые заголовочные файлы:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+import tf2_ros
+import geometry_msgs.msg
+from tf2_ros import TransformListener
+from tf2_geometry_msgs import do_transform_pose
+from scipy.spatial.transform import Rotation as R
+from std_msgs.msg import Float32,Bool,Int16,UInt16
+</code></pre>
+<p>Программа инициализирует и определяет издателей и подписчиков:</p>
+<pre><code>def __init__(self):
+    super().__init__('tf_listener_node')
+    #Create a subscriber, subscribe to the topic /start_rotate,
+the callback function is to enable rotation and change some
+parameter values
+    self.sub_start_rotate =
+self.create_subscription(Bool,&quot;/start_rotate&quot;,self.get_StartRota
+teCallBack,100)
+    #Create a subscriber, subscribe to the topic /detect_resul,
+the callback function is to obtain the result of finding the
+machine code and change some parameter values
+    self.sub_detect_res =
+self.create_subscription(Bool,&quot;/detect_result&quot;,self.get_DetectRe
+sCallBack,100)
+    #Create a publisher and publish the topic /rotation_done.
+When the rotation is completed, publish the topic
+    self.pub_rotation = self.create_publisher(Bool,
+&quot;/rotation_done&quot;, 10)
+    # Create a TF 2 cache and listener
+    self.tf_buffer = tf2_ros.Buffer()
+    self.tf_listener = tf2_ros.TransformListener(self.tf_buffer,
+self)
+</code></pre>
+<pre><code>    # Create a timer (10Hz) and get a transformation each time
+    self.timer = self.create_timer(0.1, self.timer_callback)
+    self.rotate_angle = 0
+    #Error value, when the error value is less than 10 degrees,
+stop rotating.
+    self.error = 0.0
+    self.target_angle = 360.0
+    #Rotation flag. When the value is True, it means that
+rotation can be performed to find the machine code.
+    self.compute_flag = False
+    self.delta_angle = 0.0
+    self.turn_angle = 0.0
+</code></pre>
+<pre><code>    self.first_angle = 0.0
+    #Get the current angle
+    self.get_angle()
+</code></pre>
+<p>Функция timer_callback:</p>
+<pre><code>def timer_callback(self):
+    self.error = self.target_angle - self.turn_angle
+    #If the value of self.compute_flag is True, start rotating
+    if self.compute_flag == True:
+        #Get the current angle, self.rotate_angle
+        self.get_angle()
+        if self.rotate_angle&lt;0:
+            self.rotate_angle = 360 - abs(self.rotate_angle)
+        #Calculate the rotation angle increment
+        self.delta_angle =
+self.normalize_angle(self.rotate_angle - self.first_angle)
+        #Calculate the rotation angle
+        self.turn_angle += self.delta_angle
+        #Calculate the error value
+        self.error = self.target_angle - self.turn_angle
+        print(&quot;self.error: &quot;,self.error)
+        self.first_angle = abs(self.rotate_angle)
+        #If the error is less than 10 degrees, the rotation ends
+        if self.error &lt;10:
+            print(&quot;Rotation is done. &quot;)
+            self.compute_flag = False
+            self.error = 0.0
+            self.first_angle = 0.0
+            self.turn_angle = 0.0
+            rotate_done = Bool()
+            rotate_done.data = True
+            #Publish the topic message of the end of rotation
+            self.pub_rotation.publish(rotate_done)
+</code></pre>
+<p>Функция get_angle:</p>
+<pre><code>def get_angle(self):
+    try:
+        # Get the transformation between two coordinate systems
+        transform = self.tf_buffer.lookup_transform('odom',
+'base_footprint', rclpy.time.Time())
+        quaternion = [0, 0, transform.transform.rotation.z,
+transform.transform.rotation.w]
+        #Create a Rotation object
+        rotation = R.from_quat(quaternion)
+        #Convert to Euler angles
+        euler_angles = rotation.as_euler('xyz', degrees=True)
+</code></pre>
+<pre><code>        print(&quot;----------------------&quot;)
+        #Extract the yaw value, which is the value rotated along
+the z axis, here refers to the angle of rotation
+        self.rotate_angle = euler_angles[2]
+    except (tf2_ros.TransformException, KeyError) as e:
+        self.get_logger().warn(f&quot;Could not transform: {e}&quot;)
+</code></pre>
+<h3 id="33-apriltag_transport_v2">3.3 apriltag_transport_V2</h3>
+<p>Путь к программному коду:</p>
+<p>Плата Raspberry Pi 5</p>
+<p>Программный код находится в запущенном Docker. Путь в Docker: /root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_transport_V2.py</p>
+<p>Плата Orin</p>
+<p>Путь к программному коду: /home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_transport_V2.py</p>
+<p>Импортируйте необходимые библиотеки:</p>
+<pre><code>import cv2
+import os
+import numpy as np
+from sensor_msgs.msg import Image
+import message_filters
+from M3Pro_demo.vutils import draw_tags
+from M3Pro_demo.compute_joint5 import *
+from dt_apriltags import Detector
+from cv_bridge import CvBridge
+import cv2 as cv
+from arm_interface.srv import ArmKinemarics
+from arm_interface.msg import AprilTagInfo,CurJoints
+from arm_msgs.msg import ArmJoints,ArmJoint
+from std_msgs.msg import Float32,Bool,Int16,UInt16
+import time
+import transforms3d as tfs
+import tf_transformations as tf
+import yaml
+import math
+from M3Pro_demo.Robot_Move import *
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+</code></pre>
+<pre><code>from geometry_msgs.msg import Twist
+</code></pre>
+<p>Инициализация программы и создание издателей и подписчиков:</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.init_joints = [90, 120, 0, 0, 90, 90]
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    self.pubPos_flag = False
+    self.pr_time = time.time()
+    self.at_detector = Detector(searchpath=['apriltags'],
+                                families='tag36h11',
+                                nthreads=8,
+                                quad_decimate=2.0,
+                                quad_sigma=0.0,
+                                refine_edges=1,
+                                decode_sharpening=0.25,
+                                debug=0)
+    self.Center_x_list = []
+    self.Center_y_list = []
+    self.CurEndPos = [0.1458589529828534,
+0.00022969568906952754, 0.18566515428310748,
+0.00012389155580734876, 1.0471973953319513, 8.297829493472317e-
+05]
+    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    #Create a publisher to publish the topic of machine code
+location information
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.CmdVel_pub = self.create_publisher(Twist,&quot;cmd_vel&quot;,1)
+    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    #Create a subscriber, subscribe to the topic /start_detect,
+the callback function is to modify the value of
+self.start_detect to True, indicating that the machine code can
+be detected
+    self.sub_start_detect =
+self.create_subscription(Bool,&quot;/start_detect&quot;,self.get_StartDete
+ctCallBack,100)
+</code></pre>
+<pre><code>    #Create a subscriber, subscribe to the topic
+/start_transport, the callback function is to determine whether
+the value of self.grasp_done is True. If it is, it means that
+the machine code block has been clamped. When it reaches the
+destination, it needs to lower the claw to put down the machine
+code.
+    self.sub_start_transport =
+self.create_subscription(Bool,&quot;/start_transport&quot;,self.get_StartT
+ransportCallBack,100)
+    #Create a subscriber, subscribe to the topic
+/transport_done, the callback function is to modify the value of
+some variables so that the chassis can be adjusted and the
+machine code can be clamped next time
+    self.sub_start_back2orin =
+self.create_subscription(Bool,&quot;/transport_done&quot;,self.get_Transbo
+tStatusCallBack,100)
+    #Create a subscriber, subscribe to the topic /rotation_done,
+the callback function is to modify the value of self.stop_rotate
+to True, indicating that the rotation is stopped
+    self.sub_rotation_done=
+self.create_subscription(Bool,&quot;/rotation_done&quot;,self.get_Rotation
+StatusCallBack,100)
+    self.TargetAngle_pub = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.pub_SingleTargetAngle = self.create_publisher(ArmJoint,
+&quot;arm_joint&quot;, 10)
+    self.TargetJoint5_pub = self.create_publisher(Int16,
+&quot;set_joint5&quot;, 10)
+    #Create a publisher, the topic of the publication is
+/next_status, the topic data represents the next status value, 0
+means return to the origin, 1 means detection machine code, 2
+means transport machine code
+    self.pub_status = self.create_publisher(Int16,
+&quot;/next_status&quot;, 10)
+    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    while not self.client.wait_for_service(timeout_sec=1.0):
+        self.get_logger().info('Service not available, waiting
+again...')
+    self.get_current_end_pos()
+</code></pre>
+<pre><code>    while not self.TargetAngle_pub.get_subscription_count():
+        self.pubSix_Arm(self.init_joints)
+</code></pre>
+<pre><code>        time.sleep(0.1)
+    self.pubSix_Arm(self.init_joints)
+</code></pre>
+<pre><code>    while not self.pub_cur_joints.get_subscription_count():
+        self.pubCurrentJoints()
+        time.sleep(0.1)
+    self.pubCurrentJoints()
+</code></pre>
+<pre><code>    self.pub_beep = self.create_publisher(UInt16, &quot;beep&quot;, 10)
+    #Create a publisher, publish the topic is /No_found, the
+topic data is True means that no machine code is found after one
+rotation
+    self.pub_no_found = self.create_publisher(Bool, &quot;/No_found&quot;,
+10)
+    #Create a publisher, publish the topic to /unload_done, the
+topic data is True, indicating that the unload is completed
+    self.pub_unload_done = self.create_publisher(Bool,
+&quot;/unload_done&quot;, 10)
+    #Create a publisher, the published topic is /detect_result,
+the topic data is True, indicating that the machine code is
+found
+    self.pub_detect_res = self.create_publisher(Bool,
+&quot;/detect_result&quot;, 10)
+    #Create a publisher, publish the topic is /start_rotate, the
+topic data is True to start the rotation
+    self.pub_start_rotate = self.create_publisher(Bool,
+&quot;/start_rotate&quot;, 10)
+    #Create a publisher, publish the topic is /start_rotate, the
+topic data is True to start the rotation
+    self.send_back2orin = self.create_publisher(Bool,
+&quot;/back_orin&quot;, 10)
+    self.get_current_end_pos()
+    self.pubSix_Arm(self.init_joints)
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 1, 0.5)
+    self.ts.registerCallback(self.callback)
+    self.pubCurrentJoints()
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    #Define the flag for x-direction (vertical) adjustment. If
+the value is True, it means horizontal adjustment is possible.
+    self.adjust_dist = True
+    self.prev_dist = 0
+    #Initialize and adjust the PID in the x direction (vertical)
+    self.linearx_PID = (0.3, 0.0, 0.1)
+    #Initialize the PID to adjust the y direction (horizontal)
+    self.lineary_PID = (0.2, 0.0, 0.2)
+    #Create a PID control object in the x direction (vertical)
+</code></pre>
+<pre><code>    self.linearx_pid = simplePID(self.linearx_PID[0] / 1000.0,
+self.linearx_PID[1] / 1000.0, self.linearx_PID[2] / 1000.0)
+    #Create a PID control object in the y direction (horizontal)
+    self.lineary_pid = simplePID(self.lineary_PID[0] / 100.0,
+self.lineary_PID[1] / 100.0, self.lineary_PID[2] / 100.0)
+    self.grasp_Dist = 220.0
+    self.joint5 = Int16()
+    #Define the rotation flag. If the value is True, it means
+that the rotation has started.
+    self.rotate = False
+    #Define the flag bit that indicates that the adjustment in
+the y direction (horizontal) is completed. If the value is True,
+it means that the adjustment in the horizontal direction is
+completed.
+    self.y_track_done = False
+    #Define the flag for y-direction (horizontal) adjustment. If
+the value is True, it means horizontal adjustment is possible.
+    self.y_track = False
+    #Define the flag bit of the gripping completion. The value
+is True, indicating that the robot gripping is completed.
+    self.grasp_done = False
+    #Define the flag to start detecting machine code. The value
+is True, indicating that the machine code has been detected.
+    self.start_detect = False
+    #Define the flag to stop rotation. The value is True,
+indicating that the rotation is stopped.
+    self.stop_rotate = False
+</code></pre>
+<p>Функция callback:</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+</code></pre>
+<pre><code>    #rgb_image
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    result_image = np.copy(rgb_image)
+    result_image = cv.resize(result_image, (640, 480))
+    #depth_image
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+    depth_to_color_image =
+cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0),
+cv2.COLORMAP_JET)
+    frame = cv.resize(depth_image, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+    tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+</code></pre>
+<pre><code>    tags = sorted(tags, key=lambda tag: tag.tag_id) # It seems
+that the results are sorted in ascending order, so there is no
+need to sort them manually
+    draw_tags(result_image, tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+</code></pre>
+<pre><code>    key = cv2.waitKey(10)
+    self.Center_x_list = list(range(len(tags)))
+    self.Center_y_list = list(range(len(tags)))
+    #The following is to process key events and determine which
+key is pressed
+    #If the r key is pressed, it means that the rotation mode is
+selected
+    if key == ord('r'):
+        self.rotate = True
+        self.stop_rotate = False
+        start_rotate = Bool()
+        start_rotate.data = True
+        self.pub_start_rotate.publish(start_rotate)
+        print(&quot;start to rotate.&quot;)
+    #If the n key is pressed, it means that the navigation mode
+is selected
+    elif key == ord('n'):
+        #self.next_navigation = True
+        self.rotate = False
+        self.stop_rotate = False
+        #self.start_detect = False
+        next_status = Int16()
+        next_status.data = 1
+        self.pub_status.publish(next_status)
+        print(&quot;Go to the next point.&quot;)
+    #If the b key is pressed, it means the return mode is
+selected
+    elif key == ord('b'):
+        print(&quot;Come back to the orin.&quot;)
+        self.rotate = False
+        self.start_detect = False
+        next_status = Int16()
+        next_status.data = 0
+        self.pub_status.publish(next_status)
+        #self.come_back = True
+        back_orin = Bool()
+        back_orin.data = True
+        self.send_back2orin.publish(back_orin)
+    #If enabled, start detection
+    if self.start_detect == True:
+        #If the rotation flag is set and no machine code is
+found, the stop rotation flag is set to False
+</code></pre>
+<pre><code>        if self.rotate == True and len(tags)==0 and
+self.stop_rotate==False:
+            #Publish the car speed. The car rotates at a speed
+of 0.2 radians per second
+            self.pubVel(0,0,0.2)
+            print(&quot;Rotating to detect the apriltag.&quot;)
+        #If the machine code is found and the rotation flag is
+True, it means that the machine code is found. At this time,
+stop rotating, publish some corresponding topic data, and enable
+the flag for y-direction (horizontal) adjustment
+        elif len(tags)&gt;0 and self.rotate == True :
+            detect = Bool()
+            detect.data = True
+            self.pub_detect_res.publish(detect)
+            self.rotate = False
+            self.pubVel(0,0,0)
+            self.Beep_Loop()
+            print(&quot;Found the apriltag.&quot;)
+            self.y_track = True
+</code></pre>
+<pre><code>        #If the stop rotation flag is True and no machine code
+is found, it means that the machine code is not found. At this
+time, the stop command is issued and the corresponding topic
+data is published
+        elif self.stop_rotate==True and len(tags)==0:
+            #print(&quot;Do not found any apriltag.&quot;)
+            self.pubVel(0,0,0)
+            #self.start_detect = False
+            no_found = Bool()
+            no_found.data = True
+            self.pub_no_found.publish(no_found)
+</code></pre>
+<pre><code>    #If the machine code is found and the rotation flag is
+false, indicating that the rotation has stopped, then the
+position of the machine code in the world coordinate system is
+calculated.
+    if len(tags) &gt; 0 and self.rotate==False:
+        for i in range(len(tags)):
+            center_x, center_y = tags[i].center
+            #cv2.circle(depth_to_color_image,
+(int(center_x),int(center_y)),1,(255,255,255),10)
+            self.Center_x_list[i] = center_x
+            self.Center_y_list[i] = center_y
+            cx = center_x
+            cy = center_y
+            cz = depth_image_info[int(cy),int(cx)]/1000
+            pose = self.compute_heigh(cx,cy,cz)
+            degree = pose[1]/pose[0]
+</code></pre>
+<pre><code>            #print(&quot;degree: &quot;,degree)
+            dist_detect = math.sqrt(pose[1] ** 2 + pose[0]** 2)
+            dist_detect = dist_detect*1000
+            dist = 'dist: ' + str(dist_detect) + 'mm'
+            cv.putText(result_image, dist, (int(cx)+5,
+int(cy)+15), cv.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+            vx = int(tags[i].corners[0][0]) -
+int(tags[i].corners[1][0])
+            vy = int(tags[i].corners[0][1]) -
+int(tags[i].corners[1][1])
+            target_joint5 = compute_joint5(vx,vy)
+            #print(&quot;target_joint5: &quot;,target_joint5)
+            #First adjust the horizontal
+            if  self.y_track==True:
+                self.robot_Y_move(center_x)
+            if self.pubPos_flag == True :
+                #If the distance between the machine code and
+the car base_link is outside the range [200, 220], then the
+longitudinal distance needs to be adjusted
+                if abs(dist_detect - 210.0)&gt;10 and
+self.adjust_dist==True:
+                    self.move_dist(dist_detect)
+                else:
+                    self.adjust_dist = False
+                    self.pubVel(0,0,0)
+                    tag = AprilTagInfo()
+                    tag.id = tags[i].tag_id
+                    self.cur_tagId = tag.id
+                    tag.x = self.Center_x_list[i]
+                    tag.y = self.Center_y_list[i]
+                    tag.z =
+depth_image_info[int(tag.y),int(tag.x)]/1000
+                    #vx = int(tags[i].corners[0][0]) -
+int(tag.x)
+                    #vy = int(tags[i].corners[0][1]) -
+int(tag.y)
+                    vx = int(tags[i].corners[0][0]) -
+int(tags[i].corners[1][0])
+                    vy = int(tags[i].corners[0][1]) -
+int(tags[i].corners[1][1])
+                    target_joint5 = compute_joint5(vx,vy)
+                    print(&quot;target_joint5: &quot;,target_joint5)
+                    self.joint5.data = int(target_joint5)
+</code></pre>
+<pre><code>                    if tag.z!=0:
+</code></pre>
+<pre><code>self.TargetJoint5_pub.publish(self.joint5)
+                        #Publish machine code location message
+topic
+</code></pre>
+<pre><code>                        self.pos_info_pub.publish(tag)
+                        self.pubPos_flag = False
+                        self.start_detect = False
+                        next_status = Int16()
+                        #Change the next state and change the
+state to Transbot
+                        next_status.data = 2
+                        self.pub_status.publish(next_status)
+                    else:
+                        print(&quot;Invalid distance.&quot;)
+    result_image = cv2.cvtColor(result_image, cv2.COLOR_RGB2BGR)
+    cur_time = time.time()
+    fps = str(int(1/(cur_time - self.pr_time)))
+    self.pr_time = cur_time
+    cv2.putText(result_image, fps, (10, 30),
+cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+    cv2.imshow(&quot;result_image&quot;, result_image)
+    #cv2.imshow(&quot;depth_image&quot;, depth_to_color_image)
+    key = cv2.waitKey(1)
+</code></pre>
+<!-- страница 21: только изображение -->
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">← 14.APP mapping navigation</a> <a class="next" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport →</a></nav>
+</main>
+</body></html>

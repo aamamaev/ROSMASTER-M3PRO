@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Захват предметов манипулятором + мультимодальное визуальное понимание + навигация по SLAM — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><div class="sec">13.AI Model - Voice Version</div><a class="pg" href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">1.Semantic understand and command follow</a><a class="pg" href="../../13.AI Model - Voice Version/2.Multimodal visual understand/2.Multimodal visual understand.html">2.Multimodal visual understand</a><a class="pg" href="../../13.AI Model - Voice Version/3. Multimodal Large Model+robotic arm gripping/3. Multimodal Large Model+robotic arm gripping.html">3. Multimodal Large Model+robotic arm gripping</a><a class="pg" href="../../13.AI Model - Voice Version/4.Multimodal visual understand+SLAM navigation/4.Multimodal visual understand+SLAM navigation.html">4.Multimodal visual understand+SLAM navigation</a><a class="pg active" href="../../13.AI Model - Voice Version/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation/5.Robotic arm gripping+Multimodal visual understand+SLAM navigation.html">5.Robotic arm gripping+Multimodal visual understand+SLAM navigation</a><a class="pg" href="../../13.AI Model - Voice Version/6.Intention estimation/6.Intention estimation.html">6.Intention estimation</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 13.AI Model - Voice Version</div>
+<h1>Захват предметов манипулятором + мультимодальное визуальное понимание + навигация по SLAM</h1>
+<p>Захват предметов манипулятором + мультимодальное визуальное понимание + навигация по SLAM</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>2.1 Описание содержания</li>
+<li>2.2 Запуск агента</li>
+<li>
+<ol start="3">
+<li>Запуск примеров</li>
+</ol>
+</li>
+<li>3.1 Запуск программы</li>
+<li>3.2 Тестовые примеры</li>
+<li>
+<ol start="4">
+<li>Разбор исходного кода</li>
+</ol>
+</li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<p>Базовый уровень: после запуска примера программы сочетайте навигацию Nav2, захват предметов манипулятором и визуальное понимание большой ИИ-модели для выполнения сложных задач.</p>
+<p>Продвинутый уровень: освойте ключевой исходный код, представленный в этом руководстве.</p>
+<ol>
+<li>Примечание: для этой главы необходимо сначала настроить файл отображения карты.</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<h2 id="21">2.1 Описание содержания</h2>
+<p>В этом курсе в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал на хосте и ввести команду входа в контейнер Docker. После входа в контейнер Docker вводите упомянутые в этом курсе команды в терминале. С инструкциями по входу в контейнер Docker с хоста ознакомьтесь в разделе «Вход в Docker машины-робота (для пользователей Raspberry Pi 5)» руководства [0. Инструкция и шаги установки]. Для плат Orin и NX просто откройте терминал и вводите упомянутые в этом курсе команды.</p>
+<h2 id="22">2.2 Запуск агента</h2>
+<p>Примечание: если агент уже запущен, повторно запускать его не нужно.</p>
+<p>Введите следующую команду в терминале робота:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>В терминале будет выведена следующая информация, означающая успешное подключение:</p>
+<p><img alt="рисунок" src="assets/img_de7f1a21bccbc379.png" /></p>
+<h2 id="3">3. Запуск примеров</h2>
+<h2 id="31">3.1 Запуск программы</h2>
+<p>В терминале робота введите команду запуска функции ИИ-агента:</p>
+<pre><code>ros2 launch multi_brains llm_agent_control.launch.py
+</code></pre>
+<p>Либо можно использовать короткую команду:</p>
+<pre><code>multi_brains
+</code></pre>
+<p>После инициализации будет показано следующее:</p>
+<p><img alt="рисунок" src="assets/img_ef2437485f8c2e08.png" /></p>
+<p>Запустите команду навигации на роботе:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<pre><code>ros2 launch M3Pro_navigation navigation2.launch.py
+</code></pre>
+<p>Запустите rviz на роботе:</p>
+<pre><code>ros2 launch M3Pro_navigation nav_rviz.launch.py
+</code></pre>
+<p>Затем выполните процедуру запуска функции навигации для инициализации позиционирования. Откроется интерфейс визуализации rviz2. Нажмите 2D Pose Estimate на панели инструментов сверху, чтобы перейти в режим выбора, и примерно укажите положение и ориентацию робота на карте. После инициализации позиционирования подготовка завершена.</p>
+<p><img alt="рисунок" src="assets/img_fa5f278c59bcaed9.png" /></p>
+<h2 id="32">3.2 Тестовые примеры</h2>
+<p>Используемые деревянные блоки: блоки 30×30×30 мм.</p>
+<p>Эти тестовые примеры приведены только для справки; пользователи могут создавать собственные диалоговые команды.</p>
+<p>«Я сейчас в спальне. Пожалуйста, принесите красный кубик перед вами в спальню».</p>
+<p><img alt="рисунок" src="assets/img_a1a954bd5f0cac71.png" /></p>
+<p>Шаги задачи, запланированные моделью слоя принятия решений, следующие:</p>
+<p><img alt="рисунок" src="assets/img_2f31fac278895edc.png" /></p>
+<p>Согласно шагам задачи, запланированным ИИ-моделью слоя принятия решений, робот сначала осмотрит окружение перед собой, а затем возьмёт красный блок.</p>
+<p><img alt="рисунок" src="assets/img_1734c9af64ecb9a4.png" /></p>
+<p>Затем робот перемещается к целевой точке по пути, запланированному глобальным планировщиком.</p>
+<p><img alt="рисунок" src="assets/img_4b21a51e7f002ebc.png" /></p>
+<p>Прибыв на точку назначения навигации, робот опустит манипулятором удерживаемый красный блок и сообщит пользователю, что задача выполнена. Робот переходит в состояние ожидания (сохраняя память о предыдущем диалоге), и пользователь может продолжить разговор</p>
+<p>либо отдать роботу команду завершить текущую задачу и начать новый цикл задачи.</p>
+<p><img alt="рисунок" src="assets/img_7ef8a6ae2f259692.png" /></p>
+<h2 id="4">4. Разбор исходного кода</h2>
+<p>Путь к исходному коду действий робота:</p>
+<pre><code>~/M3Pro_ws/src/multi_brains/multi_brains/action_service.py
+</code></pre>
+<p>В примере этого раздела используются методы <code>seewhat</code>, <code>navigation</code>, <code>load_target_points</code>, <code>putdown</code> и <code>grasp_obj</code> класса <code>CustomActionServer</code>. Методы <code>seewhat</code>, <code>navigation</code>, <code>load_target_points</code> и <code>grasp_obj</code> уже разбирались в предыдущих разделах. В этом разделе разбирается впервые представленная функция <code>putdown</code>.</p>
+<p>Функция <code>putdown</code>:</p>
+<p>Эта функция управляет манипулятором, чтобы тот отпустил взятый предмет. После захвата предмета манипулятор находится в сжатом состоянии. Вызов этой функции позволяет манипулятору отпустить взятый предмет. Принцип состоит в управлении позой манипулятора путём публикации топиков сочленений (joints) манипулятора. Возвращаемое значение True означает, что действие выполнено успешно, и результат передаётся большой языковой модели AI для выполнения следующей операции.</p>
+<pre><code class="language-python">def putdown(self):
+    self.pubSix_Arm(self.putsown_joints)  # Deployment of robotic arm
+    time.sleep(4)
+    self.pubSingle_Arm(6, 30, 1000)  # The robotic arm opened its gripper and released the object.
+    time.sleep(3)
+    self.pubSix_Arm(self.init_joints)  # The robotic arm retracted.
+    return True
+</code></pre>
+<nav class="pager"><a class="prev" href="../../13.AI Model - Voice Version/4.Multimodal visual understand+SLAM navigation/4.Multimodal visual understand+SLAM navigation.html">← 4.Multimodal visual understand+SLAM navigation</a> <a class="next" href="../../13.AI Model - Voice Version/6.Intention estimation/6.Intention estimation.html">6.Intention estimation →</a></nav>
+</main>
+</body></html>

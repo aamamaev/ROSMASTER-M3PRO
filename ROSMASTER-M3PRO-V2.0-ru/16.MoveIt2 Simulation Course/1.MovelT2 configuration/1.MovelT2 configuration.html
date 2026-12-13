@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>joint_limits.yaml allows the dynamics properties specified in the URDF to be — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><div class="sec">16.MoveIt2 Simulation Course</div><a class="pg active" href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">1.MovelT2 configuration</a><a class="pg" href="../../16.MoveIt2 Simulation Course/2.MovelT2 simulation-reality linkage/2.MovelT2 simulation-reality linkage.html">2.MovelT2 simulation-reality linkage</a><a class="pg" href="../../16.MoveIt2 Simulation Course/3.Random movement/3.Random movement.html">3.Random movement</a><a class="pg" href="../../16.MoveIt2 Simulation Course/4.Forward kinematics design/4.Forward kinematics design.html">4.Forward kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/5.Inverse kinematics design/5.Inverse kinematics design.html">5.Inverse kinematics design</a><a class="pg" href="../../16.MoveIt2 Simulation Course/6.Cartesian path/6.Cartesian path.html">6.Cartesian path</a><a class="pg" href="../../16.MoveIt2 Simulation Course/7.Trajectory planning/7.Trajectory planning.html">7.Trajectory planning</a><a class="pg" href="../../16.MoveIt2 Simulation Course/8.Collision detection/8.Collision detection.html">8.Collision detection</a><a class="pg" href="../../16.MoveIt2 Simulation Course/9.Scene design/9.Scene design.html">9.Scene design</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 16.MoveIt2 Simulation Course</div>
+<h1>joint_limits.yaml allows the dynamics properties specified in the URDF to be</h1>
+<h2 id="moveit2">Настройка MoveIt2</h2>
+<p>Введение: Raspberry Pi 5 и Jetson Nano запускают ROS в Docker, поэтому производительность при запуске MoveIt2 обычно невысокая. Пользователям плат Raspberry Pi 5 и Jetson Nano рекомендуется запускать примеры MoveIt2 в виртуальной машине. Материнские платы Orin запускают ROS напрямую на плате, поэтому пользователи плат Orin могут запускать примеры MoveIt2 прямо на плате, используя те же инструкции, что и при запуске в виртуальной машине. В этом разделе на примере рассматривается запуск в виртуальной машине.</p>
+<h2 id="1">1. Описание содержания</h2>
+<p>В этом разделе объясняется, как настроить MoveIt2 и сгенерировать файлы параметров (parameter files) и launch-файлы, необходимые для симуляции.</p>
+<h2 id="2-moveit2">2. Введение в MoveIt2</h2>
+<p>MoveIt 2 — это следующее поколение MoveIt, созданное для ROS 2 (Robot Operating System 2). Это открытый фреймворк для планирования движения робота, манипуляций, 3D-восприятия, кинематики, обнаружения столкновений и планирования задач. Он широко используется в промышленных роботах, сервисных роботах, мобильных манипуляторах, а также в научных исследованиях и образовании.</p>
+<h3 id="21-moveit">2.1. Отличия от MoveIt</h3>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>характеристика</th>
+<th>MoveIt</th>
+<th>MoveIt2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Версия ROS</td>
+<td>ROS1</td>
+<td>ROS2</td>
+</tr>
+<tr>
+<td>Реальное время</td>
+<td>Ограниченная поддержка</td>
+<td>Лучшая работа в реальном времени</td>
+</tr>
+<tr>
+<td>Кроссплатформенная поддержка</td>
+<td>В основном Linux</td>
+<td>Поддержка Linux, Windows и macOS (возможность ROS 2)</td>
+</tr>
+<tr>
+<td>Интерфейс планирования движения</td>
+<td>ActionLib (ROS 1)</td>
+<td>Action (ROS 2)</td>
+</tr>
+<tr>
+<td>Планировщик по умолчанию</td>
+<td>OMPL</td>
+<td>OMPL + больше возможностей оптимизации</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-moveit2">2.2. Основные функции MoveIt2</h3>
+<p><strong>Планирование движения (Motion Planning)</strong>: поддерживает несколько алгоритмов планирования (например, OMPL, CHOMP, STOMP и др.) для построения бесстолкновенных траекторий движения. <strong>Обратная кинематика (Inverse Kinematics, IK)</strong>: вычисляет углы сочленений робота для достижения целевой позы. <strong>Проверка столкновений (Collision Checking)</strong>: обнаружение столкновений в реальном времени на основе FCL (Flexible Collision Library). <strong>Интеграция 3D-восприятия</strong>: поддержка данных облака точек (point cloud) и глубинных камер (например, RealSense, Kinect). <strong>Манипуляции</strong>: предоставляет высокоуровневый интерфейс для захвата и укладки объектов. <strong>Планирование задач</strong>: сочетает деревья поведения (Behavior Trees) для высокоуровневой координации задач.</p>
+<h3 id="23-moveit2">2.3. Установка MoveIt2</h3>
+<p>MoveIt2 уже установлен в виртуальной машине, поэтому здесь устанавливать его не нужно. Если требуется установить MoveIt2 в новом окружении, введите следующую команду для установки.</p>
+<pre><code>#Change the &lt;distro&gt; below to your own ROS version. It is recommended to use
+humble (22.04) or Rolling (24.04)
+sudo apt install ros-&lt;distro&gt;-moveit -y
+</code></pre>
+<h3 id="24">2.4. Ссылки на сайты</h3>
+<p>Исходный код MoveIt2:</p>
+<p>GitHub - moveit/moveit2: 🤖 MoveIt для ROS 2</p>
+<p>Официальная документация с руководствами:</p>
+<p>Документация MoveIt 2 — документация MoveIt: документация Humble</p>
+<h2 id="3">3. Запуск программы</h2>
+<p>Сначала создайте папку в каталоге src рабочей области ROS, где будут храниться файлы, созданные после настройки MoveIt. На примере рабочей области moveit2_ws в виртуальной машине введите терминал виртуальной машины.</p>
+<pre><code>cd moveit2_ws/src
+mkdir test_config
+</code></pre>
+<p>Введите следующую команду в терминале виртуальной машины, чтобы запустить настройку MoveIt2:</p>
+<pre><code>ros2 run moveit_setup_assistant moveit_setup_assistant
+</code></pre>
+<p>После запуска программы появится следующий экран настройки.</p>
+<p><img alt="рисунок" src="assets/img_8b789e615019e53a.png" /></p>
+<p>Нажмите [Create New MoveIt Configuration Package], и появится следующий экран.</p>
+<p><img alt="рисунок" src="assets/img_7ea938736dceb28c.png" /></p>
+<p>Нажмите [Browse] и выберите файл URDF M3Pro. Каталог файла:</p>
+<pre><code>/home/yahboom/moveit2_ws/src/yahboom_M3Pro_description/urdf
+</code></pre>
+<p>После выбора нажмите [Load Files]. Затем программа загрузит выбранный файл URDF. После загрузки появится следующий экран, справа будет отображена загруженная модель машины M3Pro.</p>
+<p><img alt="рисунок" src="assets/img_d60f629acf7c5028.png" /></p>
+<p>Затем нажмите [Self-Collisions] на панели настройки слева. Этот шаг настраивает обнаружение самостолкновений, как показано на рисунке ниже. Нажмите [Generate Collisions Matrix], чтобы завершить настройку.</p>
+<p><img alt="рисунок" src="assets/img_37b22e84dd3b0b63.png" /></p>
+<p>Далее нажмите [Planning Groups] на панели настройки слева. Этот шаг создаёт группу планирования. Нажмите [Add Group], чтобы создать первую группу планирования, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_1d3b85dac03ae19d.png" /></p>
+<p>Затем создайте группу планирования arm_group для управления манипулятором, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_13c34834745d9f41.png" /></p>
+<p>Далее нужно добавить эту группу планирования. Нажмите [Add Joints] ниже, чтобы перейти к интерфейсу добавления. В интерфейсе добавления выберите слева arm_Joint1–arm_Joint5, нажмите &gt;, чтобы завершить добавление, и нажмите [Save], чтобы сохранить и выйти.</p>
+<p><img alt="рисунок" src="assets/img_31f14e8e339709ca.png" /></p>
+<p>Завершите настройку группы планирования arm_group, как показано ниже, затем нажмите [Add Group], чтобы добавить группу планирования захвата (gripper).</p>
+<p><img alt="рисунок" src="assets/img_171f541df9d7bc34.png" /></p>
+<p>Параметры показаны на рисунке ниже, затем нажмите [Add Links], чтобы перейти к интерфейсу выбора Links.</p>
+<p><img alt="рисунок" src="assets/img_afa20e121740c901.png" /></p>
+<p>В интерфейсе выбора Links выберите слева llink1, llink2, llink3, rlink1, rlink2, rlink3, нажмите &gt;, чтобы завершить добавление, затем нажмите [Save], чтобы сохранить и выйти.</p>
+<p><img alt="рисунок" src="assets/img_eee9b968eb5d010e.png" /></p>
+<p>Готовая группа планирования захвата показана на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_3ee292350166b7ca.png" /></p>
+<p>На этом настройка групп планирования завершена. Далее нажмите [Robot Groups] в левой колонке настроек. Этот шаг задаёт предустановленные позы манипулятора и захвата.</p>
+<p>Как показано на рисунке ниже, нажмите [Add Pose],</p>
+<p><img alt="рисунок" src="assets/img_137d7021b9f65eaf.png" /></p>
+<p>Затем настройте, как показано на рисунке ниже: задайте позу up группы планирования arm_group, средним ползунком можно задать позу, и справа в URDF тоже отобразится заданная поза. После завершения настройки нажмите [Save], чтобы сохранить настройку.</p>
+<p><img alt="рисунок" src="assets/img_3dca92a6f177a888.png" /></p>
+<p>Далее по тем же шагам задайте позы down и init группы планирования arm_group, настройки смотрите на рисунке ниже.</p>
+<p>Поза down:</p>
+<p><img alt="рисунок" src="assets/img_994857da36df432e.png" /></p>
+<p>Поза init:</p>
+<p><img alt="рисунок" src="assets/img_9a75ab2e017f4ba3.png" /></p>
+<p>После задания трёх поз группы arm_group задайте две позы группы grip_group: close и open. Главное — здесь в [Planning Group] нужно выбрать grip_group. Настройки показаны ниже.</p>
+<p>Поза close:</p>
+<p><img alt="рисунок" src="assets/img_5696db5c7c1664ef.png" /></p>
+<p>Поза open:</p>
+<p><img alt="рисунок" src="assets/img_e09ff0aee70c2ad0.png" /></p>
+<p>После настройки [Robot Poses] получается следующее:</p>
+<p><img alt="рисунок" src="assets/img_9b50fe58a9977053.png" /></p>
+<p>Далее нажмите [End Effectors] в левой колонке настроек, чтобы настроить концевой эффектор (end effector), как показано на рисунке ниже, и нажмите [Add End Effector], чтобы перейти к интерфейсу настройки.</p>
+<p><img alt="рисунок" src="assets/img_91aff76a27cbdab0.png" /></p>
+<p>В интерфейсе настройки выполните настройки, как показано на рисунке ниже. После завершения настроек нажмите [Save], чтобы сохранить и выйти.</p>
+<p><img alt="рисунок" src="assets/img_7735137a2d90512f.png" /></p>
+<p>Настройки [End Effectors] выглядят так:</p>
+<p><img alt="рисунок" src="assets/img_6d86045f5de2e1f0.png" /></p>
+<p>Далее нажмите [ros2_control URDF Modifications] в левой колонке настроек. Этот шаг настраивает модель URDF. Модель URDF менять не нужно — просто нажмите [Add interfaces], как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_c6123f067dc5b6e1.png" /></p>
+<p>Нажмите [ROS2 Controllers] в левой колонке настроек. Этот шаг настраивает управление движением робота. Нажмите [Add Controller], чтобы добавить контроллер, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_2ef734a2642eb36e.png" /></p>
+<p>Перейдите в настройки и добавьте контроллер arm_group_controller, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_07d34f81bdff63b3.png" /></p>
+<p>Затем нажмите [Add Planning Group Joints], чтобы добавить сочленения (joints) группы управления, как показано на рисунке ниже: добавьте группу управления arm_group, выберите слева arm_group и нажмите &gt;, чтобы завершить добавление; в конце нажмите [Save], чтобы сохранить и выйти.</p>
+<p><img alt="рисунок" src="assets/img_20dff682cd339f32.png" /></p>
+<p>Первый контроллер после настройки показан на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_1438d4ee33eb0f79.png" /></p>
+<p>Затем добавьте второй контроллер. Нажмите [Add Controller], чтобы перейти к интерфейсу добавления, и настройте его, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_951974dfe771f7c3.png" /></p>
+<p>Затем нажмите [Add Planning Group Joints], чтобы добавить сочленения, как показано на рисунке ниже: выберите слева grip_group и нажмите &gt;, чтобы завершить добавление. В конце нажмите [Save], чтобы завершить настройку.</p>
+<p><img alt="рисунок" src="assets/img_c4b466ffa1d4ce04.png" /></p>
+<p>После завершения настроек [ROS2 Controllers] получается следующее:</p>
+<p><img alt="рисунок" src="assets/img_15278099618e9198.png" /></p>
+<p>Далее нажмите [MoveIt Controllers] в левой колонке настроек. Этот шаг настраивает траекторный контроллер для выполнения запланированной траектории.</p>
+<p>Траектория отправляется в ROS2-контроллер робота. Нажмите [Add Controller], чтобы добавить траекторный контроллер, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_2c534f7eef33d0f1.png" /></p>
+<p>Перейдите в интерфейс настроек и настройте, как показано ниже. Обратите внимание: [Controller Name] здесь должен совпадать с [ROS2 Controller], заданным на предыдущем шаге; затем нажмите [Add Planning Group Joints], чтобы добавить управляемые сочленения.</p>
+<p><img alt="рисунок" src="assets/img_574e975c2d9a7bf3.png" /></p>
+<p>Как показано на рисунке ниже, добавьте группу управления arm_group: выберите слева arm_group и нажмите &gt;, чтобы завершить добавление; в конце нажмите [Save], чтобы сохранить и выйти.</p>
+<p><img alt="рисунок" src="assets/img_af743030bfbc4361.png" /></p>
+<p>После завершения настроек будет показан следующий рисунок:</p>
+<p><img alt="рисунок" src="assets/img_bebb2eee73b22c54.png" /></p>
+<p>Далее добавьте траекторный контроллер захвата. Нажмите [Add Controller], чтобы перейти к интерфейсу настроек. Настройте его, как показано на рисунке ниже, затем нажмите [Add Planning Group Joints], чтобы добавить управляемые сочленения.</p>
+<p><img alt="рисунок" src="assets/img_cf0f13a705f1f9fe.png" /></p>
+<p>Затем нажмите [Add Planning Group Joints], чтобы добавить сочленения, как показано на рисунке ниже: выберите слева grip_group и нажмите &gt;, чтобы завершить добавление. В конце нажмите [Save], чтобы завершить настройку.</p>
+<p><img alt="рисунок" src="assets/img_9e20448387c49133.png" /></p>
+<p>Завершите настройки [MoveIt Controllers], как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_076a4e0afb4aa8bd.png" /></p>
+<p>Далее нажмите [Author Information] в левой колонке настроек и заполните своё имя и адрес электронной почты, как показано ниже.</p>
+<p><img alt="рисунок" src="assets/img_3d9a15d9bee164d7.png" /></p>
+<p>В конце нажмите [Configuration Files] в левой колонке настроек, нажмите [Browse], найдите созданную ранее папку, выберите здесь <code>/home/yahboom/moveit2_ws/src/test_moveit_config</code> и нажмите [OK], когда появится следующее сообщение.</p>
+<p><img alt="рисунок" src="assets/img_18ac55930e82b2c6.png" /></p>
+<p>Затем нажмите [Generate Package] ниже, чтобы сгенерировать пакет функций, как показано на рисунке ниже. Нажмите [OK], когда появится всплывающее сообщение.</p>
+<p><img alt="рисунок" src="assets/img_a57eeb331ee2980e.png" /></p>
+<p>Когда появится всплывающее сообщение, нажмите [OK].</p>
+<p><img alt="рисунок" src="assets/img_7f0e77402d1244e1.png" /></p>
+<p>Как показано на рисунке ниже, появится сообщение Configuration package generated successfully. Нажмите [Exit Setup Assistant], чтобы завершить все настройки.</p>
+<p><img alt="рисунок" src="assets/img_1aa930b11b2c00aa.png" /></p>
+<p>В пакете test_moveit_config сохранены все только что выполненные настройки. Далее нужно изменить файл joint_limits.yaml в каталоге <code>/home/yahboom/moveit2_ws/src/test_moveit_config/config</code>. Нужно только заменить целые числа на дробные, значения остаются прежними. Изменённый файл выглядит так:</p>
+<pre><code># joint_limits.yaml allows the dynamics properties specified in the URDF to be
+# overwritten or augmented as needed
+</code></pre>
+<pre><code># For beginners, we downscale velocity and acceleration limits.
+# You can always specify higher scaling factors (&lt;= 1.0) in your motion requests.
+# Increase the values below to 1.0 to always move at maximum speed.
+default_velocity_scaling_factor: 0.1
+default_acceleration_scaling_factor: 0.1
+</code></pre>
+<pre><code># Specific joint properties can be changed with the keys [max_position,
+min_position, max_velocity, max_acceleration]
+# Joint limits can be turned off with [has_velocity_limits,
+has_acceleration_limits]
+joint_limits:
+  arm1_Joint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  arm2_Joint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  arm3_Joint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  arm4_Joiint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  arm5_Joint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  llink1_Joint:
+    has_velocity_limits: false
+    max_velocity: 0.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  llink2_Joint:
+    has_velocity_limits: false
+    max_velocity: 0.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  llink3_Joint:
+    has_velocity_limits: false
+    max_velocity: 0.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  rlink1_Joint:
+    has_velocity_limits: true
+    max_velocity: 1.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  rlink2_Joint:
+    has_velocity_limits: false
+    max_velocity: 0.0
+    has_acceleration_limits: false
+    max_acceleration: 0.0
+  rlink3_Joint:
+    has_velocity_limits: false
+    max_velocity: 0.0
+</code></pre>
+<pre><code>    has_acceleration_limits: false
+    max_acceleration: 0.0
+</code></pre>
+<p>Сохраните и выйдите, затем вернитесь в каталог рабочей области, скомпилируйте командой colcon build и введите в терминале:</p>
+<pre><code>cd moveit2_ws
+colcon build --packages-select test_moveit_config
+</code></pre>
+<p>После завершения компиляции обновите переменные окружения, введя в терминале <code>source ~/.bashrc</code>. Затем введите следующую команду в терминале, чтобы запустить moveit2:</p>
+<pre><code>ros2 launch test_moveit_config demo.launch.py
+</code></pre>
+<p>После запуска программы, когда в терминале появится сообщение "You can start planning now!", это означает, что программа успешно запущена, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_cf8d73d28d4daf96.png" /></p>
+<p>Теперь проверим Plan и Execute. Сначала протестируем arm_group. Как показано на рисунке ниже, выберите в [Planning Group] значение arm_group, в [Start State] — текущее значение, в [Goal State] — ранее заданную позу init: поза манипулятора должна измениться из текущей (up) в init в результате планирования движения.</p>
+<p><img alt="рисунок" src="assets/img_f5b61838c0f9830e.png" /></p>
+<p>Затем нажмите [Plan &amp; Execute] слева, чтобы робот спланировал и перешёл в позу init, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_8a52d4ac680ff23d.png" /></p>
+<p>После завершения планирования движения получается следующее:</p>
+<p><img alt="рисунок" src="assets/img_b9dd9b4a5875c4fc.png" /></p>
+<p>Если планирование и выполнение прошли успешно, значит настройка arm_group выполнена верно. Далее протестируем grip_group. Настройте, как показано ниже: установите в [Planning Group] значение grip_group, в [Start State] — текущее значение, в [Goal State] — позу close.</p>
+<p><img alt="рисунок" src="assets/img_c26fb8239af88e8b.png" /></p>
+<p>Нажмите [Plan &amp; Execute] слева, чтобы планирование захвата выполнило переход в состояние close, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_3145074b684a2784.png" /></p>
+<p>Если захват закрылся успешно, значит выполнение плана прошло успешно.</p>
+<h2 id="4-rviz">4. Настройка RVIZ</h2>
+<p>При запуске MoveIt2 манипулятор может повторять запланированное действие. Это связано с включённой циклической анимацией. Чтобы отключить эту опцию, перейдите в [Display], найдите [MotionPlanning] -&gt; [Planned Path] -&gt; [Loop Animation] и снимите здесь галочку √, чтобы отключить циклическую анимацию.</p>
+<p>При запуске MoveIt2 оранжевая часть обозначает целевую позу. Если отображение целевой позы не нужно, найдите [MotionPlanning] -&gt; [Query Goal State] и снимите здесь галочку √, чтобы отключить отображение целевой позы.</p>
+<p>После изменения настроек rviz здесь нужно нажать ctrl и s, чтобы сохранить.</p>
+<nav class="pager"><a class="prev" href="../../15.Mediapipe Visual Course/15.Medipipe gesture control robotic arm action group/15.Medipipe gesture control robotic arm action group.html">← 15.Medipipe gesture control robotic arm action group</a> <a class="next" href="../../16.MoveIt2 Simulation Course/2.MovelT2 simulation-reality linkage/2.MovelT2 simulation-reality linkage.html">2.MovelT2 simulation-reality linkage →</a></nav>
+</main>
+</body></html>

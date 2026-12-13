@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D-отслеживание машинного кода — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>3D-отслеживание машинного кода</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция реализует программу, которая получает изображения с камеры и распознаёт машинный код. Блоки с машинным кодом двигаются вверх-вниз, влево-вправо и вперёд-назад, а манипулятор следует за ними.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для платы Orin просто откройте терминал на материнской плате и введите команды из этого раздела.</p>
+<p>Деревянные блоки, используемые в этом уроке: блоки с машинным кодом 40×40×40 мм.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решение задачи для манипулятора и драйвер камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте ещё один терминал и введите следующую команду, чтобы запустить программу 3D-отслеживания машинного кода:</p>
+<pre><code>ros2 run M3Pro_demo apriltag_follow
+</code></pre>
+<p>После запуска программы манипулятор перейдёт в позу отслеживания, держа блок с машинным кодом 40×40×40 мм, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_ecbe92bf09dd70dc.png" /></p>
+<p>Затем нажмите пробел, чтобы начать отслеживание, и медленно перемещайте блок с машинным кодом. Программа вычислит изменения положения блока в пространстве и затем управляет манипулятором, отслеживая его.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к программному коду:</p>
+<p>Raspberry Pi 5 — программный код запущен в Docker, путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_follow.py</code>.</p>
+<p>Материнская плата Orin — путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltag_follow.py</code>.</p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import cv2
+import os
+import numpy as np
+import message_filters
+from M3Pro_demo.vutils import draw_tags
+from dt_apriltags import Detector
+from cv_bridge import CvBridge
+import cv2 as cv
+from arm_interface.srv import ArmKinemarics
+</code></pre>
+<pre><code>from arm_msgs.msg import ArmJoints
+import time
+import transforms3d.euler as t3d_euler
+import math
+from rclpy.node import Node
+import rclpy
+from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from sensor_msgs.msg import Image
+import threading
+import yaml
+import transforms3d as tfs
+import tf_transformations as tf
+</code></pre>
+<p>Инициализация программы и определение связанных переменных:</p>
+<pre><code>def __init__(self, name):
+    super().__init__(name)
+    self.init_joints = [90, 150, 12, 20, 90, 0]
+    self.cur_joints = self.init_joints
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+    self.cur_distance = 0.0
+    self.camera_info_K = [477.57421875, 0.0, 319.3820495605469,
+0.0, 477.55718994140625, 238.64108276367188, 0.0, 0.0, 1.0]
+    self.EndToCamMat = np.array([[ 0 ,0 ,1 ,-1.00e-01],
+                                 [-1  ,0 ,0  ,0],
+                                 [0  ,-1  ,0 ,4.82000000e-02],
+                                 [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00]])
+    self.CurEndPos = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    self.x_offset = offset_config.get('x_offset')
+    self.y_offset = offset_config.get('y_offset')
+    self.z_offset = offset_config.get('z_offset')
+    self.at_detector = Detector(searchpath=['apriltags'],
+                                families='tag36h11',
+                                nthreads=8,
+                                quad_decimate=2.0,
+                                quad_sigma=0.0,
+                                refine_edges=1,
+                                decode_sharpening=0.25,
+                                debug=0)
+</code></pre>
+<pre><code>    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+</code></pre>
+<pre><code>    self.client = self.create_client(ArmKinemarics,
+'get_kinemarics')
+    self.pubSixArm(self.init_joints)
+    self.get_current_end_pos()
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 100, 0.1)
+    self.ts.registerCallback(self.callback)
+    self.adjust_flag = False
+    self.compute_flag = False
+    self.start_time = 0.0
+    #Store the position xyz of the gripper at the end of the
+robotic arm
+    self.last_z = 0.34
+    self.last_y = 0.0
+    self.last_x = 0.12
+    #The direction of the z-axis (height) change is 1 for
+upwards and -1 for downwards
+    self.dir_z = 1
+    #xyz The time of moving in three directions
+    self.start_time_z = time.time()
+    self.start_time_y = time.time()
+    self.start_time_x = time.time()
+    #The first tracking flag is used to assign a value to
+self.pitch
+    self.first_track = True
+</code></pre>
+<p>Функция обратного вызова изображения из топика:</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+    # Convert the image to opencv format
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    result_image = np.copy(rgb_image)
+    #depth_image
+    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+    #depth_to_color_image =
+cv2.applyColorMap(cv2.convertScaleAbs(depth_image, alpha=1.0),
+cv2.COLORMAP_JET)
+    frame = cv2.resize(depth_image, (640, 480))
+    depth_image_info = frame.astype(np.float32)
+</code></pre>
+<pre><code>    tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+    #tags = sorted(tags, key=lambda tag: tag.tag_id)
+    draw_tags(result_image, tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+    show_frame = threading.Thread(target=self.img_out, args=
+(result_image,))
+</code></pre>
+<pre><code>    show_frame.start()
+    show_frame.join()
+    key = cv2.waitKey(1)
+    #Press the spacebar to start the tracking process
+    if key == 32:
+        self.compute_flag = True
+    if len(tags) &gt; 0 :
+        center_x, center_y = tags[0].center
+        corners = tags[0].corners
+        cur_depth =
+depth_image_info[int(center_y),int(center_x)]
+        if cur_depth&gt;0:
+            res_pos =
+self.compute_heigh(int(center_x),int(center_y),cur_depth/1000)
+            print(&quot;heigh: &quot;,res_pos[2])
+            if self.compute_flag==True:
+                #Judge whether the height of the machine code
+during initial tracking is higher/lower than the height of the
+current robot arm's gripper end (0.34) and assign the initial
+value of self.pitch based on the judgment result
+                if res_pos[2] - 0.34 &gt; 0.03 and self.first_track
+== True:
+                    self.pitch = 0.25
+                    self.first_track = False
+</code></pre>
+<pre><code>                elif res_pos[2] - 0.34 &lt; 0.03 and
+self.first_track == True:
+                    self.pitch = -0.25
+                    self.first_track = False
+</code></pre>
+<pre><code>                elif res_pos[2] - 0.34 == 0.03 and
+self.first_track == True:
+                    self.pitch = 0.0
+                    self.first_track = False
+</code></pre>
+<pre><code>            #print(&quot;self.pitch: &quot;,self.pitch)
+            #Judge whether the height of the machine code has
+changed. 0.03 means it has moved up/down by 3cm.
+            if abs(res_pos[2] - self.last_z)&gt;0.03  and
+self.compute_flag==True:
+                #Wait for 1 second to ensure data stability
+                if  (time.time() - self.start_time_z)&gt;1:
+</code></pre>
+<pre><code>                    #By comparing the last height, we can judge
+whether the height of the machine code is lower or higher, that
+is, whether to move up or down. According to the judgment
+result, we can modify the value of self and dir_z.
+</code></pre>
+<pre><code>                    if (res_pos[2] - self.last_z)&lt;0:
+                        self.dir_z = -1
+                    else:
+                        self.dir_z = 1
+                        #If the moving distance is greater than
+3cm within 1 second, modify the value of self.adjust_flag to
+True, indicating that the robotic arm needs to adjust its
+posture
+                    self.adjust_flag = True
+</code></pre>
+<pre><code>            else:
+                #If the moving distance is greater than 3cm but
+the time is less than 1 second, the start time will be modified
+to the current time to facilitate the next time calculation
+                self.start_time_z = time.time()
+</code></pre>
+<pre><code>            if abs(res_pos[1] - self.last_y)&gt;0.03 and
+self.compute_flag == True:
+                if  (time.time() - self.start_time_y)&gt;1:
+                    self.adjust_flag = True
+</code></pre>
+<pre><code>            else:
+                self.start_time_y = time.time()
+</code></pre>
+<pre><code>            if abs(res_pos[0] - self.last_x)&gt;0.03 and
+self.compute_flag == True:
+                if  (time.time() - self.start_time_x)&gt;1:
+                    self.adjust_flag = True
+            else:
+                self.start_time_x = time.time()
+</code></pre>
+<pre><code>            #If the values of self.adjust_flag and
+self.compute_flag are both true, it means that the robot arm
+needs to adjust its posture for tracking
+            if self.adjust_flag == True and self.compute_flag ==
+True:
+                #Change two values to prevent multiple entries
+into this judgment
+                self.adjust_flag = False
+                self.compute_flag = False
+                #Calculate the offset of the end gripper
+movement
+                of_x = res_pos[0]
+                of_y = res_pos [1] * 0.3  #To ensure that the
+camera can recognize the object, make the recognized object in
+the middle of the picture
+                of_z = res_pos [2]
+                #Start the thread execution thread passed in the
+parameter is offset
+</code></pre>
+<pre><code>                adjust_move =
+threading.Thread(target=self.adjust, args=(of_x,of_y,of_z,))
+                adjust_move.start()
+                adjust_move.join()
+                #Update the xyz value of the last machine code
+to facilitate the judgment of the next moving distance
+                self.last_z = res_pos[2]
+                self.last_y = res_pos[1]
+                self.last_x = res_pos[0]
+</code></pre>
+<p>Функция подстройки adjust:</p>
+<pre><code>def adjust(self,offset_x,offset_y,offset_z):
+    request = ArmKinemarics.Request()
+    #Here, the x of the target of our robot arm's gripper is the
+difference between the x of the machine code and 0.17, that is,
+the x of the end of the robot arm's gripper and the machine code
+must be kept at a distance of 17cm in order to obtain the depth
+data of the camera
+    request.tar_x = offset_x - 0.17
+    #Judge whether the x value at the end of the robotic arm is
+less than 0.10. If so, assign it a value of 0.10
+    if request.tar_x&lt;0.10:
+        request.tar_x = 0.10
+    #The y value of the end of the robot arm is the offset_y
+passed in, which is 0.3 times the y value of the machine code
+block. The 0.3 times here is to ensure that the machine code is
+in the middle of the picture.
+    request.tar_y = offset_y
+    #The z value of the end of the robot arm is the offset_z
+passed in, which is the z value of the machine code block,
+indicating the height of the machine code block at this time
+</code></pre>
+<pre><code>    request.tar_z = offset_z
+    #Judge whether the z value of the end of the robotic arm is
+less than 0.25, which is 25cm. If so, assign it a value of 0.25
+    if request.tar_z&lt;0.25:
+        request.tar_z = 0.25
+    request.kin_name = &quot;ik&quot;
+    request.roll = 0.0
+    #Based on the value of self.dir_z, determine whether the
+height change of the machine code is upward or downward. The
+pitch angle needs to be changed accordingly. Here, 0.2 is the
+proportional coefficient. Debug according to the actual
+situation.
+    if self.dir_z&lt;0:
+        self.pitch = self.pitch - offset_z*0.2*self.dir_z
+    else:
+        self.pitch = self.pitch + offset_z*0.2*self.dir_z
+</code></pre>
+<pre><code>    # Check if the calculated value of self.pitch is greater
+than 0.174 radians. If so, assign it a value of 0.174 to prevent
+the pitch angle from being too low.
+    if self.pitch&gt;0.174:
+        self.pitch = 0.174
+    request.pitch  =  self.pitch
+    print(&quot;self.pitch: &quot;,self.pitch)
+    #Calculate the value of yaw by offset_y left and right
+offset
+    request.yaw = offset_y/0.5
+    print(&quot;request&quot;,request)
+    future = self.client.call_async(request)
+    future.add_done_callback(self.get_ik_respone_callback
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">← 13.Desktop tracking and gripping machine code</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal →</a></nav>
+</main>
+</body></html>

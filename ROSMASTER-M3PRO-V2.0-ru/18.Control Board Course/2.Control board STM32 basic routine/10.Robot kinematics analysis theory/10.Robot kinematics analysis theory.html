@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.Robot kinematics analysis theory — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg active" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>10.Robot kinematics analysis theory</h1>
+<h2 id="_1">Теория анализа кинематики робота</h2>
+<ol>
+<li>Цель эксперимента</li>
+<li>Подключение оборудования</li>
+<li>Введение: меканум-колесо</li>
+<li>Анализ движения меканум-колеса и определение направления</li>
+<li>Комбинации установки меканум-колёс и анализ движения</li>
+<li>Место установки меканум-колёс</li>
+<li>Окончательный способ установки</li>
+</ol>
+<h2 id="1">1. Цель эксперимента</h2>
+<p>Проанализируем кинематику робота с учётом его конструктивных особенностей. Поскольку у реального робота есть конструктивные погрешности, а при движении возникают сопротивление и трение, кинематика достаточно сложна. Чтобы упростить задачу, мы будем анализировать робота только в идеальном состоянии.</p>
+<h2 id="2">2. Подключение оборудования</h2>
+<p>Как показано на рисунке ниже, на плате управления STM32 интегрированы четыре интерфейса управления двигателями с энкодером (encoder motor). Для этого необходимо дополнительно подключить двигатели с энкодером. Интерфейс управления поддерживает двигатели 520 с энкодером. Поскольку для питания энкодера требуются высокое напряжение и большой ток, необходимо подключить батарею.</p>
+<p>Названия четырёх интерфейсов двигателей: переднее левое колесо → M1, заднее левое колесо → M2, переднее правое колесо → M3, заднее правое колесо → M4.</p>
+<p><img alt="рисунок" src="assets/img_e6d62e9acb3831d8.png" /></p>
+<p>Рядом с интерфейсом двигателя нанесена подробная шелкография с обозначением проводов. Возьмём в качестве примера двигатель M1: M1+ и M1- — интерфейсы управления вращением двигателя, GND и +3.3V — цепи питания энкодера, а H1A и H1B — контакты для считывания импульсов энкодера.</p>
+<p><img alt="рисунок" src="assets/img_f8f4297b7919bf61.png" /></p>
+<h2 id="3-">3. Введение: меканум-колесо</h2>
+<p>В период расцвета промышленного производства традиционное управление транспортными средствами было неудобно в ряде областей. Например, при сборке авиакосмических деталей использование обычных тележек для их транспортировки и сборки требует значительных трудозатрат, материалов и времени. А точность ограничена долей миллиметра: малейшее расхождение требует повторной калибровки. Для крупного и точного оборудования высокая эффективность — значительное преимущество перед конкурентами. Идеальным решением стала бы возможность перемещать и разворачивать транспортное средство под любым углом без его собственного поворота.</p>
+<p>Лишь в 1973 году шведская компания Mecanum разработала более практичное решение, получившее широкое распространение, — именно его мы и назовём меканум-колесом.</p>
+<p>Меканум-колесо (далее — меканум-колесо) состоит из ступицы и роликов вокруг ступицы. Ролики — это маленькие неуправляемые ведомые колёса. Угол между осью ролика и осью ступицы составляет 45 градусов. Существуют два типа меканум-колёс: A и B, зеркальные по отношению друг к другу, их также называют левым и правым колёсами. Обычно они помечены на ступице символами A и B или L и R.</p>
+<p><img alt="рисунок" src="assets/img_125e5c1bc19df50d.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_f4fc9491ad192f04.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_1f973fadd97b30c1.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_e0713a293f183a90.jpeg" /></p>
+<h2 id="4-">4. Анализ движения меканум-колеса и определение направления</h2>
+<p>Как упоминалось выше, существуют два типа колёс: A и B. Если колесо A одновременно движется вперёд и вправо, то есть по диагонали вправо-вперёд, то, наоборот, колесо A будет одновременно двигаться назад и влево, то есть по диагонали назад-влево; соответственно, колесо B может двигаться по диагонали влево-вперёд и назад-вправо.</p>
+<p>Принимая переднюю часть робота за положительное направление, считаем направление вращения колеса вперёд прямым вращением двигателя, а направление вращения колеса назад — обратным вращением двигателя. (Все последующие уроки объясняются в этой системе направлений.)</p>
+<p><img alt="рисунок" src="assets/img_6e3ca5ae8cc0ee70.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_36f2558f0a399a77.jpeg" /></p>
+<p>Возьмём колесо A в качестве примера. Из-за качения ролик не может создавать тяговую силу в направлении движения, а вдоль оси ролика он не катится и трётся о землю, создавая трение вдоль оси ролика, то есть по диагонали вправо-вперёд или назад-влево. Следовательно, направление скорости колеса A — по диагонали вправо-вперёд или назад-влево. Аналогичный анализ применим и к колесу B.</p>
+<p><img alt="рисунок" src="assets/img_82b23dc985ea6ee1.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_0b111542d5f8a7d0.jpeg" /></p>
+<p>Из школьного курса физики мы знаем, что скорость можно разложить по ортогоналям, а направление движения робота зависит от результирующей скорости четырёх колёс.</p>
+<p>Тогда скорость колеса A можно разложить на составляющие: вдоль оси вправо и перпендикулярно оси вперёд, либо вдоль оси влево и перпендикулярно оси назад.</p>
+<p><img alt="рисунок" src="assets/img_c0612a483dd3b73b.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_c17285fba1cc3ef3.jpeg" /></p>
+<p>Таким образом, составляющая скорости колеса B является зеркальным отражением составляющей скорости колеса A.</p>
+<p><img alt="рисунок" src="assets/img_a4a075f33d08a561.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_2b4c79c34755c597.jpeg" /></p>
+<h2 id="6-">6. Комбинации установки меканум-колёс и анализ движения</h2>
+<p>Зная составляющие скоростей колёс A и B, мы можем расположить четырёхколёсное шасси с меканум-колёсами в различных комбинациях: AAAA, BBBB, AABB…</p>
+<p>Обеспечивает ли любая комбинация полную свободу движения?</p>
+<p>Ниже приведён только один неправильный и один правильный примеры, а остальные вы сможете вывести самостоятельно (их на самом деле слишком много).</p>
+<p>Неправильный пример — [AAAA]:</p>
+<p><img alt="рисунок" src="assets/img_91cdbbb5587b7ba4.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_d70a95f46fa1da57.jpeg" /></p>
+<p>Это может показаться неубедительным, но всё же проведём анализ: в качестве примера ошибки он хорошо показывает, что не так. Ранее мы объяснили, что составляющие скорости колеса A — это либо вперёд плюс вправо, либо назад плюс влево.</p>
+<p>Когда все четыре колеса вращаются вперёд, у каждого колеса появляется составляющая скорости влево, из-за чего шасси при движении вперёд одновременно смещается влево; аналогично при движении назад оно неизбежно смещается вправо, и такую конструкцию использовать невозможно. Робот будет ездить туда-сюда вне всякого управления — это не то всенаправленное движение, которое нам нужно.</p>
+<p><img alt="рисунок" src="assets/img_f6d8a49cbcbbd7a6.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_aa19cbf11fbd29fb.jpeg" /></p>
+<p>Правильное расположение меканум-колёс — [ABBA]:</p>
+<p><img alt="рисунок" src="assets/img_2267982ab6835c85.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_1dafcadf8e3bc4df.jpeg" /></p>
+<p>Когда все четыре колеса вращаются вперёд, осевые составляющие скоростей колёс A и B взаимно уничтожаются и остаётся только скорость вперёд. Таким образом, шасси движется строго вперёд без отклонений, и то же верно для движения назад.</p>
+<p><img alt="рисунок" src="assets/img_61c9f03642fae0bf.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_cf56634139fb4588.jpeg" /></p>
+<p>Если колесо A вращается вперёд, а колесо B вращается назад, составляющие скоростей вперёд и назад взаимно уничтожаются и остаётся только скорость вправо — робот перемещается горизонтально вправо.</p>
+<p><img alt="рисунок" src="assets/img_a64ad62a6552a636.jpeg" /></p>
+<p>Наоборот, если колесо A вращается назад, а колесо B — вперёд, робот перемещается горизонтально влево.</p>
+<p><img alt="рисунок" src="assets/img_6eb8b2fc123aabc7.jpeg" /></p>
+<p>Наконец, если левое колесо шасси вращается вперёд, а правое — назад, шасси разворачивается вправо; в противном случае шасси разворачивается влево.</p>
+<p><img alt="рисунок" src="assets/img_2c8a9918943a4ccf.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_aa95f61e2b1bb0b6.jpeg" /></p>
+<p>Кроме того, когда колесо A вращается вперёд, а колесо B стоит на месте, шасси движется вправо-вперёд; когда колесо A вращается назад, а колесо B остаётся неподвижным, шасси движется назад-влево.</p>
+<p><img alt="рисунок" src="assets/img_a3c87f74c5d960c1.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_1b017c1b09cd46fc.jpeg" /></p>
+<p>Соответственно, если колесо A стоит на месте, а колесо B вращается вперёд, шасси движется влево-вперёд; если колесо A стоит на месте, а колесо B вращается назад, шасси движется назад-вправо.</p>
+<p><img alt="рисунок" src="assets/img_cf76666fbd4c3fd3.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_b570cf77ab73eb71.jpeg" /></p>
+<p>Есть ещё четыре режима движения, при которых шасси вращается вокруг середины оси.</p>
+<p><img alt="рисунок" src="assets/img_4b85627b806c1129.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_f2b309c22f2b9110.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_1fcbea99b1f27593.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_e3d8605c21c62229.jpeg" /></p>
+<p>[Размышление] Не очень ли похожи четыре ситуации выше на поступательное движение? Если два неподвижных колеса движутся как при поступательном движении, но с меньшей скоростью, чем другие два колеса, как будет двигаться шасси с меканум-колёсами?</p>
+<h2 id="7-">7. Место установки меканум-колёс</h2>
+<p>Выше мы разобрали комбинации установки меканум-колёс. При установке четырёх меканум-колёс есть ряд нюансов.</p>
+<p>Формы, образуемые точками контакта четырёх колёс с землёй, — в основном квадраты и прямоугольники. Хотя встречаются и нестандартные варианты, мы рассмотрим здесь только квадрат и прямоугольник.</p>
+<p>Квадрат: четыре колеса расположены в четырёх вершинах квадрата, что позволяет и перемещаться, и разворачиваться. Однако из-за формы и размеров шасси робота такой способ установки, хотя и идеален, реализовать редко удаётся.</p>
+<p><img alt="рисунок" src="assets/img_c80c324c2c130de2.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_eda9a4ecec2b3731.jpeg" /></p>
+<p>Используемое нами шасси после установки меканум-колёс имеет тщательно продуманную квадратную форму, что делает его наиболее подходящим шасси с меканум-колёсами.</p>
+<p>Прямоугольник: вращение колеса создаёт момент вокруг вертикальной оси (yaw), а плечо момента относительно велико. Это самый распространённый способ установки.</p>
+<p><img alt="рисунок" src="assets/img_91bdb72321697894.jpeg" /></p>
+<p><img alt="рисунок" src="assets/img_84b12a806b1bce3d.jpeg" /></p>
+<p>Сравнивая с обычными транспортными средствами, мы видим: при движении обычного транспортного средства все колёса вращаются в одном направлении, тогда как при всенаправленном движении робота с меканум-колёсами, как показано выше, направление движения каждого меканум-колеса различно. Поэтому, чтобы добиться настоящего всенаправленного движения, каждое меканум-колесо должно приводиться в действие отдельным двигателем. А для этого требуется ещё и система управления, управляющая направлением и скоростью каждого колеса.</p>
+<p>Для реализации всенаправленного движения чаще всего используют всенаправленные колёса и меканум-колёса. Выше в основном описаны способы движения и комбинации установки меканум-колёс. Всенаправленные и меканум-колёса различаются по конструкции, механическим свойствам и кинематическим характеристикам. Коренная причина этого — разный угол между осью ступицы и осью ролика. В приведённой ниже таблице обобщены различия их кинематических и механических свойств.</p>
+<p><img alt="рисунок" src="assets/img_6cd40986b898dead.jpeg" /></p>
+<p>Процесс вычислений приведён ниже исключительно для справки:</p>
+<p><img alt="рисунок" src="assets/img_ae056fecd3374bb0.png" /></p>
+<h2 id="8">8. Окончательный способ установки</h2>
+<p><img alt="рисунок" src="assets/img_3193804b7ace8cf7.jpeg" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">← 9.PID control of motor speed</a> <a class="next" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data →</a></nav>
+</main>
+</body></html>

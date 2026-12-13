@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10.Driver library and communication — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><div class="sec">22.Linux System Course</div><a class="pg" href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">1.Introduction to Linux system</a><a class="pg" href="../../22.Linux System Course/2.Ubuntu file system/2.Ubuntu file system.html">2.Ubuntu file system</a><a class="pg" href="../../22.Linux System Course/3.Ubuntu common commands/3.Ubuntu common commands.html">3.Ubuntu common commands</a><a class="pg" href="../../22.Linux System Course/4.Ubuntu common editors/4.Ubuntu common editors.html">4.Ubuntu common editors</a><a class="pg" href="../../22.Linux System Course/5.Ubuntu software operation commands/5.Ubuntu software operation commands.html">5.Ubuntu software operation commands</a><a class="pg" href="../../22.Linux System Course/6.Virtual machine installation/6.Virtual machine installation.html">6.Virtual machine installation</a><a class="pg" href="../../22.Linux System Course/7.SSH remote control/7.SSH remote control.html">7.SSH remote control</a><a class="pg" href="../../22.Linux System Course/8.VNC remote control/8.VNC remote control.html">8.VNC remote control</a><a class="pg" href="../../22.Linux System Course/9.Transfer files remotely/9.Transfer files remotely.html">9.Transfer files remotely</a><a class="pg active" href="../../22.Linux System Course/10.Driver library and communication/10.Driver library and communication.html">10.Driver library and communication</a><a class="pg" href="../../22.Linux System Course/11.Static IP and hotspot mode/11.Static IP and hotspot mode.html">11.Static IP and hotspot mode</a><a class="pg" href="../../22.Linux System Course/12.Bind device ID/12.Bind device ID.html">12.Bind device ID</a><a class="pg" href="../../22.Linux System Course/13.Capacity expansion and resource allocation/13.Capacity expansion and resource allocation.html">13.Capacity expansion and resource allocation</a><a class="pg" href="../../22.Linux System Course/16.sudo free password/16.sudo free password.html">16.sudo free password</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 22.Linux System Course</div>
+<h1>10.Driver library and communication</h1>
+<h2 id="10">10. Библиотека драйверов и взаимодействие</h2>
+<ul>
+<li>Установка библиотеки драйверов последовательного порта</li>
+<li>Установка библиотеки драйверов робота</li>
+</ul>
+<h2 id="1">1、Установка библиотеки драйверов последовательного порта</h2>
+<p>Робот и нижняя плата расширения общаются по последовательному порту (serial port), поэтому перед использованием необходимо установить библиотеку драйверов последовательного порта. В системе Yahboom Muto драйвер последовательного порта уже установлен, поэтому следующие шаги можно пропустить.</p>
+<p>В системе Ubuntu присутствует несколько библиотек для работы с последовательным портом. Ошибка установки может привести к тому, что порт не сможет работать корректно. Установите библиотеку драйверов последовательного порта, строго следуя приведённым ниже шагам.</p>
+<p>Откройте терминал и введите следующую команду для установки драйвера последовательного порта</p>
+<pre><code>sudo pip3 install pyserial
+</code></pre>
+<p>Проверьте номер версии библиотеки драйверов последовательного порта</p>
+<pre><code>pip3 list | grep pyserial
+</code></pre>
+<p><img alt="рисунок" src="assets/img_56610c44c03669af.png" /></p>
+<h2 id="2">2. Установка библиотеки драйверов робота</h2>
+<p>В системе-образе Yahboom Muto уже установлена последняя версия библиотеки драйверов робота, поэтому переустанавливать её не нужно. Устанавливать библиотеку драйверов робота необходимо лишь в том случае, если вы используете не образ Yahboom либо если в библиотеку драйверов вышли обновления.</p>
+<p>Далее процесс установки показан на примере установки библиотеки драйверов MutoLib на Jetson Nano:</p>
+<p>Передайте файл библиотеки драйверов в систему — в качестве примера на рабочий стол — и распакуйте его, чтобы получить соответствующую папку MutoLib.</p>
+<pre><code>cd ~/Desktop &amp;&amp; ls
+unzip MutoLib.zip
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e168ff906887f3b4.png" /></p>
+<p>Начните установку библиотеки драйверов.</p>
+<pre><code>cd MutoLib
+sudo python3 setup.py install
+</code></pre>
+<p><img alt="рисунок" src="assets/img_5db1f0aaa9058ea8.png" /></p>
+<p>Проверьте номер версии после установки.</p>
+<pre><code>pip3 list | grep MutoLib
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2e014671b95a94c9.png" /></p>
+<p>Проверка прочитанной версии: тестовый вывод номера версии встроенной прошивки (firmware).</p>
+<pre><code>python3
+from MutoLib import Muto
+g_bot = Muto()
+g_bot.read_version()
+</code></pre>
+<p><img alt="рисунок" src="assets/img_09cdf335031689be.png" /></p>
+<p>У Muto есть два необязательных параметра: Muto (port="/dev/myserial", debug=False).</p>
+<p>Параметр port задаёт номер устройства последовательного порта.</p>
+<p>По умолчанию указан /dev/myserial. Если используется не заводской образ, его можно изменить, например, на /dev/ttyUSB0 и т. п.; параметр debug=True означает вывод отладочной информации, False — выводить отладочную информацию не нужно.</p>
+<nav class="pager"><a class="prev" href="../../22.Linux System Course/9.Transfer files remotely/9.Transfer files remotely.html">← 9.Transfer files remotely</a> <a class="next" href="../../22.Linux System Course/11.Static IP and hotspot mode/11.Static IP and hotspot mode.html">11.Static IP and hotspot mode →</a></nav>
+</main>
+</body></html>

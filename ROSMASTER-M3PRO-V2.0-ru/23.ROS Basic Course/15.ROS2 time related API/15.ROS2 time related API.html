@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15. API времени в ROS2 — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><div class="sec">23.ROS Basic Course</div><a class="pg" href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">1.Introduction to ROS2</a><a class="pg" href="../../23.ROS Basic Course/2.ROS2 install Humble/2.ROS2 install Humble.html">2.ROS2 install Humble</a><a class="pg" href="../../23.ROS Basic Course/3.ROS2 development environment/3.ROS2 development environment.html">3.ROS2 development environment</a><a class="pg" href="../../23.ROS Basic Course/4.ROS2 workspace/4.ROS2 workspace.html">4.ROS2 workspace</a><a class="pg" href="../../23.ROS Basic Course/5.ROS2 function package/5.ROS2 function package.html">5.ROS2 function package</a><a class="pg" href="../../23.ROS Basic Course/6.ROS2 node/6.ROS2 node.html">6.ROS2 node</a><a class="pg" href="../../23.ROS Basic Course/7.ROS2 topic communication/7.ROS2 topic communication.html">7.ROS2 topic communication</a><a class="pg" href="../../23.ROS Basic Course/8.ROS2 service communication/8.ROS2 service communication.html">8.ROS2 service communication</a><a class="pg" href="../../23.ROS Basic Course/9.ROS2 action communication/9.ROS2 action communication.html">9.ROS2 action communication</a><a class="pg" href="../../23.ROS Basic Course/10.ROS2 custom interface message/10.ROS2 custom interface message.html">10.ROS2 custom interface message</a><a class="pg" href="../../23.ROS Basic Course/11.ROS2 parameter service case/11.ROS2 parameter service case.html">11.ROS2 parameter service case</a><a class="pg" href="../../23.ROS Basic Course/12.ROS2 meta-function package/12.ROS2 meta-function package.html">12.ROS2 meta-function package</a><a class="pg" href="../../23.ROS Basic Course/13.ROS2 distributed communication/13.ROS2 distributed communication.html">13.ROS2 distributed communication</a><a class="pg" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">14.ROS2 DDS</a><a class="pg active" href="../../23.ROS Basic Course/15.ROS2 time related API/15.ROS2 time related API.html">15.ROS2 time related API</a><a class="pg" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools</a><a class="pg" href="../../23.ROS Basic Course/17.ROS2 rviz2 use/17.ROS2 rviz2 use.html">17.ROS2 rviz2 use</a><a class="pg" href="../../23.ROS Basic Course/18.ROS2 rqt toolbox/18.ROS2 rqt toolbox.html">18.ROS2 rqt toolbox</a><a class="pg" href="../../23.ROS Basic Course/19.ROS2 Launch startup file configuration/19.ROS2 Launch startup file configuration.html">19.ROS2 Launch startup file configuration</a><a class="pg" href="../../23.ROS Basic Course/20.ROS2 recording and playback tool/20.ROS2 recording and playback tool.html">20.ROS2 recording and playback tool</a><a class="pg" href="../../23.ROS Basic Course/21.ROS2 URDF model/21.ROS2 URDF model.html">21.ROS2 URDF model</a><a class="pg" href="../../23.ROS Basic Course/22.ROS2 Gazebo simulation platform/22.ROS2 Gazebo simulation platform.html">22.ROS2 Gazebo simulation platform</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/23.ROS2 TF2 coordinate transformation.html">23.ROS2 TF2 coordinate transformation</a><a class="pg" href="../../23.ROS Basic Course/23.ROS2 TF2 coordinate transformation/tfThe transform library.html">tfThe transform library</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 23.ROS Basic Course</div>
+<h1>15. API времени в ROS2</h1>
+<h1 id="1-api">1. Введение в API, связанные со временем</h1>
+<p>API ROS2, связанные со временем, включают Rate, Time, Duration и операции над Time и Duration. Они описаны ниже.</p>
+<p>Сначала создайте функциональный пакет для хранения соответствующих файлов программы.</p>
+<pre><code>ros2 pkg create learning_time --build-type ament_python --dependencies rclpy
+</code></pre>
+<h1 id="2-create_rate">2. create_rate</h1>
+<p>ROS2 также предоставляет функцию create_rate — инструмент управления частотой выполнения цикла. Её основная задача — периодически выполнять участок кода с фиксированной частотой. <code>Rate</code> обеспечивает стабильность частоты выполнения цикла, управляя «временем сна» цикла. Помните, что <code>Rate</code> не следует напрямую использовать в основном потоке, иначе события обратного вызова (callback) будут заблокированы навсегда. Обычно его применяют только в программах с многопоточными обратными вызовами или в дочерних потоках.</p>
+<p>Как это работает:</p>
+<ol>
+<li>
+<p>Записывается время начала каждого цикла;</p>
+</li>
+<li>
+<p>Выполняется код внутри цикла;</p>
+</li>
+<li>
+<p>Вычисляется разница между фактической длительностью текущего цикла и целевым интервалом;</p>
+</li>
+<li>
+<p>Автоматически выполняется сон на соответствующую разницу, так что интервал от начала одного цикла до начала следующего строго равен целевому (например, 100 миллисекунд).</p>
+</li>
+</ol>
+<p>Хотя и <code>Rate</code>, и <code>Timer</code> позволяют реализовать периодическое выполнение, их сценарии применения различаются:</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Особенность</th>
+<th>Rate</th>
+<th>Timer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Реализация</td>
+<td>Активный сон внутри цикла (блокирует текущий поток)</td>
+<td>Функции обратного вызова (неблокирующие, запускаются циклом событий ROS 2)</td>
+</tr>
+<tr>
+<td>Сценарии применения</td>
+<td>Циклы, которые нужно выполнять с фиксированной частотой в одном потоке (например, основная логика управления)</td>
+<td>Периодические задачи, которые нужно выполнять асинхронно (не блокируя основной поток)</td>
+</tr>
+<tr>
+<td>Гибкость</td>
+<td>Прямое управление потоком выполнения внутри цикла (например, выход через break)</td>
+<td>Выполнением обратного вызова нужно управлять с помощью флагов или иных способов</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ниже приведено базовое использование <code>Rate</code> для цикла, выполняющегося дважды в секунду: создайте в функциональном пакете новый файл rate_demo.py</p>
+<pre><code>import rclpy
+</code></pre>
+<pre><code>from rclpy.node import Node
+import threading
+</code></pre>
+<pre><code>class RateExampleNode(Node):
+    def __init__(self):
+        super().__init__(&quot;rate_example_node&quot;)
+        self.get_logger().info(&quot;Rate 示例节点启动&quot;)
+</code></pre>
+<pre><code>    def run_loop(self):
+        # Use the node's create_rate() to create a 2Hz Rate
+        rate = self.create_rate(2)
+</code></pre>
+<pre><code>        count = 0
+        try:
+            while rclpy.ok():
+                self.get_logger().info(f&quot;循环执行 {count} 次&quot;)
+                count += 1
+                rate.sleep()  # Sleep until the next cycle (0.5 seconds)
+        except KeyboardInterrupt:
+            self.get_logger().info(&quot;循环被中断&quot;)
+</code></pre>
+<pre><code>def main(args=None):
+    rclpy.init(args=args)
+    node = RateExampleNode()
+</code></pre>
+<pre><code>    # Create a thread run loop (to avoid blocking the main thread)
+    loop_thread = threading.Thread(target=node.run_loop)
+    loop_thread.start()
+</code></pre>
+<pre><code>    # The main thread executes spin to keep the ROS 2 node running
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        loop_thread.join()  # Waiting for the thread to end
+        node.destroy_node()
+        rclpy.shutdown()
+</code></pre>
+<pre><code>if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>Настройте соответствующий файл конфигурации setup.py и добавьте запись в console_scripts:</p>
+<pre><code>'rate_demo=learning_time.rate_demo:main'
+</code></pre>
+<p><img alt="рисунок" src="assets/img_6e4e3d5ef70d8b5f.png" /></p>
+<p>Соберите функциональный пакет:</p>
+<pre><code>colcon build --packages-select learning_time
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1c753e4638cdab84.png" /></p>
+<p>Обновите окружение рабочей области и запустите узел:</p>
+<pre><code> source ./install/setup.bash
+</code></pre>
+<pre><code>ros2 run learning_time rate_demo
+</code></pre>
+<p><img alt="рисунок" src="assets/img_e8a753bf4a98c32e.png" /></p>
+<h1 id="3-timer">3. Применение Timer</h1>
+<p>Timer используется для создания таймера, запускающего периодические задачи. Пример: создайте два таймера — один печатает число выполнений раз в 1 секунду, другой — текущее время раз в 0,5 секунды. Создайте новый файл программы Timer_demo.py</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+</code></pre>
+<pre><code>class TimerDemoNode(Node):
+    def __init__(self):
+        super().__init__('timer_demo_node')
+</code></pre>
+<pre><code>        # Counter, used to demonstrate the number of timer executions
+        self.counter = 0
+</code></pre>
+<pre><code>        # Create a timer: execute the callback function every 1 second
+        self.timer = self.create_timer(1.0, self.timer_callback)
+</code></pre>
+<pre><code>        # Create a faster timer: execute every 0.5 seconds
+        self.fast_timer = self.create_timer(0.5, self.fast_timer_callback)
+</code></pre>
+<pre><code>        self.get_logger().info(&quot;定时器节点已启动&quot;)
+</code></pre>
+<pre><code>    def timer_callback(self):
+        &quot;&quot;&quot;1 second timer callback function&quot;&quot;&quot;
+        self.counter += 1
+        current_time = self.get_clock().now()
+</code></pre>
+<pre><code>        # Print the current time and counter value
+        self.get_logger().info(
+            f&quot;[1秒定时器] 第 {self.counter} 次执行，当前时间:
+{current_time.seconds_nanoseconds()}&quot;
+        )
+</code></pre>
+<pre><code>    def fast_timer_callback(self):
+        &quot;&quot;&quot;0.5 second timer callback function&quot;&quot;&quot;
+        # Print the current timestamp (nanoseconds)
+        self.get_logger().info(
+            f&quot;[0.5秒定时器] 当前时间戳: {self.get_clock().now().nanoseconds}&quot;
+        )
+</code></pre>
+<pre><code>def main(args=None):
+    # Initializing ROS 2
+    rclpy.init(args=args)
+</code></pre>
+<pre><code>    # Creating a Node
+    node = TimerDemoNode()
+</code></pre>
+<pre><code>    # Running a Node
+    rclpy.spin(node)
+</code></pre>
+<pre><code>    # Shut down ROS 2
+    node.destroy_node()
+    rclpy.shutdown()
+</code></pre>
+<pre><code>if __name__ == '__main__':
+    main()
+</code></pre>
+<p>Настройте соответствующий файл конфигурации setup.py и добавьте запись в console_scripts:</p>
+<pre><code>'Timer_demo=learning_time.Timer_demo:main'
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fec133857893bb38.png" /></p>
+<p>Соберите функциональный пакет:</p>
+<pre><code>colcon build --packages-select learning_time
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1c753e4638cdab84.png" /></p>
+<p>Обновите окружение рабочей области и запустите узел:</p>
+<pre><code>source ./install/setup.bash
+</code></pre>
+<pre><code>ros2 run learning_time Timer_demo
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1d078e5a46ae84fe.png" /></p>
+<p>Видно, что таймер срабатывает по заданному расписанию, а в каждой функции обратного вызова печатается соответствующая информация журнала.</p>
+<h1 id="4-get_clock">4. Получение текущего времени с помощью get_clock</h1>
+<p>Функция get_clock позволяет получить объект часов, а затем методом now() получить текущее время. Создайте новый файл программы get_clock_demo.py и заполните его следующим примером:</p>
+<pre><code>import rclpy
+from rclpy.node import Node
+from rclpy.time import Time
+</code></pre>
+<pre><code>class TimeExampleNode(Node):
+    def __init__(self):
+</code></pre>
+<pre><code>        super().__init__(&quot;time_example_node&quot;)
+</code></pre>
+<pre><code>        # Get the node's clock object (the system clock is used by default)
+        self.clock = self.get_clock()
+</code></pre>
+<pre><code>        # Get the current time (return a Time object)
+        current_time = self.clock.now()
+        self.get_logger().info(f&quot;当前时间：{current_time}&quot;)
+</code></pre>
+<pre><code>def main(args=None):
+    rclpy.init(args=args)
+    node = TimeExampleNode()
+    rclpy.spin_once(node)  # Run a node once
+    node.destroy_node()
+    rclpy.shutdown()
+</code></pre>
+<pre><code>if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>Настройте соответствующий файл конфигурации setup.py и добавьте запись в console_scripts:</p>
+<pre><code>'get_clock_demo=learning_time.get_clock_demo:main'
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c652c38aaffb6d64.png" /></p>
+<p>Соберите функциональный пакет:</p>
+<pre><code>colcon build --packages-select learning_time
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1c753e4638cdab84.png" /></p>
+<p>Обновите окружение рабочей области и запустите узел:</p>
+<pre><code> source ./install/setup.bash
+</code></pre>
+<pre><code>ros2 run learning_time get_clock_demo
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ef7d0a2331949f79.png" /></p>
+<h1 id="5-time-duration">5. Time и Duration</h1>
+<p>Класс <code>Time</code> в ROS представляет конкретный момент времени (например, «2023-10-01 12:00:00») и обычно используется для отметки момента наступления события. Класс <code>Duration</code> представляет интервал между двумя моментами (например, «5 секунд») и применяется для вычисления разницы во времени или задержек. Пример: применение Time и Duration. Создайте новый файл программы <code>TimeDuration_demo.py</code>:</p>
+<pre><code>import rclpy
+from rclpy.time import Time
+from rclpy.duration import Duration
+</code></pre>
+<pre><code>def main():
+    rclpy.init()
+    node = rclpy.create_node(&quot;time_opt_node&quot;)
+</code></pre>
+<pre><code>    # How to use the time class to create 'time points and moments'
+    time1 = Time(seconds=10)
+    time2 = Time(seconds=4)
+    # How to use the Duration class to create 'duration, a period of time'
+    duration1 = Duration(seconds=3)
+    duration2 = Duration(seconds=5)
+</code></pre>
+<pre><code>    # Moments can be compared
+    node.get_logger().info(&quot;time1 &gt;= time2 ? %d&quot; % (time1 &gt;= time2))
+    node.get_logger().info(&quot;time1 &lt; time2 ? %d&quot; % (time1 &lt; time2))
+</code></pre>
+<pre><code>    # Time periods and times can be mathematically operated
+    t3 = time1 + duration1
+    t4 = time1 - time2
+    t5 = time1 - duration1
+</code></pre>
+<pre><code>    node.get_logger().info(&quot;t3 = %d&quot; % t3.nanoseconds)
+    node.get_logger().info(&quot;t4 = %d&quot; % t4.nanoseconds)
+    node.get_logger().info(&quot;t5 = %d&quot; % t5.nanoseconds)
+</code></pre>
+<pre><code>    # Time periods can be compared
+    node.get_logger().info(&quot;-&quot; * 80)
+    node.get_logger().info(&quot;duration1 &gt;= duration2 ? %d&quot; % (duration1 &gt;=
+duration2))
+    node.get_logger().info(&quot;duration1 &lt; duration2 ? %d&quot; % (duration1 &lt;
+duration2))
+</code></pre>
+<pre><code>    rclpy.shutdown()
+</code></pre>
+<pre><code>if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+<p>Настройте соответствующий файл конфигурации setup.py и добавьте запись в console_scripts:</p>
+<pre><code>'TimeDuration_demo=learning_time.TimeDuration_demo:main'
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ef3fea1bd2c5bbaa.png" /></p>
+<p>Соберите функциональный пакет:</p>
+<pre><code>colcon build --packages-select learning_time
+</code></pre>
+<p><img alt="рисунок" src="assets/img_1c753e4638cdab84.png" /></p>
+<p>Обновите окружение рабочей области и запустите узел:</p>
+<pre><code> source ./install/setup.bash
+</code></pre>
+<pre><code>ros2 run learning_time TimeDuration_demo
+</code></pre>
+<p><img alt="рисунок" src="assets/img_06114cc5b70a4e44.png" /></p>
+<p>Этот пример доказывает, что над моментами времени и интервалами можно выполнять математические операции, что позволяет гибко запрашивать и обрабатывать данные с различными метками времени.</p>
+<nav class="pager"><a class="prev" href="../../23.ROS Basic Course/14.ROS2 DDS/14.ROS2 DDS.html">← 14.ROS2 DDS</a> <a class="next" href="../../23.ROS Basic Course/16.ROS2 common command tools/16.ROS2 common command tools.html">16.ROS2 common command tools →</a></nav>
+</main>
+</body></html>

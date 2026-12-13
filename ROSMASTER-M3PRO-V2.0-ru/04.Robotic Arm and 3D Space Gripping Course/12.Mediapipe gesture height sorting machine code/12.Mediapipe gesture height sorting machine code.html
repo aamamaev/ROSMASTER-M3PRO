@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сортировка по высоте жеста (Mediapipe) — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Сортировка по высоте жеста (Mediapipe)</h1>
+<p>Программа сортировки по высоте жеста и машинному коду (Mediapipe)</p>
+<ol>
+<li>Описание содержания</li>
+<li>Запуск программы</li>
+<li>Анализ основного кода</li>
+</ol>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция реализует программу захвата изображений камерой с последующим распознаванием жестов (1–4). Затем манипулятор переходит в позу сортировки. По результату жеста вычисляется порог высоты, и блоки на столе, превышающие этот порог высоты, сортируются. Если блок превышает порог высоты, манипулятор опускает захват, поднимает блок и устанавливает его в заданное место. Если ни один блок не превышает порог высоты, манипулятор качает головой и возвращается в позу распознавания жестов.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для платы Orin просто откройте терминал на материнской плате и введите команды из этого раздела.</p>
+<p>Деревянные блоки, используемые в этом уроке: блоки с машинным кодом 30×30×30 мм.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решение задачи для манипулятора и драйвер камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте ещё один терминал и введите следующую команду, чтобы запустить программу захвата манипулятором:</p>
+<pre><code>ros2 run M3Pro_demo grasp_desktop
+</code></pre>
+<p>После запуска отображается следующее:</p>
+<p><img alt="рисунок" src="assets/img_1448ac758d4ab4b2.png" /></p>
+<p>Затем в третьем терминале введите следующую команду, чтобы запустить программу сортировки по высоте жеста и машинному коду:</p>
+<pre><code>ros2 run M3Pro_demo apriltagHeight_gesture
+</code></pre>
+<p>После запуска этой команды во втором терминале должна поступить информация топика текущих углов за один кадр, и текущая поза вычислится один раз, как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_49bef2e93f485860.png" /></p>
+<p>Если информация о текущих углах и текущая поза не получены, поза захвата будет рассчитана неточно при преобразовании систем координат. Поэтому закройте программу сортировки по высоте жеста и машинному коду нажатием ctrl+c и перезапускайте её до тех пор, пока программа захвата манипулятором</p>
+<p>не получит информацию о текущих углах и не вычислит позу текущего конечного звена.</p>
+<p>Затем в четвёртом терминале введите следующую команду, чтобы запустить программу распознавания жестов Mediapipe:</p>
+<pre><code>ros2 run M3Pro_demo mediapipe_detect
+</code></pre>
+<p>После запуска манипулятор перейдёт в позу распознавания и начнёт распознавать жесты. Распознаются жесты 1–4: жест 1 — вытянут один палец, жест 2 — два, жест 3 — три, жест 4 — четыре. Запомните жест и дождитесь сигнала зуммера: он означает, что распознавание жеста завершено. Манипулятор перейдёт в позу сортировки. Как показано на рисунке ниже, предположим, дан жест 2:</p>
+<p><img alt="рисунок" src="assets/img_8060f76baf5b5345.png" /></p>
+<p>В режиме сортировки программа начнёт распознавать машинный код 30×30×30 мм на столе. Два машинных кода размером 3 см, сложенных друг на друга, считаем высотой 6 см, как показано на изображении ниже.</p>
+<p><img alt="рисунок" src="assets/img_4718eb08d30c388f.png" /></p>
+<p>В левом верхнем углу изображения появляется порог высоты. Он вычисляется так: к результату жеста прибавляется единица. Например, если выше распознан жест 2, порог высоты равен 2 плюс 1, то есть 3.</p>
+<p>После ожидания 8 секунд, если найден машинный код, превышающий порог высоты, программа проверит, лежит ли расстояние между блоком с этим порогом высоты и машиной (base_link) в диапазоне [210, 220]. Если да, нижняя клешня сразу захватит блок и установит его в заданное положение, после чего манипулятор вернётся в позу сортировки. Если расстояние между блоком и машиной (base_link) не входит в диапазон [210, 220], программа управляет шасси и подстраивает расстояние до величины в диапазоне [210, 220], затем блок захватывается нижней клешней и устанавливается в заданное положение, и, наконец, манипулятор возвращается в позу сортировки.</p>
+<p>Если машинный код с порогом высоты не найден или машинный код не найден вовсе, зуммер на машине подаёт сигнал, затем манипулятор качает головой и возвращается в позу распознавания жестов.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к программному коду:</p>
+<p>Материнская плата Raspberry Pi 5:</p>
+<p>— программный код запущен в Docker, путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltagHeight_gesture</code>.</p>
+<p>Материнская плата Orin — путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/apriltagHeight_gesture</code>.</p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>import  cv2
+import  os
+import  numpy  as  np
+import  message_filters
+from  M3Pro_demo . vutils  import  draw_tags
+from  dt_apriltags  import  Detector
+from  cv_bridge  import  CvBridge
+import  cv2  as  cv
+from  arm_interface .srv import ArmKinemarics
+from  arm_interface .msg  import  AprilTagInfo , CurJoints
+from  arm_msgs . msg  import  ArmJoints
+from  arm_msgs . msg  import  ArmJoint
+from  M3Pro_demo . Robot_Move  import  *
+from  M3Pro_demo .compute_joint5 import *
+from  std_msgs . msg  import  Float32 , Bool , UInt16 , Int16
+import  time
+import  yaml
+import  math
+from  rclpy . node  import  Node
+import  rclpy
+from  message_filters  import  Subscriber ,
+TimeSynchronizer , ApproximateTimeSynchronizer
+from  sensor_msgs . msg  import  Image
+from  geometry_msgs . msg  import  Twist
+import  transforms3d  as  tfs
+import  tf_transformations  as  tf
+</code></pre>
+<p>Программа инициализируется, создаются издатели и подписчики:</p>
+<pre><code>def  __init__ ( self , name ):
+    super (). __init__ ( name )
+    #Robot arm sorting posture
+    self . init_joints = [ 90 , 120 , 0 , 0 , 90 , 90 ]
+    self . identify_joints = [ 90 , 150 , 12 , 20 , 90 , 0 ]
+    #Define the array to store the end posture of the robotic
+arm
+</code></pre>
+<pre><code>    self . CurEndPos = [ 0.1458589529828534 ,
+0.00022969568906952754 , 0.18566515428310748 ,
+0.00012389155580734876 , 1.0471973953319513 ,
+8.297829493472317e-05 ]
+    self . rgb_bridge = CvBridge ()
+    self . depth_bridge = CvBridge ()
+    self . pubPos_flag = False
+    self . at_detector = Detector ( searchpath =[ 'apriltags' ],
+                                families = 'tag36h11' ,
+                                nthreads = 8 ,
+                                quad_decimate = 2.0 ,
+                                quad_sigma = 0.0 ,
+                                refine_edges = 1 ,
+                                decode_sharpening = 0.25 ,
+                                debug = 0 )
+    self . Center_x_list = []
+    self . Center_y_list = []
+    self . pos_info_pub = self . create_publisher ( AprilTagInfo
+, &quot;PosInfo&quot; , 1 )
+    self . CmdVel_pub = self . create_publisher ( Twist ,
+&quot;cmd_vel&quot; , 1 )
+    self . sub_grasp_status = self . create_subscription ( Bool
+, &quot;grasp_done&quot; , self . get_graspStatusCallBack , 100 )
+    self . pub_cur_joints = self . create_publisher ( CurJoints
+, &quot;Curjoints&quot; , 1 )
+    self . TargetJoint5_pub = self . create_publisher ( Int16 ,
+&quot;set_joint5&quot; , 10 )
+    #Define the publisher of the reset gesture result topic
+    self . pub_reset_gesture = self . create_publisher ( Bool ,
+&quot;reset_gesture&quot; , 1 )
+    self . TargetAngle_pub = self . create_publisher ( ArmJoints
+, &quot;arm6_joints&quot; , 10 )
+    self . pub_SingleTargetAngle = self . create_publisher (
+ArmJoint , &quot;arm_joint&quot; , 10 )
+    self . rgb_image_sub = Subscriber ( self , Image ,
+'/camera/color/image_raw' )
+    self . depth_image_sub = Subscriber ( self , Image ,
+'/camera/depth/image_raw' )
+    self . client = self . create_client ( ArmKinemarics ,
+'get_kinemarics' )
+    self . get_current_end_pos ()
+    self . pubCurrentJoints ()
+    #Define the subscriber who subscribes to the gesture
+recognition result topic
+    self . sub_GesturetId = self . create_subscription ( Int16 ,
+&quot;GesturetId&quot; , self . get_GesturetIdCallBack , 1 )
+</code></pre>
+<pre><code>    self . ts = ApproximateTimeSynchronizer ([ self .
+rgb_image_sub , self . depth_image_sub ], 1 , 0.5 )
+</code></pre>
+<pre><code>    self . pub_beep = self . create_publisher ( UInt16 , &quot;beep&quot;
+, 10 )
+    self . ts . registerCallback ( self . callback )
+</code></pre>
+<pre><code>    self . camera_info_K = [ 477.57421875 , 0.0 ,
+319.3820495605469 , 0.0 , 477.55718994140625 ,
+238.64108276367188 , 0.0 , 0.0 , 1.0 ]
+    self . EndToCamMat = np . array ([[ 0 , 0 , 1 , - 1.00e-01
+],
+                                [ - 1   , 0 , 0   , 0 ],
+                                [ 0   , - 1   , 0 , 4.82000000e-
+02 ],
+                                [ 0.00000000e+00 ,
+0.00000000e+00 , 0.00000000e+00 , 1.00000000e+00 ]])
+    time . sleep ( 2 )
+    # Initialize the height threshold variable
+    self . Target_height = 1
+    #Define the flag bit for finding the target machine code
+block. If the value is True, it means that the target machine
+code block has been found.
+    self . detect_flag = False
+    self . x_offset = offset_config . get ( 'x_offset' )
+    self . y_offset = offset_config . get ( 'y_offset' )
+    self . z_offset = offset_config . get ( 'z_offset' )
+    self . adjust_dist = True
+    self . linearx_PID = ( 0.5 , 0.0 , 0.2 )
+    self . linearx_pid = simplePID ( self . linearx_PID [ 0 ] /
+ 1000.0 , self . linearx_PID [ 1 ] /  1000.0 , self .
+linearx_PID [ 2 ] /  1000.0 )
+    self . done_flag = True
+    #Record the array subscript of the target machine code
+    self . index = 0
+    #Define the flag for calculating height. If the value is
+True, it means that the machine code height can be calculated.
+    self . compute_height = True
+    self . joint5 = Int16 ()
+    self . count = False
+    print ( &quot;Init done.&quot; )
+</code></pre>
+<p>Функция обратного вызова изображения из топика:</p>
+<pre><code>def  callback ( self , color_msg , depth_msg ):
+    rgb_image = self . rgb_bridge . imgmsg_to_cv2 ( color_msg ,
+&quot;rgb8&quot; )
+    depth_image = self . depth_bridge . imgmsg_to_cv2 (
+depth_msg , &quot;32FC1&quot; )
+    depth_to_color_image = cv . applyColorMap ( cv .
+convertScaleAbs ( depth_image , alpha = 1.0 ), cv . COLORMAP_JET
+)
+</code></pre>
+<pre><code>    frame = cv . resize ( depth_image , ( 640 , 480 ))
+    depth_image_info = frame . astype ( np . float32 )
+    tags = self . at_detector . detect ( cv2 . cvtColor (
+rgb_image , cv2 . COLOR_RGB2GRAY ), False , None , 0.025 )
+    self . Center_x_list = list ( range ( len ( tags )))
+    self . Center_y_list = list ( range ( len ( tags )))
+    draw_tags ( rgb_image , tags , corners_color =( 0 , 0 , 255
+), center_color =( 0 , 255 , 0 ))
+    Target_height = &quot;Target_height: &quot;  +  str ( self .
+Target_height ) +  &quot;cm&quot;
+    cv . putText ( rgb_image , Target_height , ( 25 , 25 ), cv .
+FONT_HERSHEY_SIMPLEX , 1 , ( 255 , 0 , 0 ), 2 )
+    key = cv2.waitKey ( 10 )
+    if  key == 32 :
+        self . pubPos_flag = True
+        self . pubSix_Arm ( self . init_joints )
+    #Time for 8 seconds. After 8 seconds, enable
+self.pubPos_flag to indicate that the machine code position
+message can be published.
+    if  self . count == True :
+        if ( time . time () -  self . start_time ) &gt; 8 :
+            self . pubPos_flag = True
+            self . count = False
+    #If the machine code is detected and the last sorting action
+is completed
+    if  len ( tags ) &gt;  0  and  self . done_flag == True :
+        for  i  in  range ( len ( tags )):
+            center_x , center_y = tags [ i ]. center
+            self . Center_x_list [ i ] = center_x
+            self . Center_y_list [ i ] = center_y
+            cur_id = tags [ i ]. tag_id
+            cx = center_x
+            cy = center_y
+            cz = depth_image_info [ int ( cy ), int ( cx )] /
+1000
+            #Calculate the position of the machine code block in
+world coordinates
+            pose = self . compute_heigh ( cx , cy , cz )
+            #Calculate the height of the machine code
+            compute_height = round ( pose [ 2 ], 2 ) * 100
+            height = 'height: '  +  str ( compute_height ) +  '
+cm'
+</code></pre>
+<pre><code>            cv . putText ( rgb_image , height , ( int ( cx ) + 5
+, int ( cy ) - 15 ), cv . FONT_HERSHEY_SIMPLEX , 0.5 , ( 255 , 0
+, 0 ), 2 )
+            #If the height of the current machine code is
+greater than the height threshold
+</code></pre>
+<pre><code>            if  compute_height  &gt;  self . Target_height  and
+ self . pubPos_flag == True  and  self . compute_height == True
+:
+                print ( &quot;Found the target.&quot; )
+                print ( &quot;compute_height: &quot; , compute_height )
+                #Disabled calculator code wood block height
+                self . compute_height = False
+                #Store the array index of tags of the target
+machine code
+                self . index = i
+                print ( &quot;cur_id: &quot; , cur_id )
+                #Change the value of self.detect_flag to
+indicate that the target machine code has been found
+                self . detect_flag = True
+            if  self . detect_flag == True  and  self . index  !
+= None :
+                center_x , center_y = tags [ self . index ].
+center
+                cx = center_x
+                cy = center_y
+                cz = depth_image_info [ int ( cy ), int ( cx )]
+/ 1000
+                pose = self . compute_heigh ( cx , cy , cz )
+                dist_detect = math . sqrt ( pose [ 1 ] **  2  +
+ pose [ 0 ] **  2 )
+                dist_detect = dist_detect * 1000
+                dist = 'dist: '  +  str ( dist_detect ) +  'mm'
+                #If the target ID machine code is found and
+chassis adjustment is enabled, and the distance between the
+machine code block and the car base_link is outside the range
+[210, 220]
+                if  abs ( dist_detect  -  215.0 ) &gt; 5 :
+                    if   self . adjust_dist == True :
+                        print ( &quot;dist_detect: &quot; , dist_detect )
+                        #Call move_dist to control the chassis
+movement and adjust the distance
+                        self . move_dist ( dist_detect )
+                #If the target ID machine code is found and the
+distance between the machine code block and the car base_link is
+within the range of [210, 220]
+                else :
+                    print ( &quot;----------------------&quot; )
+                    self . pubVel ( 0 , 0 , 0 )
+                    self . adjust_dist = False
+                    tag = AprilTagInfo ()
+                    tag . id = tags [ self . index ]. tag_id
+                    #Find the target machine code through the
+array subscript and extract the center coordinates xy
+</code></pre>
+<pre><code>                    tag . x = float ( self . Center_x_list [
+self . index ])
+                    tag . y = float ( self . Center_y_list [
+self . index ])
+                    tag . z = float ( depth_image_info [ int (
+tag . y ), int ( tag . x )] / 1000 )
+                    vx = int ( tags [ i ]. corners [ 0 ] [ 0 ])
+-  int ( tags [ i ]. corners [ 1 ] [ 0 ])
+                    vy = int ( tags [ i ]. corners [ 0 ] [ 1 ])
+-  int ( tags [ i ]. corners [ 1 ] [ 1 ])
+                    target_joint5 = compute_joint5 ( vx , vy )
+                    print ( &quot;target_joint5: &quot; , target_joint5 )
+                    self . joint5 . data = int ( target_joint5 )
+                    if  tag . z ! = 0  and  self . pubPos_flag
+== True :
+                        self . TargetJoint5_pub . publish ( self
+. joint5 )
+                        self . index = None
+                        self . pos_info_pub . publish ( tag )
+                        self . pubPos_flag = False
+                        self . done_flag = False
+                    else :
+                        print ( &quot;Invalid distance.&quot; )
+        #If the machine code location topic is enabled but the
+target machine code is not found, the buzzer sounds once and the
+reset gesture topic is published
+        if  self . detect_flag == False and self . Target_height
+! = 1 and self . pubPos_flag == True :
+            self . pubPos_flag = False
+            self . Beep_Loop ()
+            self . shake ()
+            print ( &quot;Did not find the target.&quot; )
+            self . Target_height = 1
+            reset = Bool ()
+            reset . data = True
+            self . pub_reset_gesture . publish ( reset )
+    #If the machine code location topic is enabled but no
+machine code is found, the buzzer sounds and the reset gesture
+topic is published
+    elif  self . pubPos_flag == True  and  len ( tags ) == 0 :
+        self . pubVel ( 0 , 0 , 0 )
+        self . Beep_Loop ()
+        self . shake ()
+        self . pubPos_flag = False
+        print ( &quot;Did not find any apriltag.&quot; )
+        reset = Bool ()
+        reset . data = True
+        self . pub_reset_gesture . publish ( reset )
+</code></pre>
+<pre><code>    rgb_image = cv2 . cvtColor ( rgb_image , cv2 . COLOR_RGB2BGR
+)
+    cv2 .imshow ( &quot; result_image&quot; , rgb_image )
+    key = cv2.waitKey ( 1 )
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">← 11.Medipipe gesture ID sorting machine code</a> <a class="next" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Быстрая релокализация и навигация — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><div class="sec">02.Lidar Course</div><a class="pg" href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">1.Lidar introduction and use</a><a class="pg" href="../../02.Lidar Course/2.Dual Lidar fusion/2.Dual Lidar fusion.html">2.Dual Lidar fusion</a><a class="pg" href="../../02.Lidar Course/3.Lidar obstacle avoidance/3.Lidar obstacle avoidance.html">3.Lidar obstacle avoidance</a><a class="pg" href="../../02.Lidar Course/4.Lidar tracking/4.Lidar tracking.html">4.Lidar tracking</a><a class="pg" href="../../02.Lidar Course/5.Lidar guard/5.Lidar guard.html">5.Lidar guard</a><a class="pg" href="../../02.Lidar Course/6.Gmapping-SLAM mapping/6.Gmapping-SLAM mapping.html">6.Gmapping-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/7.Cartographer-SLAM mapping/7.Cartographer-SLAM mapping.html">7.Cartographer-SLAM mapping</a><a class="pg" href="../../02.Lidar Course/8.slam_toolbox mapping/8.slam_toolbox mapping.html">8.slam_toolbox mapping</a><a class="pg" href="../../02.Lidar Course/9.Navigation2 single-point navigation avoid/9.Navigation2 single-point navigation avoid.html">9.Navigation2 single-point navigation avoid</a><a class="pg" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">10.Navigation2 multi-point navigation avoid</a><a class="pg active" href="../../02.Lidar Course/11.Repositioning navigation/11.Repositioning navigation.html">11.Repositioning navigation</a><a class="pg" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping</a><a class="pg" href="../../02.Lidar Course/13.RTAB-Map navigation/13.RTAB-Map navigation.html">13.RTAB-Map navigation</a><a class="pg" href="../../02.Lidar Course/14.APP mapping navigation/14.APP mapping navigation.html">14.APP mapping navigation</a><a class="pg" href="../../02.Lidar Course/15.Machine code handling/15.Machine code handling.html">15.Machine code handling</a><a class="pg" href="../../02.Lidar Course/16.Color block transport/16.Color block transport.html">16.Color block transport</a><a class="pg" href="../../02.Lidar Course/17.Navigation via Pose-Constrained Visual Relocalization/Navigation via Pose-Constrained Visual Relocalization.html">Navigation via Pose-Constrained Visual Relocalization</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 02.Lidar Course</div>
+<h1>Быстрая релокализация и навигация</h1>
+<p>Быстрая релокализация и навигация</p>
+<ul>
+<li>
+<ol>
+<li>Содержание курса</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>Обзор принципов</li>
+</ol>
+</li>
+<li>2.1 Общие сведения, 2.2 Отличия двух методов локализации</li>
+<li>
+<ol start="3">
+<li>Подготовка</li>
+</ol>
+</li>
+<li>3.1 Описание содержания, 3.2 Подготовка карты</li>
+<li>
+<ol start="4">
+<li>Запуск примера</li>
+</ol>
+</li>
+<li>4.1 Функция одноточечной навигации, 4.3 Просмотр графа общения узлов, 4.4 Просмотр дерева TF</li>
+<li>
+<ol start="5">
+<li>Пояснение принципов</li>
+</ol>
+</li>
+</ul>
+<h1 id="1">1. Содержание курса</h1>
+<ol>
+<li>
+<p>Изучить возможности быстрой релокализации (relocalization) и навигации робота.</p>
+</li>
+<li>
+<p>Запустите программу: в RVIZ будет загружена карта в реальном времени и модель робота. Робот сможет быстро определить своё положение на карте и выполнять построение карты SLAM и навигацию в реальном времени.</p>
+</li>
+</ol>
+<h1 id="2">2. Обзор принципов</h1>
+<h2 id="21">2.1 Общие сведения</h2>
+<p>Navigation 2 (Nav 2) — это фреймворк навигации, входящий в состав ROS 2. Его назначение — безопасно перемещать мобильного робота из точки A в точку B.</p>
+<p>По умолчанию в Navigation 2 используется алгоритм локализации AMCL (Adaptive Monte Carlo Localization). Если заменить метод локализации AMCL по умолчанию на метод локализации Cartographer, остальные функции навигации остаются неизменными.</p>
+<h2 id="22">2.2 Отличия двух методов локализации</h2>
+<p>AMCL: подходит для сценариев с известной картой. Например, в помещении с заранее построенной картой робот может использовать AMCL для определения своего положения при выполнении повторяющихся задач или навигации.</p>
+<p>Cartographer: лучше подходит для сценариев, когда роботу нужно одновременно строить карту и локализоваться в неизвестной среде. Например, когда робот впервые попадает в новую область и ему нужно быстро построить карту и определить своё положение, Cartographer особенно эффективен.</p>
+<h1 id="3">3. Подготовка</h1>
+<h2 id="31">3.1 Описание содержания</h2>
+<p>В этом уроке в качестве примера используется Jetson Orin NX. Для плат Raspberry Pi 5 необходимо открыть терминал и ввести команду для входа в контейнер Docker. После входа в контейнер Docker вводите команды, упомянутые в этом уроке, в терминале. Инструкцию по входу в контейнер Docker см. в руководстве по продукту [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5)]. Для плат Orin и NX достаточно открыть терминал и вводить команды, упомянутые в этом уроке.</p>
+<h2 id="32">3.2 Подготовка карты</h2>
+<p>Для быстрой релокализации и навигации в этом уроке сначала сохраните карту в формате pbstream согласно руководствам [6. Лидар — 7. Построение карты с Cartographer]. Файл pbstream автоматически сохранится в вашей домашней директории (для Raspberry Pi 5 он будет сохранён в каталоге /root внутри Docker).</p>
+<p><img alt="рисунок" src="assets/img_9b3df1d6f60d50d6.png" /></p>
+<h1 id="4">4. Запуск примера</h1>
+<h2 id="41">4.1 Функция одноточечной навигации</h2>
+<p>Примечание:</p>
+<p>Контроллеры серии Raspberry Pi 5 сначала необходимо перевести в контейнер Docker (шаги см. в [разделе о Docker — Вход в контейнер Docker робота]).</p>
+<p>В терминале автомобиля робота запустите команду нижнеуровневых сенсоров:</p>
+<pre><code>ros2 launch M3Pro_navigation base_bringup.launch.py
+</code></pre>
+<p>Затем запустите узел Cartographer для локализации:</p>
+<pre><code>ros2 launch M3Pro_navigation cartographer_localization.launch.py
+</code></pre>
+<p>Наконец, запустите Navigation 2.</p>
+<pre><code>ros2 launch M3Pro_navigation navigation_launch.py
+</code></pre>
+<p>Функцию визуализации rviz можно запустить как на автомобиле, так и на виртуальной машине. Выберите один из способов. Не запускайте виртуальную машину и автомобиль одновременно:</p>
+<p>Команда запуска интерфейса визуализации rviz с виртуальной машины:</p>
+<pre><code>ros2 launch slam_view nav_rviz.launch.py
+</code></pre>
+<p>Команда запуска интерфейса визуализации rviz с автомобиля:</p>
+<pre><code>ros2 launch M3Pro_navigation nav_rviz.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_4ff88ba6f2109361.png" /></p>
+<p>В rviz видно, что робот автоматически оценивает своё начальное положение, поэтому ручная инициализация не требуется.</p>
+<p>Если начальное положение робота заметно отклоняется, воспользуйтесь инструментом [2D Pose Estimate] на панели инструментов rviz, чтобы примерно оценить положение и быстро выполнить локализацию.</p>
+<h2 id="43">4.3 Просмотр графа общения узлов</h2>
+<p>Введите в терминал виртуальной машины:</p>
+<pre><code>ros2 run rqt_graph rqt_graph
+</code></pre>
+<p>Если поначалу ничего не отображается, выберите [Nodes/Topics (all)] и нажмите кнопку обновления в левом верхнем углу. Исходное изображение слишком большое, его можно посмотреть в папке урока.</p>
+<p><img alt="рисунок" src="assets/img_a8d32f0d86beff09.png" /></p>
+<h2 id="44-tf">4.4 Просмотр дерева TF</h2>
+<p>Введите в терминал виртуальной машины:</p>
+<pre><code>ros2 run rqt_tf_tree rqt_tf_tree
+</code></pre>
+<p>Если страница поначалу не отображается, нажмите значок обновления в левом верхнем углу, чтобы обновить страницу. Исходное изображение слишком большое, его можно посмотреть в папке текущего урока.</p>
+<p><img alt="рисунок" src="assets/img_f456d6362943b958.png" /></p>
+<h1 id="5">5. Пояснение принципов</h1>
+<p>Ключ к быстрой навигации с релокализацией — заменить метод локализации amcl, используемый в navigation2 по умолчанию, на метод локализации Cartographer.</p>
+<p>Все остальные настройки остаются без изменений. Ниже объясняется, как заменить метод локализации.</p>
+<p>Расположение исходного кода:</p>
+<p>Платы Jetson Orin Nano, Jetson Orin NX:</p>
+<pre><code>/home/jetson/M3Pro_ws/M3Pro_navigation/launch
+</code></pre>
+<p>Плата Raspberry Pi:</p>
+<p>Сначала необходимо войти в Docker.</p>
+<pre><code>/root/M3Pro_ws/M3Pro_navigation/launch
+</code></pre>
+<p>Найдите файл <code>navigation_launch.py</code> в каталоге <code>launch</code>. Его содержимое приведено ниже:</p>
+<p>Этот файл изменяет стандартный launch-файл navigation2: из него удалён узел, который изначально включал метод локализации amcl. Остальная часть стека навигации остаётся без изменений.</p>
+<pre><code>import os
+</code></pre>
+<pre><code>from ament_index_python.packages import
+get_package_share_directory
+</code></pre>
+<pre><code>from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, GroupAction,
+SetEnvironmentVariable
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration,
+PythonExpression
+from launch_ros.actions import LoadComposableNodes
+from launch_ros.actions import Node
+from launch_ros.descriptions import ComposableNode,
+ParameterFile
+from nav2_common.launch import RewrittenYaml
+</code></pre>
+<pre><code>def generate_launch_description():
+    # Get the launch directory
+    bringup_dir = get_package_share_directory('nav2_bringup')
+</code></pre>
+<pre><code>    namespace = LaunchConfiguration('namespace')
+    use_sim_time = LaunchConfiguration('use_sim_time')
+    autostart = LaunchConfiguration('autostart')
+    params_file = LaunchConfiguration('params_file')
+    use_composition = LaunchConfiguration('use_composition')
+    container_name = LaunchConfiguration('container_name')
+    container_name_full = (namespace, '/', container_name)
+    use_respawn = LaunchConfiguration('use_respawn')
+    log_level = LaunchConfiguration('log_level')
+    param_file_name = &quot;yahboom_M3Pro_carto.yaml&quot;
+</code></pre>
+<pre><code>    lifecycle_nodes = ['controller_server',
+                       'smoother_server',
+                       'planner_server',
+                       'behavior_server',
+                       'bt_navigator',
+                       'waypoint_follower',
+                       'velocity_smoother']
+</code></pre>
+<pre><code>    # Map fully qualified names to relative ones so the node's
+namespace can be prepended.
+    # In case of the transforms (tf), currently, there doesn't
+seem to be a better alternative
+    # https://github.com/ros/geometry2/issues/32
+    # https://github.com/ros/robot_state_publisher/pull/30
+    # TODO(orduno) Substitute with `PushNodeRemapping`
+    #              https://github.com/ros2/launch_ros/issues/56
+    remappings = [('/tf', '/tf'),
+                  ('/tf_static', '/tf_static')]
+</code></pre>
+<pre><code>    # Create our own temporary YAML files that include
+substitutions
+    param_substitutions = {
+        'use_sim_time': use_sim_time,
+        'autostart': autostart}
+</code></pre>
+<pre><code>    configured_params = ParameterFile(
+        RewrittenYaml(
+            source_file=params_file,
+            root_key=namespace,
+            param_rewrites=param_substitutions,
+            convert_types=True),
+        allow_substs=True)
+</code></pre>
+<pre><code>    stdout_linebuf_envvar = SetEnvironmentVariable(
+        'RCUTILS_LOGGING_BUFFERED_STREAM', '1')
+</code></pre>
+<pre><code>    declare_namespace_cmd = DeclareLaunchArgument(
+        'namespace',
+        default_value='',
+        description='Top-level namespace')
+</code></pre>
+<pre><code>    declare_use_sim_time_cmd = DeclareLaunchArgument(
+        'use_sim_time',
+        default_value='false',
+        description='Use simulation (Gazebo) clock if true')
+</code></pre>
+<pre><code>    declare_params_file_cmd = DeclareLaunchArgument(
+        'params_file',
+</code></pre>
+<pre><code>        # default_value=os.path.join(bringup_dir, 'params',
+'nav2_params.yaml'),
+</code></pre>
+<pre><code> default_value=os.path.join(get_package_share_directory(&quot;M3Pro_n
+avigation&quot;), &quot;param&quot;, param_file_name ),
+        description='Full path to the ROS2 parameters file to
+use for all launched nodes')
+</code></pre>
+<pre><code>    declare_autostart_cmd = DeclareLaunchArgument(
+        'autostart', default_value='true',
+        description='Automatically startup the nav2 stack')
+</code></pre>
+<pre><code>    declare_use_composition_cmd = DeclareLaunchArgument(
+        'use_composition', default_value='False',
+        description='Use composed bringup if True')
+</code></pre>
+<pre><code>    declare_container_name_cmd = DeclareLaunchArgument(
+        'container_name', default_value='nav2_container',
+        description='the name of conatiner that nodes will load
+in if use composition')
+</code></pre>
+<pre><code>    declare_use_respawn_cmd = DeclareLaunchArgument(
+        'use_respawn', default_value='False',
+        description='Whether to respawn if a node crashes.
+Applied when composition is disabled.')
+</code></pre>
+<pre><code>    declare_log_level_cmd = DeclareLaunchArgument(
+        'log_level', default_value='info',
+        description='log level')
+</code></pre>
+<pre><code>    load_nodes = GroupAction(
+        condition=IfCondition(PythonExpression(['not ',
+use_composition])),
+        actions=[
+            Node(
+                package='nav2_controller',
+                executable='controller_server',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings + [('cmd_vel',
+'cmd_vel_nav')]),
+            Node(
+                package='nav2_smoother',
+                executable='smoother_server',
+                name='smoother_server',
+</code></pre>
+<pre><code>                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings),
+            Node(
+                package='nav2_planner',
+                executable='planner_server',
+                name='planner_server',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings),
+            Node(
+                package='nav2_behaviors',
+                executable='behavior_server',
+                name='behavior_server',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings),
+            Node(
+                package='nav2_bt_navigator',
+                executable='bt_navigator',
+                name='bt_navigator',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings),
+            Node(
+                package='nav2_waypoint_follower',
+                executable='waypoint_follower',
+                name='waypoint_follower',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+</code></pre>
+<pre><code>                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings),
+            Node(
+                package='nav2_velocity_smoother',
+                executable='velocity_smoother',
+                name='velocity_smoother',
+                output='screen',
+                respawn=use_respawn,
+                respawn_delay=2.0,
+                parameters=[configured_params],
+                arguments=['--ros-args', '--log-level',
+log_level],
+                remappings=remappings +
+                        [('cmd_vel', 'cmd_vel_nav'),
+('cmd_vel_smoothed', 'cmd_vel')]),
+            Node(
+                package='nav2_lifecycle_manager',
+                executable='lifecycle_manager',
+                name='lifecycle_manager_navigation',
+                output='screen',
+                arguments=['--ros-args', '--log-level',
+log_level],
+                parameters=[{'use_sim_time': use_sim_time},
+                            {'autostart': autostart},
+                            {'node_names': lifecycle_nodes}]),
+        ]
+    )
+</code></pre>
+<pre><code>    load_composable_nodes = LoadComposableNodes(
+        condition=IfCondition(use_composition),
+        target_container=container_name_full,
+        composable_node_descriptions=[
+            ComposableNode(
+                package='nav2_controller',
+                plugin='nav2_controller::ControllerServer',
+                name='controller_server',
+                parameters=[configured_params],
+                remappings=remappings + [('cmd_vel',
+'cmd_vel_nav')]),
+            ComposableNode(
+                package='nav2_smoother',
+                plugin='nav2_smoother::SmootherServer',
+                name='smoother_server',
+                parameters=[configured_params],
+                remappings=remappings),
+            ComposableNode(
+                package='nav2_planner',
+                plugin='nav2_planner::PlannerServer',
+</code></pre>
+<pre><code>                name='planner_server',
+                parameters=[configured_params],
+                remappings=remappings),
+            ComposableNode(
+                package='nav2_behaviors',
+                plugin='behavior_server::BehaviorServer',
+                name='behavior_server',
+                parameters=[configured_params],
+                remappings=remappings),
+            ComposableNode(
+                package='nav2_bt_navigator',
+                plugin='nav2_bt_navigator::BtNavigator',
+                name='bt_navigator',
+                parameters=[configured_params],
+                remappings=remappings),
+            ComposableNode(
+                package='nav2_waypoint_follower',
+</code></pre>
+<pre><code> plugin='nav2_waypoint_follower::WaypointFollower',
+                name='waypoint_follower',
+                parameters=[configured_params],
+                remappings=remappings),
+            ComposableNode(
+                package='nav2_velocity_smoother',
+</code></pre>
+<pre><code> plugin='nav2_velocity_smoother::VelocitySmoother',
+                name='velocity_smoother',
+                parameters=[configured_params],
+                remappings=remappings +
+                           [('cmd_vel', 'cmd_vel_nav'),
+('cmd_vel_smoothed', 'cmd_vel')]),
+            ComposableNode(
+                package='nav2_lifecycle_manager',
+</code></pre>
+<pre><code> plugin='nav2_lifecycle_manager::LifecycleManager',
+                name='lifecycle_manager_navigation',
+                parameters=[{'use_sim_time': use_sim_time,
+                             'autostart': autostart,
+                             'node_names': lifecycle_nodes}]),
+        ],
+    )
+</code></pre>
+<pre><code>    # Create the launch description and populate
+    ld = LaunchDescription()
+</code></pre>
+<pre><code>    # Set environment variables
+    ld.add_action(stdout_linebuf_envvar)
+</code></pre>
+<pre><code>    # Declare the launch options
+</code></pre>
+<pre><code>    ld.add_action(declare_namespace_cmd)
+    ld.add_action(declare_use_sim_time_cmd)
+    ld.add_action(declare_params_file_cmd)
+    ld.add_action(declare_autostart_cmd)
+    ld.add_action(declare_use_composition_cmd)
+    ld.add_action(declare_container_name_cmd)
+    ld.add_action(declare_use_respawn_cmd)
+    ld.add_action(declare_log_level_cmd)
+    # Add the actions to launch all of the navigation nodes
+    ld.add_action(load_nodes)
+    ld.add_action(load_composable_nodes)
+</code></pre>
+<pre><code>    return ld
+</code></pre>
+<pre><code>Найдите в каталоге launch файл cartographer_localization.launch.py; его содержимое приведено ниже:
+</code></pre>
+<p>Этот файл запускает узел cartographer и заменяет им способ локализации, используемый в navigation2 по умолчанию.</p>
+<pre><code>from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+from launch.actions import Shutdown
+</code></pre>
+<pre><code>def generate_launch_description():
+</code></pre>
+<pre><code>    load_state_filename_arg = DeclareLaunchArgument(
+        'load_state_filename',
+        default_value='/home/jetson/yahboom_map.pbstream'
+        )
+</code></pre>
+<pre><code>    use_rviz_arg = DeclareLaunchArgument(
+        'use_rviz',
+        default_value='true',
+    )
+</code></pre>
+<pre><code>    cartographer_node = Node(
+        package = 'cartographer_ros',
+        executable = 'cartographer_node',
+        parameters = [{'use_sim_time': False}],
+        arguments = [
+            '-configuration_directory',
+FindPackageShare('M3Pro_navigation').find('M3Pro_navigation') +
+'/param',
+</code></pre>
+<pre><code>            '-configuration_basename', 'yahboom_M3Pro.lua',
+            '-load_state_filename',
+LaunchConfiguration('load_state_filename')],
+        remappings = [
+            ('imu', '/imu/data')],
+        output = 'screen'
+        )
+</code></pre>
+<pre><code>    cartographer_occupancy_grid_node = Node(
+        package = 'cartographer_ros',
+        executable = 'cartographer_occupancy_grid_node',
+        parameters = [
+            {'use_sim_time': False},
+            {'resolution': 0.05}],
+        )
+</code></pre>
+<pre><code>    rviz_node = Node(
+        package = 'rviz2',
+        executable = 'rviz2',
+        on_exit = Shutdown(),
+        arguments = ['-d',
+FindPackageShare('cartographer_ros').find('cartographer_ros') +
+'/configuration_files/demo_2d.rviz'],
+        parameters = [{'use_sim_time': False}],
+        condition=IfCondition(LaunchConfiguration('use_rviz'))
+    )
+</code></pre>
+<pre><code>    return LaunchDescription([
+        # Launch arguments
+        load_state_filename_arg,
+        use_rviz_arg,
+        # Nodes
+        cartographer_node,
+        cartographer_occupancy_grid_node,
+        #rviz_node,
+    ])
+</code></pre>
+<!-- Пустая (полностью белая) страница исходного PDF — текста и изображений нет. -->
+<nav class="pager"><a class="prev" href="../../02.Lidar Course/10.Navigation2 multi-point navigation avoid/10.Navigation2 multi-point navigation avoid.html">← 10.Navigation2 multi-point navigation avoid</a> <a class="next" href="../../02.Lidar Course/12.RTAB-Map mapping/12.RTAB-Map mapping.html">12.RTAB-Map mapping →</a></nav>
+</main>
+</body></html>

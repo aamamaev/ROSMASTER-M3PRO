@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Планирование и навигация между путевыми точками — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><div class="sec">05.Road network planning and navigation</div><a class="pg" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning</a><a class="pg" href="../../05.Road network planning and navigation/2. Build A Pose Map/Build A Pose Map.html">Build A Pose Map</a><a class="pg" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">Road Network Annotation</a><a class="pg active" href="../../05.Road network planning and navigation/4. Planning And Navigation Between Waypoints/Planning And Navigation Between Waypoints.html">Planning And Navigation Between Waypoints</a><a class="pg" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose</a><a class="pg" href="../../05.Road network planning and navigation/6. Path Re-planning/Path Re-planning.html">Path Re-planning</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 05.Road network planning and navigation</div>
+<h1>Планирование и навигация между путевыми точками</h1>
+<ol>
+<li>
+<p>Содержание курса</p>
+</li>
+<li>
+<p>Предварительные требования</p>
+</li>
+<li>
+<p>Навигация между путевыми точками</p>
+</li>
+</ol>
+<p>3.1 Навигация, когда начальная позиция не находится на дорожной сети</p>
+<ol start="4">
+<li>Анализ исходного кода</li>
+</ol>
+<p>4.1 Анализ route_bridge.py
+4.2 Анализ conver_speed.py</p>
+<ol start="5">
+<li>Отладка параметров навигации</li>
+</ol>
+<p>5.1 Отладка контроллера навигации
+5.2 Отладка обхода препятствий и карты стоимости</p>
+<h2 id="1">1. Содержание курса</h2>
+<p>Базовый уровень: использовать размеченный файл дорожной сети для навигации по дорожной сети на карте.</p>
+<p>Продвинутый уровень: освоить методы отладки файлов с параметрами навигации.</p>
+<h2 id="2">2. Предварительные требования</h2>
+<p>Запустите агент microROS и подключитесь к шасси следующей командой:</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p><img alt="рисунок" src="assets/img_921dc68b96a965ee.png" /></p>
+<p>Запустите контейнер дорожной сети:</p>
+<pre><code>roadnet start
+</code></pre>
+<p>На хост-машине запустите узел объединения данных лидара и объединение одометрии для робота (пользователям PI5 нужно запускать в контейнере <code>m3pro container</code>):</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите узел планирования навигации по дорожной сети (внутри контейнера roadnet):</p>
+<pre><code>roadnet bash
+</code></pre>
+<pre><code>ros2 launch road_net_route roadnet_nav2.launch.py
+rviz_config_file:=/root/volumes/code_ws/src/road_net_route/rviz/nav2_relocaton.rviz
+</code></pre>
+<p><img alt="рисунок" src="assets/img_f4b9c6d7808685b0.png" /></p>
+<p>Чтобы ускорить запуск rviz, модель робота по умолчанию не загружается. Если нужно отобразить модель робота, отметьте RobotModel в панели слева.</p>
+<p><img alt="рисунок" src="assets/img_2f8b0c3c391b8de6.png" /></p>
+<h2 id="3">3. Навигация между путевыми точками</h2>
+<p>Здесь навигация по дорожной сети выполняется публикацией сообщения в топик (topic) <code>/road_net_nav_id</code> из терминала. Например, робот находится рядом с путевой точкой 0, а нам нужно перейти к путевой точке 7:</p>
+<pre><code>ros2 topic pub -1 /road_net_nav_id std_msgs/msg/Int16MultiArray &quot;{data: [0, 7]}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_ce4c39d82051bf12.png" /></p>
+<p>Затем в rviz видно, что плановый глобальный путь прокладывается только в пределах дорожной сети.</p>
+<p><img alt="рисунок" src="assets/img_15fbc992b0dd7bdf.png" /></p>
+<p><img alt="рисунок" src="assets/img_24ab1ca4b77e4882.png" /></p>
+<h3 id="31">3.1 Навигация, когда начальная позиция не находится на дорожной сети</h3>
+<p>Если начальная позиция не находится на узле или ребре дорожной сети, при выполнении навигации по дорожной сети робот сначала автоматически выходит на ближайшее ребро дорожной сети, а затем движется вдоль дорожной сети. Например, в ситуации ниже робот не находится на дорожной сети: видно, что ближайшая путевая точка — 0, а планируем дойти до путевой точки 10. Тогда опубликуйте топик начальной и конечной точек:</p>
+<pre><code>ros2 topic pub -1 /road_net_nav_id std_msgs/msg/Int16MultiArray &quot;{data: [0, 10]}&quot;
+</code></pre>
+<p><img alt="рисунок" src="assets/img_a85ebf07656b14c8.png" /></p>
+<p><img alt="рисунок" src="assets/img_ba02f4f918268009.png" /></p>
+<p>В rviz отображается план глобального пути (зелёная линия с пронумерованными путевыми точками), проложенный только вдоль дорожной сети поверх карты стоимости.</p>
+<p><img alt="рисунок" src="assets/img_d4561b39b82a0810.png" /></p>
+<h2 id="4">4. Анализ исходного кода</h2>
+<p>Путь к исходному коду реализации:</p>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/road_net_route/route_bridge.py
+</code></pre>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/road_net_route/conver_speed.py
+</code></pre>
+<h3 id="41-route_bridgepy">4.1 Анализ route_bridge.py</h3>
+<p>В функции инициализации класса Route_Bridge создаётся подписчик (subscriber) на топик <code>road_net_nav_id</code>, который принимает данные <code>Int16MultiArray</code> (формат <code>[start_id, goal_id]</code>) из топика <code>road_net_nav_id</code> и напрямую вызывает <code>getAndTrackRoute</code> для запуска навигации по дорожной сети:</p>
+<p>Проверка входных данных: если длина данных не равна 2, выводится ошибка; значение <code>[-1, -1]</code> отменяет навигацию.</p>
+<p>Выполнение навигации: вызывается <code>self.navigator.getAndTrackRoute(start_id, goal_id)</code>, возвращается задача (task) навигации.</p>
+<p>Обработка обратной связи: циклически получается обратная связь навигации, отслеживаются события смены узла (<code>last_node_id</code> / <code>next_node_id</code>) и перепланирования (<code>rerouted</code>). При перепланировании вызывается <code>followPath</code> для обновления локального пути.</p>
+<p>Обработка результата: выводятся записи журнала в зависимости от <code>TaskResult</code> (успех / отмена / ошибка), а результаты публикуются в топик <code>/action_feedback</code>.</p>
+<pre><code>self.road_net_nav_ID_sub= self.create_subscription(Int16MultiArray, &quot;road_net_nav_id&quot;,
+self.id_nav_callback, 10)
+</code></pre>
+<pre><code>    def id_nav_callback(self, msg:Int16MultiArray):
+        ''' Callback function for navigation route messages using IDs '''
+        if len(msg.data) != 2:
+            self.get_logger().error(Fore.RED+&quot;Invalid ID navigation message
+received.&quot;+Fore.RESET)
+            return
+        if msg.data[0]==-1 and msg.data[1]==-1 :
+            self.navigator.cancelTask()
+            self.get_logger().info(Fore.YELLOW+&quot;navigation task canceled via
+message.&quot;+Fore.RESET)
+            return
+        route_tracking_task = self.navigator.getAndTrackRoute(msg.data[0], msg.data[1])
+        task_canceled = False
+        last_feedback = None
+        follow_path_task = RunningTask.NONE
+        while not self.navigator.isTaskComplete(task=route_tracking_task):
+            feedback = self.navigator.getFeedback(task=route_tracking_task)
+            while feedback is not None:
+                if not last_feedback or (feedback.last_node_id != last_feedback.last_node_id
+or feedback.next_node_id != last_feedback.next_node_id):
+                    self.get_logger().info('Passed node ' + str(feedback.last_node_id) +
+                        ' to next node ' + str(feedback.next_node_id) +
+                        ' along edge ' + str(feedback.current_edge_id) + '.')
+                last_feedback = feedback
+                if feedback.rerouted:  # or follow_path_task == RunningTask.None
+                    self.get_logger().info('Passing new route to controller!')
+                    follow_path_task = self.navigator.followPath(feedback.path)
+                feedback = self.navigator.getFeedback(task=route_tracking_task)
+            if self.navigator.isTaskComplete(task=follow_path_task):
+                self.get_logger().info('Controller or waypoint follower server completed its
+task!')
+                self.navigator.cancelTask()
+                task_canceled = True
+        while not self.navigator.isTaskComplete(task=follow_path_task) and not
+task_canceled:
+            time.sleep(0.1)
+</code></pre>
+<pre><code>        result = self.navigator.getResult()
+        if result == TaskResult.SUCCEEDED:
+            self.get_logger().info(Fore.GREEN+&quot;navigation task completed.&quot;+Fore.RESET)
+            self.action_feedback_pub.publish(String(data=&quot;road_net_nav_succeeded&quot;))
+        elif result == TaskResult.CANCELED:
+            self.get_logger().info(Fore.YELLOW+&quot;navigation task canceled.&quot;+Fore.RESET)
+        elif result == TaskResult.FAILED:
+            self.get_logger().info(Fore.RED+&quot;navigation task failed.&quot;+Fore.RESET)
+            self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+        else:
+            self.get_logger().info(Fore.RED+&quot;navigation task failed.&quot;+Fore.RESET)
+            self.action_feedback_pub.publish(String(data=&quot;road_net_nav_failed&quot;))
+</code></pre>
+<h3 id="42-conver_speedpy">4.2 Анализ conver_speed.py</h3>
+<p>Поскольку navigation2 в контейнере roadnet публикует топики скорости в формате <code>TwistStamped</code>, а узел microROS шасси ROSMASTER-M3Pro принимает топики скорости формата Twist для управления шасси, напрямую они общаться не могут. Нужен мост (bridge), преобразующий формат сообщения о скорости.</p>
+<p>Разницу между двумя типами сообщений можно посмотреть следующими командами. Основное отличие — поле <code>std_msgs/Header header</code>.</p>
+<p>Топик скорости в формате <code>TwistStamped</code>:</p>
+<pre><code>ros2 interface show geometry_msgs/msg/TwistStamped
+</code></pre>
+<pre><code># A twist with reference coordinate frame and timestamp
+</code></pre>
+<pre><code>std_msgs/Header header
+        builtin_interfaces/Time stamp
+                int32 sec
+                uint32 nanosec
+        string frame_id
+Twist twist
+        Vector3  linear
+                float64 x
+                float64 y
+                float64 z
+        Vector3  angular
+                float64 x
+                float64 y
+                float64 z
+</code></pre>
+<p>Топик скорости в формате <code>Twist</code>:</p>
+<pre><code>ros2 interface show geometry_msgs/msg/Twist
+</code></pre>
+<pre><code># This expresses velocity in free space broken into its linear and angular parts.
+</code></pre>
+<pre><code>Vector3  linear
+        float64 x
+        float64 y
+        float64 z
+Vector3  angular
+        float64 x
+        float64 y
+        float64 z
+</code></pre>
+<p>В функции инициализации класса TwistStampedToTwist создаётся подписчик на топик формата TwistStamped. Затем в функции обратного вызова скорость формата TwistStamped преобразуется в топик скорости формата Twist и публикуется.</p>
+<pre><code>#!/usr/bin/env python3
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import TwistStamped, Twist
+from colorama import  Fore
+class TwistStampedToTwist(Node):
+    def __init__(self):
+        super().__init__('conver_speed')
+        self.sub = self.create_subscription(
+            TwistStamped,
+            '/cmd_vel',
+            self.callback,
+            5
+        )
+        self.pub = self.publisher(
+            Twist,
+            '/cmd_vel',
+            5
+        )
+        self.get_logger().info(Fore.GREEN + &quot;TwistStamped → Twist The converter has been
+started.&quot;+Fore.RESET)
+</code></pre>
+<pre><code>    def callback(self, msg:TwistStamped):
+        t = Twist()
+        t.linear = msg.twist.linear
+        t.angular = msg.twist.angular
+        self.pub.publish(t)
+</code></pre>
+<pre><code>def main():
+    rclpy.init()
+    node = TwistStampedToTwist()
+    rclpy.spin(node)
+    node.destroy_node()
+    rclpy.shutdown()
+</code></pre>
+<pre><code>if __name__ == '__main__':
+    main()
+</code></pre>
+<h2 id="5">5. Отладка параметров навигации</h2>
+<p>Путь к файлу с параметрами навигации по дорожной сети:</p>
+<pre><code>$HOME/M3Pro_ws/RoadNetwork/volumes/code_ws/src/road_net_route/config/nav2_roadnet.yaml
+</code></pre>
+<h3 id="51">5.1 Отладка контроллера навигации</h3>
+<p><strong>Совет. Руководство по настройке параметров.</strong> Если нужно изменить скорость движения и угловую скорость вращения при навигации, настройте <code>desired_linear_vel</code> и <code>max_angular_accel</code>.</p>
+<pre><code>desired_linear_vel  and max_angular_accel
+</code></pre>
+<p>Если нужно изменить точность достижения целевой точки, настройте <code>xy_goal_tolerance</code> и <code>yaw_goal_tolerance</code>.</p>
+<pre><code>yaw_goal_tolerance
+</code></pre>
+<p>Другие параметры описаны в комментариях ниже.</p>
+<pre><code>controller_server:
+  ros__parameters:
+    # ===================== Controller Core Global Parameters =====================
+    # Controller main loop frequency (Hz), determines local path planning and velocity
+command publishing frequency, should match hardware execution frequency
+    controller_frequency: 20.0
+    # Costmap update timeout (seconds), if costmap is not updated within this time,
+controller stops outputting velocity commands to avoid planning based on expired maps
+    costmap_update_timeout: 0.30
+    # X direction (forward/backward) minimum velocity threshold (m/s), velocity commands
+below this value are considered invalid, used to filter tiny vibrations
+    min_x_velocity_threshold: 0.001
+    # Y direction (lateral movement) minimum velocity threshold (m/s), only applicable to
+omnidirectional mobile robots (like Mecanum wheels), differential drive robots can set a
+larger value (like 0.5) to disable lateral movement
+    min_y_velocity_threshold: 0.5
+    # Rotation direction minimum velocity threshold (rad/s), rotation commands below this
+value are considered invalid, filter tiny rotation vibrations
+    min_theta_velocity_threshold: 0.001
+    # Controller failure tolerance (m), when local planned path deviation exceeds this
+value, controller execution is considered failed, triggering replanning
+    failure_tolerance: 0.3
+    # Progress checker plugin list, used to monitor if robot is moving toward the goal
+    progress_checker_plugins: [&quot;progress_checker&quot;]
+    # Goal checker plugin list, used to determine if robot has reached the target pose
+    goal_checker_plugins: [&quot;general_goal_checker&quot;]
+    # Controller plugin list, core is local path tracking algorithm, here using pure pursuit
+controller corresponding to FollowPath
+    controller_plugins: [&quot;FollowPath&quot;]
+    # Whether to use real-time priority scheduling for controller thread
+    use_realtime_priority: false
+    # Speed limit topic name, controller subscribes to velocity commands on this topic,
+dynamically adjusts max linear/angular velocity (like speed reduction during obstacle
+avoidance)
+    speed_limit_topic: &quot;speed_limit&quot;
+</code></pre>
+<pre><code>    # ===================== Progress Checker Parameters (SimpleProgressChecker)
+=====================
+    progress_checker:
+</code></pre>
+<pre><code>      # Progress checker plugin type, SimpleProgressChecker is basic implementation,
+monitors robot movement distance and time
+      plugin: &quot;nav2_controller::SimpleProgressChecker&quot;
+      # Minimum movement distance threshold (m), if robot does not move more than this
+distance within movement_time_allowance, considered no progress
+      required_movement_radius: 0.05
+      # Maximum allowed no-progress time (s), if still not meeting required_movement_radius
+after this time, controller aborts task (error code 105)
+      movement_time_allowance: 10.0
+</code></pre>
+<pre><code>    # ===================== Goal Checker Parameters (SimpleGoalChecker)
+=====================
+    general_goal_checker:
+      # Whether to use stateful checker, when set to True, continuously monitors target pose
+until tolerance is met; False is single check only
+      stateful: True
+      # Goal checker plugin type, SimpleGoalChecker is basic implementation, determines if
+position and angle are within tolerance
+      plugin: &quot;nav2_controller::SimpleGoalChecker&quot;
+      # XY plane position tolerance (m), robot position deviation from target less than this
+value indicates position arrival
+      xy_goal_tolerance: 0.08
+      # Heading angle tolerance (radians), robot heading deviation from target less than
+this value indicates angle arrival
+      yaw_goal_tolerance: 0.03
+</code></pre>
+<pre><code>    # ===================== Pure Pursuit Controller Parameters
+(RegulatedPurePursuitController) =====================
+    FollowPath:
+      # Local path tracking plugin type, RegulatedPurePursuitController is a speed-regulated
+pure pursuit algorithm, suitable for differential drive robots
+      plugin: &quot;nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController&quot;
+      # Desired linear velocity (m/s), target linear velocity for normal robot driving,
+dynamically scaled by obstacle avoidance/curvature regulation
+      desired_linear_vel: 0.2
+      # Lookahead distance (m), core parameter of pure pursuit algorithm, determines the
+distance of path points the robot tracks, should match robot speed
+      lookahead_dist: 0.5
+      # Minimum lookahead distance (m), prevents robot frequent turns due to too small
+lookahead distance
+      min_lookahead_dist: 0.05
+      # Maximum lookahead distance (m), prevents robot sluggishness due to too large
+lookahead distance
+      max_lookahead_dist: 0.9
+      # Lookahead time (s), when use_velocity_scaled_lookahead_dist is enabled, lookahead
+distance = desired_linear_vel * lookahead_time
+      lookahead_time: 1.5
+      # Angular velocity for rotating to target heading (rad/s), robot's rotation speed when
+adjusting heading after reaching position
+      rotate_to_heading_angular_vel: 1.3
+      # TF transform tolerance (s), allows maximum deviation between robot pose timestamp
+and current time, solves TF delay problem
+      transform_tolerance: 0.5
+</code></pre>
+<pre><code>      # Whether to use velocity scaled lookahead distance, when True, lookahead distance
+dynamically changes with robot speed (faster speed, farther lookahead)
+      use_velocity_scaled_lookahead_dist: false
+      # Minimum linear velocity when approaching target (m/s), when robot is close to
+target, slow down to this value to avoid overshooting target
+      min_approach_linear_velocity: 0.05
+      # Approach velocity scaling distance (m), when robot distance to target is less than
+this value, start linear deceleration (from desired_linear_vel to
+min_approach_linear_velocity)
+      approach_velocity_scaling_dist: 1.0
+      # Whether to enable collision detection, when True, controller checks for collisions
+on the lookahead path to avoid robot hitting obstacles
+      use_collision_detection: false
+      # Maximum allowed time to collision up to carrot (s), only effective when
+use_collision_detection is True, used to determine collision risk
+      max_allowed_time_to_collision_up_to_carrot: 1.0
+      # Whether to enable linear velocity regulation based on path curvature, when True,
+smaller turning radius results in lower linear velocity
+      use_regulated_linear_velocity_scaling: true
+      # Whether to enable linear velocity regulation based on costmap, when True, closer
+obstacles result in lower linear velocity
+      use_cost_regulated_linear_velocity_scaling: false
+      # Minimum turning radius to trigger curvature regulation (m), when path curvature
+corresponding turning radius is less than this value, start deceleration
+      regulated_linear_scaling_min_radius: 0.05
+      # Minimum speed for curvature regulation (m/s), even if turning radius is extremely
+small, linear velocity will not be lower than this value
+      regulated_linear_scaling_min_speed: 0.25
+      # Whether to use fixed curvature lookahead distance, when True, lookahead distance is
+determined by curvature_lookahead_dist
+      use_fixed_curvature_lookahead: false
+      # Curvature lookahead distance (m), only effective when use_fixed_curvature_lookahead
+is True
+      curvature_lookahead_dist: 1.0
+      # Whether to enable &quot;rotate to heading then move first&quot;, when True, if robot heading
+deviates too much from path direction, rotate first then move
+      use_rotate_to_heading: true
+      # Minimum angle to trigger rotate to heading (radians), when robot heading deviation
+from path direction exceeds this value, start rotation adjustment
+      rotate_to_heading_min_angle: 0.785 # approximately 45 degrees
+      # Maximum angular acceleration (rad/s²), limits robot rotation acceleration, avoids
+sudden turns causing hardware damage
+      max_angular_accel: 1.2
+      # Maximum search distance for robot pose (m), when controller cannot find matching
+robot pose on path, search path points within this distance
+      max_robot_pose_search_dist: 10.0
+      # Whether to interpolate curvature after goal point, when True, path after goal point
+interpolates curvature to avoid robot sudden stop after reaching goal
+      interpolate_curvature_after_goal: false
+      # Cost scaling distance (m), only effective when
+use_cost_regulated_linear_velocity_scaling is True, used to calculate obstacle avoidance
+deceleration weight
+      cost_scaling_dist: 0.08
+</code></pre>
+<pre><code>      # Cost scaling gain, only effective when use_cost_regulated_linear_velocity_scaling is
+True, higher gain makes obstacle avoidance deceleration more obvious
+      cost_scaling_gain: 1.0
+      # Inflation cost scaling factor, used to convert inflation layer cost in costmap to
+velocity scaling coefficient, higher value makes obstacle avoidance in inflation area more
+sensitive
+      inflation_cost_scaling_factor: 3.0
+</code></pre>
+<h2 id="52">5.2 Отладка обхода препятствий и карты стоимости</h2>
+<p><strong>Совет.</strong> Если при навигации робот подходит слишком близко к препятствиям на карте, можно настроить зону раздувания, чтобы робот держался от препятствий на расстоянии. Увеличьте <code>inflation_radius</code> (радиус раздувания) и <code>cost_scaling_factor</code> (масштабирующий коэффициент: чем больше значение, тем реже робот подходит к препятствиям) в <code>local_costmap</code> и <code>global_costmap</code>. Другие параметры описаны в комментариях ниже.</p>
+<pre><code># Local costmap configuration: used for robot real-time obstacle avoidance short-term
+costmap, rolls and updates as robot moves
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      # ===================== Costmap Core Global Parameters =====================
+      # Costmap update frequency (Hz), determines local map refresh speed, should match
+sensor frequency
+      update_frequency: 5.0
+      # Costmap publishing frequency (Hz), frequency for publishing maps to visualization
+tools like RViz, lower than update frequency can reduce bandwidth
+      publish_frequency: 2.0
+      # Global frame for costmap, local map uses odom frame
+      global_frame: odom
+      # Robot base frame, should match robot center coordinate system in hardware
+configuration
+      robot_base_frame: base_link
+      # Whether to enable rolling window mode, core feature of local map: map rolls as robot
+moves, only keeps map of area around robot
+      rolling_window: true
+      # Rolling window width (m), lateral range of local map
+      width: 3
+      # Rolling window height (m), longitudinal range of local map
+      height: 3
+      # Costmap resolution (m/pixel), represents actual distance per pixel, 0.05 means
+5cm/pixel
+      resolution: 0.05
+      # Robot footprint (polygon), coordinate list representing robot's actual shape
+      footprint: &quot;[[0.14,0.11], [0.14,-0.11], [-0.14,-0.11], [-0.14,0.11]]&quot;
+</code></pre>
+<pre><code>      # Robot footprint padding (m), additional safety distance outside actual footprint,
+used as buffer for obstacle avoidance
+      footprint_padding: 0.0616
+      # Costmap layer plugin list, loaded in order (voxel_layer: voxel obstacle layer;
+inflation_layer: inflation layer)
+      plugins: [&quot;voxel_layer&quot;, &quot;inflation_layer&quot;]
+      # Costmap filter plugin list, used for post-processing maps (keepout_filter: keepout
+zone filter)
+      filters: [&quot;keepout_filter&quot;]
+      # Whether to always publish complete costmap, when True publishes full map on every
+update, False publishes only changed areas (reduces bandwidth)
+      always_send_full_costmap: True
+      # Service introspection mode, disabled means service introspection is disabled,可选
+enabled/verbose
+      service_introspection_mode: &quot;disabled&quot;
+</code></pre>
+<pre><code>      # ===================== Filter Plugin: Keepout Filter (KeepoutFilter)
+=====================
+      keepout_filter:
+        # Filter plugin type, KeepoutFilter is used to mark keepout zones in costmap
+        plugin: &quot;nav2_costmap_2d::KeepoutFilter&quot;
+        # Whether to enable keepout filtering, KEEPOUT_ZONE_ENABLED is an external parameter
+(needs to be assigned true/false at startup)
+        enabled: KEEPOUT_ZONE_ENABLED
+        # Subscription topic for keepout zone information, receives geometric shape and
+position information of keepout zones (like PolygonStamped)
+        filter_info_topic: &quot;keepout_costmap_filter_info&quot;
+        # Whether to override lethal cost of keepout zones, when True uses custom cost
+instead of default lethal cost (255)
+        override_lethal_cost: True
+        # Custom lethal cost for keepout zones, 200 means lower than default lethal cost
+(255) but still a high-cost keepout zone
+        lethal_override_cost: 200
+</code></pre>
+<pre><code>      # ===================== Layer Plugin: Inflation Layer (InflationLayer)
+=====================
+      inflation_layer:
+        # Layer plugin type, InflationLayer is used to generate inflation area around
+obstacles to avoid robot collisions
+        plugin: &quot;nav2_costmap_2d::InflationLayer&quot;
+        # Cost scaling factor, controls inflation area cost decay rate (higher value means
+faster cost decay, smaller inflation area)
+        cost_scaling_factor: 3.0
+        # Inflation radius (m), inflation range around obstacles, minimum safe distance from
+robot footprint to obstacle
+        inflation_radius: 0.1
+</code></pre>
+<pre><code># Global costmap configuration: used for robot global path planning long-term costmap,
+covers entire environment
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      # ===================== Costmap Core Global Parameters =====================
+</code></pre>
+<pre><code>      # Costmap update frequency (Hz), global map doesn't need high-frequency updates, 1-2Hz
+is sufficient
+      update_frequency: 1.0
+      # Costmap publishing frequency (Hz), same as update frequency
+      publish_frequency: 1.0
+      # Global frame for costmap, global map uses map frame (globally consistent, suitable
+for path planning)
+      global_frame: map
+      # Robot base frame, consistent with local map
+      robot_base_frame: base_link
+      # Robot radius (replaced by footprint, commented out)
+      # robot_radius: 0.22
+      # Robot footprint (consistent with local map)
+      footprint: &quot;[[0.14,0.11], [0.14,-0.11], [-0.14,-0.11], [-0.14,0.11]]&quot;
+      # Robot footprint padding (consistent with local map)
+      footprint_padding: 0.0616
+      # Costmap resolution (consistent with local map to ensure coordinate matching)
+      resolution: 0.05
+      # Whether to track unknown space, when True, unexplored areas are marked in map (used
+for SLAM and unknown environment planning)
+      track_unknown_space: true
+      # Costmap layer plugin list (static_layer: static layer; obstacle_layer: 2D obstacle
+layer; inflation_layer: inflation layer)
+      plugins: [&quot;static_layer&quot;, &quot;obstacle_layer&quot;, &quot;inflation_layer&quot;]
+      # Costmap filter plugin list (keepout_filter: keepout zone filter; speed_filter: speed
+limit filter)
+      filters: [&quot;keepout_filter&quot;, &quot;speed_filter&quot;]
+      # Whether to always publish complete costmap
+      always_send_full_costmap: True
+      # Service introspection mode
+      service_introspection_mode: &quot;disabled&quot;
+</code></pre>
+<pre><code>      inflation_layer:
+        # Layer plugin type, InflationLayer is used to generate inflation area around
+obstacles to avoid robot collisions
+        plugin: &quot;nav2_costmap_2d::InflationLayer&quot;
+        # Cost scaling factor, controls inflation area cost decay rate (higher value means
+faster cost decay, smaller inflation area)
+        cost_scaling_factor: 3.0
+        # Inflation radius (m), inflation range around obstacles, minimum safe distance from
+robot footprint to obstacle
+        inflation_radius: 0.1
+</code></pre>
+<nav class="pager"><a class="prev" href="../../05.Road network planning and navigation/3. Road Network Annotation/Road Network Annotation.html">← Road Network Annotation</a> <a class="next" href="../../05.Road network planning and navigation/5. Road Network Navigation In Any Pose/Road Network Navigation In Any Pose.html">Road Network Navigation In Any Pose →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Движение по линии и устранение препятствий — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><div class="sec">04.Robotic Arm and 3D Space Gripping Course</div><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">1.Robotic arm solution</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/2.Robotic arm chassis linkage control/2.Robotic arm chassis linkage control.html">2.Robotic arm chassis linkage control</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/3.Machine code ID sorting/3.Machine code ID sorting.html">3.Machine code ID sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/4.Sorting height abnormality machine code/4.Sorting height abnormality machine code.html">4.Sorting height abnormality machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/5.Tracking and gripping machine code/5.Tracking and gripping machine code.html">5.Tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/6.Color block color sorting/6.Color block color sorting.html">6.Color block color sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/7.Sorting height abnormality color block/7.Sorting height abnormality color block.html">7.Sorting height abnormality color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/8.Tracking and gripping color block/8.Tracking and gripping color block.html">8.Tracking and gripping color block</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/9.Wood block shape sorting/9.Wood block shape sorting.html">9.Wood block shape sorting</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/10.KCF tracking and gripping objects/10.KCF tracking and gripping objects.html">10.KCF tracking and gripping objects</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/11.Medipipe gesture ID sorting machine code/11.Medipipe gesture ID sorting machine code.html">11.Medipipe gesture ID sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/12.Mediapipe gesture height sorting machine code/12.Mediapipe gesture height sorting machine code.html">12.Mediapipe gesture height sorting machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/13.Desktop tracking and gripping machine code/13.Desktop tracking and gripping machine code.html">13.Desktop tracking and gripping machine code</a><a class="pg" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">14.3D tracking machine code</a><a class="pg active" href="../../04.Robotic Arm and 3D Space Gripping Course/15.Line patrol and obstacle removal/15.Line patrol and obstacle removal.html">15.Line patrol and obstacle removal</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 04.Robotic Arm and 3D Space Gripping Course</div>
+<h1>Движение по линии и устранение препятствий</h1>
+<h2 id="1">1. Описание содержания</h2>
+<p>Эта функция позволяет программе получать изображения через камеру и распознавать цвет линии патрулирования. Программа управляет роботом, двигая его вдоль линии. В этот момент лидар (lidar) сканирует путь и ищет препятствия. Если препятствие обнаружено, робот останавливается. Если на маршруте появляется машинный код, робот подстраивает свою позу, захватывает машинный код нижней клешней, убирает его в сторону и продолжает патрулирование линии.</p>
+<p>В этом разделе нужно вводить команды в терминале. Какой терминал открыть, зависит от типа материнской платы. В этом уроке в качестве примера используется Raspberry Pi 5. Для плат Raspberry Pi 5 откройте терминал на хост-компьютере и введите команду входа в контейнер Docker. После входа в контейнер вводите команды из этого раздела в терминале. Инструкции по входу в контейнер Docker с хост-компьютера см. в руководстве [Руководство по настройке и эксплуатации] → [Вход в Docker (для пользователей Raspberry Pi 5 — здесь)].</p>
+<p>Для платы Orin просто откройте терминал на материнской плате и введите команды из этого раздела.</p>
+<p>Блоки с машинным кодом, используемые в этом уроке, имеют размеры 30 × 30 × 30 мм.</p>
+<h2 id="2">2. Запуск программы</h2>
+<p>Сначала откройте терминал и введите следующую команду, чтобы запустить решение задачи для манипулятора и драйвер камеры:</p>
+<pre><code>ros2 launch M3Pro_demo camera_arm_kin.launch.py
+</code></pre>
+<p>Затем откройте ещё один терминал и введите следующую команду, чтобы запустить программу захвата манипулятором:</p>
+<pre><code>ros2 run M3Pro_demo grasp_desktop
+</code></pre>
+<p>Наконец, откройте третий терминал и введите следующую команду, чтобы запустить программу движения по линии и устранения препятствий:</p>
+<pre><code>ros2 run M3Pro_demo follow_line
+</code></pre>
+<p>После команды запуска откроется графическое окно с заголовком <code>frame</code>.</p>
+<p>Рамка на экране обозначает линию-ориентир. Нажмите пробел, чтобы робот начал движение вдоль линии-ориентира. Если впереди появится препятствие, робот прекратит патрулирование, а зуммер подаст сигнал тревоги. После устранения препятствия робот продолжит движение до конца линии-ориентира; в терминале появится сообщение <code>Not Found</code>, означающее, что линия-ориентир не найдена.</p>
+<p><img alt="рисунок" src="assets/img_4373d64989e5d3ed.png" /></p>
+<p>Если встретился машинный код, машина остановится и подстроит расстояние между корпусом и блоком в зависимости от положения блока. После подстройки до расстояния, заданного программой, манипулятор опустит клешни, захватит блок с машинным кодом, уберёт его в сторону и продолжит движение по линии.</p>
+<h3 id="21">2.1. Калибровка цвета</h3>
+<p>На заводе робот откалиброван на определённый цвет. Если во время движения по линии распознавание цвета разметки вас не устраивает или нужно изменить цвет разметки, замените цвет линии патрулирования.</p>
+<p>Когда после предыдущей команды <code>ros2 run M3Pro_demo follow_line</code> появится графическое окно <code>frame</code>, нажмите на клавиатуре клавишу R, чтобы выбрать цвет: удерживайте левую кнопку мыши и проведите прямоугольник по цветовой области (убедитесь, что прямоугольник попадает в цветовой диапазон). После отпускания левой кнопки мыши выбор подтвердится автоматически.</p>
+<p><img alt="рисунок" src="assets/img_cfd9e844f40f89a4.png" /></p>
+<p>После повторной калибровки цвета в терминале появится сообщение <code>Reset success!!!</code>, и калибровка цвета будет завершена.</p>
+<h2 id="3">3. Анализ основного кода</h2>
+<p>Путь к программному коду:</p>
+<p>Raspberry Pi 5 — программный код запущен в Docker, путь в Docker: <code>/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/follow_line.py</code>.</p>
+<p>Материнская плата Orin — путь к программному коду: <code>/home/jetson/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/follow_line.py</code>.</p>
+<p>Импорт необходимых библиотек:</p>
+<pre><code>#ros lib
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Bool,Int16,UInt16
+from geometry_msgs.msg import Twist
+from sensor_msgs.msg import LaserScan, Image
+#common lib
+import os
+import threading
+import math
+from M3Pro_demo.follow_common import *
+RAD2DEG = 180 / math.pi
+import cv2
+from arm_msgs.msg import ArmJoints
+</code></pre>
+<pre><code>from message_filters import Subscriber,
+TimeSynchronizer,ApproximateTimeSynchronizer
+from cv_bridge import CvBridge
+encoding = ['16UC1', '32FC1']
+from dt_apriltags import Detector
+from M3Pro_demo.vutils import draw_tags
+import numpy as np
+from arm_interface.msg import AprilTagInfo,CurJoints
+from M3Pro_demo.compute_joint5 import *
+</code></pre>
+<p>Инициализация программы и создание издателей и подписчиков:</p>
+<pre><code>def __init__(self,name):
+    super().__init__(name)
+    #create a publisher
+    self.pub_cmdVel = self.create_publisher(Twist,&quot;/cmd_vel&quot;,1)
+    self.pub_rgb =
+self.create_publisher(Image,&quot;/linefollow/rgb&quot;,1)
+    self.pub_Buzzer = self.create_publisher(UInt16,'/beep',1)
+    #create a subscriber
+    self.sub_JoyState =
+self.create_subscription(Bool,&quot;/JoyState&quot;,self.JoyStateCallback,
+1)
+    self.sub_laser =
+self.create_subscription(LaserScan,&quot;/scan&quot;,self.registerScan,1)
+    self.sub_JoyState =
+self.create_subscription(Bool,'/JoyState',
+self.JoyStateCallback,1)
+</code></pre>
+<pre><code>    self.rgb_image_sub = Subscriber(self, Image,
+'/camera/color/image_raw')
+    self.depth_image_sub = Subscriber(self, Image,
+'/camera/depth/image_raw')
+    self.pub_SixTargetAngle = self.create_publisher(ArmJoints,
+&quot;arm6_joints&quot;, 10)
+    self.pos_info_pub =
+self.create_publisher(AprilTagInfo,&quot;PosInfo&quot;,1)
+    self.TargetJoint5_pub = self.create_publisher(Int16,
+&quot;set_joint5&quot;, 10)
+    self.TargetJoint6_pub = self.create_publisher(Int16,
+&quot;set_joint6&quot;, 10)
+    self.pub_cur_joints =
+self.create_publisher(CurJoints,&quot;Curjoints&quot;,1)
+    while not self.client.wait_for_service(timeout_sec=1.0):
+        self.get_logger().info('Service not available, waiting
+again...')
+    self.get_current_end_pos()
+</code></pre>
+<pre><code>    while not self.pub_SixTargetAngle.get_subscription_count():
+</code></pre>
+<pre><code>        self.pubSixArm(self.init_joints)
+        time.sleep(0.1)
+    self.pubSixArm(self.init_joints)
+</code></pre>
+<pre><code>    while not self.pub_cur_joints.get_subscription_count():
+        self.pubCurrentJoints()
+        time.sleep(0.1)
+    self.pubCurrentJoints()
+</code></pre>
+<pre><code>    self.sub_grasp_status =
+self.create_subscription(Bool,&quot;grasp_done&quot;,self.get_graspStatusC
+allBack,100)
+    self.ts = ApproximateTimeSynchronizer([self.rgb_image_sub,
+self.depth_image_sub], 1, 0.5)
+    self.ts.registerCallback(self.callback)
+</code></pre>
+<pre><code>    self.init_joints = [90, 90, 12, 20, 90, 0]
+    self.rgb_bridge = CvBridge()
+    self.depth_bridge = CvBridge()
+</code></pre>
+<pre><code>    self.at_detector = Detector(searchpath=['apriltags'],
+                                families='tag36h11',
+                                nthreads=8,
+                                quad_decimate=2.0,
+                                quad_sigma=0.0,
+                                refine_edges=1,
+                                decode_sharpening=0.25,
+                                debug=0)
+    self.move_flag = True
+    self.pubPos_flag = True
+    self.declare_param()
+    self.Joy_active = False
+    self.img = None
+    self.circle = ()
+    self.hsv_range = ()
+    self.Roi_init = ()
+    self.warning = 1
+    self.Start_state = True
+    self.dyn_update = False
+    self.Buzzer_state = False
+    self.select_flags = False
+    self.Track_state = 'identify'
+    self.windows_name = 'frame'
+    self.cols, self.rows = 0, 0
+    self.Mouse_XY = (0, 0)
+    #Store the hsv value of the patrol line color
+</code></pre>
+<pre><code>    self.hsv_text =
+&quot;/root/yahboomcar_ws/src/M3Pro_demo/M3Pro_demo/LineFollowHSV.tex
+t&quot;
+    self.color = color_follow()
+    self.scale = 1000
+    #Line patrol PID control parameters, mainly used to
+calculate the angular velocity value
+    self.FollowLinePID = (50, 0, 10)
+    #PID control parameters when adjusting the distance when
+machine code obstacles are found
+    self.RemovePID = (40, 0, 15.0)
+    #Line speed of the line patrol
+    self.linear = 0.2
+    self.PID_init()
+    self.img_flip = False
+    self.refresh  = False
+    self.tags = []
+    self.depth_image_info = []
+    self.joint5 = Int16()
+    self.joint6 = Int16()
+    self.joint6.data = 120
+    self.Start_ = False
+    self.start_time = time.time()
+    self.count = True
+    self.front_warning = 0
+    self.Joy_active = False
+    self.declare_parameter(&quot;LaserAngle&quot;,60.0)
+    self.LaserAngle =
+self.get_parameter('LaserAngle').get_parameter_value().double_va
+lue
+    self.declare_parameter(&quot;ResponseDist&quot;,0.8)
+    self.ResponseDist =
+self.get_parameter('ResponseDist').get_parameter_value().double_
+value
+    print(&quot;Init Done.&quot;)
+    print(&quot;----------------------------&quot;)
+    print(&quot;self.LaserAngle: &quot;,self.LaserAngle)
+    print(&quot;self.ResponseDist: &quot;,self.ResponseDist)
+</code></pre>
+<p>Функция обратного вызова цветного изображения из топика:</p>
+<pre><code>def callback(self,color_frame,depth_frame):
+    # Convert the image to opencv format
+    rgb_image =
+self.rgb_bridge.imgmsg_to_cv2(color_frame,'rgb8')
+    rgb_image = np.copy(rgb_image)
+</code></pre>
+<pre><code>    depth_image = self.depth_bridge.imgmsg_to_cv2(depth_frame,
+encoding[1])
+</code></pre>
+<pre><code>    depth_img = cv2.resize(depth_image, (640, 480))
+    self.depth_image_info = depth_img.astype(np.float32)
+    # Check the machine code
+    self.tags = self.at_detector.detect(cv2.cvtColor(rgb_image,
+cv2.COLOR_RGB2GRAY), False, None, 0.025)
+    self.tags = sorted(self.tags, key=lambda tag: tag.tag_id)
+    draw_tags(rgb_image, self.tags, corners_color=(0, 0, 255),
+center_color=(0, 255, 0))
+    frame = cv2.resize(depth_image, (640, 480))
+    action = cv2.waitKey(1)
+    if self.count==True and self.Start_==True:
+        if (time.time() - self.start_time)&gt;3:
+            self.Track_state = 'tracking'
+            self.count = False
+    #Enter the image processing function process
+    result_img,bin_img = self.process(rgb_image,action)
+    result_img = cv2.cvtColor(result_img, cv2.COLOR_RGB2BGR)
+    if len(bin_img) != 0: cv.imshow('frame', ManyImgs(1,
+([result_img, bin_img])))
+    else:cv.imshow('frame', result_img)
+</code></pre>
+<p>Функция обработки изображения process:</p>
+<pre><code>def process(self, rgb_img, action):
+    #print(&quot;************************************&quot;)
+    binary = []
+    rgb_img = cv.resize(rgb_img, (640, 480))
+</code></pre>
+<pre><code>    if self.img_flip == True: rgb_img = cv.flip(rgb_img, 1)
+    #Run the program according to the key value 32 means the
+spacebar is pressed, and the line patrol mode is started.
+    if action == 32: self.Track_state = 'tracking'
+    #Press i to enter the recognition mode and load the hsv file
+to identify the color of the line
+    elif action == ord('i') or action == 105: self.Track_state =
+&quot;identify&quot;
+    #Press r to reselect color and enter init mode
+    elif action == ord('r') or action == 114: self.Reset()
+    if self.Track_state == 'init':
+        cv.namedWindow(self.windows_name, cv.WINDOW_AUTOSIZE)
+        cv.setMouseCallback(self.windows_name, self.onMouse, 0)
+        if self.select_flags == True:
+            cv.line(rgb_img, self.cols, self.rows, (255, 0, 0),
+2)
+            cv.rectangle(rgb_img, self.cols, self.rows, (0, 255,
+0), 2)
+            if self.Roi_init[0]!=self.Roi_init[2] and
+self.Roi_init[1]!=self.Roi_init[3]:
+</code></pre>
+<pre><code>                rgb_img, self.hsv_range =
+self.color.Roi_hsv(rgb_img, self.Roi_init)
+                self.dyn_update = True
+</code></pre>
+<pre><code>        else:
+                self.Track_state = 'init'
+    elif self.Track_state == &quot;identify&quot;:
+        if os.path.exists(self.hsv_text): self.hsv_range =
+read_HSV(self.hsv_text)
+        else: self.Track_state = 'init'
+    if self.Track_state != 'init' and len(self.hsv_range) != 0:
+        rgb_img, binary, self.circle =
+self.color.line_follow(rgb_img, self.hsv_range)
+        if self.dyn_update == True:
+            write_HSV(self.hsv_text, self.hsv_range)
+            self.Hmin  =
+rclpy.parameter.Parameter('Hmin',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[0][0])
+            self.Smin  =
+rclpy.parameter.Parameter('Smin',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[0][1])
+            self.Vmin  =
+rclpy.parameter.Parameter('Vmin',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[0][2])
+            self.Hmax  =
+rclpy.parameter.Parameter('Hmax',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[1][0])
+            self.Smax  =
+rclpy.parameter.Parameter('Smax',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[1][1])
+            self.Vmax  =
+rclpy.parameter.Parameter('Vmax',rclpy.Parameter.Type.INTEGER,se
+lf.hsv_range[1][2])
+</code></pre>
+<pre><code>            all_new_parameters =
+[self.Hmin,self.Smin,self.Vmin,self.Hmax,self.Smax,self.Vmax]
+            self.set_parameters(all_new_parameters)
+            self.dyn_update = False
+    #If you enter the tracking mode, then execute the execute
+function
+    if self.Track_state == 'tracking' :
+        if len(self.circle) != 0:
+            threading.Thread(target=self.execute, args=
+(self.circle[0], self.circle[2])).start()
+    else:
+        if self.Start_state == True:
+            #self.pub_cmdVel.publish(Twist())
+</code></pre>
+<pre><code>            self.Start_state = False
+    if len(self.tags)&gt;0 and self.Track_state!=&quot;Remove&quot;:
+        self.Track_state = &quot;identify&quot;
+        self.pub_cmdVel.publish(Twist())
+        print(&quot;Find the apriltag.&quot;)
+        self.Track_state = &quot;Remove&quot;
+    if  self.Track_state == &quot;Remove&quot;:
+        print(&quot;len(tags) = &quot;,len(self.tags))
+        if len(self.tags)&gt;0 :
+            #Get the center coordinates of the machine code
+            center_x, center_y = self.tags[0].center
+            #If the center coordinate of the machine code is not
+within the center range, then execute remove_obstacle to control
+the car according to the center value of the machine code and
+adjust the distance between the car and the machine code
+            if (abs(center_x-320) &gt;10 or abs(center_y-400)&gt;10)
+and self.move_flag == True:
+                print(&quot;adjusting.&quot;)
+                self.remove_obstacle(center_x, center_y)
+            if abs(center_x-320) &lt;10 and abs(center_y-400)&lt;10:
+                self.pubVel(0.0, 0.0)
+                print(&quot;start crawling.&quot;)
+                #Get the depth value of the center point
+coordinates of the machine code
+                c_dist =
+self.depth_image_info[int(center_y),int(center_x)]/1000
+                #If the current center coordinate value is valid
+and the value of self.pubPos_flag is True, it means that the
+position information of the machine code can be published.
+                if c_dist!=0 and self.pubPos_flag == True:
+                    self.move_flag = False
+                    self.pubPos_flag = False
+                    pos = AprilTagInfo()
+                    pos.id = self.tags[0].tag_id
+                    pos.x = center_x
+                    pos.y = center_y
+                    pos.z = c_dist
+                    #Get the corner coordinates of the machine
+code and calculate the reference value of the No. 5 servo based
+on the corner coordinates
+                    vx = int(self.tags[0].corners[0][0]) -
+int(self.tags[0].corners[1][0])
+                    vy = int(self.tags[0].corners[0][1]) -
+int(self.tags[0].corners[1][1])
+                    target_joint5 = compute_joint5(vx,vy)
+                    print(&quot;target_joint5: &quot;,target_joint5)
+                    self.joint5.data = int(target_joint5)
+                    print(&quot;tag_id: &quot;,self.tags[0].tag_id)
+</code></pre>
+<pre><code>                    print(&quot;center_x, center_y: &quot;,center_x,
+center_y)
+                    print(&quot;depth: &quot;,c_dist)
+                    self.pos_info_pub.publish(pos)
+                    self.TargetJoint5_pub.publish(self.joint5)
+                else:
+                    print(&quot;Invalid distance.&quot;)
+    return rgb_img, binary
+</code></pre>
+<p>Функция движения по линии execute:</p>
+<pre><code>def execute(self, point_x, color_radius):
+    #If the R2 button on the remote control is pressed, then
+return directly and press it again to modify self.Joy_active to
+False
+    if self.Joy_active == True:
+        if self.Start_state == True:
+            self.PID_init()
+            self.Start_state = False
+        return
+    self.Start_state = True
+    #If there is no identification line, then publish the
+parking speed
+    if color_radius == 0:
+        print(&quot;Not Found&quot;)
+        self.pub_cmdVel.publish(Twist())
+    else:
+        twist = Twist()
+        b = UInt16()
+        #Calculate the angular velocity
+        [z_Pid, _] = self.PID_controller.update([(point_x -
+320)*1.0/16, 0])
+        if self.img_flip == True: twist.angular.z = -z_Pid #-
+z_Pid
+        else: twist.angular.z = +z_Pid
+</code></pre>
+<pre><code>        twist.linear.x = self.linear
+        #If the radar detects an obstacle ahead, it will issue a
+stop command and a buzzer command
+        if self.front_warning &gt; 10:
+            print(&quot;Obstacles ahead !!!&quot;)
+            self.pub_cmdVel.publish(Twist())
+            self.Buzzer_state = True
+            b.data = 1
+            self.pub_Buzzer.publish(b)
+        else:
+            if self.Buzzer_state == True:
+                b.data = 0
+                for i in range(3): self.pub_Buzzer.publish(b)
+</code></pre>
+<pre><code>                self.Buzzer_state = False
+            if abs(point_x-320)&lt;40:
+                twist.angular.z=0.0
+            if self.Joy_active == False:
+                self.pub_cmdVel.publish(twist)
+            else:
+                twist.angular.z=0.0
+</code></pre>
+<nav class="pager"><a class="prev" href="../../04.Robotic Arm and 3D Space Gripping Course/14.3D tracking machine code/14.3D tracking machine code.html">← 14.3D tracking machine code</a> <a class="next" href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">Introduction To Road Network Planning →</a></nav>
+</main>
+</body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интеграция OpenClaw с MCP-интерфейсом робота — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg active" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Интеграция OpenClaw с MCP-интерфейсом робота</h1>
+<p>Интеграция OpenClaw с интерфейсом MCP робота</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Подготовка</strong></li>
+<li><strong>3. Введение в протокол MCP</strong></li>
+<li><strong>4. Архитектура связи робота под управлением OpenClaw</strong></li>
+<li><strong>5. Запуск MCP-сервиса</strong></li>
+<li><strong>6. Управление роботом с помощью OpenClaw</strong></li>
+<li><strong>7. Разбор исходного кода</strong></li>
+<li>7.1 🖥 MCP-сервис</li>
+<li>7.2 🛠 Инструменты MCP</li>
+<li>7.3 💬 Интерфейс сообщений MCP</li>
+<li><strong>8. Сводка функциональных интерфейсов MCP робота</strong></li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>На этом уроке рассматривается, как реализовать интеллектуальное управление роботом с помощью фреймворка OpenClaw и интерфейса MCP (Model Context Protocol).</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять основные принципы протокола MCP.</p>
+</li>
+<li>
+<p>Управлять роботом с помощью OpenClaw.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже запущен, повторять этот процесс не нужно)</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<h2 id="3-mcp">3. Введение в протокол MCP</h2>
+<p>MCP (Model Context Protocol) — открытый протокол, который служит для подключения больших языковых моделей к внешним инструментам и сервисам. В этой системе OpenClaw использует протокол MCP, чтобы преобразовывать команды пользователя на естественном языке в конкретные команды управления роботом. После того как AI-модель разбирает команды пользователя, она выбирает соответствующий инструмент MCP (MCP Tool) для выполнения. Затем MCP-сервис преобразует вызов инструмента в команды действий (action) ROS2, приводящие в движение шасси робота, манипулятор и другое оборудование для выполнения заданных действий.</p>
+<p><img alt="рисунок" src="assets/img_e5c829c2413565db.png" /></p>
+<p>Через интерфейс MCP-сервиса ROSMASTER-M3Pro к роботу можно подключить любую AI-модель, агента или AI-инструмент, которые поддерживают MCP, и управлять роботом.</p>
+<h2 id="4-openclaw">4. Архитектура связи робота под управлением OpenClaw</h2>
+<p>Архитектура связи робота, управляемого OpenClaw, разделена на четыре уровня:</p>
+<ol>
+<li>
+<p>Уровень взаимодействия с пользователем: отправляет команды на естественном языке через каналы взаимодействия — веб-чат, WeChat, Feishu и другие.</p>
+</li>
+<li>
+<p>Уровень принятия решений AI: LLM внутри OpenClaw разбирает намерение пользователя и выбирает соответствующий инструмент MCP.</p>
+</li>
+<li>
+<p>Уровень MCP-сервиса: работает на основе фреймворка FastMCP; он регистрирует более 20 функций инструментов — движение шасси, управление манипулятором, зрение и так далее — и взаимодействует с оборудованием робота через действия, топики (topics) и сервисы (services) ROS2.</p>
+</li>
+<li>
+<p>Уровень исполнения робота: агент шасси MicroROS принимает команды и приводит в движение оборудование робота — шасси, манипулятор и т. д. — для выполнения указанных действий.</p>
+</li>
+</ol>
+<pre><code>┌─────────────┐
+│  OpenClaw   │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────┐
+│robot-control│
+│   Plugin    │
+└──────┬──────┘
+       │ MCP Protocol
+       ▼
+┌─────────────┐
+│ MCP Server  │
+└──────┬──────┘
+       │
+       ▼
+┌───────────────────────────┐
+│ ROS2 Communication Stack  │
+│ Topics/Services/Actions   │
+</code></pre>
+<pre><code>└──────┬────────────────────┘
+       │
+       ▼
+┌──────────────────────────┐
+│  Hardware Driver Layer   │
+└──────┬───────────────────┘
+       │
+       ▼
+┌───────────────────┐
+│  Robot Hardware   │
+└───────────────────┘
+</code></pre>
+<h2 id="5-mcp-">5. Запуск MCP-сервиса</h2>
+<p>Запуск через терминал</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p><img alt="рисунок" src="assets/img_7d7f33bfdb5c47af.png" /></p>
+<h2 id="6-openclaw">6. Управление роботом с помощью OpenClaw</h2>
+<p>На вашем компьютере откройте интерфейс веб-чата и войдите в систему, находясь в той же локальной сети (LAN) с бортовым компьютером робота.</p>
+<p>[!NOTE]</p>
+<p>В качестве способа взаимодействия с OpenClaw можно выбрать любой из вариантов, перечисленных в разделе «02-openclaw Interaction Methods». В этой демонстрации в качестве примера используется интерфейс веб-чата.</p>
+<p>Здесь мы продемонстрируем и протестируем возможности управления OpenClaw на примере манипулятора: верните манипулятор в исходное положение и установите первое сочленение (joint) манипулятора на 0 градусов.</p>
+<p><img alt="рисунок" src="assets/img_abc015fa3448bbc8.png" /></p>
+<p>Если робот должен отвечать голосом, необходимо также запустить узел (node) <code>openclaw_bridge</code> и убедиться, что функция голосовых меток OpenClaw включена.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<p>После запуска в логах будет указано, какая модельная система синтеза речи была загружена.</p>
+<p><img alt="рисунок" src="assets/img_15903f8aea8da7ac.png" /></p>
+<h2 id="7">7. Разбор исходного кода</h2>
+<h2 id="71-mcp-">7.1 🖥 MCP-сервис</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/mcp_service.py
+</code></pre>
+<p><code>mcp_service.py</code> служит точкой входа MCP-сервиса и в основном выполняет следующие задачи:</p>
+<ol>
+<li>
+<p>Создаёт экземпляр сервиса FastMCP с именем <code>"ROS-MCP-Service"</code>.</p>
+</li>
+<li>
+<p>Создаёт узел ROS2 через <code>ROSContext</code> и запускает фоновое вращение (spinning) в фоновом режиме.</p>
+</li>
+<li>
+<p>Вызывает <code>register_actions()</code>, чтобы зарегистрировать все инструменты управления роботом.</p>
+</li>
+<li>
+<p>Запускает MCP-сервис, прослушивая указанный хост и порт.</p>
+</li>
+</ol>
+<pre><code>from fastmcp import FastMCP
+from .action_controller import ROSContext
+from .mcp_tools.mcp_action import register_actions
+</code></pre>
+<pre><code>mcp_service = FastMCP(name=&quot;ROS-MCP-Service&quot;)
+action_controller = ROSContext().create_node()
+ROSContext.start_spin()
+register_actions(mcp=mcp_service, action_controller=action_controller)
+mcp_service.run(host=action_controller.MCP_HOST,
+                port=action_controller.MCP_PORT,
+                transport=action_controller.MCP_TRANSPORT)
+</code></pre>
+<h2 id="72-mcp">7.2 🛠 Инструменты MCP</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/mcp_tools/mcp_action.py
+</code></pre>
+<p><code>mcp_action.py</code> регистрирует инструменты MCP (MCP Tools) с помощью функции <code>register_actions()</code>.</p>
+<p>Все инструменты следуют единому шаблону регистрации: они используют декоратор <code>@mcp.tool()</code> для задания описания и времени ожидания, применяют поля Pydantic для ограничения диапазонов параметров (parameter) и возвращают датакласс <code>common_response</code>. В качестве примера возьмём инструмент движения шасси:</p>
+<pre><code>@mcp.tool(description='''Control the robot's omnidirectional chassis
+movement''', timeout=30.0)
+def MoveWithSpeed(
+    linear_x: float=Field(default=1.5, ge=-2.5, le=2.5),
+    linear_y: float=Field(default=1.5, ge=-2.5, le=2.5),
+    angular_z: float=Field(default=1.5, ge=-2.5, le=2.5),
+    duration: float=Field(default=1.0)
+) -&gt; common_response:
+    action_controller.set_cmdvel(linear_x, linear_y, angular_z, duration)
+    return common_response(execution_result=&quot;success&quot;, reason=&quot;&quot;)
+</code></pre>
+<h2 id="73-mcp">7.3 💬 Интерфейс сообщений MCP</h2>
+<p>Путь к исходному коду</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/message/mcp_message.py
+</code></pre>
+<p><code>mcp_message.py</code> использует датаклассы Python, чтобы определить форматы сообщений (messages) запроса и ответа для инструментов MCP.</p>
+<p>Все инструменты MCP возвращают <code>common_response</code>; AI-модели определяют, выполнена ли операция успешно, по полю <code>execution_result</code>:</p>
+<pre><code>@dataclass
+class common_response:
+execution_result: str
+reason: str
+</code></pre>
+<p>Другие типы сообщений:</p>
+<ul>
+<li><code>ArmJointAngles</code> — углы шести сочленений манипулятора робота (arm_joint_1~5 + захват)</li>
+<li><code>EndEffectorPose</code> — поза концевого манипулятора (x, y, z, roll, pitch, yaw)</li>
+<li><code>BoxLocalization</code> — результаты определения рамок обнаружения целей</li>
+<li><code>PlacePoint</code> — координаты и информация о точках установки</li>
+<li><code>waste_recognition_result</code> — результаты распознавания отходов</li>
+</ul>
+<h2 id="8-mcp">8. Сводка функциональных интерфейсов MCP робота</h2>
+<p>Подробнее см. приложение в папке этого раздела: MCP Function Summary.md</p>
+<nav class="pager"><a class="prev" href="../../07.OpenClaw Interaction Method/Common Errors And Solutions.html">← Common Errors And Solutions</a> <a class="next" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary →</a></nav>
+</main>
+</body></html>

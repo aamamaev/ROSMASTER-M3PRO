@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Удалённое управление по VNC — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><div class="sec">21.Main Control Course</div><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">1.Jetson Orin board introduction</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/2.Restore the factory image system/2.Restore the factory image system.html">2.Restore the factory image system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/3.Backup SSD system/3.Backup SSD system.html">3.Backup SSD system</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/4.SSD expansion/4.SSD expansion.html">4.SSD expansion</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/5.Network configuration/5.Network configuration.html">5.Network configuration</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/6.SSH remote login/SSH remote login.html">SSH remote login</a><a class="pg active" href="../../../21.Main Control Course/Jetson Orin Nano_NX/7.VNC remote control/VNC remote control.html">VNC remote control</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/8.Remote file transfer/Remote file transfer.html">Remote file transfer</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/9.Jtop tool/Jtop tool.html">Jtop tool</a><a class="pg" href="../../../21.Main Control Course/Jetson Orin Nano_NX/10.Exchange space expansion/Exchange space expansion.html">Exchange space expansion</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/1. Introduction to Raspberry PI 5/1. Introduction to Raspberry PI 5.html">1. Introduction to Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/2. Raspberry PI system installation and backup/2. Raspberry PI system installation and backup.html">2. Raspberry PI system installation and backup</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/3. Powering the Raspberry PI 5/3. Powering the Raspberry PI 5.html">3. Powering the Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/4. Startup of Raspberry PI 5/4.Startup of Raspberry PI 5.html">4.Startup of Raspberry PI 5</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/5. Update and upgrade operating system/Update and upgrade operating system.html">Update and upgrade operating system</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/6. Introduction to raspi-config tool/Introduction to raspi-config tool.html">Introduction to raspi-config tool</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/7. config.txt file description/config.txt file description.html">config.txt file description</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/8. Network Configuration/Network Configuration.html">Network Configuration</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/9. remote access/remote access.html">remote access</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/10. Transfer files remotely/Transfer files remotely.html">Transfer files remotely</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/11. Set display resolution and rotation/Set display resolution and rotation.html">Set display resolution and rotation</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/12. Set screen to sleep/Set screen to sleep.html">Set screen to sleep</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/13. Play audio and video/Play audio and video.html">Play audio and video</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/14. Using USB camera/Using USB camera.html">Using USB camera</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/15. Using MIPI camera/Using MIPI camera.html">Using MIPI camera</a><a class="pg" href="../../../21.Main Control Course/Raspberry Pi/16. Get real-time temperature of Raspberry Pi/Get real-time temperature of Raspberry Pi.html">Get real-time temperature of Raspberry Pi</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 21.Main Control Course</div>
+<h1>Удалённое управление по VNC</h1>
+<p>Удалённое управление по VNC</p>
+<ul>
+<li>
+<ol>
+<li>Программа VNC Viewer</li>
+</ol>
+</li>
+<li>1.1. Скачивание VNC</li>
+<li>1.2. Установка VNC</li>
+<li>
+<ol start="2">
+<li>Настройки системы (Jetson)</li>
+</ol>
+</li>
+<li>2.1. Включение удалённого доступа к рабочему столу<ul>
+<li>2.1.1. Общий доступ</li>
+<li>2.1.2. Удалённый рабочий стол</li>
+<li>2.1.3. Общий доступ к мультимедиа</li>
+<li>2.1.4. Удалённый вход</li>
+</ul>
+</li>
+<li>2.2. Фиксация пароля удалённого доступа<ul>
+<li>Пароли и ключи</li>
+</ul>
+</li>
+<li>2.3. Автозапуск VNC после загрузки<ul>
+<li>Менеджер расширений рабочего стола</li>
+</ul>
+</li>
+<li>
+<ol start="3">
+<li>Удалённое управление по VNC</li>
+</ol>
+</li>
+<li>Часто задаваемые вопросы</li>
+<li>Повторное подключение удалённого экрана VNC<ul>
+<li>Явление повторного подключения</li>
+<li>Решение</li>
+</ul>
+</li>
+<li>Переключение регистра в удалённом доступе по VNC</li>
+</ul>
+<p>Руководство по настройке встроенного общего доступа к экрану системы Ubuntu 22.04 для удалённого управления по VNC.</p>
+<pre><code>На компьютере с Windows необходимо заранее скачать и установить VNC Viewer, а компьютер и удалённое устройство должны находиться в одной локальной сети
+</code></pre>
+<h2 id="1-vnc-viewer">1. Программа VNC Viewer</h2>
+<h2 id="11-vnc">1.1. Скачивание VNC</h2>
+<p>Адрес загрузки на официальном сайте: https://www.realvnc.com/en/connect/download/viewer/</p>
+<p><img alt="рисунок" src="assets/img_8b517304c38b0e06.png" /></p>
+<h2 id="12-vnc">1.2. Установка VNC</h2>
+<p>Запустите файл VNC-Viewer-xxx.exe от имени администратора:</p>
+<p><img alt="рисунок" src="assets/img_aec88bc32cd5fb56.png" /></p>
+<p><img alt="рисунок" src="assets/img_28aba38fce51cc8e.png" /></p>
+<p><img alt="рисунок" src="assets/img_7639d2a49ae7381b.png" /></p>
+<p>На скриншоте: мастер установки RealVNC Viewer 7.12.1 Setup — «Эта программа установит RealVNC Viewer 7.12.1 на ваш компьютер. Нажмите Next, чтобы продолжить, или Cancel, чтобы выйти из мастера установки»; выделена кнопка <strong>Next</strong>.</p>
+<p><img alt="рисунок" src="assets/img_12cbc74a0e169045.png" /></p>
+<p><img alt="рисунок" src="assets/img_e3c057003bc3a971.png" /></p>
+<p><img alt="рисунок" src="assets/img_3e8c5f179802c479.png" /></p>
+<h3 id="13-vnc">1.3. Использование VNC</h3>
+<p><img alt="рисунок" src="assets/img_09cc79eded225754.png" /></p>
+<p><img alt="рисунок" src="assets/img_1f59002588c54fb4.png" /></p>
+<h2 id="2-jetson">2. Настройки системы (Jetson)</h2>
+<h2 id="21">2.1. Включение удалённого доступа к рабочему столу</h2>
+<h3 id="211">2.1.1. Общий доступ</h3>
+<p>Перейдите в <code>Settings → Sharing</code>:</p>
+<p><img alt="рисунок" src="assets/img_7414a9fd5d2452eb.png" /></p>
+<h3 id="212">2.1.2. Удалённый рабочий стол</h3>
+<p>Включите удалённый рабочий стол и разрешите традиционный протокол VNC (необходимо установить флажок обязательного пароля): пароль доступа можно изменить самостоятельно!</p>
+<p><img alt="рисунок" src="assets/img_c14db2cc8a3b33c4.png" /></p>
+<p><img alt="рисунок" src="assets/img_6607894109561943.png" /></p>
+<h3 id="213">2.1.3. Общий доступ к мультимедиа</h3>
+<p>Этот флажок необходимо отмечать при каждом переключении сети и включать переключатель новой сети:</p>
+<p><img alt="рисунок" src="assets/img_722c73262c99a01c.png" /></p>
+<h3 id="214">2.1.4. Удалённый вход</h3>
+<p>Включите удалённый вход:</p>
+<p><img alt="рисунок" src="assets/img_d353666968ce537c.png" /></p>
+<h2 id="22">2.2. Фиксация пароля удалённого доступа</h2>
+<p>Удалённое управление по VNC можно выполнить и после описанных выше настроек, но пароль доступа платы Jetson меняется при каждой перезагрузке. Чтобы зафиксировать пароль, выполните следующие операции!</p>
+<h3 id="_1">Пароли и ключи</h3>
+<p>Откройте раздел «Пароли и ключи» (<code>Passwords and Keys</code>) и задайте пустой ключ:</p>
+<p><img alt="рисунок" src="assets/img_ecc21c31b4ceadfc.png" /></p>
+<p>Выберите ключ по умолчанию, чтобы изменить пароль:</p>
+<p><img alt="рисунок" src="assets/img_6d3263e64f42c686.png" /></p>
+<p>Введите текущий пароль:</p>
+<p><img alt="рисунок" src="assets/img_f8a681dacd580d47.png" /></p>
+<p>Задайте пустой ключ: отправьте форму, не заполняя никаких полей.</p>
+<p><img alt="рисунок" src="assets/img_affe85886d99b20f.png" /></p>
+<p><img alt="рисунок" src="assets/img_ff0defad159d00ac.png" /></p>
+<h2 id="23-vnc">2.3. Автозапуск VNC после загрузки</h2>
+<p>После выполнения описанных выше действий плата Jetson после блокировки экрана недоступна для удалённого подключения по VNC. Чтобы решить проблему удалённого доступа при заблокированном экране, выполните следующие операции.</p>
+<h3 id="_2">Менеджер расширений рабочего стола</h3>
+<p>Установите менеджер расширений рабочего стола:</p>
+<pre><code>sudo apt install gnome-shell-extension-manager -y
+</code></pre>
+<p>Узнайте номер версии gnome-shell:</p>
+<pre><code>gnome-shell --version
+</code></pre>
+<p><img alt="рисунок" src="assets/img_3f9d75aa1bd361cf.png" /></p>
+<p>Скачайте плагин, разрешающий удалённый доступ при заблокированном экране, в соответствии с номером версии:</p>
+<pre><code>Официальный сайт: https://extensions.gnome.org/extension/4338/allow-locked-remote-desktop/
+</code></pre>
+<p><img alt="рисунок" src="assets/img_b8ae340d6c52f171.png" /></p>
+<p>Установка/включение плагина: пользователю необходимо указать расположение файла для установки:</p>
+<pre><code>gnome-extensions install allow-locked-remote-desktop@kamens.us.v9.shell-extension.zip
+</code></pre>
+<pre><code>sudo gnome-extensions enable allow-locked-remote-desktop@kamens.us
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c47a1e8b9c5896e4.png" /></p>
+<p>Перезагрузите систему: откройте менеджер расширений и включите соответствующую функцию (найдите его в приложениях системы Ubuntu).</p>
+<p><img alt="рисунок" src="assets/img_2bf4bc89a894ee2a.png" /></p>
+<p><img alt="рисунок" src="assets/img_6d8cfe6b68f32b86.png" /></p>
+<h2 id="3-vnc">3. Удалённое управление по VNC</h2>
+<p>Введите IP-адрес платы в VNC Viewer:</p>
+<p><img alt="рисунок" src="assets/img_87e2cac70245060e.png" /></p>
+<p>Введите пароль системы платы:</p>
+<p><img alt="рисунок" src="assets/img_97f25c9496dda093.png" /></p>
+<p><img alt="рисунок" src="assets/img_c5152f9da78d267e.png" /></p>
+<h2 id="_3">Часто задаваемые вопросы</h2>
+<h2 id="vnc">Повторное подключение удалённого экрана VNC</h2>
+<h3 id="_4">Явление повторного подключения</h3>
+<p><img alt="рисунок" src="assets/img_9a04969063f416a5.png" /></p>
+<h3 id="_5">Решение</h3>
+<p>Измените параметры соответствующего удалённого устройства → укажите качество удалённого изображения:</p>
+<p><img alt="рисунок" src="assets/img_029ee163280c8b2d.png" /></p>
+<p><img alt="рисунок" src="assets/img_98b373f6aaedfdd4.png" /></p>
+<p><img alt="рисунок" src="assets/img_c5152f9da78d267e.png" /></p>
+<h2 id="vnc_1">Переключение регистра в удалённом доступе по VNC</h2>
+<p>Откройте <code>Settings → Compose Key → Caps Lock</code>: задайте Caps Lock для переключения ввода верхнего и нижнего регистра.</p>
+<p><img alt="рисунок" src="assets/img_258d1ca3ea53ea85.png" /></p>
+<p>На скриншоте: настройки системы → раздел Keyboard (клавиатура): ① значок настроек в боковой панели, ② пункт Keyboard в меню слева, ③ в блоке Special Character Entry строка <strong>Compose Key</strong> со значением <strong>Caps Lock</strong> (выделена красной рамкой). Также видны Input Sources (English (US), Chinese (Intelligent Pinyin)), Input Source Switching (Use the same source for all windows), Alternate Characters Key — Layout default, Keyboard Shortcuts.</p>
+<nav class="pager"><a class="prev" href="../../../21.Main Control Course/Jetson Orin Nano_NX/6.SSH remote login/SSH remote login.html">← SSH remote login</a> <a class="next" href="../../../21.Main Control Course/Jetson Orin Nano_NX/8.Remote file transfer/Remote file transfer.html">Remote file transfer →</a></nav>
+</main>
+</body></html>

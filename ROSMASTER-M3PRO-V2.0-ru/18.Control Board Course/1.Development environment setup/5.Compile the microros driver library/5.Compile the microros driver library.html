@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Компиляция библиотеки драйверов microROS — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg active" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>Компиляция библиотеки драйверов microROS</h1>
+<p>Компиляция библиотеки драйверов microROS</p>
+<ol>
+<li>
+<p>Установка кросс-компилятора</p>
+</li>
+<li>
+<p>Получение файлов библиотеки STM32-microros</p>
+</li>
+<li>
+<p>Изменение параметров</p>
+</li>
+<li>
+<p>Добавление переменных окружения</p>
+</li>
+<li>
+<p>Запуск компиляции</p>
+</li>
+<li>
+<p>Решение проблемы с заголовочными файлами (include)</p>
+</li>
+<li>
+<p>Итоговый файл</p>
+</li>
+<li>
+<p>Импорт проекта в STM32CUBEIDE</p>
+</li>
+</ol>
+<p>Примечание: для компиляции библиотеки драйверов microROS необходимо использовать Ubuntu. Рекомендуется Ubuntu 22.04.</p>
+<h2 id="1-">1. Установка кросс-компилятора</h2>
+<p>Откройте адрес для скачивания и скачайте кросс-компилятор для Linux.</p>
+<pre><code>https://developer.arm.com/downloads/-/gnu-rm
+</code></pre>
+<p><img alt="рисунок" src="assets/img_2a98be62a387df47.png" /></p>
+<p>После распаковки поместите файл по следующему пути</p>
+<pre><code>/opt/gcc-arm-none-eabi
+</code></pre>
+<p>И добавьте путь к исполняемому файлу в переменную окружения .bashrc в каталоге пользователя.</p>
+<pre><code>export PATH=$PATH:/opt/gcc-arm-none-eabi/bin
+</code></pre>
+<h2 id="2-stm32-microros">2. Получение файлов библиотеки STM32-microros</h2>
+<p>Скачайте и скомпилируйте инструмент настройки microROS</p>
+<pre><code>mkdir uros_ws &amp;&amp; cd uros_ws
+git clone -b humble https://github.com/micro-ROS/micro_ros_setup.git
+src/micro_ros_setup
+rosdep update &amp;&amp; rosdep install --from-paths src --ignore-src -y
+colcon build
+source install/local_setup.bash
+</code></pre>
+<p>С помощью инструмента настройки microROS сгенерируйте файлы библиотеки STM32-microros.</p>
+<pre><code>ros2 run micro_ros_setup create_firmware_ws.sh generate_lib
+</code></pre>
+<p><img alt="рисунок" src="assets/img_5b1d2453dd5a20cb.png" /></p>
+<p>Проверьте рабочую область (workspace). Сейчас здесь должно быть пять папок, среди которых папка firmware содержит файлы библиотек STM32-microros: <code>build</code>, <code>firmware</code>, <code>install</code>, <code>log</code>, <code>src</code>.</p>
+<p><img alt="рисунок" src="assets/img_2af28beea6ae4293.png" /></p>
+<h2 id="3">3. Изменение параметров</h2>
+<p>Откройте файл toolchain.cmake</p>
+<pre><code>vim ~/uros_ws/firmware/toolchain.cmake
+</code></pre>
+<p>Скопируйте в него следующее содержимое</p>
+<pre><code>set(CMAKE_SYSTEM_NAME Generic)
+set(CMAKE_CROSSCOMPILING 1)
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+</code></pre>
+<pre><code># SET HERE THE PATH TO YOUR C99 AND C++ COMPILERS
+# Add the compiler path here
+set(PIX /opt/gcc-arm-none-eabi/bin)
+set(CMAKE_C_COMPILER ${PIX}/arm-none-eabi-gcc)
+set(CMAKE_CXX_COMPILER ${PIX}/arm-none-eabi-g++)
+</code></pre>
+<pre><code>set(CMAKE_C_COMPILER_WORKS 1 CACHE INTERNAL &quot;&quot;)
+set(CMAKE_CXX_COMPILER_WORKS 1 CACHE INTERNAL &quot;&quot;)
+</code></pre>
+<pre><code># SET HERE YOUR BUILDING FLAGS
+set(FLAGS &quot;-O2 -ffunction-sections -fdata-sections -fno-exceptions -mcpu=cortex-
+m7 -mfpu=fpv5-d16 -mfloat-abi=hard -nostdlib -mthumb --param max-inline-insns-
+single=500 -D'RCUTILS_LOG_MIN_SEVERITY=RCUTILS_LOG_MIN_SEVERITY_NONE'&quot; CACHE
+STRING &quot;&quot; FORCE)
+# -mcpu=cortex-m7 indicates the microcontroller architecture
+# -mfpu=fpv5-d16 -mfloat-abi=hard indicates support for hardware floating-point
+compilation
+</code></pre>
+<pre><code>set(CMAKE_C_FLAGS_INIT &quot;-std=c11 ${FLAGS} -DCLOCK_MONOTONIC=0 -
+D'__attribute__(x)='&quot; CACHE STRING &quot;&quot; FORCE)
+set(CMAKE_CXX_FLAGS_INIT &quot;-std=c++11 ${FLAGS} -fno-rtti -DCLOCK_MONOTONIC=0 -
+D'__attribute__(x)='&quot; CACHE STRING &quot;&quot; FORCE)
+</code></pre>
+<pre><code>set(__BIG_ENDIAN__ 0)
+</code></pre>
+<p>Сохраните файл и выйдите из редактора.</p>
+<p>Откройте файл colcon.meta</p>
+<pre><code>vim ~/uros_ws/firmware/colcon.meta
+</code></pre>
+<p>Скопируйте в него следующее содержимое</p>
+<pre><code>{
+    &quot;names&quot;: {
+        &quot;tracetools&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DTRACETOOLS_DISABLED=ON&quot;,
+                &quot;-DTRACETOOLS_STATUS_CHECKING_TOOL=OFF&quot;
+            ]
+        },
+        &quot;rosidl_typesupport&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DROSIDL_TYPESUPPORT_SINGLE_TYPESUPPORT=ON&quot;
+            ]
+        },
+        &quot;rcl&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DBUILD_TESTING=OFF&quot;,
+                &quot;-DRCL_COMMAND_LINE_ENABLED=OFF&quot;,
+                &quot;-DRCL_LOGGING_ENABLED=OFF&quot;
+            ]
+        },
+        &quot;rcutils&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DENABLE_TESTING=OFF&quot;,
+                &quot;-DRCUTILS_NO_FILESYSTEM=ON&quot;,
+                &quot;-DRCUTILS_NO_THREAD_SUPPORT=ON&quot;,
+                &quot;-DRCUTILS_NO_64_ATOMIC=ON&quot;,
+                &quot;-DRCUTILS_AVOID_DYNAMIC_ALLOCATION=ON&quot;
+            ]
+        },
+        &quot;microxrcedds_client&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DUCLIENT_PIC=OFF&quot;,
+                &quot;-DUCLIENT_PROFILE_UDP=OFF&quot;,
+                &quot;-DUCLIENT_PROFILE_TCP=OFF&quot;,
+                &quot;-DUCLIENT_PROFILE_DISCOVERY=OFF&quot;,
+                &quot;-DUCLIENT_PROFILE_SERIAL=OFF&quot;,
+                &quot;-UCLIENT_PROFILE_STREAM_FRAMING=ON&quot;,
+                &quot;-DUCLIENT_PROFILE_CUSTOM_TRANSPORT=ON&quot;,
+                &quot;-DUCLIENT_PROFILE_SHARED_MEMORY=ON&quot;,
+                &quot;-DUCLIENT_SHARED_MEMORY_MAX_ENTITIES=20&quot;
+            ]
+        },
+</code></pre>
+<pre><code>        &quot;rmw_microxrcedds&quot;: {
+            &quot;cmake-args&quot;: [
+                &quot;-DRMW_UXRCE_MAX_NODES=1&quot;,
+                &quot;-DRMW_UXRCE_MAX_PUBLISHERS=10&quot;,
+                &quot;-DRMW_UXRCE_MAX_SUBSCRIPTIONS=10&quot;,
+                &quot;-DRMW_UXRCE_MAX_SERVICES=1&quot;,
+                &quot;-DRMW_UXRCE_MAX_CLIENTS=1&quot;,
+                &quot;-DRMW_UXRCE_MAX_HISTORY=10&quot;,
+                &quot;-DRMW_UXRCE_TRANSPORT=custom&quot;
+            ]
+        }
+    }
+}
+</code></pre>
+<p>Назначения параметров:</p>
+<ul>
+<li><code>-DRMW_UXRCE_MAX_NODES=1</code> — максимальное число узлов (node);</li>
+<li><code>-DRMW_UXRCE_MAX_PUBLISHERS=10</code> — максимальное число публикаторов (publishers);</li>
+<li><code>-DRMW_UXRCE_MAX_SUBSCRIPTIONS=10</code> — максимальное число подписчиков (subscribers);</li>
+<li><code>-DRMW_UXRCE_MAX_SERVICES=1</code> — максимальное число серверов сервисов (services);</li>
+<li><code>-DRMW_UXRCE_MAX_CLIENTS=1</code> — максимальное число клиентов;</li>
+<li><code>-DRMW_UXRCE_MAX_HISTORY=10</code> — глубина истории;</li>
+<li><code>-DRMW_UXRCE_TRANSPORT=custom</code> — пользовательский транспортный интерфейс.</li>
+</ul>
+<p>Сохраните файл и выйдите из редактора.</p>
+<h2 id="4">4. Добавление переменных окружения</h2>
+<pre><code>export RMW_IMPLEMENTATION=rmw_microxrcedds
+</code></pre>
+<h2 id="5">5. Запуск компиляции</h2>
+<pre><code>cd ~/uros_ws/
+ros2 run micro_ros_setup build_firmware.sh $(pwd)/firmware/toolchain.cmake
+$(pwd)/firmware/colcon.meta
+</code></pre>
+<p>Примечание: поскольку в ходе компиляции требуется скачать множество файлов, а большинство файловых серверов расположены за рубежом, при проблемах с сетью решите вопрос с сетевым скачиванием самостоятельно.</p>
+<p>Просмотрите сгенерированные статические библиотеки и заголовочные файлы</p>
+<pre><code>ls firmware/build
+</code></pre>
+<h2 id="6-include">6. Решение проблемы с заголовочными файлами (include)</h2>
+<p>Путь к сгенерированной папке include слишком длинный, поэтому его нужно исправить скриптом.</p>
+<p>Создайте новый скрипт fix_include.sh в папке firmware</p>
+<pre><code>cd ~/uros_ws/firmware
+vim fix_include.sh
+</code></pre>
+<p>Скопируйте в него следующее содержимое</p>
+<pre><code>#!/bin/bash
+######## Fix include paths ########
+</code></pre>
+<pre><code>BASE_PATH=build
+</code></pre>
+<pre><code>pushd mcu_ws &gt; /dev/null
+    INCLUDE_ROS2_PACKAGES=$(colcon list | awk '{print $1}' | awk -vd=&quot; &quot; '{s=
+(NR==1?s:sd)$0}END{print s}')
+popd &gt; /dev/null
+</code></pre>
+<pre><code>for var in ${INCLUDE_ROS2_PACKAGES}; do
+    if [ -d &quot;${BASE_PATH}/include/${var}/${var}&quot; ]; then
+        rsync -r ${BASE_PATH}/include/${var}/${var}/* $BASE_PATH/include/${var}
+        rm -rf ${BASE_PATH}/include/${var}/${var}
+    fi
+done
+</code></pre>
+<pre><code>mkdir ${BASE_PATH}/libmicroros
+mv ${BASE_PATH}/libmicroros.a ${BASE_PATH}/libmicroros
+</code></pre>
+<p>Сохраните файл и выйдите из редактора.</p>
+<p>Выполните следующую команду, чтобы исправить проблему с папкой include.</p>
+<pre><code>bash fix_include.sh
+</code></pre>
+<h2 id="7">7. Итоговый файл</h2>
+<pre><code>ls ~/uros_ws/firmware/build
+ls ~/uros_ws/firmware/build/libmicroros
+ls ~/uros_ws/firmware/build/include
+</code></pre>
+<p><img alt="рисунок" src="assets/img_8026de31832116ce.png" /></p>
+<h2 id="8-stm32cubeide">8. Импорт проекта в STM32CUBEIDE</h2>
+<p>Создайте в проекте новую папку Microros, а затем скопируйте в неё папки include и libmicroros, полученные на предыдущем шаге.</p>
+<p><img alt="рисунок" src="assets/img_802469d85d959550.png" /></p>
+<p>Щёлкните правой кнопкой мыши, чтобы открыть свойства проекта, затем выберите [Settings]→[MCU/MPU GCC Compiler]→[include paths], добавьте путь к каталогу заголовочных файлов microros и нажмите [Apply], чтобы изменения вступили в силу.</p>
+<p><img alt="рисунок" src="assets/img_982251c9bfb99c93.png" /></p>
+<p>Добавьте папку microros как путь к исходному коду проекта.</p>
+<p><img alt="рисунок" src="assets/img_5a2ebc187b79945f.png" /></p>
+<p>Укажите путь к библиотеке microros</p>
+<p><img alt="рисунок" src="assets/img_57230ad028c77b20.png" /></p>
+<p>Свяжите файл библиотеки microros с проектом. Убедитесь, что имя совпадает с именем статической библиотеки libmicroros.a (за исключением префикса и суффикса "microros").</p>
+<p><img alt="рисунок" src="assets/img_d20f5a9fbb242bd2.png" /></p>
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">← 4.Burning STM32 firmware using serial port</a> <a class="next" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent →</a></nav>
+</main>
+</body></html>

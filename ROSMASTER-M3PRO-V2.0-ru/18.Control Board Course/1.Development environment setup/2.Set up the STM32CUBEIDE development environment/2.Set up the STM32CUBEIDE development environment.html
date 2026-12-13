@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.Set up the STM32CUBEIDE development environment — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../../index.html">📜 Оглавление</a><a href="../../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><div class="sec">18.Control Board Course</div><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">1.Introduction to the Control Board</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">Introduction to the Control Board</a><a class="pg active" href="../../../18.Control Board Course/1.Development environment setup/2.Set up the STM32CUBEIDE development environment/2.Set up the STM32CUBEIDE development environment.html">2.Set up the STM32CUBEIDE development environment</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/4.Burning STM32 firmware using serial port/4.Burning STM32 firmware using serial port.html">4.Burning STM32 firmware using serial port</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/5.Compile the microros driver library/5.Compile the microros driver library.html">5.Compile the microros driver library</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/6.Install and start the microros agent/6.Install and start the microros agent.html">6.Install and start the microros agent</a><a class="pg" href="../../../18.Control Board Course/1.Development environment setup/7.Import Project/7.Import Project.html">7.Import Project</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/1.Turn on the LED light/1.Turn on the LED light.html">1.Turn on the LED light</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/2.Button functions/2.Button functions.html">2.Button functions</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/3.Drive the buzzer/3.Drive the buzzer.html">3.Drive the buzzer</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/4.Serial communication/4.Serial communication.html">4.Serial communication</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/5.Battery voltage detection/5.Battery voltage detection.html">5.Battery voltage detection</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/6.Driving PWM Servo/6.Driving PWM Servo.html">6.Driving PWM Servo</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/7.Drive motor/7.Drive motor.html">7.Drive motor</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/8.Read motor encoder data/8.Read motor encoder data.html">8.Read motor encoder data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/9.PID control of motor speed/9.PID control of motor speed.html">9.PID control of motor speed</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/10.Robot kinematics analysis theory/10.Robot kinematics analysis theory.html">10.Robot kinematics analysis theory</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V1.0/11.Read IMU data.html">11.Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/11.Read IMU data/V2.0/Read IMU data.html">Read IMU data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/12.Read Lidar data/12.Read Lidar data.html">12.Read Lidar data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/13.Flash access data/13.Flash access data.html">13.Flash access data</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/14.Driving OLED Displays/14.Driving OLED Displays.html">14.Driving OLED Displays</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/15.Driving RGB light strip/15.Driving RGB light strip.html">15.Driving RGB light strip</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/16.SBUS model aircraft remote control/16.SBUS model aircraft remote control.html">16.SBUS model aircraft remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/17.USB controller remote control/17.USB controller remote control.html">17.USB controller remote control</a><a class="pg" href="../../../18.Control Board Course/2.Control board STM32 basic routine/18.CAN bus communication/18.CAN bus communication.html">18.CAN bus communication</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/1.Post a topic/1.Post a topic.html">1.Post a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/2.Subscribe to a topic/2.Subscribe to a topic.html">2.Subscribe to a topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/3.Multi-topic subscription and publishing/3.Multi-topic subscription and publishing.html">3.Multi-topic subscription and publishing</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/4.Subscribe to the buzzer topic/4.Subscribe to the buzzer topic.html">4.Subscribe to the buzzer topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/5.Subscribe to the bus servo topic/5.Subscribe to the bus servo topic.html">5.Subscribe to the bus servo topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/6.Subscribe to the rate control topic/6.Subscribe to the rate control topic.html">6.Subscribe to the rate control topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/7.Release Speed Topic/7.Release Speed Topic.html">7.Release Speed Topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/8.Publish IMU data topic/8.Publish IMU data topic.html">8.Publish IMU data topic</a><a class="pg" href="../../../18.Control Board Course/3.Control board micro_ros basic routine/9.Publish radar data topic/9.Publish radar data topic.html">9.Publish radar data topic</a><a href="../../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../../index.html">Главная</a> / 18.Control Board Course</div>
+<h1>2.Set up the STM32CUBEIDE development environment</h1>
+<h2 id="stm32cubeide">Настройка среды разработки STM32CUBEIDE</h2>
+<p>Настройка среды разработки STM32CUBEIDE</p>
+<ol>
+<li>
+<p>Знакомство с STM32CubeIDE</p>
+</li>
+<li>
+<p>Скачивание установочного пакета</p>
+</li>
+<li>
+<p>Начало установки</p>
+</li>
+<li>
+<p>Создание нового проекта</p>
+</li>
+<li>
+<p>Настройка контактов</p>
+</li>
+<li>
+<p>Написание кода</p>
+</li>
+<li>
+<p>Компиляция программы</p>
+</li>
+</ol>
+<h2 id="1-stm32cubeide">1. Знакомство с STM32CubeIDE</h2>
+<p>STM32CubeIDE — это универсальная кроссплатформенная среда разработки и продвинутая платформа для разработки на C/C++ с возможностями настройки периферии, генерации кода, компиляции и отладки для микроконтроллеров и микропроцессоров STM32. Она построена на фреймворке Eclipse®/CDT™ с инструментальной цепочкой GCC для разработки и GDB для отладки, позволяет выбрать микропроцессор STM32, создать проект и сгенерировать код инициализации. Поддерживается графическая настройка тактирования и контактов STM32, а также основные платформы Windows, Linux и Mac. Функциональность крайне широка и практична.</p>
+<h2 id="2">2. Скачивание установочного пакета</h2>
+<p>Откройте следующую ссылку в браузере компьютера:</p>
+<p>https://www.st.com/en/development-tools/stm32cubeide.html Скачивайте в соответствии с операционной системой компьютера. В качестве примера рассмотрим установку актуальной на данный момент версии (1.19.0) в системе Win10. Операции для других версий аналогичны.</p>
+<p><img alt="рисунок" src="assets/img_4a3baa93ef18dcf5.png" /></p>
+<p>Если у вас есть аккаунт на my.st.com, можно войти и сразу скачать программу. Если входить пока не хочется, просто укажите имя и адрес электронной почты в форме ниже, чтобы скачать программу.</p>
+<p>Распакуйте скачанный файл; в пути распаковки не должно быть китайских иероглифов.</p>
+<p><img alt="рисунок" src="assets/img_0ba86c0722546df6.png" /></p>
+<h2 id="3">3. Начало установки</h2>
+<p>Дважды щёлкните по установочному пакету, чтобы открыть его. Затем следуйте руководству по установке.</p>
+<p><img alt="рисунок" src="assets/img_c1f1756fb41318eb.png" /></p>
+<p><img alt="рисунок" src="assets/img_4faaebc1a7a411fa.png" /></p>
+<p>Путь установки можно изменить в соответствии с фактическими потребностями. Следите за тем, чтобы в нём не было китайских иероглифов.</p>
+<p><img alt="рисунок" src="assets/img_04cda2fbf1144096.png" /></p>
+<p>Выберите драйвер и нажмите Install.</p>
+<p><img alt="рисунок" src="assets/img_6addaadda6f01e23.png" /></p>
+<p>Затем просто дождитесь завершения установки.</p>
+<p><img alt="рисунок" src="assets/img_792e4940c0d54deb.png" /></p>
+<h2 id="4">4. Создание нового проекта</h2>
+<ol>
+<li>Дважды щёлкните по ярлыку на рабочем столе, чтобы открыть STM32CubeIDE. Нужно выбрать рабочую область (workspace) и сохранить её в отдельном пути (без китайских иероглифов).</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_b78a9fc776a24255.png" /></p>
+<p><img alt="рисунок" src="assets/img_558b17c3362890d7.png" /></p>
+<ol start="2">
+<li>Нажмите File→New→STM32 Project.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_60acf81ed7b2d191.png" /></p>
+<ol start="3">
+<li>Найдите и выберите микросхему STM32H743VGT6, затем нажмите Next в правом нижнем углу, чтобы перейти к следующему шагу.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_9b3997a1239a817a.png" /></p>
+<ol start="4">
+<li>Введите имя проекта. В качестве примера возьмём LED. Остальные параметры можно оставить по умолчанию.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_0aa447bafba46774.png" /></p>
+<ol start="5">
+<li>Нажмите Yes, и графическое содержимое будет загружено.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_8ede444dd8996e37.png" /></p>
+<p>Результат завершения показан ниже:</p>
+<p><img alt="рисунок" src="assets/img_b00db8d87d0d6a0f.png" /></p>
+<h2 id="5">5. Настройка контактов</h2>
+<ol>
+<li>Сначала потребуется отладочная информация. В разделе Pinout &amp; Configuration нажмите [Trace and Debug] → [Debug] и выберите [Serial Wire].</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_bcf2f9ca4d0252de.png" /></p>
+<ol start="2">
+<li>Измените системную тактовую частоту STM32 и частоту внешнего кварцевого резонатора 25 МГц.</li>
+</ol>
+<p>В разделе Pinout &amp; Configuration выберите [RCC] → [HSE] и укажите [Crystal/Ceramic Resonator]. HSE — внешний источник тактирования, LSE — внутренний. Внешний источник тактирования работает стабильнее и эффективнее внутреннего.</p>
+<p><img alt="рисунок" src="assets/img_7f19a9f825be8860.png" /></p>
+<p>Перейдите на интерфейс [Clock Configuration], задайте частоту процессора микросхемы 480 МГц и нажмите Enter для подтверждения.</p>
+<p><img alt="рисунок" src="assets/img_a72eec130cff36df.png" /></p>
+<p><img alt="рисунок" src="assets/img_d05e6ba92a3383c1.png" /></p>
+<ol start="3">
+<li>Добавьте настройку контакта LED_MCU. По схеме назначения контактов видно, что LED подключён к контакту PC13.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_a692bc8420a96a0c.png" /></p>
+<p>Установите для контакта PC13 значение GPIO_Output. Для удобства измените Label на LED_MCU.</p>
+<p><img alt="рисунок" src="assets/img_be07b41fe5b07e5b.png" /></p>
+<p>Затем нажмите Ctrl+S, чтобы сохранить, отметьте Remember my decision и нажмите Yes. После этого код будет автоматически генерироваться при каждом сохранении.</p>
+<p><img alt="рисунок" src="assets/img_58c501fea90dade4.png" /></p>
+<p><img alt="рисунок" src="assets/img_6ebc2ff882d6ead3.png" /></p>
+<h2 id="6">6. Написание кода</h2>
+<ol>
+<li>Поскольку код инициализации системы уже сгенерирован на предыдущем этапе графической настройки, нужно лишь добавить реализуемые функции.</li>
+</ol>
+<p>Найдите главную функцию в файле main.c и добавьте ниже <code>while(1)</code> код управления LED. Из-за этого LED будет мигать каждые 200 миллисекунд. Нажмите Ctrl+S, чтобы сохранить код.</p>
+<p><img alt="рисунок" src="assets/img_4c247fa50075a627.png" /></p>
+<p>Примечание: содержимое кода необходимо добавлять между USER CODE BEGIN и USER CODE END. Иначе при следующей генерации кода графическим инструментом оно будет перезаписано. Код, добавленный между USER CODE BEGIN и USER CODE END, перезаписи не подвергается. Не пишите в этом разделе комментарии на китайском языке — это может привести к отображению «кракозябр».</p>
+<h2 id="7">7. Компиляция программы</h2>
+<ol>
+<li>Добавьте функцию генерации файла HEX.</li>
+</ol>
+<p>Нажмите Project→Properties→C/C++ Build→Settings→MCU Post build outputs и отметьте Convert to Intel Hex file (-O ihex), как показано на рисунке ниже.</p>
+<p><img alt="рисунок" src="assets/img_05db87a815ad527a.png" /></p>
+<p><img alt="рисунок" src="assets/img_277f95e81d203168.png" /></p>
+<ol start="2">
+<li>Нажмите молоток на панели инструментов, чтобы начать компиляцию проекта.</li>
+</ol>
+<p><img alt="рисунок" src="assets/img_c81b7dc4109e7471.png" /></p>
+<p>Появится окно STM32CubeIDE Console. Если вы видите 0 ошибок и 0 предупреждений компиляции, компиляция прошла успешно. Как показано на рисунке ниже, файл, сгенерированный проектом, называется LED.hex и сохранён в папке Debug каталога проекта.</p>
+<p><img alt="рисунок" src="assets/img_229460f60581b84a.png" /></p>
+<!-- страница 12: только изображение -->
+<nav class="pager"><a class="prev" href="../../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V2.0/Introduction to the Control Board.html">← Introduction to the Control Board</a> <a class="next" href="../../../18.Control Board Course/1.Development environment setup/3.Burning STM32 firmware using SWD/3.Burning STM32 firmware using SWD.html">3.Burning STM32 firmware using SWD →</a></nav>
+</main>
+</body></html>

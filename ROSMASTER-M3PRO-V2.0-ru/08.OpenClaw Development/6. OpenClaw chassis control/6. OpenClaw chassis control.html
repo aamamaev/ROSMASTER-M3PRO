@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Управление шасси OpenClaw — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><div class="sec">08.OpenClaw Development</div><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">1. OpenClaw connects to the MCP interface of the robot</a><a class="pg" href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/MCP Function Summary/MCP Function Summary.html">MCP Function Summary</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/2. Robot CLI Command Tool.html">2. Robot CLI Command Tool</a><a class="pg" href="../../08.OpenClaw Development/2. Robot CLI Command Tool/CLI Command Summary/CLI_en.html">CLI_en</a><a class="pg" href="../../08.OpenClaw Development/3. Robot control plugin tool/3. Robot control plugin tool.html">3. Robot control plugin tool</a><a class="pg" href="../../08.OpenClaw Development/4. Reply bridge plugin tool/4. Reply bridge plugin tool.html">4. Reply bridge plugin tool</a><a class="pg" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">5. OpenClaw multimodal vision</a><a class="pg active" href="../../08.OpenClaw Development/6. OpenClaw chassis control/6. OpenClaw chassis control.html">6. OpenClaw chassis control</a><a class="pg" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control</a><a class="pg" href="../../08.OpenClaw Development/8. OpenClaw skills development/8. OpenClaw skills development.html">8. OpenClaw skills development</a><a class="pg" href="../../08.OpenClaw Development/9. OpenClaw timed tasks/9. OpenClaw timed tasks.html">9. OpenClaw timed tasks</a><a class="pg" href="../../08.OpenClaw Development/10. OpenClaw multi-agent intelligent agent/10. OpenClaw multi-agent intelligent agent.html">10. OpenClaw multi-agent intelligent agent</a><a class="pg" href="../../08.OpenClaw Development/11. OpenClaw active interaction/11. OpenClaw active interaction.html">11. OpenClaw active interaction</a><a class="pg" href="../../08.OpenClaw Development/12. OpenClaw vector memory/12. OpenClaw vector memory.html">12. OpenClaw vector memory</a><a class="pg" href="../../08.OpenClaw Development/Summary of Common Errors and Solutions.html">Summary of Common Errors and Solutions</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><a href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">12.AI Model Development</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 08.OpenClaw Development</div>
+<h1>Управление шасси OpenClaw</h1>
+<p>Управление шасси OpenClaw</p>
+<ul>
+<li><strong>1. Содержание курса</strong> — Обзор курса, Цели обучения</li>
+<li><strong>2. Подготовка</strong></li>
+<li><strong>3. Интерфейсы управления шасси</strong></li>
+<li><strong>4. Демонстрация</strong></li>
+<li>4.1 Запуск взаимодействия с OpenClaw</li>
+<li>4.2 Управление движением шасси</li>
+<li>4.3 Управление всенаправленным движением шасси</li>
+<li>4.4 Поворот шасси на месте</li>
+<li><strong>5. Разбор исходного кода</strong></li>
+<li>5.1 <code>set_cmdvel()</code> — задание скорости движения шасси (базовая реализация MoveWithSpeed)</li>
+<li>5.2 <code>move_by_odom()</code> — точное перемещение на заданное расстояние на основе одометрии (базовая реализация Move)</li>
+<li>5.3 <code>rotate_by_odom()</code> — точный поворот на заданный угол на основе одометрии (базовая реализация Rotate)</li>
+<li>5.4 Пояснение архитектуры базовой реализации</li>
+<li><strong>6. Частые проблемы и их решения</strong></li>
+</ul>
+<h2 id="1">1. Содержание курса</h2>
+<h2 id="_1">Обзор курса</h2>
+<p>Управление шасси OpenClaw — базовая функция управления движением робота. Через интерфейс MCP она предоставляет три инструмента управления шасси: MoveWithSpeed (управление скоростью), Move (перемещение на заданное расстояние) и Rotate (поворот на месте). Поддерживается управление всенаправленным шасси: одновременно задаются линейные скорости по осям X и Y, а также угловая скорость вокруг оси Z, что обеспечивает движение вперёд/назад, боковое перемещение и поворот на месте. Точное управление расстоянием и углом достигается за счёт обратной связи по одометрии (Odometry, Odom), что обеспечивает высокую точность движения.</p>
+<h2 id="_2">Цели обучения</h2>
+<ol>
+<li>
+<p>Понять функции и применение трёх интерфейсов управления шасси, предоставляемых OpenClaw.</p>
+</li>
+<li>
+<p>Освоить интерактивные способы — в частности через WebChat — управления движением шасси, всенаправленным перемещением и поворотом.</p>
+</li>
+</ol>
+<h2 id="2">2. Подготовка</h2>
+<p>Запустите агент шасси MicroROS (если он уже работает, повторный запуск не нужен).</p>
+<pre><code>sh start_agent.sh
+</code></pre>
+<p>Запустите узлы (nodes) одометрии (odometry), TF, вспомогательный узел манипулятора, камеры и другие соответствующие узлы.</p>
+<pre><code>ros2 launch m3pro_bringup car_base.launch.py
+</code></pre>
+<p>Запустите MCP-сервис.</p>
+<pre><code>ros2 launch m3pro_bringup mcp_service.launch.py
+</code></pre>
+<p>Если вам нужен голосовой ответ/отзыв, необходимо дополнительно запустить <code>openclaw_bridge</code>; иначе этот шаг можно пропустить.</p>
+<pre><code>ros2 run multi_brains_pre openclaw_bridge
+</code></pre>
+<h2 id="3">3. Интерфейсы управления шасси</h2>
+<p>[!NOTE]</p>
+<p>Подробную информацию о функциях, параметрах и использовании этих интерфейсов см. в руководствах: [01-Интеграция OpenClaw с интерфейсом MCP робота] и [02-Инструменты команд CLI робота].</p>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Имя инструмента</th>
+<th>Описание функции</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MoveWithSpeed</td>
+<td>Управление скоростью всенаправленного шасси робота</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Move</td>
+<td>Перемещение шасси робота на заданное расстояние</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Rotate</td>
+<td>Поворот на месте на заданный угол</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4">4. Демонстрация</h2>
+<h2 id="41-openclaw">4.1 Запуск взаимодействия с OpenClaw</h2>
+<p>Взаимодействуйте с OpenClaw любым доступным способом. Начало разговора — в этом разделе процесс показан на примере веб-чата.</p>
+<p><img alt="рисунок" src="assets/img_42be09d87b2429ac.png" /></p>
+<p>[!TIP]</p>
+<p>Формулируйте промпты для разговора в соответствии с вашими задачами; далее приведена демонстрация примера.</p>
+<h2 id="42">4.2 Управление движением шасси</h2>
+<p>Продвинуться вперёд на 0.2 метра, затем сдвинуться вправо на 0.2 метра.</p>
+<p><img alt="рисунок" src="assets/img_9de9065cf564ece1.png" /></p>
+<h2 id="43">4.3 Управление всенаправленным движением шасси</h2>
+<p>Инструмент <code>MoveWithSpeed</code> предоставляет более низкоуровневое управление скоростью и позволяет выполнять сложные движения за счёт векторного сложения скоростей. Например: движение в течение 2 секунд с линейной скоростью 0.1 м/с по оси X и 0.15 м/с по оси Y.</p>
+<p><img alt="рисунок" src="assets/img_6d274eaab597a993.png" /></p>
+<h2 id="44">4.4 Поворот шасси на месте</h2>
+<p>Повернуть на 35 градусов вправо, затем повернуть на 40 градусов против часовой стрелки.</p>
+<p><img alt="рисунок" src="assets/img_fbaa3af9f4b8922d.png" /></p>
+<h2 id="5">5. Разбор исходного кода</h2>
+<p>Путь к исходному коду:</p>
+<pre><code>$HOME/M3Pro_ws/src/multi_brains_pre/multi_brains_pre/action_controller.py
+</code></pre>
+<p>Ниже приведено объяснение исходного кода трёх основных функций управления шасси в классе <code>ActionController</code>. Эти три функции составляют базовые реализации на ROS2, которые вызываются инструментами MCP (<code>MoveWithSpeed</code>, <code>Move</code> и <code>Rotate</code>).</p>
+<h2 id="51-set_cmdvel-movewithspeed">5.1 set_cmdvel() — задание скорости движения шасси (базовая реализация MoveWithSpeed)</h2>
+<pre><code>def set_cmdvel(self, linear_x:float, linear_y:float, angular_z:float,
+duration:float)-&gt;bool:
+    &quot;&quot;&quot;
+    Set robot movement speed and duration
+    &quot;&quot;&quot;
+    twist = Twist()
+    twist.linear.x = linear_x
+    twist.linear.y = linear_y
+    twist.angular.z = angular_z
+    self.cmd_pub.publish(twist)
+    time.sleep(duration)
+    self.cmd_pub.publish(Twist())
+    return True
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Построение сообщения: создаётся сообщение скорости <code>Twist()</code>, в котором задаются значения <code>linear.x</code> (линейная скорость вперёд/назад), <code>linear.y</code> (линейная скорость влево/вправо) и <code>angular.z</code> (угловая скорость).</p>
+</li>
+<li>
+<p>Публикация и остановка: сообщение публикуется в топик (topic) <code>cmd_vel</code> через <code>cmd_pub</code>; после поддержания этого состояния в течение заданного <code>duration</code> с помощью <code>time.sleep()</code> публикуется пустое сообщение <code>Twist()</code>, которое останавливает робота.</p>
+</li>
+<li>
+<p>Всенаправленное управление: одновременная задание линейных скоростей (x и y) и угловой скорости (z) позволяет достичь движения в любом произвольном направлении за счёт векторного сложения этих скоростей.</p>
+</li>
+</ol>
+<h2 id="52-move_by_odom-move">5.2 move_by_odom() — точное перемещение на заданное расстояние на основе одометрии (базовая реализация Move)</h2>
+<pre><code>def move_by_odom(self, distance: float, direction: str = 'forward') -&gt; bool:
+    '''Move a specified distance based on odometer'''
+    linear_speed = self.odom_linear_speed
+    timeout = self.odom_timeout
+    start_pose = self._get_current_odom_pose()
+    if start_pose is None:
+        self.get_logger().error(&quot;Failed to get current odometry position&quot;)
+        return False
+    twist = Twist()
+    if direction == 'forward':
+        twist.linear.x = abs(linear_speed) if distance &gt;= 0 else -abs(linear_speed)
+    elif direction == 'backward':
+        twist.linear.x = -abs(linear_speed) if distance &gt;= 0 else abs(linear_speed)
+    elif direction == 'left':
+        twist.linear.y = abs(linear_speed) if distance &gt;= 0 else -abs(linear_speed)
+    elif direction == 'right':
+        twist.linear.y = -abs(linear_speed) if distance &gt;= 0 else abs(linear_speed)
+    else:
+        self.get_logger().error(f&quot;Unknown direction: {direction}&quot;)
+        return False
+    start_time = time.time()
+    while rclpy.ok():
+        current_time = time.time()
+        if current_time - start_time &gt; timeout:
+            self.get_logger().warn(&quot;Movement timeout&quot;)
+            self.cmd_pub.publish(Twist())
+            return False
+        current_pose = self._get_current_odom_pose()
+        if current_pose is None:
+            time.sleep(0.1)
+            continue
+        moved_distance = calculate_distance(start_pose, current_pose)
+        if moved_distance &gt;= abs(distance) - self.odom_position_tolerance:
+            self.cmd_pub.publish(Twist())
+</code></pre>
+<pre><code>            self.get_logger().info(f&quot;Movement complete! Total distance: {moved_distance:.3f}m&quot;)
+            break
+        self.cmd_pub.publish(twist)
+        time.sleep(0.1)
+    self.cmd_pub.publish(Twist())
+    return True
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Сопоставление направлений: четыре направления — <code>forward</code>, <code>backward</code>, <code>left</code> и <code>right</code> — отображаются либо на <code>twist.linear.x</code> (вперёд/назад), либо на <code>twist.linear.y</code> (влево/вправо).</p>
+</li>
+<li>
+<p>Управление циклом одометрии: на каждой итерации цикла получается текущая поза с помощью <code>_get_current_odom_pose()</code> и вычисляется пройденное расстояние — <code>calculate_distance(start_pose, current_pose)</code>.</p>
+</li>
+<li>
+<p>Точность: операция завершается, когда целевое расстояние достигнуто с точностью до заданного <code>odom_position_tolerance</code> (по умолчанию: 0.005 м).</p>
+</li>
+<li>
+<p>Защита по тайм-ауту: если цель не достигнута за время <code>odom_timeout</code> (по умолчанию: 30 с), операция завершается и возвращает статус сбоя.</p>
+</li>
+</ol>
+<h2 id="53-rotate_by_odom-rotate">5.3 rotate_by_odom() — точный поворот на заданный угол на основе одометрии (базовая реализация Rotate)</h2>
+<pre><code>def rotate_by_odom(self, angle: float, angular_speed: float = None, timeout: float = None) -&gt; bool:
+    '''Based on the odometer rotating at a specified angle (angle unit: degrees)'''
+    if angular_speed is None:
+        angular_speed = self.odom_angular_speed
+    if timeout is None:
+        timeout = self.odom_timeout
+    angle_rad = math.radians(angle)
+    start_pose = self._get_current_odom_pose()
+    if start_pose is None:
+        self.get_logger().error(&quot;Failed to get current odometry position&quot;)
+        return False
+    start_yaw = get_yaw_from_quaternion(start_pose.orientation)
+    target_yaw = start_yaw + angle_rad
+    target_yaw = normalize_angle(target_yaw)
+    twist = Twist()
+    twist.angular.z = abs(angular_speed) if angle &gt;= 0 else -abs(angular_speed)
+    start_time = time.time()
+    while rclpy.ok():
+        current_time = time.time()
+        if current_time - start_time &gt; timeout:
+            self.get_logger().warn(&quot;Rotation timeout&quot;)
+            self.cmd_pub.publish(Twist())
+            return False
+</code></pre>
+<pre><code>        current_pose = self._get_current_odom_pose()
+        if current_pose is None:
+            time.sleep(0.1)
+            continue
+        current_yaw = get_yaw_from_quaternion(current_pose.orientation)
+        angle_diff = calculate_angle_diff(target_yaw, current_yaw)
+        if abs(angle_diff) &lt;= self.odom_angle_tolerance:
+            self.cmd_pub.publish(Twist())
+            return True
+        self.cmd_pub.publish(twist)
+        time.sleep(0.1)
+    self.cmd_pub.publish(Twist())
+    return False
+</code></pre>
+<p>Пояснение к коду:</p>
+<ol>
+<li>
+<p>Преобразование угла: <code>math.radians(angle)</code> преобразует градусы в радианы; <code>get_yaw_from_quaternion()</code> извлекает угол рыскания (yaw) из кватерниона.</p>
+</li>
+<li>
+<p>Вычисление цели: <code>target_yaw = start_yaw + angle_rad</code> вычисляет целевой угол; положительное значение означает поворот по часовой стрелке, отрицательное — против часовой стрелки.</p>
+</li>
+<li>
+<p>Управление по замкнутому контуру: на каждой итерации цикла <code>calculate_angle_diff()</code> вычисляет разницу между текущим и целевым углом; процесс завершается, когда разница попадает в допуск <code>odom_angle_tolerance</code> (по умолчанию: 0.05 рад ≈ 2.86°).</p>
+</li>
+<li>
+<p>Определение направления: <code>abs(angular_speed) if angle &gt;= 0 else -abs(angular_speed)</code> задаёт направление поворота в зависимости от знака переменной <code>angle</code>.</p>
+</li>
+</ol>
+<h2 id="54">5.4 Пояснение архитектуры базовой реализации</h2>
+<div class="tbl-scroll"><table>
+<thead>
+<tr>
+<th>Инструмент MCP</th>
+<th>Базовая функция</th>
+<th>Метод управления</th>
+<th>Механизм точности</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoveWithSpeed</td>
+<td>set_cmdvel()</td>
+<td>Управление скоростью в открытом контуре</td>
+<td>Без обратной связи; подходит для быстрых операций старта/остановки</td>
+</tr>
+<tr>
+<td>Move</td>
+<td>move_by_odom()</td>
+<td>Обратная связь по одометрии в замкнутом контуре</td>
+<td>Допуск по позиции: ±0.005 м</td>
+</tr>
+<tr>
+<td>Rotate</td>
+<td>rotate_by_odom()</td>
+<td>Обратная связь по одометрии в замкнутом контуре</td>
+<td>Допуск по углу: ±0.05 рад</td>
+</tr>
+</tbody>
+</table></div>
+<p>[!NOTE]</p>
+<p>Перечисленные выше три функции определены в классе <code>ActionController</code> и публикуют команды скорости через <code>cmd_pub</code> (в топике <code>cmd_vel</code>). Слой инструментов MCP (<code>mcp_action.py</code>) оборачивает эти базовые функции в инструменты MCP — делая их доступными для OpenClaw и CLI — регистрируя их декоратором <code>@mcp.tool()</code>.</p>
+<h2 id="6">6. Частые проблемы и их решения</h2>
+<p>Подробности см. в разделе «Сводка частых проблем и решений» в этом руководстве.</p>
+<p>[!TIP]</p>
+<p>Более подробные процедурные инструкции по управлению шасси см. в кейсах «Навигация и транспортировка» и «Сортировка отходов» из книги OpenClaw Embodied AI in Action.</p>
+<nav class="pager"><a class="prev" href="../../08.OpenClaw Development/5. OpenClaw multimodal vision/5. OpenClaw multimodal vision.html">← 5. OpenClaw multimodal vision</a> <a class="next" href="../../08.OpenClaw Development/7. OpenClaw robotic arm control/7. OpenClaw robotic arm control.html">7. OpenClaw robotic arm control →</a></nav>
+</main>
+</body></html>

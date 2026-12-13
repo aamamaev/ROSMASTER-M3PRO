@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Настройка API-ключа — ROSMASTER M3 Pro (RU)</title>
+<link rel="stylesheet" href="../../site-assets/style.css">
+<script>
+(function(){
+  var KEY="ru-docs-theme";
+  try{var t=localStorage.getItem(KEY); if(t) document.documentElement.setAttribute("data-theme",t);}catch(e){}
+  window.toggleTheme=function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : (cur==="light" ? "dark" :
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+    document.documentElement.setAttribute("data-theme",next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  };
+  window.toggleSidebar=function(){document.body.classList.toggle("nav-open");};
+})();
+</script>
+</head><body>
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <span class="title">ROSMASTER M3 Pro · RU</span>
+    <button class="theme-btn" onclick="toggleTheme()" title="Светлая/тёмная тема">◐</button>
+  </div>
+  <nav><a href="../../index.html">📜 Оглавление</a><a href="../../00.Configuration and Operation Guide/1. Quick start handle to control the car/1. Quick start handle to control the car.html">00.Configuration and Operation Guide</a><a href="../../01.Chassis Control Course/1.ROS control/1.ROS control.html">01.Chassis Control Course</a><a href="../../02.Lidar Course/1.Lidar introduction and use/1.Lidar introduction and use.html">02.Lidar Course</a><a href="../../03.Depth Camera Course/1.Dabai_DCW2 camera introduction/1.Dabai_DCW2 camera introduction.html">03.Depth Camera Course</a><a href="../../04.Robotic Arm and 3D Space Gripping Course/1.Robotic arm solution/1.Robotic arm solution.html">04.Robotic Arm and 3D Space Gripping Course</a><a href="../../05.Road network planning and navigation/1. Introduction To Road Network Planning/Introduction To Road Network Planning.html">05.Road network planning and navigation</a><a href="../../06.OpenClaw Basic Course/1. Introduction to OpenClaw/Introduction to Open Claw.html">06.OpenClaw Basic Course</a><a href="../../07.OpenClaw Interaction Method/1. OpenClaw Webchat Interaction/Webchat Interaction.html">07.OpenClaw Interaction Method</a><a href="../../08.OpenClaw Development/1. OpenClaw connects to the MCP interface of the robot/1. OpenClaw connects to the MCP interface of the robot.html">08.OpenClaw Development</a><a href="../../09.OpenClaw Embodied intelligent application/1. OpenClaw target tracking/1. OpenClaw target tracking.html">09.OpenClaw Embodied intelligent application</a><a href="../../10.OpenClaw scenario sandbox/1. Map description and prop placement/Map Description And Prop Placement.html">10.OpenClaw scenario sandbox</a><a href="../../11.AI Model Basics/1.AI large model types and principles/1.AI large model types and principles.html">11.AI Model Basics</a><div class="sec">12.AI Model Development</div><a class="pg" href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">Register a model service account</a><a class="pg active" href="../../12.AI Model Development/02. Configuring API-KEY/02. Configuring API-KEY.html">02. Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/02. Configuring API-KEY/02.Configuring API-KEY.html">02.Configuring API-KEY</a><a class="pg" href="../../12.AI Model Development/03. Introduction to Dify/3. Introduction to Dify.html">3. Introduction to Dify</a><a class="pg" href="../../12.AI Model Development/04. Basic Dify Features/Basic Dify Features.html">Basic Dify Features</a><a class="pg" href="../../12.AI Model Development/05. AI Large Model Development - chatbot/AI Large Model Development - chatbot.html">AI Large Model Development - chatbot</a><a class="pg" href="../../12.AI Model Development/06. Deploy the RAG knowledge base/Deploy the RAG knowledge base.html">Deploy the RAG knowledge base</a><a class="pg" href="../../12.AI Model Development/07. RAG knowledge base + chatbot/RAG knowledge base + chatbot.html">RAG knowledge base + chatbot</a><a class="pg" href="../../12.AI Model Development/08. AI agent workflow/AI agent workflow.html">AI agent workflow</a><a class="pg" href="../../12.AI Model Development/09. Custom wake-up response/Custom wake-up response.html">Custom wake-up response</a><a class="pg" href="../../12.AI Model Development/10. Core module testing tools/10. Core module testing tools.html">10. Core module testing tools</a><a href="../../13.AI Model - Voice Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">13.AI Model - Voice Version</a><a href="../../14.AI Model - Text Version/1.Semantic understand and command follow/1.Semantic understand and command follow.html">14.AI Model - Text Version</a><a href="../../15.Mediapipe Visual Course/1.Hand detection/1.Hand detection.html">15.Mediapipe Visual Course</a><a href="../../16.MoveIt2 Simulation Course/1.MovelT2 configuration/1.MovelT2 configuration.html">16.MoveIt2 Simulation Course</a><a href="../../17.Multi-vehicle Course/1.Multi-vehicle chassis control/1.Multi-vehicle chassis control.html">17.Multi-vehicle Course</a><a href="../../18.Control Board Course/1.Development environment setup/1.Introduction to the Control Board/V1.0/1.Introduction to the Control Board.html">18.Control Board Course</a><a href="../../19.Docker Course/1.Docker overview and docker installation/1、Docker overview and docker installation.html">19.Docker Course</a><a href="../../20.Image Processing Basics Course/1. Introduction to Open Source CV/1. Introduction to Open Source CV.html">20.Image Processing Basics Course</a><a href="../../21.Main Control Course/Jetson Orin Nano_NX/1.Jetson Orin board introduction/1.Jetson Orin board introduction.html">21.Main Control Course</a><a href="../../22.Linux System Course/1.Introduction to Linux system/1.Introduction to Linux system.html">22.Linux System Course</a><a href="../../23.ROS Basic Course/1.Introduction to ROS2/1.Introduction to ROS2.html">23.ROS Basic Course</a><a href="../../README.html">(без раздела)</a></nav>
+</aside>
+<main>
+<div class="crumbs"><a href="../../index.html">Главная</a> / 12.AI Model Development</div>
+<h1>Настройка API-ключа</h1>
+<p>Настройка API-ключа</p>
+<ol>
+<li>
+<p>Содержание руководства</p>
+</li>
+<li>
+<p>Запуск сервиса Dify</p>
+</li>
+<li>
+<p>Настройка API-ключа поставщика сервиса моделей</p>
+</li>
+<li>
+<p>Тестирование API-ключа</p>
+</li>
+<li>
+<p>Настройка API пакета функций multi_brains</p>
+</li>
+<li>
+<p>Использование локальных сервисов речи</p>
+</li>
+</ol>
+<p>6.1 Локальное распознавание речи 6.2 Локальное синтезирование речи</p>
+<ol start="7">
+<li>Изменение API сервиса Dify</li>
+</ol>
+<h2 id="1">1. Содержание руководства</h2>
+<p>Используйте ранее зарегистрированный API-ключ для настройки API-ключа робо-мобиля.</p>
+<p>[!WARNING]</p>
+<p>Примечание: подключите автомобиль к Интернету, чтобы использовать облачные сервисы моделей.</p>
+<h2 id="2-dify">2. Запуск сервиса Dify</h2>
+<p>[!TIP]</p>
+<p>ROSMASTER-M3 Pro использует Dify для построения мультиагентной системы (multi-agent system), при этом Dify управляет обращениями к облачным моделям. — Подключитесь к системе автомобиля по VNC или SSH и введите в терминале следующую команду:</p>
+<pre><code>bringup_dify
+</code></pre>
+<p><img alt="рисунок" src="assets/img_fcc26070619565d0.png" /></p>
+<p>Посмотрите IP-адрес автомобиля. Это можно сделать с помощью экрана OLED или команды <code>ifconfig</code> в терминале.</p>
+<p><img alt="рисунок" src="assets/img_a084789c1af670ff.png" /></p>
+<p>Введите IP-адрес автомобиля прямо в адресную строку браузера, чтобы открыть страницу управления Dify. При первом входе потребуются учётная запись и пароль. Язык можно выбрать в левом верхнем углу.</p>
+<p>[!NOTE]</p>
+<p>Имя учётной записи: <code>yahboom@163.com</code> Пароль: <code>yahboom123</code> Все пароли учётных записей, интеллектуальные приложения-агенты и данные RAG хранятся локально.</p>
+<p>После входа страница выглядит так:</p>
+<p><img alt="рисунок" src="assets/img_c096797806a206f6.png" /></p>
+<h2 id="3-api-">3. Настройка API-ключа поставщика сервиса моделей</h2>
+<p>Нажмите Settings</p>
+<p><img alt="рисунок" src="assets/img_cbb38fd97d817e57.png" /></p>
+<p>В качестве примера настроим API учётной записи платформы Alibaba Cloud Model Studio. Нажмите Model Provider -&gt; Setup</p>
+<p><img alt="рисунок" src="assets/img_d77d6fdfbd300488.png" /></p>
+<p>Введите API-ключ платформы Alibaba Cloud Model Studio, затем укажите, является ли учётная запись международной, и нажмите Save.</p>
+<p><img alt="рисунок" src="assets/img_69a6c981c69a42fe.png" /></p>
+<h2 id="4-api-">4. Тестирование API-ключа</h2>
+<p>[!TIP]</p>
+<p>Если нужно проверить, действителен ли API-ключ, воспользуйтесь этим разделом руководства. В противном случае его можно пропустить.</p>
+<p>Нажмите приложение «TEST_API» в студии.</p>
+<p><img alt="рисунок" src="assets/img_33192ce38991d823.png" /></p>
+<p>Затем выберите любую модель в списке моделей для тестирования.</p>
+<p><img alt="рисунок" src="assets/img_00793aede17cc09d.png" /></p>
+<p>Введите любое содержимое в окне чата. Если зарегистрированный API-ключ действителен, вы увидите ответ модели.</p>
+<p><img alt="рисунок" src="assets/img_382f98de056c179a.png" /></p>
+<h2 id="5-api-multi_brains">5. Настройка API пакета функций multi_brains</h2>
+<p>Создайте файл параметров, выполнив в терминале следующие команды:</p>
+<pre><code>cd ~/M3Pro_ws/multi_brains_file
+cp .multi_brains_setting_example_en.yaml
+multi_brains_setting.yaml
+</code></pre>
+<p>Если позже вы будете использовать сервис синтеза речи Alibaba Cloud для создания собственного голосового файла, запросите API-KEY в Alibaba Cloud International и заполните <code>ALIYUN_API_KEY</code>. На нормальное использование это не влияет; если в этом нет необходимости, шаг можно пропустить.</p>
+<p><img alt="рисунок" src="assets/img_74cf787bbe307792.png" /></p>
+<h2 id="6">6. Использование локальных сервисов речи</h2>
+<p>[!TIP]</p>
+<p>По умолчанию для распознавания и синтеза речи используются онлайн-сервисы. Если нужно воспользоваться локальными сервисами речи, обратитесь к этому разделу руководства; в противном случае его можно пропустить.</p>
+<h2 id="61">6.1 Локальное распознавание речи</h2>
+<pre><code>nano ~/M3Pro_ws/multi_brains_file/multi_brains_setting.yaml
+</code></pre>
+<p>Найдите опцию <code>USE_ONLINE_ASR</code> в разделе <code>ASR function setting</code> и установите её в False. Сохраните файл и выйдите по Ctrl+x — локальное распознавание речи включено. Остальные параметры используются для настройки процесса записи. Назначение каждого параметра описано в комментариях. Начинающим можно оставить значения по умолчанию.</p>
+<pre><code>####################
+#ASR function setting
+#Speech Recognition Function Settings
+####################
+USE_OLINE_ASR : False                                  # Whether
+to use online ASR
+ASR_SUPPLIER  : 'xunfei'                              #ASR
+Supplier (only effective when using online ASR): Chinese
+mainland: aliyun International: xunfei
+OLINE_ASR_MODEL : 'paraformer-realtime-v2'
+ASR_THREASHOLD : 3                             # ASR recognition
+result threshold, unit: characters
+WAKEUP_THREASHOLD : 5.0                      # Wake-up time
+threshold, to prevent multiple wake-ups within WAKEUP_THREASHOLD
+time, unit: seconds
+VAD_MODE: 1                                           # VAD
+sensitivity
+MAX_SILENCE_FRAMES: 90                                # Tail
+sound duration detection, unit: frames
+</code></pre>
+<p><img alt="рисунок" src="assets/img_c3ca8c9124992a8f.png" /></p>
+<h2 id="62">6.2 Локальное синтезирование речи</h2>
+<pre><code>nano ~/M3Pro_ws/multi_brains_file/multi_brains_setting.yaml
+</code></pre>
+<p>Найдите опцию <code>USE_OLINE_TTS</code> в разделе <code>TS function setting</code> и установите её в False. Сохраните файл и выйдите по Ctrl+x — локальный синтез речи включён.</p>
+<pre><code>####################
+#TTS function setting
+#Speech Synthesis Function Settings
+####################
+USE_OLINE_TTS : False
+</code></pre>
+<pre><code># Whether to use online TTS
+... .
+</code></pre>
+<p><img alt="рисунок" src="assets/img_49e795205ad4f00a.png" /></p>
+<h2 id="7-api-dify">7. Изменение API сервиса Dify</h2>
+<p>Примечание: этот раздел предназначен только для пользователей с потребностью в разработке, в общем случае его можно игнорировать. Если нужно изменить адрес, по которому мультимедийная система автомобиля обращается к API приложения Dify, либо Dify развёрнут на другом сервере, измените адрес доступа в файле конфигурации:</p>
+<pre><code>nano ~/M3Pro_ws/multi_brains_file/multi_brains_setting.yaml
+</code></pre>
+<p>Найдите параметры <code>DIFY_API_KEY</code> и <code>DIFY_BASE_URL</code>, где:</p>
+<p><code>DIFY_BASE_URL</code> — адрес доступа к фоновому сервису Dify. <code>DIFY_API_KEY</code> — API-ключ ИИ-приложения в Dify.</p>
+<pre><code>####################
+#   dify setting
+#    dify configuration options
+####################
+DIFY_BASE_URL: &quot;http://localhost/v1&quot;
+DIFY_API_KEY: &quot;app-mhawRyoHteauIho7wvXhlhwR&quot;              # Dify
+application API_KEY
+</code></pre>
+<!-- страница 8: полностью белая -->
+<nav class="pager"><a class="prev" href="../../12.AI Model Development/01.Register a model service provider account/Register a model service account.html">← Register a model service account</a> <a class="next" href="../../12.AI Model Development/02. Configuring API-KEY/02.Configuring API-KEY.html">02.Configuring API-KEY →</a></nav>
+</main>
+</body></html>
