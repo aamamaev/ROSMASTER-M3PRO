@@ -334,6 +334,8 @@ def extract_page(page, page_no, body_size, assets_dir, seen_images, stats):
         else:
             segs.extend(render_text_block(block, body_size))
 
+    # tables were collected first; restore the visual reading order by y-position
+    segs.sort(key=lambda s: s["y0"])
     segs = merge_paras(segs, line_h)
 
     parts = []
