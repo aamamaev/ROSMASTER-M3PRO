@@ -2,7 +2,7 @@
 <html lang="ru"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>14. Image Binarization — ROSMASTER M3 Pro (RU)</title>
+<title>Бинаризация изображения — ROSMASTER M3 Pro (RU)</title>
 <link rel="stylesheet" href="../../site-assets/style.css">
 <script>
 (function(){
@@ -29,8 +29,7 @@
 </aside>
 <main>
 <div class="crumbs"><a href="../../index.html">Главная</a> / 20.Image Processing Basics Course</div>
-<h1>14. Image Binarization</h1>
-<h2 id="_1">Бинаризация изображения</h2>
+<h1>Бинаризация изображения</h1>
 <p>Основная идея бинаризации — задать порог: значения выше порога устанавливаются в 0 (чёрный) или 255 (белый), и изображение становится чёрно-белым. Порог может быть фиксированным или адаптивным. Адаптивный порог, как правило, сравнивает пиксель в заданной точке со средним значением пикселей в области вокруг этой точки либо с взвешенной суммой гауссовых распределений. Эту разницу можно задавать или не задавать.</p>
 <p>Глобальный порог:</p>
 <p>Python-OpenCV предоставляет функцию порога: <code>cv2.threshold(src, threshold, maxValue, method)</code></p>

@@ -47,8 +47,12 @@ def collect_pages(root):
     return pages
 
 
+def first_heading(text):
+    return re.search(r"^#{1,6}\s+(.+)$", text, re.M)
+
+
 def page_title(rel, text):
-    m = re.search(r"^#\s+(.+)$", text, re.M)
+    m = first_heading(text)
     if m:
         return m.group(1).strip()
     return os.path.splitext(os.path.basename(rel))[0]
@@ -372,10 +376,11 @@ def main():
         with open(src, encoding="utf-8") as fh:
             text = fh.read()
         title = page_title(rel, text)
-        # the template renders its own <h1>; drop the document's first H1 line
-        m = re.match(r"\s*#\s+.+\n", text)
+        # the template renders its own <h1>; drop the document's first heading line
+        m = first_heading(text)
         if m:
-            text = text[m.end():]
+            line_end = text.find("\n", m.start())
+            text = text[:m.start()] + (text[line_end + 1:] if line_end >= 0 else "")
         depth = rel.count(os.sep)
         root_link = "../" * depth
         body_md = extract_formulas(text)
