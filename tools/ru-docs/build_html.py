@@ -276,7 +276,47 @@ __BODY__
 """
 
 
-def sidebar_html(pages, active_rel, root_link):
+# Display titles for the 24 section folders (paths stay English per glossary §5)
+SECTION_TITLES = {
+    "": "README",
+    "00.Configuration and Operation Guide": "00. Настройка и эксплуатация",
+    "01.Chassis Control Course": "01. Управление шасси",
+    "02.Lidar Course": "02. Лидар: SLAM и навигация",
+    "03.Depth Camera Course": "03. Глубинная камера",
+    "04.Robotic Arm and 3D Space Gripping Course": "04. Манипулятор и 3D-захват",
+    "05.Road network planning and navigation": "05. Планирование дорожной сети",
+    "06.OpenClaw Basic Course": "06. OpenClaw: основы",
+    "07.OpenClaw Interaction Method": "07. OpenClaw: взаимодействие",
+    "08.OpenClaw Development": "08. OpenClaw: разработка",
+    "09.OpenClaw Embodied intelligent application": "09. OpenClaw: приложения",
+    "10.OpenClaw scenario sandbox": "10. OpenClaw: песочница",
+    "11.AI Model Basics": "11. Основы ИИ-моделей",
+    "12.AI Model Development": "12. Разработка ИИ-моделей",
+    "13.AI Model - Voice Version": "13. ИИ-модели: голосовая версия",
+    "14.AI Model - Text Version": "14. ИИ-модели: текстовая версия",
+    "15.Mediapipe Visual Course": "15. Распознавание жестов MediaPipe",
+    "16.MoveIt2 Simulation Course": "16. Симуляция MoveIt2",
+    "17.Multi-vehicle Course": "17. Многомашинные системы",
+    "18.Control Board Course": "18. Плата управления",
+    "19.Docker Course": "19. Docker",
+    "20.Image Processing Basics Course": "20. Основы обработки изображений",
+    "21.Main Control Course": "21. Главные платы: Jetson и Raspberry Pi",
+    "22.Linux System Course": "22. Linux",
+    "23.ROS Basic Course": "23. Основы ROS2",
+}
+
+
+def section_title(sec):
+    return SECTION_TITLES.get(sec, sec)
+
+
+def page_title_of(rel, titles):
+    if rel in titles:
+        return titles[rel]
+    return os.path.splitext(os.path.basename(rel))[0]
+
+
+def sidebar_html(pages, active_rel, root_link, titles):
     """Sections with pages of the ACTIVE section expanded."""
     from collections import OrderedDict
     secs = OrderedDict()
@@ -285,12 +325,12 @@ def sidebar_html(pages, active_rel, root_link):
     out = ['<a href="%sindex.html"%s>📜 Оглавление</a>' %
            (root_link, "" if not active_rel else "")]
     for sec, rels in secs.items():
-        label = html_mod.escape(sec) if sec else "(без раздела)"
+        label = html_mod.escape(section_title(sec))
         if active_rel and any(active_rel == r for r in rels):
             out.append('<div class="sec">%s</div>' % label)
             for r in rels:
                 cls = "pg active" if r == active_rel else "pg"
-                name = os.path.splitext(os.path.basename(r))[0]
+                name = page_title_of(r, titles)
                 out.append('<a class="%s" href="%s%s">%s</a>' %
                            (cls, root_link, r[:-3] + ".html", html_mod.escape(name)))
         else:
@@ -299,20 +339,20 @@ def sidebar_html(pages, active_rel, root_link):
     return "".join(out)
 
 
-def pager_html(rels, idx, root_link):
+def pager_html(rels, idx, root_link, titles):
     prev_l = next_l = ""
     if idx > 0:
         p = rels[idx - 1]
         prev_l = '<a class="prev" href="%s%s">← %s</a>' % (
-            root_link, p[:-3] + ".html", html_mod.escape(os.path.splitext(os.path.basename(p))[0]))
+            root_link, p[:-3] + ".html", html_mod.escape(page_title_of(p, titles)))
     if idx < len(rels) - 1:
         n = rels[idx + 1]
         next_l = '<a class="next" href="%s%s">%s →</a>' % (
-            root_link, n[:-3] + ".html", html_mod.escape(os.path.splitext(os.path.basename(n))[0]))
+            root_link, n[:-3] + ".html", html_mod.escape(page_title_of(n, titles)))
     return prev_l, next_l
 
 
-def build_index(pages, readme_html, out_path):
+def build_index(pages, readme_html, out_path, titles):
     from collections import OrderedDict
     secs = OrderedDict()
     for rel, sec in pages:
@@ -326,12 +366,12 @@ def build_index(pages, readme_html, out_path):
                  '(раздел ROSMASTER-M3PRO-V2.0). Оригинальные имена файлов сохранены.</p>')
     parts.append('<div class="sec-index">')
     for sec, rels in secs.items():
-        label = html_mod.escape(sec) if sec else "(без раздела)"
+        label = html_mod.escape(section_title(sec))
         parts.append('<h2><a href="%s">%s</a> <span class="count">— %d стр.</span></h2>' % (
             rels[0][:-3] + ".html", label, len(rels)))
         parts.append("<ul>")
         for r in rels:
-            name = os.path.splitext(os.path.basename(r))[0]
+            name = page_title_of(r, titles)
             parts.append('<li>• <a href="%s">%s</a></li>' % (r[:-3] + ".html", html_mod.escape(name)))
         parts.append("</ul>")
     parts.append("</div>")
@@ -339,7 +379,7 @@ def build_index(pages, readme_html, out_path):
     page = PAGE_TMPL.replace("__TITLE__", "ROSMASTER M3 Pro — документация на русском") \
                     .replace("__ROOT__", "") \
                     .replace("__THEME_JS__", THEME_JS) \
-                    .replace("__SIDEBAR__", sidebar_html(pages, None, "")) \
+                    .replace("__SIDEBAR__", sidebar_html(pages, None, "", titles)) \
                     .replace("__CRUMBS__", '<span class="badge">RU</span>') \
                     .replace("__BODY__", body) \
                     .replace("__PREV__", "").replace("__NEXT__", "")
@@ -362,6 +402,15 @@ def main():
         print("no .md files under", root)
         return 1
     rels = [p[0] for p in pages]
+
+    # Russian display titles for navigation: take each document's first heading
+    titles = {}
+    for rel, _ in pages:
+        try:
+            with open(os.path.join(root, rel), encoding="utf-8") as fh:
+                titles[rel] = page_title(rel, fh.read())
+        except OSError:
+            titles[rel] = os.path.splitext(os.path.basename(rel))[0]
 
     # shared assets
     assets = os.path.join(root, "site-assets")
@@ -390,13 +439,13 @@ def main():
         body = body.replace("<table>", '<div class="tbl-scroll"><table>').replace(
             "</table>", "</table></div>")
         idx = rels.index(rel)
-        prev_l, next_l = pager_html(rels, idx, root_link)
-        sec_label = html_mod.escape(sec) if sec else "Документация"
+        prev_l, next_l = pager_html(rels, idx, root_link, titles)
+        sec_label = html_mod.escape(section_title(sec))
         crumbs = '<a href="%sindex.html">Главная</a> / %s' % (root_link, sec_label)
         page = PAGE_TMPL.replace("__TITLE__", html_mod.escape(title) + " — ROSMASTER M3 Pro (RU)") \
                         .replace("__ROOT__", root_link) \
                         .replace("__THEME_JS__", THEME_JS) \
-                        .replace("__SIDEBAR__", sidebar_html(pages, rel, root_link)) \
+                        .replace("__SIDEBAR__", sidebar_html(pages, rel, root_link, titles)) \
                         .replace("__CRUMBS__", crumbs) \
                         .replace("__BODY__", '<h1>%s</h1>\n%s' % (html_mod.escape(title), body)) \
                         .replace("__PREV__", prev_l).replace("__NEXT__", next_l)
@@ -411,7 +460,7 @@ def main():
         with open(readme, encoding="utf-8") as fh:
             md_conv.reset()
             readme_html = md_conv.convert(extract_formulas(fh.read()))
-    build_index(pages, readme_html, os.path.join(root, "index.html"))
+    build_index(pages, readme_html, os.path.join(root, "index.html"), titles)
     html_files.append(os.path.join(root, "index.html"))
     print("generated %d html files" % len(html_files))
 
